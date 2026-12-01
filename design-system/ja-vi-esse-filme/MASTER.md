@@ -1,4 +1,4 @@
-# Design System — Já Vi Esse Filme (MASTER)
+# Design System — Já vi este filme ? (MASTER)
 
 > **Lógica:** ao construir uma tela, veja primeiro `design-system/ja-vi-esse-filme/pages/<tela>.md`. Se existir, ele **sobrepõe** este arquivo. Senão, siga as regras abaixo.
 >
@@ -6,7 +6,7 @@
 
 ---
 
-**Projeto:** Já Vi Esse Filme · **Stack:** Flutter (Material 3) · **Tema padrão:** escuro
+**Projeto:** Já vi este filme ? · **Stack:** Flutter (Material 3) · **Tema padrão:** escuro
 **Origem:** `ui-ux-pro-max` — categoria *Theater/Cinema*, estilo *Dark Mode (OLED)*, gerado em 2026-10-16 e ajustado na sessão 001 (contraste, papéis M3, tradução para Flutter).
 
 ---

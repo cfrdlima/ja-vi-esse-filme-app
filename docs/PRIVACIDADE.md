@@ -1,4 +1,4 @@
-# Política de Privacidade — Já Vi Esse Filme
+# Política de Privacidade — Já vi este filme ?
 
 **Versão:** 2.0 · **Vigência:** a partir de 18 de novembro de 2026
 
@@ -16,7 +16,7 @@ da conta, e substitui a 1.0 para todas as versões do app. A sessão 028 acresce
 sessão 029 as listas personalizadas (decisão 019).
 -->
 
-Esta política explica quais dados o app **Já Vi Esse Filme** trata, para quê, com quem eles são compartilhados e como você pode exercer seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD). Ao criar a conta, você passa a usar o serviço da Estante como ele está descrito aqui.
+Esta política explica quais dados o app **Já vi este filme ?** trata, para quê, com quem eles são compartilhados e como você pode exercer seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD). Ao criar a conta, você passa a usar o serviço da Estante como ele está descrito aqui.
 
 ## 1. Quem é o responsável
 

@@ -1,4 +1,4 @@
-# Plano — Já Vi Esse Filme (Flutter)
+# Plano — Já vi este filme ? (Flutter)
 
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
