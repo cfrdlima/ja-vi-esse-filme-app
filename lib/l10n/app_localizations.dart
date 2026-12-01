@@ -469,7 +469,7 @@ abstract class AppLocalizations {
   /// Nome do app, a marca mais destacada da tela Sobre
   ///
   /// In pt, this message translates to:
-  /// **'Já Vi Esse Filme'**
+  /// **'Já vi este filme ?'**
   String get appName;
 
   /// Versão do app na tela Sobre

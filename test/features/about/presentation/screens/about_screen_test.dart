@@ -34,10 +34,12 @@ void main() {
   }
 
   group('identidade do app', () {
-    testWidgets('deve mostrar o nome do app', (tester) async {
+    testWidgets('deve mostrar o nome do app, igual ao do launcher', (
+      tester,
+    ) async {
       await pumpAbout(tester);
 
-      expect(find.text(l10n.appName), findsOneWidget);
+      expect(find.text('Já vi este filme ?'), findsOneWidget);
     });
 
     testWidgets('deve mostrar a versão do app', (tester) async {
