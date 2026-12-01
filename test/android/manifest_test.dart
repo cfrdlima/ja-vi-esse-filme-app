@@ -86,7 +86,7 @@ void main() {
     }
   });
 
-  test('deve exibir o nome "Já Vi Esse Filme" no launcher', () {
-    expect(applicationTag, contains('android:label="Já Vi Esse Filme"'));
+  test('deve exibir o nome "Já vi este filme ?" no launcher', () {
+    expect(applicationTag, contains('android:label="Já vi este filme ?"'));
   });
 }
