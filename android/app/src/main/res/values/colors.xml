@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fundo claro do ícone, como na versão web (decisão 021). -->
+    <color name="ic_launcher_background">#F1F1F4</color>
+</resources>

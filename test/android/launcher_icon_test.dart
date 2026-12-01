@@ -89,6 +89,14 @@ void main() {
         expect((image.width, image.height), (size, size));
       });
 
+      // O Android 7 não recorta o ícone legado: o canto arredondado vem do PNG.
+      testWidgets('deve ter o canto transparente em $density', (tester) async {
+        final image = await decode(tester, density);
+        final pixels = (await tester.runAsync(image.toByteData))!;
+
+        expect(pixels.getUint8(3), 0);
+      });
+
       // Acima do encosto do sofá só há fundo, e o ícone do template do
       // Flutter é transparente ali.
       testWidgets('deve ter o fundo claro acima do sofá em $density', (
