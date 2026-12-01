@@ -42,6 +42,7 @@ import 'features/shelf/data/repositories/unavailable_shelf_repository.dart';
 import 'features/shelf/domain/repositories/movie_lists_repository.dart';
 import 'features/shelf/domain/repositories/shelf_repository.dart';
 import 'firebase_options.dart';
+import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -253,6 +254,7 @@ class _MainAppState extends State<MainApp> {
         ),
       ],
       child: MaterialApp.router(
+        onGenerateTitle: (context) => AppLocalizations.of(context).appName,
         theme: AppTheme.dark(),
         locale: AppLocale.locale,
         supportedLocales: AppLocale.supportedLocales,
