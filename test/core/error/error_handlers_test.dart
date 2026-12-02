@@ -125,4 +125,41 @@ void main() {
       expect(printed.join('\n'), isNot(contains('s3cr3t')));
     });
   });
+
+  group('log local', () {
+    late DebugPrintCallback originalDebugPrint;
+    late List<String> printed;
+
+    setUp(() {
+      originalDebugPrint = debugPrint;
+      printed = [];
+      debugPrint = (message, {wrapWidth}) => printed.add(message ?? '');
+    });
+
+    tearDown(() => debugPrint = originalDebugPrint);
+
+    test('deve imprimir o erro em debug', () {
+      localErrorLog(debugMode: true)(StateError('falha'), null);
+
+      expect(printed, isNotEmpty);
+    });
+
+    test('não deve imprimir nada fora do debug', () {
+      localErrorLog(debugMode: false)(StateError('falha'), null);
+
+      expect(printed, isEmpty);
+    });
+  });
+
+  test('deve repassar o erro a todos os reporters, em ordem', () {
+    final calls = <String>[];
+    final error = StateError('falha');
+
+    reportToAll([
+      (error, stack) => calls.add('primeiro: $error'),
+      (error, stack) => calls.add('segundo: $error'),
+    ])(error, null);
+
+    expect(calls, ['primeiro: $error', 'segundo: $error']);
+  });
 }
