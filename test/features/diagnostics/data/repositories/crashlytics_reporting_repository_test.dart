@@ -5,10 +5,8 @@ import 'package:ja_vi_esse_filme/features/diagnostics/data/repositories/crashlyt
 import 'package:ja_vi_esse_filme/features/diagnostics/domain/entities/crash_report.dart';
 
 final class _FakeCrashlyticsGateway implements CrashlyticsGateway {
-  _FakeCrashlyticsGateway({this.isCollectionEnabled = false});
-
   @override
-  bool isCollectionEnabled;
+  bool isCollectionEnabled = false;
 
   final List<String> calls = [];
   Object? failure;

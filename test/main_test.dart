@@ -8,10 +8,10 @@ import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_repository.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_notifier.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_state.dart';
+import 'package:ja_vi_esse_filme/features/diagnostics/data/repositories/unavailable_crash_reporting_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/repositories/unavailable_movie_lists_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/repositories/unavailable_shelf_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_repository.dart';
-import 'package:ja_vi_esse_filme/features/diagnostics/data/repositories/unavailable_crash_reporting_repository.dart';
 import 'package:ja_vi_esse_filme/main.dart';
 import 'package:provider/provider.dart';
 

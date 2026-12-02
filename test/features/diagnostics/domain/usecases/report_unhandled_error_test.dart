@@ -9,7 +9,10 @@ void main() {
 
   setUp(() {
     repository = FakeCrashReportingRepository();
-    report = ReportUnhandledError(repository);
+    report = ReportUnhandledError(
+      repository,
+      redact: (text) => text.replaceAll('abc123', '***'),
+    );
   });
 
   test('não deve enviar o erro sem o consentimento', () async {
@@ -34,7 +37,7 @@ void main() {
     report(Exception('GET /movie?api_key=abc123'), null);
     await pumpEventQueue();
 
-    expect(repository.recorded.single.message, isNot(contains('abc123')));
+    expect(repository.recorded.single.message, contains('api_key=***'));
   });
 
   test('deve mascarar segredos na stack enviada', () async {
@@ -44,7 +47,7 @@ void main() {
     report(StateError('falha'), stack);
     await pumpEventQueue();
 
-    expect(repository.recorded.single.stack, isNot(contains('abc123')));
+    expect(repository.recorded.single.stack, contains('api_key=***'));
   });
 
   test('deve enviar a stack vazia quando o erro vier sem stack', () async {
