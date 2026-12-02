@@ -10,6 +10,7 @@ final class _FakeCrashlyticsGateway implements CrashlyticsGateway {
 
   final List<String> calls = [];
   Object? failure;
+  Object? deleteFailure;
 
   @override
   Future<void> setCollectionEnabled(bool enabled) async {
@@ -22,6 +23,8 @@ final class _FakeCrashlyticsGateway implements CrashlyticsGateway {
   Future<void> deleteUnsentReports() async {
     calls.add('deleteUnsentReports');
     _throwIfFailing();
+    final deleteFailure = this.deleteFailure;
+    if (deleteFailure != null) throw deleteFailure;
   }
 
   @override
@@ -124,6 +127,17 @@ void main() {
     gateway.failure = Exception('sdk');
 
     expect(repository.disable(), throwsA(isA<UnexpectedFailure>()));
+  });
+
+  // Com a coleta desligada, o que sobrou no aparelho não sai; ligar de novo
+  // descarta antes.
+  test('deve desligar mesmo se só o descarte falhar', () {
+    gateway
+      ..isCollectionEnabled = true
+      ..deleteFailure = Exception('sdk');
+    final repository = CrashlyticsReportingRepository(gateway);
+
+    expect(repository.disable(), completes);
   });
 
   test('deve registrar o relatório como falha fatal', () async {

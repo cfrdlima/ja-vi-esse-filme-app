@@ -100,19 +100,44 @@ void main() {
     );
   });
 
-  test('deve mostrar desligado mesmo se o SDK falhar ao desligar', () async {
+  // O SDK continua ligado e voltaria ligado na próxima abertura: o switch
+  // não pode dizer que a revogação valeu.
+  test('deve mostrar ligado se desligar falhar', () async {
     repository
       ..isEnabled = true
       ..failure = _failure;
+    final notifier = CrashReportingConsentNotifier(repository: repository);
+    addTearDown(notifier.dispose);
 
     await notifier.disable();
 
     expect(
       notifier.state,
       isA<ConsentSaveFailed>()
-          .having((s) => s.enabled, 'enabled', false)
+          .having((s) => s.enabled, 'enabled', true)
           .having((s) => s.requested, 'requested', false),
     );
+  });
+
+  test('deve tratar um erro inesperado como falha ao gravar', () async {
+    repository.failure = StateError('inesperado');
+
+    await notifier.enable();
+
+    expect(notifier.state, isA<ConsentSaveFailed>());
+  });
+
+  test('não deve avisar ninguém depois do dispose', () async {
+    final slow = Completer<void>();
+    final notifier = CrashReportingConsentNotifier(
+      repository: _ControlledRepository(slow.future),
+    );
+    unawaited(notifier.enable());
+
+    notifier.dispose();
+    slow.complete();
+
+    await expectLater(pumpEventQueue(), completes);
   });
 }
 
@@ -120,4 +145,14 @@ void main() {
 final class _SlowRepository extends FakeCrashReportingRepository {
   @override
   Future<void> enable() => Completer<void>().future;
+}
+
+/// Termina de gravar quando o teste mandar.
+final class _ControlledRepository extends FakeCrashReportingRepository {
+  _ControlledRepository(this._done);
+
+  final Future<void> _done;
+
+  @override
+  Future<void> enable() => _done;
 }

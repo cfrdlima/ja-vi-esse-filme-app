@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/features/diagnostics/domain/entities/crash_report.dart';
 import 'package:ja_vi_esse_filme/features/diagnostics/domain/usecases/report_unhandled_error.dart';
 
 import '../../../../helpers/fake_crash_reporting_repository.dart';
@@ -68,4 +69,22 @@ void main() {
 
     await expectLater(pumpEventQueue(), completes);
   });
+
+  test('não deve propagar a falha síncrona do serviço de relatórios', () {
+    final report = ReportUnhandledError(
+      _SyncThrowingRepository(),
+      redact: (text) => text,
+    );
+
+    expect(() => report(StateError('falha'), null), returnsNormally);
+  });
+}
+
+/// Lança antes de devolver o Future, como um repositório sem `async`.
+final class _SyncThrowingRepository extends FakeCrashReportingRepository {
+  _SyncThrowingRepository() : super(isEnabled: true);
+
+  @override
+  Future<void> record(CrashReport report) =>
+      throw StateError('crashlytics fora do ar');
 }
