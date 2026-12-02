@@ -26,7 +26,7 @@ Sobre onde guardar o consentimento:
 2. **`shared_preferences` mais o Crashlytics.** São duas fontes que podem divergir.
 
 ## Decisão
-- **Crashlytics**, com o `firebase_crashlytics` 6.1.0 (resolvido com o `firebase_core ^5.2.0`) e o plugin Gradle `com.google.firebase.crashlytics`.
+- **Crashlytics**, com o `firebase_crashlytics` 6.1.0 (resolvido com o `firebase_core ^5.2.0`). O plugin Gradle `com.google.firebase.crashlytics` fica para o item do build release: ele só envia o mapping do R8, usado para ler as falhas Java e Kotlin, e os erros do Dart não precisam dele.
 - **Opt-in:** o manifest traz `firebase_crashlytics_collection_enabled=false`. O switch "Enviar relatórios de erro" fica no Perfil, desligado por padrão, e funciona sem conta.
 - **O consentimento fica guardado só no Crashlytics** (opção 1). O app não usa o `shared_preferences` para ele.
 - **Nada coletado antes do consentimento é enviado.** Ao ligar, o app chama o `deleteUnsentReports()` antes do `setCrashlyticsCollectionEnabled(true)`. Ao desligar, chama o `setCrashlyticsCollectionEnabled(false)` e o `deleteUnsentReports()`.
@@ -37,7 +37,7 @@ Sobre onde guardar o consentimento:
   - os dados do aparelho que o SDK coleta sozinho (modelo, versão do Android, orientação, memória livre, Firebase Installation ID), descritos na política.
 - **No release, o reporter não faz `debugPrint`.** O log local fica só em `kDebugMode`.
 - Uma falha do próprio Crashlytics (ou o app sem o Firebase) não derruba o app nem cai em recursão no reporter.
-- Os símbolos do build ofuscado (`--split-debug-info`) ficam para o item do build release.
+- Os símbolos do build ofuscado (`--split-debug-info`, enviados com `firebase crashlytics:symbols:upload`) e o plugin Gradle ficam para o item do build release. Até lá, as stacks do Dart chegam legíveis, e as falhas Java e Kotlin chegam ofuscadas pelo R8.
 
 ## Consequências
 - Dependência nova: o `firebase_crashlytics`. O `CLAUDE.md` (stack) passa a citá-lo.
