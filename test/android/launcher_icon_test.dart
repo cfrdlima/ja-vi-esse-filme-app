@@ -4,17 +4,14 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/theme/app_colors.dart';
 
-const _res = 'android/app/src/main/res';
-
-String _readXml(String path) => File(
-  '$_res/$path',
-).readAsStringSync().replaceAll(RegExp(r'<!--.*?-->', dotAll: true), '');
+import '../helpers/android_resources.dart';
 
 void main() {
   group('ícone adaptativo', () {
     test('deve usar o sofá vetorial como frente', () {
-      final xml = _readXml('mipmap-anydpi-v26/ic_launcher.xml');
+      final xml = readAndroidResource('mipmap-anydpi-v26/ic_launcher.xml');
 
       expect(
         xml,
@@ -27,7 +24,7 @@ void main() {
     });
 
     test('deve usar a cor de fundo do ícone', () {
-      final xml = _readXml('mipmap-anydpi-v26/ic_launcher.xml');
+      final xml = readAndroidResource('mipmap-anydpi-v26/ic_launcher.xml');
 
       expect(
         xml,
@@ -40,7 +37,7 @@ void main() {
     });
 
     test('deve ter o fundo claro da versão web', () {
-      final xml = _readXml('values/colors.xml');
+      final xml = readAndroidResource('values/colors.xml');
 
       expect(
         xml,
@@ -49,7 +46,7 @@ void main() {
     });
 
     test('deve desenhar a frente no canvas de 108 do ícone adaptativo', () {
-      final xml = _readXml('drawable/ic_launcher_foreground.xml');
+      final xml = readAndroidResource('drawable/ic_launcher_foreground.xml');
 
       expect(
         xml,
@@ -58,6 +55,33 @@ void main() {
           contains('android:viewportHeight="108"'),
         ),
       );
+    });
+
+    // O vetor repete as cores do tema, que o Android não lê do Dart.
+    group('cores do sofá', () {
+      Iterable<String> colors(String attribute) =>
+          RegExp('android:$attribute="(#[0-9A-F]{6})"')
+              .allMatches(
+                readAndroidResource('drawable/ic_launcher_foreground.xml'),
+              )
+              .map((match) => match[1]!);
+
+      test('deve pintar o sofá com o dourado do tema', () {
+        expect(colors('fillColor'), contains(androidHex(AppColors.gold)));
+      });
+
+      test('deve usar só o dourado e o fundo do tema no preenchimento', () {
+        expect(colors('fillColor').toSet(), {
+          androidHex(AppColors.gold),
+          androidHex(AppColors.background),
+        });
+      });
+
+      test('deve contornar o sofá com o fundo do tema', () {
+        expect(colors('strokeColor').toSet(), {
+          androidHex(AppColors.background),
+        });
+      });
     });
   });
 
@@ -73,7 +97,7 @@ void main() {
 
     Future<ui.Image> decode(WidgetTester tester, String density) async {
       final bytes = File(
-        '$_res/mipmap-$density/ic_launcher.png',
+        'android/app/src/main/res/mipmap-$density/ic_launcher.png',
       ).readAsBytesSync();
       final image = await tester.runAsync(() async {
         final codec = await ui.instantiateImageCodec(bytes);

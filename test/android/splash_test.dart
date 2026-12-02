@@ -1,14 +1,9 @@
 // Guarda o splash do app (decisão 021), que é recurso do Android sem código
 // Dart. Os XML são lidos como texto, como no `manifest_test.dart`.
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/theme/app_colors.dart';
 
-const _res = 'android/app/src/main/res';
-
-String _readXml(String path) => File(
-  '$_res/$path',
-).readAsStringSync().replaceAll(RegExp(r'<!--.*?-->', dotAll: true), '');
+import '../helpers/android_resources.dart';
 
 String _style(String xml, String name) => RegExp(
   '<style\\s+name="$name"[^>]*>(.*?)</style>',
@@ -21,15 +16,17 @@ Matcher _item(String name, String value) =>
 void main() {
   test('deve ter o fundo claro do splash', () {
     expect(
-      _readXml('values/colors.xml'),
+      readAndroidResource('values/colors.xml'),
       contains('<color name="splash_background">#F1F1F4</color>'),
     );
   });
 
   test('deve ter o fundo do app atrás do primeiro quadro', () {
     expect(
-      _readXml('values/colors.xml'),
-      contains('<color name="app_background">#0F0F23</color>'),
+      readAndroidResource('values/colors.xml'),
+      contains(
+        '<color name="app_background">${androidHex(AppColors.background)}</color>',
+      ),
     );
   });
 
@@ -38,7 +35,7 @@ void main() {
     group('launch_background em $folder', () {
       late String xml;
 
-      setUp(() => xml = _readXml('$folder/launch_background.xml'));
+      setUp(() => xml = readAndroidResource('$folder/launch_background.xml'));
 
       test('deve pintar o fundo claro', () {
         expect(
@@ -66,8 +63,10 @@ void main() {
       late String launchTheme;
 
       setUp(
-        () =>
-            launchTheme = _style(_readXml('$folder/styles.xml'), 'LaunchTheme'),
+        () => launchTheme = _style(
+          readAndroidResource('$folder/styles.xml'),
+          'LaunchTheme',
+        ),
       );
 
       test('deve usar o fundo claro', () {
@@ -94,7 +93,10 @@ void main() {
 
   for (final folder in ['values', 'values-night']) {
     test('deve pôr o fundo do app atrás do Flutter em $folder', () {
-      final normalTheme = _style(_readXml('$folder/styles.xml'), 'NormalTheme');
+      final normalTheme = _style(
+        readAndroidResource('$folder/styles.xml'),
+        'NormalTheme',
+      );
 
       expect(
         normalTheme,
