@@ -30,20 +30,20 @@ Dar ao app a identidade da versão web no Android: nome "Já vi este filme ?" (l
 - [x] Verificação no emulador: launcher, splash a frio e tela de recentes. **Feito no `Small_Phone` (Android 16, API 36)**, com um APK `--profile` x64, porque o `/data` do emulador estava cheio (448 MB livres) e o debug (219 MB, depois 147 MB só x64) não instalava; o `pm trim-caches` não liberou nada. Splash a frio gravado com `screenrecord`: sofá no centro do fundo claro e fade para a Descobrir. Gaveta de apps: sofá na máscara circular e o nome cortado em "Já vi este ...". Recentes: o Pixel Launcher mostra o ícone, não o título. **Não conferidos:** o ícone legado e o `launch_background` na API 24 e 25 (sem emulador dessa versão)
 - [x] `flutter analyze` limpo e `flutter test` verde. **Feito:** `No issues found!` e `+2038: All tests passed!` antes da verificação no emulador
 - [x] `MASTER.md` com a seção da marca (§10) e BACKLOG (o `PLANO.md` fica para o `/fechar-sessao`) (marca da tela de consentimento OAuth, passo do usuário no console)
-- [ ] `/revisar`
+- [x] `/revisar`. **Feito:** `code-reviewer` e `security-auditor` (o diff toca o `AndroidManifest.xml` e as páginas públicas), sem bloqueante; o usuário aceitou os achados 1 a 10 e mandou o 11 para o BACKLOG (abaixo). `gitleaks` não instalado na máquina
 
 ### Achados do `/revisar` (aceitos pelo usuário)
-- [ ] Página de exclusão: o assunto do e-mail vira recomendação, e pedidos com outro assunto ou com o nome antigo também são atendidos (`docs/EXCLUSAO-DA-CONTA.md:35`)
-- [ ] BACKLOG: o nome na ficha do Play e o build renomeado só saem junto com a republicação da página de exclusão
-- [ ] Teste: as cores do Android (`app_background`, contorno e dourado do sofá) iguais às do tema (`AppColors`)
-- [ ] Conferir o splash com o sistema no modo escuro (barra de status sobre o fundo claro) e, se precisar, `windowLightStatusBar` no `values-night-v31`
-- [ ] Um só `launch_background.xml` (o `drawable/` nunca é usado com o minSdk 24) e um só caso de teste
-- [ ] Teste do sofá no splash conferindo os 288dp
-- [ ] `_style` do `splash_test` com mensagem clara quando o estilo some
-- [ ] `addTearDown(image.dispose)` no `decode` do `launcher_icon_test`
-- [ ] `android:label` comparado com o `appName` do ARB no `manifest_test`, e o teste do Sobre de volta ao `l10n.appName`
-- [ ] Título do `checklist-prontidao.md` com o nome novo e o nome do iOS (`Info.plist`) no BACKLOG
-- [ ] BACKLOG: nome da tela de consentimento OAuth trocado junto com o release que muda o `label`, idêntico (achado 11)
+- [x] Página de exclusão: o assunto do e-mail vira recomendação, e pedidos com outro assunto ou com o nome antigo também são atendidos (`docs/EXCLUSAO-DA-CONTA.md:35`)
+- [x] BACKLOG: o nome na ficha do Play e o build renomeado só saem junto com a republicação da página de exclusão
+- [x] Teste: as cores do Android (`app_background`, contorno e dourado do sofá) iguais às do tema (`AppColors`), com o ajudante `test/helpers/android_resources.dart` (`readAndroidResource` e `androidHex`, testado). Validado por mutação
+- [x] Conferir o splash com o sistema no modo escuro (barra de status sobre o fundo claro) e, se precisar, `windowLightStatusBar` no `values-night-v31`. **Feito no Android 16:** com o modo escuro, o sistema desenha os ícones da barra de status escuros sobre o splash claro; não precisou de `windowLightStatusBar`. O emulador voltou ao modo claro. Abaixo da API 31, sem emulador
+- [x] Um só `launch_background.xml` (ficou o `drawable/`; com o minSdk 24, o `drawable-v21` sempre vencia e era o único usado) e um só caso de teste. Depois da remoção, o build incremental falhou com `resource drawable/launch_background ... not found` (estado velho do merge do Gradle); `flutter clean` resolveu
+- [x] Teste do sofá no splash conferindo os 288dp (validado por mutação)
+- [x] `_style` do `splash_test` com mensagem clara quando o estilo some ("estilo LaunchTheme ausente")
+- [x] `addTearDown(image.dispose)` no `decode` do `launcher_icon_test`
+- [x] `android:label` comparado com o `appName` do ARB no `manifest_test`, e o teste do Sobre de volta ao `l10n.appName` (validado por mutação)
+- [x] Título do `checklist-prontidao.md` com o nome novo e o nome do iOS (`Info.plist`) no BACKLOG
+- [x] BACKLOG: nome da tela de consentimento OAuth trocado junto com o release que muda o `label`, idêntico (achado 11)
 
 ## Decisões
 - [021 — Nome "Já vi este filme ?" e ícone do sofá, feitos sem dependência](../decisoes/021-nome-e-icone-do-app.md)
