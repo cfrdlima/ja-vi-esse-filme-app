@@ -13,7 +13,7 @@
 
 ## Estrutura
 - `Scaffold` com `AppBar` "Perfil". O corpo é uma `ListView` com padding `md` e largura limitada a `AppSizes.readableWidth`.
-- Ordem: o bloco da conta (que muda com o estado), um divisor e a entrada "Sobre o app". A entrada aparece em **todos** os estados, igual ao `sobre.md`.
+- Ordem: o bloco da conta (que muda com o estado), um divisor, o switch dos relatórios de erro e a entrada "Sobre o app". A entrada aparece em **todos** os estados, igual ao `sobre.md`.
 
 ## Estados do bloco da conta
 O bloco segue o `SessionState`, com um `switch` exaustivo.
@@ -33,6 +33,15 @@ O bloco segue o `SessionState`, com um `switch` exaustivo.
 | `SessionDeleteAccountFailed` | O layout do logado (a conta continua), com a mensagem do `failureMessage` em `bodyMedium` cor `error`, num nó próprio e em região viva, logo acima do botão de excluir, que vira "Tentar excluir de novo" e chama a exclusão direto, sem o diálogo: a pessoa já confirmou. O "Sair" volta a funcionar. |
 
 Não há estado "vazio": sem conta, o deslogado é o vazio, e ele já chama para a ação.
+
+## Relatórios de erro (sessão 032, decisão 022)
+> Consulta à `ui-ux-pro-max`: as buscas `ux` "toggle switch settings consent" e "toggle" e a stack Flutter "switch toggle semantics" não trouxeram nada específico do switch (só o `Semantics` genérico). O desenho abaixo é fallback das pro-rules "Semantic native controls" e "Touch Target Minimum" e do quick-reference `error-clarity` (erro perto do controle).
+
+- Fica entre o bloco da conta e a entrada "Sobre o app", depois do divisor, **em todos os estados da conta** (funciona sem login).
+- `SwitchListTile` do Material 3, na largura toda da lista, como a entrada "Sobre": título "Enviar relatórios de erro" em `bodyLarge` e o texto de apoio em `bodyMedium` `onSurfaceVariant`, sem limite de linhas (cresce com a fonte 2x): "Se o app falhar, ele envia ao Firebase Crashlytics, do Google, a mensagem do erro e dados do aparelho, como o modelo e a versão do Android. Não vão nome, e-mail nem filmes. Mais detalhes na política de privacidade, em Sobre o app." O switch fica à direita, e a linha inteira é o alvo de toque (≥ 48dp); o leitor de tela lê o título, o apoio e "ligado"/"desligado".
+- **Desligado por padrão.** Não há "carregando" nem "vazio": o valor gravado é lido na hora.
+- **Gravando:** o switch já mostra o valor pedido e fica desabilitado até gravar (a linha inteira some do toque), sem spinner.
+- **Erro ao gravar:** o switch mostra o que vale agora; abaixo dele, em `bodyMedium` cor `error`, num nó próprio em região viva, "Não foi possível salvar a sua escolha." e o `RetryButton.text`, que repete o pedido. Desligar para de enviar na hora mesmo quando a gravação falha.
 
 ## Excluir a conta
 - Só com a conta (`SessionSignedIn` e os estados da exclusão). Fica no **fim** da lista, depois do "Sobre o app", separado por um divisor e um espaço `lg`, longe do "Sair" (`destructive-nav-separation`).
