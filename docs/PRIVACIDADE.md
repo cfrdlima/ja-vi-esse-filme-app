@@ -90,13 +90,13 @@ O SDK do Firebase Authentication escreve o identificador da conta no log do sist
 Os relatórios de erro são **opcionais e começam desligados**. Com eles desligados, o app não envia nada sobre erros e não grava os erros dele no log do sistema do aparelho.
 
 Se você ligar **Perfil › Enviar relatórios de erro**, a cada erro inesperado o app envia ao **Firebase Crashlytics**, do Google:
-- a mensagem e o caminho do erro no código, com credenciais e e-mails mascarados antes de sair do aparelho;
+- a mensagem e o caminho do erro no código. Nos erros do código do app, credenciais e e-mails são mascarados antes de sair do aparelho. Nas falhas do próprio sistema Android ou de bibliotecas dele, que derrubam o app, a mensagem vai como o sistema a escreveu;
 - dados técnicos que o Crashlytics coleta sozinho: o identificador e a versão do app, o nome e a versão do sistema, o modelo do aparelho, a arquitetura do processador, a memória e o espaço em disco, se o aparelho tem root e a data e a hora do erro;
 - dois identificadores aleatórios desta instalação do app (o UUID de instalação do Crashlytics e o ID de instalação do Firebase), que servem para contar quantos aparelhos tiveram o mesmo erro.
 
-O relatório **não leva** o seu nome, e-mail, foto, o identificador da conta, as buscas nem os filmes marcados. Funciona com ou sem conta.
+O app **não põe** no relatório o seu nome, e-mail, foto, o identificador da conta, as buscas nem os filmes marcados. Uma falha do sistema pode citar, na mensagem dele, o caminho interno de um registro da conta, que inclui o identificador dela. Funciona com ou sem conta.
 
-Antes de ligar, o app apaga os erros que o Crashlytics tenha guardado no aparelho, para nada de antes da sua escolha ser enviado. Ao desligar, o envio para na hora e os relatórios que ainda não saíram são apagados. Se a gravação da escolha falhar, o app avisa e oferece tentar de novo.
+Antes de ligar, o app apaga os erros que o Crashlytics tenha guardado no aparelho, para nada de antes da sua escolha ser enviado. Ao desligar, o envio para na hora e os relatórios que ainda não saíram são apagados. Se a gravação da escolha falhar, o app avisa e oferece tentar de novo, e o switch mostra a escolha anterior, que é a que continua valendo. Se a falha for ao desligar, o app já para de enviar os erros do código dele até ser fechado, mas as falhas do sistema e as próximas aberturas seguem a escolha anterior até você desligar de novo.
 
 O Android e o Google Play podem coletar relatórios de falha por conta própria, conforme as configurações de diagnóstico do seu aparelho.
 
@@ -144,7 +144,7 @@ Os filmes marcados ficam no Cloud Firestore em São Paulo. O Firebase Authentica
 - **No aparelho, com a conta:** a cópia local e a sessão ficam até você sair da conta. Ao sair, o app remove a cópia local do Firestore. Isso não é um apagamento seguro: os arquivos não são sobrescritos. As marcas, as notas e os dias feitos sem internet que ainda não chegaram ao servidor são apagados ao sair, e o app avisa antes. Se a limpeza falhar, a cópia fica até a próxima vez que você abrir o app sem conta, quando ele tenta de novo, ou até você usar "Limpar armazenamento" nas configurações do Android.
 - **Depois da exclusão da conta:** o Google remove os dados dos sistemas ativos e dos backups em até cerca de **180 dias**, e guarda os IPs dos acessos ao login por algumas semanas.
 - **Outros aparelhos:** se a conta estiver aberta em outro aparelho, ele guarda a cópia local das marcas até você sair da conta nele, ou até você abrir o app de novo depois que a conta deixou de existir. Saia da conta nos outros aparelhos antes de excluir. Uma marca feita em outro aparelho logo depois da exclusão pode ficar guardada sem conta ligada a ela. A limpeza mensal apaga esses dados, e você também pode pedir por e-mail (veja a página [Excluir a conta](https://cfrdlima.github.io/ja-vi-esse-filme-suporte/excluir-conta/)).
-- **Relatórios de erro:** o Firebase Crashlytics guarda os relatórios e os identificadores da instalação por **90 dias** e depois começa a removê-los dos sistemas ativos e dos backups. Desligar o switch não apaga os relatórios que já foram enviados.
+- **Relatórios de erro:** o Firebase Crashlytics guarda os relatórios e o UUID de instalação do Crashlytics por **90 dias** e depois começa a removê-los dos sistemas ativos e dos backups. O ID de instalação do Firebase fica no Google sem prazo definido, porque o app não pede a remoção dele; para trocá-lo por um novo, use "Limpar armazenamento" nas configurações do Android ou desinstale o app. Desligar o switch não apaga os relatórios que já foram enviados.
 - **Pedidos por e-mail:** as mensagens de cada pedido ficam por **6 meses** depois do atendimento, como registro, e depois são apagadas.
 - **No TMDB:** pelo prazo definido na política de privacidade do TMDB.
 - O app **não faz backup** dos seus dados na nuvem do Android nem os transfere para outro aparelho. Ao entrar em outro aparelho, as marcas voltam pela conta.

@@ -48,4 +48,10 @@ Sobre onde guardar o consentimento:
   - sai o `A REVISAR`. A publicação continua presa ao portão da 2.0.
 - Com o switch desligado, falha nenhuma chega ao console, então a visibilidade depende de quantos usuários ligarem.
 - O `ErrorReporter` (`core/error`) continua sendo o único ponto de entrada. O Crashlytics entra num adaptador fino montado no `main.dart`, e os testes usam um fake.
-- Formulário de Segurança dos dados do Play: declarar "Diagnóstico: registros de falhas", opcional para o usuário.
+- Formulário de Segurança dos dados do Play (`/revisar` da 032): declarar como coletados e **opcionais**, com a finalidade "Análise" (diagnóstico), sem compartilhamento (o Google é prestador de serviço) e criptografados em trânsito:
+  - "Diagnóstico do app: registros de falhas";
+  - "Diagnóstico do app: outros dados de diagnóstico" (memória, disco, root, versão do sistema);
+  - "IDs do dispositivo ou outros IDs" (UUID de instalação do Crashlytics e ID de instalação do Firebase).
+- **Desligar que falha** (`/revisar` da 032): o switch mostra ligado, porque o SDK segue com a escolha anterior para as falhas nativas e as próximas aberturas. O envio do Dart para na hora mesmo assim. A falha do `deleteUnsentReports` depois do `false` não conta como falha, porque com a coleta desligada nada sai.
+- **Falhas nativas sem mascaramento:** o redator só cobre os erros do Dart. Uma falha Java/Kotlin (por exemplo, uma asserção interna do Firestore) vai com a mensagem do sistema e pode citar `users/<uid>/…`. A política diz isso.
+- **ID de instalação do Firebase:** fica no Google até a instalação ser apagada pela API, e o app não a apaga. Apagar ao desligar pediria o `firebase_app_installations` (dependência nova, com decisão).
