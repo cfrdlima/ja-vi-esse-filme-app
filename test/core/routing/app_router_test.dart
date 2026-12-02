@@ -11,12 +11,14 @@ import 'package:ja_vi_esse_filme/features/about/presentation/screens/about_scree
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_repository.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_notifier.dart';
+import 'package:ja_vi_esse_filme/features/diagnostics/presentation/state/crash_reporting_consent_notifier.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/discover_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/movie_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/search_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
+import 'package:ja_vi_esse_filme/features/profile/presentation/screens/profile_screen.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/movie_lists_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/screens/movie_list_screen.dart';
@@ -26,6 +28,7 @@ import 'package:provider/provider.dart';
 
 import '../../helpers/back_navigation.dart';
 import '../../helpers/fake_auth_repository.dart';
+import '../../helpers/fake_crash_reporting_repository.dart';
 import '../../helpers/fake_movie_lists_repository.dart';
 import '../../helpers/fake_shelf_repository.dart';
 import '../../helpers/stub_movie_repository.dart';
@@ -56,6 +59,11 @@ Future<GoRouter> pumpAppRouter(
         Provider<AuthRepository>.value(value: account),
         ChangeNotifierProvider(
           create: (_) => SessionNotifier(repository: account),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => CrashReportingConsentNotifier(
+            repository: FakeCrashReportingRepository(),
+          ),
         ),
       ],
       child: testRouterApp(
@@ -400,6 +408,18 @@ void main() {
     int selectedTab(WidgetTester tester) =>
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
 
+    // O switch dos relatórios de erro empurra a entrada para baixo da área
+    // já construída da lista do Perfil.
+    Future<void> scrollToAboutEntry(WidgetTester tester) =>
+        tester.scrollUntilVisible(
+          find.text(l10n.profileAboutEntry),
+          100,
+          scrollable: find.descendant(
+            of: find.byType(ProfileScreen),
+            matching: find.byType(Scrollable),
+          ),
+        );
+
     Future<GoRouter> openAbout(WidgetTester tester) async {
       final router = await pumpAppRouter(tester);
       router.go(AppRoutes.about);
@@ -421,6 +441,7 @@ void main() {
     ) async {
       await pumpAppRouter(tester);
       await tapDestination(tester, 'Perfil');
+      await scrollToAboutEntry(tester);
 
       await tester.tap(find.text(l10n.profileAboutEntry));
       await tester.pumpAndSettle();
@@ -459,6 +480,7 @@ void main() {
     testWidgets('deve animar a entrada do Sobre', (tester) async {
       await pumpAppRouter(tester);
       await tapDestination(tester, 'Perfil');
+      await scrollToAboutEntry(tester);
 
       await tester.tap(find.text(l10n.profileAboutEntry));
       await tester.pump();
