@@ -5,10 +5,12 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_sizes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../diagnostics/presentation/widgets/crash_reporting_switch.dart';
 import '../widgets/account_section.dart';
 import '../widgets/delete_account_section.dart';
 
-/// Aba Perfil: o bloco da conta e a entrada da tela Sobre.
+/// Aba Perfil: o bloco da conta, o switch dos relatórios de erro e a entrada
+/// da tela Sobre.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -34,6 +36,7 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const Divider(),
+          const CrashReportingSwitch(),
           ListTile(
             leading: const Icon(Icons.info_outline),
             title: Text(

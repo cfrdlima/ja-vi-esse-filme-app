@@ -37,6 +37,7 @@ import 'features/diagnostics/data/repositories/crashlytics_reporting_repository.
 import 'features/diagnostics/data/repositories/unavailable_crash_reporting_repository.dart';
 import 'features/diagnostics/domain/repositories/crash_reporting_repository.dart';
 import 'features/diagnostics/domain/usecases/report_unhandled_error.dart';
+import 'features/diagnostics/presentation/state/crash_reporting_consent_notifier.dart';
 import 'features/movies/data/datasources/movie_remote_data_source.dart';
 import 'features/movies/data/repositories/tmdb_movie_repository.dart';
 import 'features/movies/domain/repositories/movie_repository.dart';
@@ -96,6 +97,7 @@ Future<void> main() async {
           linkOpener: UrlLauncherLinkOpener(),
           appVersion: AppConfig.appVersion,
           evictPhoto: _evictCachedImage,
+          crashReportingRepository: crashReporting,
         ),
       );
     },
@@ -228,6 +230,7 @@ class MainApp extends StatefulWidget {
     required this.linkOpener,
     required this.appVersion,
     required this.evictPhoto,
+    required this.crashReportingRepository,
     super.key,
   });
 
@@ -240,6 +243,7 @@ class MainApp extends StatefulWidget {
 
   /// Tira uma imagem do cache. Serve para apagar a foto da conta no logout.
   final void Function(String url) evictPhoto;
+  final CrashReportingRepository crashReportingRepository;
 
   @override
   State<MainApp> createState() => _MainAppState();
@@ -280,6 +284,11 @@ class _MainAppState extends State<MainApp> {
             return session;
           },
           lazy: false,
+        ),
+        ChangeNotifierProvider(
+          create: (_) => CrashReportingConsentNotifier(
+            repository: widget.crashReportingRepository,
+          ),
         ),
       ],
       child: MaterialApp.router(
