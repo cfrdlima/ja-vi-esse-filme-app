@@ -39,16 +39,18 @@ Enviar os erros não tratados ao Firebase Crashlytics, só com o consentimento d
 - [ ] `/revisar` (`code-reviewer` e `security-auditor`: toca rede, manifest e dados enviados a terceiro)
 
 ### Achados do `/revisar` (aceitos pelo usuário)
-- [ ] Teste do Perfil dentro do `for` dos estados chamando `reach` (`profile_screen_test.dart:787`)
-- [ ] Desligar que falha: o switch mostra ligado (o SDK continua ligado); a falha do `deleteUnsentReports` depois do `false` não conta como falha
-- [ ] Texto do switch avisando que o Google processa os dados fora do Brasil (art. 33, VIII)
-- [ ] Política: prazo do ID de instalação do Firebase separado dos 90 dias
-- [ ] Política: o mascaramento cobre os erros do Dart; falhas nativas vão com a mensagem do sistema
-- [ ] Decisão 022: categorias do formulário de Segurança dos dados do Play
-- [ ] `ReportUnhandledError` com `Future.sync` (erro síncrono do `record`)
-- [ ] Notifier sem `notifyListeners` depois do `dispose`
-- [ ] Notifier trata qualquer erro como falha ao gravar (não trava em "gravando")
-- [ ] Switch depois do "Sobre o app" (atribuição ao TMDB e política na dobra), sem as rolagens nos testes
+- [x] Teste do Perfil dentro do `for` dos estados chamando `reach` (`profile_screen_test.dart:787`)
+- [x] Desligar que falha: o switch mostra ligado (o SDK continua ligado); a falha do `deleteUnsentReports` depois do `false` não conta como falha
+- [x] Texto do switch avisando que o Google processa os dados fora do Brasil (art. 33, VIII)
+- [x] Política: prazo do ID de instalação do Firebase separado dos 90 dias
+- [x] Política: o mascaramento cobre os erros do Dart; falhas nativas vão com a mensagem do sistema
+- [x] Decisão 022: categorias do formulário de Segurança dos dados do Play
+- [x] `ReportUnhandledError` com `Future.sync` (erro síncrono do `record`)
+- [x] Notifier sem `notifyListeners` depois do `dispose`
+- [x] Notifier trata qualquer erro como falha ao gravar (não trava em "gravando")
+- [x] Switch depois do "Sobre o app" (atribuição ao TMDB e política na dobra), sem as rolagens nos testes do router e do `main`
+
+Não aceitos agora (sugestões 10, 11, 13 a 18 do `/revisar`): flag `debugMode` do `localErrorLog`, fatal vs não fatal, `reportError` do Auth só local, nome do teste do provider, redator de `users/<uid>` e `query=`, guarda temporária das falhas nativas na política, nota da chave `FLUTTER_ERROR_EXCEPTION`. As checagens no emulador (sem tráfego antes do opt-in, falha nativa anterior não chega, manifest mesclado) entram na verificação
 
 ## Decisões
 - [022 — Crash reporting com Firebase Crashlytics, opt-in e desligado por padrão](../decisoes/022-crash-reporting-com-crashlytics.md)
