@@ -32,7 +32,7 @@ O app apaga os dados da lista abaixo e a conta, e mostra "Sua conta foi excluíd
 Se você não tem mais o app ou não consegue abri-lo, peça a exclusão por e-mail:
 
 1. Escreva para **xbtechnologies.app@gmail.com** **a partir do endereço da conta Google** que você usou para entrar no app. É assim que conferimos que a conta é sua.
-2. Use o assunto **Excluir minha conta — Já vi este filme ?**. Não precisa mandar mais nenhum dado.
+2. Se puder, use o assunto **Excluir minha conta — Já vi este filme ?**. Pedidos com outro assunto, inclusive com o nome antigo do app, "Já Vi Esse Filme", também são atendidos. Não precisa mandar mais nenhum dado.
 3. Antes de apagar, mandamos uma mensagem para esse endereço pedindo que você confirme o pedido. Basta responder.
 4. Depois da sua confirmação, apagamos a conta e mandamos uma resposta. O atendimento termina em até **15 dias** depois do recebimento do pedido, sem contar o tempo de espera da sua confirmação.
 

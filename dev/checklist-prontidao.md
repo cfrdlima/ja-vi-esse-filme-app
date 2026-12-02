@@ -1,4 +1,4 @@
-# Checklist de prontidão do projeto — Já Vi Esse Filme
+# Checklist de prontidão do projeto — Já vi este filme ?
 
 > Instruções para o Claude Code. É uma **auditoria somente leitura**: **não altere nenhum arquivo**, não instale pacotes e não faça commits.
 > No fim, entregue o relatório no formato da seção "Formato do relatório".

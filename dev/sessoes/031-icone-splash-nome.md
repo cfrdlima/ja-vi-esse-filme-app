@@ -32,6 +32,19 @@ Dar ao app a identidade da versão web no Android: nome "Já vi este filme ?" (l
 - [x] `MASTER.md` com a seção da marca (§10) e BACKLOG (o `PLANO.md` fica para o `/fechar-sessao`) (marca da tela de consentimento OAuth, passo do usuário no console)
 - [ ] `/revisar`
 
+### Achados do `/revisar` (aceitos pelo usuário)
+- [ ] Página de exclusão: o assunto do e-mail vira recomendação, e pedidos com outro assunto ou com o nome antigo também são atendidos (`docs/EXCLUSAO-DA-CONTA.md:35`)
+- [ ] BACKLOG: o nome na ficha do Play e o build renomeado só saem junto com a republicação da página de exclusão
+- [ ] Teste: as cores do Android (`app_background`, contorno e dourado do sofá) iguais às do tema (`AppColors`)
+- [ ] Conferir o splash com o sistema no modo escuro (barra de status sobre o fundo claro) e, se precisar, `windowLightStatusBar` no `values-night-v31`
+- [ ] Um só `launch_background.xml` (o `drawable/` nunca é usado com o minSdk 24) e um só caso de teste
+- [ ] Teste do sofá no splash conferindo os 288dp
+- [ ] `_style` do `splash_test` com mensagem clara quando o estilo some
+- [ ] `addTearDown(image.dispose)` no `decode` do `launcher_icon_test`
+- [ ] `android:label` comparado com o `appName` do ARB no `manifest_test`, e o teste do Sobre de volta ao `l10n.appName`
+- [ ] Título do `checklist-prontidao.md` com o nome novo e o nome do iOS (`Info.plist`) no BACKLOG
+- [ ] BACKLOG: nome da tela de consentimento OAuth trocado junto com o release que muda o `label`, idêntico (achado 11)
+
 ## Decisões
 - [021 — Nome "Já vi este filme ?" e ícone do sofá, feitos sem dependência](../decisoes/021-nome-e-icone-do-app.md)
 
