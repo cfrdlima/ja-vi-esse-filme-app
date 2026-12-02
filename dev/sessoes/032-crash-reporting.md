@@ -38,6 +38,18 @@ Enviar os erros não tratados ao Firebase Crashlytics, só com o consentimento d
 - [ ] `flutter analyze` limpo e `flutter test` verde
 - [ ] `/revisar` (`code-reviewer` e `security-auditor`: toca rede, manifest e dados enviados a terceiro)
 
+### Achados do `/revisar` (aceitos pelo usuário)
+- [ ] Teste do Perfil dentro do `for` dos estados chamando `reach` (`profile_screen_test.dart:787`)
+- [ ] Desligar que falha: o switch mostra ligado (o SDK continua ligado); a falha do `deleteUnsentReports` depois do `false` não conta como falha
+- [ ] Texto do switch avisando que o Google processa os dados fora do Brasil (art. 33, VIII)
+- [ ] Política: prazo do ID de instalação do Firebase separado dos 90 dias
+- [ ] Política: o mascaramento cobre os erros do Dart; falhas nativas vão com a mensagem do sistema
+- [ ] Decisão 022: categorias do formulário de Segurança dos dados do Play
+- [ ] `ReportUnhandledError` com `Future.sync` (erro síncrono do `record`)
+- [ ] Notifier sem `notifyListeners` depois do `dispose`
+- [ ] Notifier trata qualquer erro como falha ao gravar (não trava em "gravando")
+- [ ] Switch depois do "Sobre o app" (atribuição ao TMDB e política na dobra), sem as rolagens nos testes
+
 ## Decisões
 - [022 — Crash reporting com Firebase Crashlytics, opt-in e desligado por padrão](../decisoes/022-crash-reporting-com-crashlytics.md)
 

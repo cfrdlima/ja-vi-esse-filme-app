@@ -784,10 +784,11 @@ void main() {
 
     for (final MapEntry(key: name, value: reach) in states.entries) {
       group(name, () {
-        testWidgets('deve mostrar o switch de relatórios de erro sem conta', (
+        testWidgets('deve mostrar o switch de relatórios de erro', (
           tester,
         ) async {
           await pumpProfile(tester);
+          await reach(tester);
 
           expect(find.byType(CrashReportingSwitch), findsOneWidget);
         });
