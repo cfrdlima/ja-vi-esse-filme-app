@@ -1,7 +1,5 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/error/failures.dart';
-
 import '../../domain/repositories/crash_reporting_repository.dart';
 import 'crash_reporting_consent_state.dart';
 
@@ -13,6 +11,7 @@ class CrashReportingConsentNotifier extends ChangeNotifier {
 
   final CrashReportingRepository _repository;
   CrashReportingConsentState _state;
+  bool _disposed = false;
 
   CrashReportingConsentState get state => _state;
 
@@ -34,15 +33,24 @@ class CrashReportingConsentNotifier extends ChangeNotifier {
     try {
       await save();
       _emit(ConsentReady(enabled: _repository.isEnabled));
-    } on Failure {
-      _emit(
-        ConsentSaveFailed(enabled: _repository.isEnabled, requested: requested),
-      );
+    } on Object {
+      // A escolha não foi gravada, e o SDK segue com a anterior, que volta
+      // na próxima abertura. Ao desligar, o repositório já para o envio do
+      // Dart nesta sessão, mas o switch mostra ligado, que é o que vale para
+      // as falhas nativas e para as próximas aberturas (decisão 022).
+      _emit(ConsentSaveFailed(enabled: !requested, requested: requested));
     }
   }
 
   void _emit(CrashReportingConsentState state) {
+    if (_disposed) return;
     _state = state;
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 }

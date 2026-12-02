@@ -29,15 +29,21 @@ final class CrashlyticsReportingRepository implements CrashReportingRepository {
     _enabled = true;
   }
 
-  /// Para de enviar na hora, mesmo que o SDK falhe ao gravar a escolha.
+  /// Para de enviar na hora, mesmo que o SDK falhe ao gravar a escolha. Só
+  /// a gravação conta como falha: com a coleta desligada, o que sobrou no
+  /// aparelho não sai, e ligar de novo o descarta antes.
   @override
   Future<void> disable() async {
     _enabled = false;
     try {
       await _gateway.setCollectionEnabled(false);
-      await _gateway.deleteUnsentReports();
     } on Object {
       throw const UnexpectedFailure('crashlytics: falha ao desligar');
+    }
+    try {
+      await _gateway.deleteUnsentReports();
+    } on Object {
+      // Ver acima: o envio já está desligado.
     }
   }
 

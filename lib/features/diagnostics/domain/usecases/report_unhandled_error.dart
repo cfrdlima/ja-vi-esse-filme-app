@@ -23,6 +23,9 @@ class ReportUnhandledError {
     );
     // Uma falha ao enviar não pode voltar ao reporter global: viraria um
     // erro não tratado, que tentaria enviar de novo.
-    unawaited(_repository.record(report).catchError((Object _) {}));
+    // `Future.sync` pega também o erro lançado antes do Future existir.
+    unawaited(
+      Future.sync(() => _repository.record(report)).catchError((Object _) {}),
+    );
   }
 }
