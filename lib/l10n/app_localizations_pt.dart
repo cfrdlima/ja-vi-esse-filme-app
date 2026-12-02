@@ -576,7 +576,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get crashReportsDescription =>
-      'Se o app falhar, ele envia ao Firebase Crashlytics, do Google, a mensagem do erro e dados do aparelho, como o modelo e a versão do Android. Não vão nome, e-mail nem filmes. Mais detalhes na política de privacidade, em Sobre o app.';
+      'Se o app falhar, ele envia ao Firebase Crashlytics, do Google, a mensagem do erro e dados do aparelho, como o modelo e a versão do Android, que o Google pode processar fora do Brasil. Não vão nome, e-mail nem filmes. Mais detalhes na política de privacidade, em Sobre o app.';
 
   @override
   String get crashReportsSaveFailed => 'Não foi possível salvar a sua escolha.';
