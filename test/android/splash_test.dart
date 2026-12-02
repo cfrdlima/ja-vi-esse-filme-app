@@ -5,10 +5,14 @@ import 'package:ja_vi_esse_filme/core/theme/app_colors.dart';
 
 import '../helpers/android_resources.dart';
 
-String _style(String xml, String name) => RegExp(
-  '<style\\s+name="$name"[^>]*>(.*?)</style>',
-  dotAll: true,
-).firstMatch(xml)![1]!;
+String _style(String xml, String name) {
+  final match = RegExp(
+    '<style\\s+name="$name"[^>]*>(.*?)</style>',
+    dotAll: true,
+  ).firstMatch(xml);
+  expect(match, isNotNull, reason: 'estilo $name ausente');
+  return match![1]!;
+}
 
 Matcher _item(String name, String value) =>
     matches(RegExp('<item\\s+name="$name">$value</item>'));
@@ -30,31 +34,41 @@ void main() {
     );
   });
 
-  // Até o Android 11, o splash é o fundo da janela do LaunchTheme.
-  for (final folder in ['drawable', 'drawable-v21']) {
-    group('launch_background em $folder', () {
-      late String xml;
+  // Até o Android 11, o splash é o fundo da janela do LaunchTheme. Com o
+  // minSdk 24, uma pasta `drawable-v21` nunca seria usada, então há um só.
+  group('launch_background', () {
+    late String xml;
+    late String sofa;
 
-      setUp(() => xml = readAndroidResource('$folder/launch_background.xml'));
-
-      test('deve pintar o fundo claro', () {
-        expect(
-          xml,
-          matches(
-            RegExp(r'<item\s+android:drawable="@color/splash_background"'),
-          ),
-        );
-      });
-
-      test('deve centralizar o sofá', () {
-        final sofa = RegExp(
-          r'<item\b[^>]*android:drawable="@drawable/ic_launcher_foreground"[^>]*>',
-        ).firstMatch(xml)?[0];
-
-        expect(sofa, contains('android:gravity="center"'));
-      });
+    setUp(() {
+      xml = readAndroidResource('drawable/launch_background.xml');
+      sofa = RegExp(
+        r'<item\b[^>]*android:drawable="@drawable/ic_launcher_foreground"[^>]*>',
+      ).firstMatch(xml)![0]!;
     });
-  }
+
+    test('deve pintar o fundo claro', () {
+      expect(
+        xml,
+        matches(RegExp(r'<item\s+android:drawable="@color/splash_background"')),
+      );
+    });
+
+    test('deve centralizar o sofá', () {
+      expect(sofa, contains('android:gravity="center"'));
+    });
+
+    // O mesmo tamanho do ícone do splash do Android 12.
+    test('deve desenhar o sofá em 288dp', () {
+      expect(
+        sofa,
+        allOf(
+          contains('android:width="288dp"'),
+          contains('android:height="288dp"'),
+        ),
+      );
+    });
+  });
 
   // O modo noturno pesa mais que a versão da API na escolha do recurso, então
   // cada pasta precisa do seu LaunchTheme.

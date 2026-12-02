@@ -22,7 +22,7 @@ Dar ao app a identidade da versão web no Android: nome "Já vi este filme ?" (l
 - [x] RED/GREEN: PNGs legados (mdpi a xxxhdpi) rasterizados do SVG, no tamanho de cada densidade, para a API 24 e 25. A primeira geração saiu com o canto preto opaco (o PNG do `rsvg-convert` sem canal alfa no `DstIn`); ganhou teste do canto transparente, validado por mutação
 
 ### Splash
-- [x] RED/GREEN: `launch_background` com o fundo claro e o sofá no centro (288dp, o tamanho do ícone do splash do Android 12), em `drawable` e `drawable-v21` (`splash_test.dart`)
+- [x] RED/GREEN: `launch_background` com o fundo claro e o sofá no centro (288dp, o tamanho do ícone do splash do Android 12), num só `drawable/` depois do `/revisar` (`splash_test.dart`)
 - [x] RED/GREEN: `values-v31` e `values-night-v31` com `windowSplashScreenBackground` e `windowSplashScreenAnimatedIcon` (o modo noturno pesa mais que a API na escolha do recurso, então as duas pastas são necessárias)
 - [x] `NormalTheme` com o fundo do app (`#0F0F23`), para não piscar branco ou preto entre o splash e o primeiro quadro
 
