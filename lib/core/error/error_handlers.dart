@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 
 import 'secret_redactor.dart';
 
-/// Recebe todo erro não tratado do app. É o ponto em que um serviço de crash
-/// reporting entra na Fase 4.
+/// Recebe todo erro não tratado do app. O `main.dart` junta o log local e o
+/// serviço de relatórios com [reportToAll] (decisão 022).
 typedef ErrorReporter = void Function(Object error, StackTrace? stack);
 
 /// Captura erros do framework e erros assíncronos que escapariam da zona raiz.
@@ -20,11 +20,23 @@ void registerErrorHandlers({ErrorReporter report = logUnhandledError}) {
   };
 }
 
-// O debugPrint aparece no logcat também em release, até o crash reporter da
-// Fase 4 assumir. A mensagem passa pelo redator porque algumas exceções levam
+// A mensagem passa pelo redator porque algumas exceções levam
 // dados da requisição (a ClientException do http inclui a URI); rede e storage
 // já convertem as suas em falhas tipadas, e o redator é a segunda barreira.
 void logUnhandledError(Object error, StackTrace? stack) {
   debugPrint(redactSecrets('Erro não tratado: $error'));
   if (stack != null) debugPrint(redactSecrets(stack.toString()));
 }
+
+/// O log no logcat só em debug: em release, o `debugPrint` também aparece no
+/// logcat, e o erro sai do aparelho só pelo serviço de relatórios, com o
+/// consentimento do usuário (decisão 022). [debugMode] existe para o teste.
+ErrorReporter localErrorLog({bool debugMode = kDebugMode}) =>
+    debugMode ? logUnhandledError : (error, stack) {};
+
+/// Um reporter que repassa o erro a cada um de [reporters], em ordem.
+ErrorReporter reportToAll(List<ErrorReporter> reporters) => (error, stack) {
+  for (final report in reporters) {
+    report(error, stack);
+  }
+};
