@@ -98,4 +98,18 @@ void main() {
 
     expect(applicationTag, contains('android:label="$appName"'));
   });
+
+  // Opt-in (decisão 022): sem isto, o SDK envia as falhas nativas de todo
+  // mundo desde a primeira abertura, antes de qualquer consentimento.
+  test('deve começar com a coleta do Crashlytics desligada', () {
+    expect(
+      manifest,
+      matches(
+        RegExp(
+          r'<meta-data\s+android:name="firebase_crashlytics_collection_enabled"'
+          r'\s+android:value="false"\s*/>',
+        ),
+      ),
+    );
+  });
 }
