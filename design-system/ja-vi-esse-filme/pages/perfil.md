@@ -13,7 +13,7 @@
 
 ## Estrutura
 - `Scaffold` com `AppBar` "Perfil". O corpo é uma `ListView` com padding `md` e largura limitada a `AppSizes.readableWidth`.
-- Ordem: o bloco da conta (que muda com o estado), um divisor, o switch dos relatórios de erro e a entrada "Sobre o app". A entrada aparece em **todos** os estados, igual ao `sobre.md`.
+- Ordem: o bloco da conta (que muda com o estado), um divisor, a entrada "Sobre o app" e o switch dos relatórios de erro. A entrada aparece em **todos** os estados, igual ao `sobre.md`.
 
 ## Estados do bloco da conta
 O bloco segue o `SessionState`, com um `switch` exaustivo.
@@ -37,7 +37,7 @@ Não há estado "vazio": sem conta, o deslogado é o vazio, e ele já chama para
 ## Relatórios de erro (sessão 032, decisão 022)
 > Consulta à `ui-ux-pro-max`: as buscas `ux` "toggle switch settings consent" e "toggle" e a stack Flutter "switch toggle semantics" não trouxeram nada específico do switch (só o `Semantics` genérico). O desenho abaixo é fallback das pro-rules "Semantic native controls" e "Touch Target Minimum" e do quick-reference `error-clarity` (erro perto do controle).
 
-- Fica entre o bloco da conta e a entrada "Sobre o app", depois do divisor, **em todos os estados da conta** (funciona sem login).
+- Fica logo depois da entrada "Sobre o app", **em todos os estados da conta** (funciona sem login). O "Sobre" vem antes porque leva à atribuição ao TMDB e à política, e precisa ficar na dobra; o texto de apoio do switch é longo (`/revisar` da 032).
 - `SwitchListTile` do Material 3, na largura toda da lista, como a entrada "Sobre": título "Enviar relatórios de erro" em `bodyLarge` e o texto de apoio em `bodyMedium` `onSurfaceVariant`, sem limite de linhas (cresce com a fonte 2x): "Se o app falhar, ele envia ao Firebase Crashlytics, do Google, a mensagem do erro e dados do aparelho, como o modelo e a versão do Android. Não vão nome, e-mail nem filmes. Mais detalhes na política de privacidade, em Sobre o app." O switch fica à direita, e a linha inteira é o alvo de toque (≥ 48dp); o leitor de tela lê o título, o apoio e "ligado"/"desligado".
 - **Desligado por padrão.** Não há "carregando" nem "vazio": o valor gravado é lido na hora.
 - **Gravando:** o switch já mostra o valor pedido e fica desabilitado até gravar (a linha inteira some do toque), sem spinner.
