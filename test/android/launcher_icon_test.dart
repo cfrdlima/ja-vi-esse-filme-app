@@ -103,7 +103,8 @@ void main() {
         final codec = await ui.instantiateImageCodec(bytes);
         return (await codec.getNextFrame()).image;
       });
-      return image!;
+      addTearDown(image!.dispose);
+      return image;
     }
 
     for (final MapEntry(key: density, value: size) in sizes.entries) {
