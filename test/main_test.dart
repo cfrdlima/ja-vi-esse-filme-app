@@ -145,7 +145,6 @@ void main() {
 
     await tester.tap(find.text('Perfil'));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Sobre o app'), 100);
     await tester.tap(find.text('Sobre o app'));
     await tester.pumpAndSettle();
 

@@ -73,6 +73,19 @@ void main() {
     expect(find.byType(CrashReportingSwitch), findsOneWidget);
   });
 
+  // A entrada leva à atribuição ao TMDB e à política: fica na dobra, antes
+  // do texto longo do switch.
+  testWidgets('deve mostrar a entrada Sobre o app antes do switch', (
+    tester,
+  ) async {
+    await pumpProfile(tester);
+
+    expect(
+      tester.getTopLeft(find.text(l10n.profileAboutEntry)).dy,
+      lessThan(tester.getTopLeft(find.byType(CrashReportingSwitch)).dy),
+    );
+  });
+
   testWidgets('deve mostrar a entrada Sobre o app', (tester) async {
     await pumpProfile(tester);
 
