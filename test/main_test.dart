@@ -11,10 +11,12 @@ import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_state.
 import 'package:ja_vi_esse_filme/features/shelf/data/repositories/unavailable_movie_lists_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/repositories/unavailable_shelf_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_repository.dart';
+import 'package:ja_vi_esse_filme/features/diagnostics/data/repositories/unavailable_crash_reporting_repository.dart';
 import 'package:ja_vi_esse_filme/main.dart';
 import 'package:provider/provider.dart';
 
 import 'helpers/fake_auth_repository.dart';
+import 'helpers/fake_crash_reporting_repository.dart';
 import 'helpers/fake_link_opener.dart';
 import 'helpers/fake_movie_lists_repository.dart';
 import 'helpers/fake_shelf_repository.dart';
@@ -269,6 +271,28 @@ void main() {
       addTearDown(connected.close);
 
       final repository = composeAuthRepository(
+        firebaseAvailable: true,
+        connect: () => connected,
+      );
+
+      expect(repository, same(connected));
+    });
+  });
+
+  group('composeCrashReportingRepository', () {
+    test('deve desligar os relatórios quando o Firebase não subiu', () {
+      final repository = composeCrashReportingRepository(
+        firebaseAvailable: false,
+        connect: () => throw StateError('não deveria tocar no Firebase'),
+      );
+
+      expect(repository, isA<UnavailableCrashReportingRepository>());
+    });
+
+    test('deve conectar ao Crashlytics quando o Firebase subiu', () {
+      final connected = FakeCrashReportingRepository();
+
+      final repository = composeCrashReportingRepository(
         firebaseAvailable: true,
         connect: () => connected,
       );
