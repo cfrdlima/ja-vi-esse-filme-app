@@ -56,6 +56,14 @@ void main() {
     );
   });
 
+  // Consentimento específico da transferência internacional (LGPD, art. 33,
+  // VIII): o aviso fica no próprio switch.
+  testWidgets('deve avisar que os dados saem do Brasil', (tester) async {
+    await pumpSwitch(tester);
+
+    expect(find.textContaining('fora do Brasil'), findsOneWidget);
+  });
+
   testWidgets('deve ligar o envio ao tocar', (tester) async {
     await pumpSwitch(tester);
 
