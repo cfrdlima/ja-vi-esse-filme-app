@@ -1,5 +1,5 @@
 ---
-description: Como excluir a sua conta do app Já Vi Esse Filme, o que é apagado e o que fica guardado por um tempo
+description: Como excluir a sua conta do app "Já vi este filme ?", o que é apagado e o que fica guardado por um tempo
 ---
 <!--
 Fonte da verdade da página de exclusão da conta (decisões 006 e 015, sessão 025).
@@ -10,11 +10,11 @@ O endereço desta página vai no campo de URL de exclusão do formulário
 A frase da limpeza mensal só vai para a cópia publicada junto com a política
 2.0, depois do script da decisão 017 pronto.
 -->
-# Excluir a conta — Já Vi Esse Filme
+# Excluir a conta — Já vi este filme ?
 
-**App:** Já Vi Esse Filme (Android) · **Desenvolvedor:** Claudinei de Lima
+**App:** Já vi este filme ? (Android) · **Desenvolvedor:** Claudinei de Lima
 
-Esta página explica como excluir a sua conta do app **Já Vi Esse Filme** e os dados ligados a ela, o que é apagado, o que fica guardado por um tempo e em quanto tempo o pedido é atendido.
+Esta página explica como excluir a sua conta do app **Já vi este filme ?** e os dados ligados a ela, o que é apagado, o que fica guardado por um tempo e em quanto tempo o pedido é atendido.
 
 A conta é opcional. Ela existe só se você entrou com o Google no Perfil do app. Sem conta, o app não guarda dados seus fora do aparelho. Para apagar o que fica no aparelho, desinstale o app.
 
@@ -32,7 +32,7 @@ O app apaga os dados da lista abaixo e a conta, e mostra "Sua conta foi excluíd
 Se você não tem mais o app ou não consegue abri-lo, peça a exclusão por e-mail:
 
 1. Escreva para **xbtechnologies.app@gmail.com** **a partir do endereço da conta Google** que você usou para entrar no app. É assim que conferimos que a conta é sua.
-2. Use o assunto **Excluir minha conta — Já Vi Esse Filme**. Não precisa mandar mais nenhum dado.
+2. Se puder, use o assunto **Excluir minha conta — Já vi este filme ?**. Pedidos com outro assunto, inclusive com o nome antigo do app, "Já Vi Esse Filme", também são atendidos. Não precisa mandar mais nenhum dado.
 3. Antes de apagar, mandamos uma mensagem para esse endereço pedindo que você confirme o pedido. Basta responder.
 4. Depois da sua confirmação, apagamos a conta e mandamos uma resposta. O atendimento termina em até **15 dias** depois do recebimento do pedido, sem contar o tempo de espera da sua confirmação.
 

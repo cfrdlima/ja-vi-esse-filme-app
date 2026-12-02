@@ -21,7 +21,7 @@
 - Ordem de leitura: identidade do app, dados do TMDB, privacidade, licenças.
 
 ## Identidade do app
-- Nome "Já Vi Esse Filme" em `headlineSmall` (Playfair Display), que é a marca mais destacada da tela, e a versão em `bodyMedium` `onSurfaceVariant` ("Versão 1.0.0"). A versão vem do build (`--dart-define=APP_VERSION`, tirada do `pubspec.yaml`); sem ela, a linha some.
+- Nome "Já vi este filme ?" em `headlineSmall` (Playfair Display), que é a marca mais destacada da tela, e a versão em `bodyMedium` `onSurfaceVariant` ("Versão 1.0.0"). A versão vem do build (`--dart-define=APP_VERSION`, tirada do `pubspec.yaml`); sem ela, a linha some.
 
 ## Dados do TMDB
 - Título de seção "Dados e imagens" em `titleMedium`, marcado como cabeçalho para o leitor de tela.

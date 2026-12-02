@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fundo claro do ícone e do splash, como na versão web (decisão 021). -->
+    <color name="ic_launcher_background">#F1F1F4</color>
+    <color name="splash_background">#F1F1F4</color>
+    <!-- Fundo do tema do app (MASTER.md), atrás do Flutter até o primeiro quadro. -->
+    <color name="app_background">#0F0F23</color>
+</resources>

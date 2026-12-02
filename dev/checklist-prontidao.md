@@ -1,4 +1,4 @@
-# Checklist de prontidão do projeto — Já Vi Esse Filme
+# Checklist de prontidão do projeto — Já vi este filme ?
 
 > Instruções para o Claude Code. É uma **auditoria somente leitura**: **não altere nenhum arquivo**, não instale pacotes e não faça commits.
 > No fim, entregue o relatório no formato da seção "Formato do relatório".
@@ -89,7 +89,7 @@ Leia antes de começar: `CLAUDE.md`, `dev/PLANO.md`, `dev/decisoes/`, `docs/DESI
 ## 8. Android e build
 - [ ] `applicationId` em `android/app/build.gradle(.kts)` é definitivo (ex.: `io.github.cfrdlima.ja_vi_esse_filme`), não `com.example`.
 - [ ] `minSdk`, `targetSdk` e `compileSdk` são adequados: `targetSdk` atende o mínimo exigido hoje pela Play Store, e `minSdk` está justificado.
-- [ ] O nome visível do app (`android:label`) é "Já Vi Esse Filme", não o nome do pacote.
+- [ ] O nome visível do app (`android:label`) é "Já vi este filme ?", não o nome do pacote.
 - [ ] `flutter build apk --debug --dart-define-from-file=env/dev.json` compila.
 - [ ] `flutter run --dart-define-from-file=env/dev.json` sobe sem erro no emulador. Só confirme que abre.
 - [ ] Ícone e splash: 📅 Fase 4, se ainda forem os padrão.

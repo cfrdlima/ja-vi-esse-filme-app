@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="108" height="108" viewBox="0 0 108 108">
+  <!-- Ícone do app (sessão 031): sofá dourado com contorno, desenho original com a ideia da versão web. Canvas de 108 do ícone adaptativo; o desenho fica dentro do círculo seguro de 66. -->
+  <rect width="108" height="108" fill="#F1F1F4"/>
+  <g stroke="#0F0F23" stroke-width="2" stroke-linejoin="round">
+    <path fill="#0F0F23" d="M34,68 L32,73 L34.5,73 L38,68 Z M74,68 L76,73 L73.5,73 L70,68 Z"/>
+    <rect x="32" y="37" width="44" height="22" rx="11" fill="#CA8A04"/>
+    <rect x="35" y="53" width="38" height="7" rx="3.5" fill="#CA8A04"/>
+    <rect x="27" y="57" width="54" height="12" rx="6" fill="#CA8A04"/>
+    <rect x="27" y="49" width="9" height="20" rx="4.5" fill="#CA8A04"/>
+    <rect x="72" y="49" width="9" height="20" rx="4.5" fill="#CA8A04"/>
+  </g>
+</svg>

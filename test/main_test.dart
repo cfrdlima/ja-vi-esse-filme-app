@@ -67,6 +67,15 @@ void main() {
     expect(Theme.of(context).brightness, Brightness.dark);
   });
 
+  testWidgets('o app deve publicar o nome na tela de apps recentes', (
+    tester,
+  ) async {
+    await tester.pumpWidget(app());
+
+    final title = tester.widget<Title>(find.byType(Title));
+    expect(title.title, 'Já vi este filme ?');
+  });
+
   testWidgets('o app deve usar o locale pt_BR', (tester) async {
     await tester.pumpWidget(app());
 

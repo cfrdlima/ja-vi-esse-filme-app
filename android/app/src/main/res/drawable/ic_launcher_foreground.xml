@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sofá do ícone (decisão 021), tradução de design-system/ja-vi-esse-filme/marca/icone.svg:
+     mudar um exige mudar o outro e os PNGs legados. A ordem dos paths é a de pintura. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Pés -->
+    <path
+        android:fillColor="#0F0F23"
+        android:strokeColor="#0F0F23"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round"
+        android:pathData="M34,68 L32,73 L34.5,73 L38,68 Z M74,68 L76,73 L73.5,73 L70,68 Z" />
+    <!-- Encosto -->
+    <path
+        android:fillColor="#CA8A04"
+        android:strokeColor="#0F0F23"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round"
+        android:pathData="M43,37 H65 A11,11 0 0 1 65,59 H43 A11,11 0 0 1 43,37 Z" />
+    <!-- Almofada do assento -->
+    <path
+        android:fillColor="#CA8A04"
+        android:strokeColor="#0F0F23"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round"
+        android:pathData="M38.5,53 H69.5 A3.5,3.5 0 0 1 69.5,60 H38.5 A3.5,3.5 0 0 1 38.5,53 Z" />
+    <!-- Base -->
+    <path
+        android:fillColor="#CA8A04"
+        android:strokeColor="#0F0F23"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round"
+        android:pathData="M33,57 H75 A6,6 0 0 1 75,69 H33 A6,6 0 0 1 33,57 Z" />
+    <!-- Braços -->
+    <path
+        android:fillColor="#CA8A04"
+        android:strokeColor="#0F0F23"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round"
+        android:pathData="M31.5,49 A4.5,4.5 0 0 1 36,53.5 V64.5 A4.5,4.5 0 0 1 27,64.5 V53.5 A4.5,4.5 0 0 1 31.5,49 Z" />
+    <path
+        android:fillColor="#CA8A04"
+        android:strokeColor="#0F0F23"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round"
+        android:pathData="M76.5,49 A4.5,4.5 0 0 1 81,53.5 V64.5 A4.5,4.5 0 0 1 72,64.5 V53.5 A4.5,4.5 0 0 1 76.5,49 Z" />
+</vector>

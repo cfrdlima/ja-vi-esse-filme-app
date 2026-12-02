@@ -1,4 +1,4 @@
-# Design System — Já Vi Esse Filme (MASTER)
+# Design System — Já vi este filme ? (MASTER)
 
 > **Lógica:** ao construir uma tela, veja primeiro `design-system/ja-vi-esse-filme/pages/<tela>.md`. Se existir, ele **sobrepõe** este arquivo. Senão, siga as regras abaixo.
 >
@@ -6,7 +6,7 @@
 
 ---
 
-**Projeto:** Já Vi Esse Filme · **Stack:** Flutter (Material 3) · **Tema padrão:** escuro
+**Projeto:** Já vi este filme ? · **Stack:** Flutter (Material 3) · **Tema padrão:** escuro
 **Origem:** `ui-ux-pro-max` — categoria *Theater/Cinema*, estilo *Dark Mode (OLED)*, gerado em 2026-10-16 e ajustado na sessão 001 (contraste, papéis M3, tradução para Flutter).
 
 ---
@@ -150,3 +150,15 @@ Regras:
 - [ ] Os 4 estados implementados e testados
 - [ ] Conteúdo respeita safe area e não fica atrás da `NavigationBar`
 - [ ] Validado no emulador
+
+## 10. Marca (ícone, splash e nome)
+
+Decisão 021. Recursos nativos do Android, fora do `ThemeData`.
+
+- **Nome:** "Já vi este filme ?", com o espaço antes do "?", no launcher (`android:label`), no `appName` do ARB e no título do `MaterialApp`. Com a fonte padrão, o Pixel Launcher corta em "Já vi este …".
+- **Ícone:** sofá dourado (`#CA8A04`) com contorno `#0F0F23`, sobre fundo claro `#F1F1F4`, como na versão web. A fonte é `marca/icone.svg`, num canvas de 108 com o desenho dentro do círculo seguro de 66.
+  - O vetor `drawable/ic_launcher_foreground.xml` traduz o SVG path a path.
+  - Os PNGs de `mipmap-*` são rasterizados dele: a área visível de 72, com canto arredondado transparente.
+  - Mudar o desenho exige mudar os três juntos.
+- **Sem camada monocromática:** o ícone temático do Android 13 mostra o ícone colorido.
+- **Splash:** fundo claro `#F1F1F4` com o sofá no centro (`launch_background` até o Android 11, `windowSplashScreen*` do 12 em diante). Atrás do Flutter, até o primeiro quadro, fica o fundo do app (`#0F0F23`).

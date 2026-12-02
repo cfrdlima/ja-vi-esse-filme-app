@@ -173,7 +173,7 @@
   "@signingInWithGoogle": { "description": "Rótulo do leitor de tela para o botão de login enquanto o seletor de contas está aberto" },
   "aboutTitle": "Sobre",
   "@aboutTitle": { "description": "Título da tela Sobre" },
-  "appName": "Já Vi Esse Filme",
+  "appName": "Já vi este filme ?",
   "@appName": { "description": "Nome do app, a marca mais destacada da tela Sobre" },
   "aboutVersion": "Versão {version}",
   "@aboutVersion": {

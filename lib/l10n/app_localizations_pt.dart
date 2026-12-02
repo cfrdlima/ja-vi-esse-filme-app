@@ -254,7 +254,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aboutTitle => 'Sobre';
 
   @override
-  String get appName => 'Já Vi Esse Filme';
+  String get appName => 'Já vi este filme ?';
 
   @override
   String aboutVersion(String version) {

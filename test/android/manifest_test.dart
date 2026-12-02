@@ -4,6 +4,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
+import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
 
 void main() {
   late String manifest;
@@ -86,7 +88,14 @@ void main() {
     }
   });
 
-  test('deve exibir o nome "Já Vi Esse Filme" no launcher', () {
-    expect(applicationTag, contains('android:label="Já Vi Esse Filme"'));
+  test('deve exibir o nome "Já vi este filme ?" no launcher', () {
+    expect(applicationTag, contains('android:label="Já vi este filme ?"'));
+  });
+
+  // O launcher não lê o ARB, então o nome está escrito nos dois lugares.
+  test('deve usar no launcher o mesmo nome do app nas telas', () {
+    final appName = lookupAppLocalizations(AppLocale.locale).appName;
+
+    expect(applicationTag, contains('android:label="$appName"'));
   });
 }

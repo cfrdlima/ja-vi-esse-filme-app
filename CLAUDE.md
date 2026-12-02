@@ -6,7 +6,7 @@ Orientação para o Claude Code neste repositório.
 
 ## O produto
 
-**Já Vi Esse Filme** é um app mobile Flutter para cinéfilos. O usuário busca filmes, vê os detalhes (sinopse, elenco e trailers), marca o que **já viu**, guarda favoritos e organiza listas próprias. Os dados vêm da **API do TMDB**.
+**Já vi este filme ?** é um app mobile Flutter para cinéfilos. O usuário busca filmes, vê os detalhes (sinopse, elenco e trailers), marca o que **já viu**, guarda favoritos e organiza listas próprias. Os dados vêm da **API do TMDB**.
 
 Ele é a reescrita do projeto web `cfrdlima/Ja-vi-esse-filme` (Next.js + React + Axios). **Não porte código do projeto antigo.** Use-o só como referência de produto e reimplemente cada parte com TDD e Clean Architecture.
 
