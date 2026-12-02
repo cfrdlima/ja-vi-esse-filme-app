@@ -1,6 +1,6 @@
 # Sessão 031 — Fase 4: ícone, splash e nome do app
 
-**Data**: 2026-12-01 · **Branch**: `feature/031-icone-splash-nome` · **Status**: aberta
+**Data**: 2026-12-01 · **Branch**: `feature/031-icone-splash-nome` · **Status**: fechada
 
 ## Objetivo
 Dar ao app a identidade da versão web no Android: nome "Já vi este filme ?" (launcher e tela de recentes), ícone adaptativo com um sofá original (PNGs legados para a API 24 e 25) e splash claro com o sofá (com a API de splash do Android 12). Recursos feitos à mão, sem dependência nova (decisão 021).
@@ -49,6 +49,32 @@ Dar ao app a identidade da versão web no Android: nome "Já vi este filme ?" (l
 - [021 — Nome "Já vi este filme ?" e ícone do sofá, feitos sem dependência](../decisoes/021-nome-e-icone-do-app.md)
 
 ## Commits
+- `fe9facd` docs: abre sessão 031 com a decisão 021 e o desenho do ícone
+- `981df62` fix: launcher com o nome "Já vi este filme ?"
+- `8f02c72` fix: tela Sobre com o nome "Já vi este filme ?"
+- `acb402b` add: título do app na tela de recentes
+- `ec5c254` docs: nome "Já vi este filme ?" no README, no design e nas páginas públicas
+- `9fd58af` test: ícone adaptativo do sofá e PNGs legados com fundo claro
+- `49e6f2e` add: ícone adaptativo do sofá e PNGs legados com o canto transparente
+- `c0c6557` test: splash claro com o sofá e fundo do app atrás do Flutter
+- `926212f` add: splash claro com o sofá e fundo do app atrás do Flutter
+- `140ad7f` docs: seção da marca no MASTER, verificação no emulador e BACKLOG da sessão 031
+- `7007be4` docs: assunto do e-mail de exclusão como recomendação e portões do nome novo no BACKLOG
+- `d083e36` test: cores do sofá e do fundo atrás do Flutter iguais às do tema
+- `b48391a` refactor: um só launch_background e testes do splash com 288dp e estilo ausente claro
+- `23c72b8` test: nome do launcher ligado ao appName e imagens do ícone liberadas
+- `c3439ff` docs: achados do /revisar da sessão 031 e o splash no modo escuro
+- (este) docs: fecha sessão 031
 
 ## Notas
+### Fechamento (2026-12-01)
+CI local, porque o GitHub Actions continua travado por billing: `dart format` sem mudança, `flutter pub get --enforce-lockfile`, l10n sem diferença, `flutter analyze --fatal-infos` sem issues, `flutter test` com `+2044: All tests passed!`, gitleaks 8.30.1 (checksum do workflow, baixado no scratchpad) com `no leaks found` e regras do Firestore com 290 de 290. O `firebase-tools` exige o JDK 21 no `PATH`, não só no `JAVA_HOME`.
+
+### Pendências ao fechar
+- Ícone legado e `launch_background` na API 24 e 25, sem emulador dessa versão.
+- Republicar no Pages a página de exclusão com o nome novo (portão: antes do nome novo na ficha do Play), e a política na 2.0.
+- O procedimento local `dev/ATENDIMENTO-EXCLUSAO.md` (fora do git) precisa aceitar os dois assuntos de e-mail e triar pelo remetente.
+- Nome e logo da tela de consentimento OAuth, junto com o release que leva o nome novo.
+- O `Small_Phone` está com o `/data` cheio; só o APK `--profile` x64 instala.
+
 - Sem `flutter_launcher_icons` nem `flutter_native_splash`: os recursos são feitos à mão (`rsvg-convert`/`magick` na máquina), conforme confirmado na abertura.

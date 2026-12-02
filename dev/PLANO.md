@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**030 — Fase 4: acessibilidade e fonte grande** (fechada em 2026-11-22) · [log](sessoes/030-acessibilidade-fonte-grande.md)
-Decisão 020: toda tela testada em 320dp com a fonte normal e 2x e as três guidelines do Flutter, pelo `test/helpers/accessibility.dart`; o `showActionSnackBar` troca o `SnackBarAction`, que vazava com a fonte 2x, e a troca de tela e de aba respeita o reduzir movimento. Branch empilhada na 029, que espera o CI destravar.
-**Próximo passo:** o usuário confere no aparelho, com login, a fonte 2x e o TalkBack na Estante, nas Listas e nos avisos; depois, o próximo item da Fase 4 (ícone, splash e nome do app).
+**031 — Fase 4: ícone, splash e nome do app** (fechada em 2026-12-01) · [log](sessoes/031-icone-splash-nome.md)
+Decisão 021: nome "Já vi este filme ?" (launcher, ARB e recentes), ícone adaptativo com um sofá original em SVG (a arte da web tem licença desconhecida) e splash claro, tudo feito à mão, sem dependência e sem camada monocromática, guardado por testes em `test/android/`. Integração pelo PR com o CI local, porque o Actions segue travado.
+**Próximo passo:** o usuário confere o app no aparelho (fonte 2x e TalkBack com login, da 030); depois, o próximo item da Fase 4 (crash reporting, que pede decisão de dependência).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -77,7 +77,7 @@ Decisão 020: toda tela testada em 320dp com a fonte normal e 2x e as três guid
 
 ## Fase 4 — Polimento e release
 - [x] Acessibilidade e fonte grande. **Sessão 030:** decisão 020 (fonte 2x em 320dp e as três guidelines em toda tela, com o ajudante `test/helpers/accessibility.dart`), o `showActionSnackBar` no lugar do `SnackBarAction`, que vazava com a fonte 2x, a troca de tela e de aba sem animação com o reduzir movimento, e os itens S6 e S7 da revisão da 011. Exceção registrada: o calendário do Material abaixo de cerca de 392dp. Falta conferir no aparelho, com login, a Estante, as Listas e os avisos com a fonte 2x
-- [ ] Ícone, splash, nome do app
+- [x] Ícone, splash, nome do app. **Sessão 031, decisão 021:** nome "Já vi este filme ?", sofá original no ícone adaptativo e nos PNGs legados, splash claro do Android 7 ao 16 e o título na tela de recentes. Falta conferir na API 24 e 25 e republicar a página de exclusão com o nome novo antes do nome novo na loja
 - [ ] Crash reporting (Crashlytics ou Sentry — exige decisão de dependência); ao entrar, tirar o `debugPrint` do reporter do release (`kDebugMode`) e atualizar a política
 - [ ] Política de privacidade: nenhum marcador `A REVISAR`, vigência com data explícita, cópia publicada igual ao `docs/PRIVACIDADE.md` e permissões do manifest mesclado iguais às da política, e os números do cache de imagens (30 dias, cerca de 200) conferidos no `flutter_cache_manager` da versão em uso
 - [ ] App Check do Firebase com enforcement no Firestore e no Auth, e o provedor de debug no desenvolvimento (decisão 010). **Portão de release (sessão 021, `security-auditor`): antes de qualquer APK com login sair do ambiente de desenvolvimento, e não só antes da loja.** Com a chave pública do APK, qualquer conta Google esgota em minutos a cota diária do Spark (20 mil escritas, 20 mil exclusões e 50 mil leituras), e o app cai para todos. Junto: tirar `localhost` dos domínios autorizados do Firebase Auth e ligar um alerta de uso no Firebase

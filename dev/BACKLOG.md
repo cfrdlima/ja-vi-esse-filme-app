@@ -119,3 +119,4 @@ Ideias que surgiram e não estão no plano imediato. Marque **[prioritário]** o
 - `showActionSnackBar`: rever o layout da ação no `Wrap` (alinhamento quando ela desce de linha) (`/revisar` da sessão 030)
 - `ReducedMotionPageTransitions`: conferir se o `delegatedTransition` do fallback deve sumir também com o reduzir movimento (`/revisar` da sessão 030)
 - Testes da sessão 030: deixar mais firmes as duas asserções apontadas pelo `code-reviewer` (`/revisar` da sessão 030)
+- Devolver a regra `required_status_checks` ("Format, analyze e test" e "Gitleaks") ao ruleset `checks` da `main` quando o GitHub Actions destravar; ela saiu em 2026-12-01, com o ok do usuário, porque o billing travou o Actions, e as checagens rodam localmente no `/fechar-sessao` (sessão 031)
