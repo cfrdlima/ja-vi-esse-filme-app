@@ -33,7 +33,7 @@ Fechar a política de privacidade 2.0 para publicação (itens do PLANO: "Polít
 - [x] RED/GREEN: resumo do Sobre cita os relatórios de erro opt-in ("Os relatórios de erro só vão ao Google se você ligar no Perfil."); conferido no `Pixel_9` com o APK release
 
 ### Achados do `/revisar` (aceitos pelo usuário)
-- [ ] (1) Política: "Sem conta, […] não guarda dados seus fora do aparelho" contradiz o Crashlytics opt-in; corrigir e republicar (texto corrigido; falta republicar)
+- [x] (1) Política: "Sem conta, […] não guarda dados seus fora do aparelho" contradiz o Crashlytics opt-in; corrigir e republicar. **Feito:** frase corrigida e republicada (`119ba13` no repositório de suporte, Pages conferido); a 2.0 manteve versão e vigência, por ser correção de texto no mesmo dia, sem dado novo
 - [x] (2, 3) Guarda do cache: regex do lock ancorada, com `\r?\n` e `expect(isNotNull)`; versão com limite depois do número
 - [ ] (4) Log: registrar sob qual termo de tratamento de dados ficam o Auth e o Firestore (Google Cloud ou Starter Tier), conferido pelo usuário no console
 - [x] (5) Guarda: `firebase_app_check` no `pubspec.yaml` ou host além do TMDB no `AppConfig.allowedHosts` exige a política citar o App Check ou o proxy
