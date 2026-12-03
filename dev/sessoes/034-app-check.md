@@ -12,21 +12,21 @@ Ligar o App Check do Firebase (item da Fase 4, portão de release de qualquer AP
 - [x] `/decisao` 023: provedores (Play Integrity em release, debug em desenvolvimento), onde vive o token de debug (`env/dev.json` via `AppConfig`, nunca no git nem em log), o que acontece com APK fora da Play Store, ordem do enforcement e falha do `activate` sem derrubar o app
 
 ### Config do token de debug (TDD, `core/config`)
-- [ ] RED: `AppConfig` lê `APP_CHECK_DEBUG_TOKEN` opcional (vazio em release); teste do parse e de que o token nunca aparece no `toString`/mensagens
-- [ ] GREEN
-- [ ] REFACTOR; `env/example.json` com o campo de exemplo e README atualizado
+- [x] RED: `AppConfig` lê `APP_CHECK_DEBUG_TOKEN` opcional (vazio em release); teste do parse e de que o token nunca aparece no `toString`/mensagens. **Mudou:** o `AppConfig` só expõe o `String.fromEnvironment` (como o `appVersion`); a validação ficou no `chooseAttestation` (UUID, recusa em release, mensagem e `toString` sem o token), 9 testes, RED pelo `UnimplementedError`
+- [x] GREEN
+- [x] REFACTOR; `env/example.json` com o campo de exemplo e README atualizado
 
 ### Ativação do App Check (TDD)
-- [ ] RED: escolha do provedor (debug quando há token e o build não é release; Play Integrity no resto) como função pura testável
-- [ ] GREEN
-- [ ] RED: a ativação roda depois do `Firebase.initializeApp` e antes de qualquer uso do Firestore/Auth; uma falha no `activate` vai para o `report` e o app sobe (como o `bootstrapApp`)
-- [ ] GREEN
-- [ ] REFACTOR: composição só no `main.dart`
-- [ ] Redator de segredos: o token de debug (UUID do App Check) e o token do App Check não saem em log; RED/GREEN se o redator ainda não cobrir
+- [x] RED: escolha do provedor (debug quando há token e o build não é release; Play Integrity no resto) como função pura testável (`core/app_check/app_check_attestation.dart`)
+- [x] GREEN
+- [x] RED: a ativação roda depois do `Firebase.initializeApp` e antes de qualquer uso do Firestore/Auth; uma falha no `activate` vai para o `report` e o app sobe (como o `bootstrapApp`) (`initializeWithAppCheck` e `androidProviderFor`, 6 testes)
+- [x] GREEN
+- [x] REFACTOR: composição só no `main.dart`
+- [x] Redator de segredos: o token de debug (UUID do App Check) e o token do App Check não saem em log; RED/GREEN se o redator ainda não cobrir. RED de 3 testes; GREEN com `debug_?token` nos nomes e o `)` fechando o valor (`toString` de objeto). O token do App Check é JWT, já coberto
 
 ### Política 2.1 (guarda já existe em `test/docs/privacy_policy_test.dart`)
-- [ ] RED: a guarda "deve citar o App Check" fica vermelha quando o pacote entra no `pubspec`
-- [ ] GREEN: seções 2, 3, 6 e 9 da política citam o App Check (Play Integrity e `firebaseappcheck.googleapis.com` na abertura, mesmo sem conta); versão 2.1 com vigência; resumo do Sobre se mudar
+- [x] RED: a guarda "deve citar o App Check" fica vermelha quando o pacote entra no `pubspec` (confirmado no `flutter test`)
+- [x] GREEN: seções 2, 3, 6 e 9 da política citam o App Check (Play Integrity e `firebaseappcheck.googleapis.com` na abertura, mesmo sem conta); versão 2.1 com vigência; resumo do Sobre se mudar. **Mudou:** a prova de rede mostrou que sem conta não há App Check; a 2.1 traz a seção 3.5 ligada à conta (execução de contrato), mais as seções 2, 4, 6, 7 e 9 e os termos do Google Cloud (BACKLOG da 033). Resumo do Sobre sem mudança, porque sem conta nada mudou
 - [ ] Publicar a 2.1 no Pages (cópia igual ao `docs/PRIVACIDADE.md`) antes de qualquer APK com App Check sair do desenvolvimento
 
 ### Console (usuário)
@@ -39,7 +39,8 @@ Ligar o App Check do Firebase (item da Fase 4, portão de release de qualquer AP
 
 ### Verificação
 - [ ] Emulador: login, Estante e listas funcionando com enforcement ligado e o token de debug; sem token, o Firestore recusa
-- [ ] Prova de rede sem conta atualizada (TMDB + App Check), conferida com a política 2.1
+- [x] Prova de rede sem conta: APK release x86_64 instalado limpo no `Pixel_9`, `adb emu network capture` na abertura (45 s) e navegando (Estante, Perfil, Descobrir, Detalhes): DNS e SNI só de `api.themoviedb.org` e `image.tmdb.org`. Sem conta, o SDK do App Check não atesta
+- [ ] Prova de rede com conta (login no release): ver o Play Integrity e o App Check e conferir com a seção 3.5
 - [ ] `security-auditor` (toca auth, rede e config)
 
 ## Decisões
