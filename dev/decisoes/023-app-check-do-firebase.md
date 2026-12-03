@@ -38,7 +38,8 @@ Sobre o token de debug:
 - **Ativação:** logo depois do `Firebase.initializeApp` e antes de qualquer uso do Auth ou do Firestore. Uma falha no `activate` vai para o `report` e o app sobe mesmo assim, como no `bootstrapApp`. Descobrir, Buscar e Detalhes não dependem do Firebase.
 - **Console, configuração "Play e APK direto":** `PLAY_RECOGNIZED` dispensado, `LICENSED` dispensado e `Device integrity` como mínimo. Entra o SHA-256 da chave de debug agora, e o da de release quando ela existir (Fase 4). A Firebase App Check API entra na restrição da chave (decisão 011).
 - **Enforcement:** primeiro o app sai com o SDK e as métricas são acompanhadas. O enforcement no Firestore e no Auth só é ligado quando quase tudo estiver em "Verified". Como o do Auth está em Preview, ele é conferido no emulador (login com o token e recusa sem ele) antes de ser considerado feito.
-- **Política 2.1:** com o App Check, o app fala com o Google (Play Integrity e `firebaseappcheck.googleapis.com`) ao abrir, mesmo sem conta. A política 2.1 é publicada no Pages antes de qualquer APK com App Check sair do desenvolvimento.
+- **TTL do token:** o padrão de 1 hora, que a política 2.1 cita. Mudar o TTL no console exige mudar a política junto.
+- **Política 2.1:** com o App Check, o app fala com o Google (Play Integrity e App Check) sempre que usa o Auth ou o Firestore. A prova de rede da sessão 034 (release, sem conta: abertura, Estante, Perfil e Detalhes) só viu os hosts do TMDB, então a verificação fica ligada à conta e entra na política com a mesma base legal dela (execução de contrato). A política 2.1 é publicada no Pages antes de qualquer APK com App Check sair do desenvolvimento.
 - Quando o app for para a Play, esta decisão é revista: o vínculo do projeto do Cloud no Play Console e a possibilidade de exigir o `PLAY_RECOGNIZED` se o APK direto deixar de existir.
 
 ## Consequências
