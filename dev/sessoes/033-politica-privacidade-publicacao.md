@@ -1,0 +1,45 @@
+# Sessão 033 — Fase 4: política de privacidade 2.0 pronta para publicar
+
+**Data**: 2026-12-03 · **Branch**: `feature/033-politica-privacidade-publicacao` · **Status**: aberta
+
+## Objetivo
+Fechar a política de privacidade 2.0 para publicação (itens do PLANO: "Política de privacidade 2.0" e o da Fase 4): nenhum marcador `A REVISAR`, vigência com data real, permissões do manifest mesclado e números do cache de imagens conferidos, e a cópia publicada no Pages igual ao `docs/PRIVACIDADE.md`. Guardas automáticas em teste para a política não regredir.
+
+## Checklist
+
+### Pendências do usuário (destravam a publicação)
+- [ ] Primeira execução da limpeza mensal (`dev/LIMPEZA-MENSAL.md`, decisão 017)
+- [ ] Console: termos de tratamento de dados do Firebase aceitos (Configurações do projeto › Privacidade)
+- [ ] Console: S7, se o Firestore tem backup agendado, PITR ou export (se tiver, o prazo entra na seção 7 e na página de exclusão)
+
+### Guardas da política (TDD, `test/docs/privacy_policy_test.dart`)
+- [ ] RED/GREEN: a política não tem marcador `A REVISAR` (RED confirmado; verde espera os 3 marcadores de publicação)
+- [x] Guarda: a vigência tem data explícita (`a partir de D de mês de AAAA`); já verde, protege contra regressão
+- [x] Guarda: a versão do `flutter_cache_manager` no `pubspec.lock` é a citada na política; já verde, quebra quando o pacote subir
+- [ ] REFACTOR
+
+### Texto
+- [x] Marcadores do proxy (decisão 001) e do App Check (decisão 010): saíram da política para os itens do PLANO (combinado com o usuário)
+- [ ] Marcadores de publicação: termos do Firebase e S7 resolvidos com o resultado do console
+- [x] Seção 12: incluir os relatórios de erro (Crashlytics, sessão 032) no que a 2.0 acrescenta
+- [x] Conferir os 30 dias e as ~200 imagens no código do `flutter_cache_manager` 3.4.5. **Feito:** `Config` com `stalePeriod` 30 dias e `maxNrOfCacheObjects` 200; o excesso só sai se sem uso há mais de 1 dia; limpeza agendada 10 s depois de cada leitura do cache; o app usa o `DefaultCacheManager` sem config própria. O texto bate
+
+### Verificação
+- [x] Permissões do manifest mesclado do release iguais às da seção 9. **Feito** (`aapt2 dump permissions` do APK release): `INTERNET`, `ACCESS_NETWORK_STATE`, `USE_BIOMETRIC`, `USE_FINGERPRINT`, `READ_GSERVICES`; mais a `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` do androidx, interna e de nível signature
+- [x] Prova de rede sem conta e com o switch do Crashlytics desligado. **Feito** no `Pixel_9` (API 36), APK release x86_64 instalado limpo, `adb emu network capture` por ~50 s (abertura, Descobrir, Detalhes, Estante, Perfil): DNS, SNI e SYNs (IPv4 e IPv6) só para `api.themoviedb.org` e `image.tmdb.org`; nenhum host do Google
+- [x] Resumo do Sobre conferido no emulador (texto da 026 aparece; não cita os relatórios de erro, ver Notas)
+
+### Publicação (ação pública, confirmar antes)
+- [ ] Vigência com a data real da publicação
+- [ ] Cópia no `ja-vi-esse-filme-suporte` pelo procedimento da decisão 006 (sem comentários, `gitleaks`, e-mail noreply)
+- [ ] Republicar a página de exclusão (nome novo da 031, frase da limpeza mensal, identificador da conta Google)
+- [ ] Marcar no PLANO os itens da 2.0 e da Fase 4
+
+## Decisões
+
+## Commits
+
+## Notas
+- Resumo do Sobre: "Não há anúncios nem analytics" continua verdadeiro, mas não cita os relatórios de erro opt-in (sessão 032). Sugestão ao usuário: uma frase a mais no ARB.
+- Emulador `Pixel_9` com 95% do `/data` cheio: o APK universal (62 MB) não instala; usar `--split-per-abi --target-platform android-x64`.
+- Não há `env/prod.json` na máquina; o build release da verificação usou o `env/dev.json` (as permissões não dependem dele).
