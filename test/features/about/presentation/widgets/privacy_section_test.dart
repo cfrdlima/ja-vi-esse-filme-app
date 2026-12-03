@@ -72,7 +72,7 @@ void main() {
       expect(
         l10n.aboutPrivacySummary,
         contains(
-          'Os relatórios de erro só vão ao Google se você ligar no Perfil',
+          'Os relatórios de erro só vão ao Google se você ligar o envio no Perfil',
         ),
       );
     },
