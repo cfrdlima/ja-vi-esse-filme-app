@@ -34,7 +34,12 @@ Enviar os erros não tratados ao Firebase Crashlytics, só com o consentimento d
 - [x] `CLAUDE.md` (stack e segurança) com o `firebase_crashlytics`
 
 ### Fechamento
-- [ ] Verificação no emulador: switch no Perfil e um erro de teste chegando ao console só com o switch ligado
+- [x] Verificação no emulador: switch no Perfil e um erro de teste chegando ao console só com o switch ligado. **Feito** em 2026-12-03 no `Pixel_9`, build `--profile`, com um `Timer` temporário lançando `StateError` a cada 30 s (fora do commit, já desfeito):
+  - desligado (padrão): `Sessions SDK disabled through data collection. Events will not be sent.`, sem nenhuma requisição ao Crashlytics;
+  - ligado: `automatic data collection ENABLED by API` persistiu na reabertura, settings vieram do servidor (a chave aceita as APIs novas) e `teste-032 crashlytics #1` saiu para `crashlyticsreports-pa.googleapis.com` com `Status Code: 200`;
+  - desligado de novo: `DISABLED by API`, e em 70 s (dois erros) nada foi tratado nem enviado (barreira do Dart);
+  - manifest mesclado: nenhuma permissão nova; o Crashlytics só repete o `ACCESS_NETWORK_STATE`, que o `firebase-auth` já trazia;
+  - não verificado: falha nativa anterior ao consentimento (exigiria código nativo temporário). Coberto pelos testes do `deleteUnsentReports` antes de ligar
 - [ ] `flutter analyze` limpo e `flutter test` verde
 - [ ] `/revisar` (`code-reviewer` e `security-auditor`: toca rede, manifest e dados enviados a terceiro)
 
@@ -58,3 +63,4 @@ Não aceitos agora (sugestões 10, 11, 13 a 18 do `/revisar`): flag `debugMode` 
 ## Commits
 
 ## Notas
+- Emulador: o `Medium_Phone` não tinha espaço para o APK de debug; no `Pixel_9` foi desinstalado o `me.join.joinme_app` (com o ok do usuário) e usado o build `--profile` (50 MB)
