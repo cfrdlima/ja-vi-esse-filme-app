@@ -7,9 +7,9 @@
 <!--
 Fonte da verdade da política (decisões 006 e 016). Toda sessão que mudar o que
 o app coleta, guarda ou envia atualiza este arquivo e a versão/vigência acima.
-Marcadores "A REVISAR" apontam pontos que dependem de decisões futuras e não
-podem ir para a versão publicada sem resolução. A cópia publicada sai sem
-estes comentários.
+Pendências que dependem de decisões futuras ficam no dev/PLANO.md, e não aqui:
+o teste test/docs/privacy_policy_test.dart barra marcadores de revisão neste
+arquivo. A cópia publicada sai sem estes comentários.
 A 2.0 (sessão 026) cobre a conta Google, as marcas no Firestore e a exclusão
 da conta, e substitui a 1.0 para todas as versões do app. A sessão 028 acrescentou
 à 2.0, ainda não publicada, a nota e o dia em que assistiu (decisão 018), e a
@@ -35,10 +35,6 @@ O app usa a API do **The Movie Database (TMDB)**, mas não é endossado, certifi
 - O app **não vende** dados. Ele só os compartilha com o TMDB, que fornece o conteúdo, e com o Google, que opera o login, o armazenamento da conta, o e-mail de contato e, se você ligar, os relatórios de erro (seção 6).
 - Os **relatórios de erro** começam desligados. Só são enviados se você ligar em **Perfil › Enviar relatórios de erro** (seção 3.3).
 - Você pode **excluir a conta** a qualquer momento, pelo app ou por e-mail (seção 8).
-
-<!-- A REVISAR (Fase 4, decisão 001): se entrar um proxy próprio entre o app e o TMDB, ele passa a receber IP e buscas. Rever as seções 2, 3, 6 e 9. -->
-
-<!-- A REVISAR (Fase 4, App Check, decisão 010): com o App Check, o app passa a falar com o Google (Play Integrity e firebaseappcheck.googleapis.com) ao abrir, mesmo sem conta. Rever as seções 2, 3, 6 e 9 e publicar uma 2.1 antes de qualquer APK com App Check sair do ambiente de desenvolvimento. -->
 
 ## 3. Quais dados são tratados
 
@@ -194,4 +190,4 @@ O app é destinado a pessoas a partir de **13 anos** e não é direcionado a cri
 
 Quando o app passar a tratar dados novos, esta política é atualizada antes da versão do app que traz a mudança, com nova versão e data de vigência. A versão em vigor fica em <https://cfrdlima.github.io/ja-vi-esse-filme-suporte/>.
 
-A versão 2.0 substitui a 1.0, de 24 de outubro de 2026, e acrescenta a conta Google, os filmes marcados, a nota e o dia em que você assistiu, as listas personalizadas e a exclusão da conta.
+A versão 2.0 substitui a 1.0, de 24 de outubro de 2026, e acrescenta a conta Google, os filmes marcados, a nota e o dia em que você assistiu, as listas personalizadas, a exclusão da conta e os relatórios de erro, enviados só se você ligar.
