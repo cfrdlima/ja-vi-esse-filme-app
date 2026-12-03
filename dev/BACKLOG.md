@@ -128,3 +128,4 @@ Ideias que surgiram e não estão no plano imediato. Marque **[prioritário]** o
 - Crashlytics: apagar o ID de instalação do Firebase ao desligar o switch, com o `firebase_app_installations` (dependência nova, com decisão) (decisão 022)
 - Verificar no emulador que uma falha nativa de antes do consentimento nunca chega ao console, com código nativo temporário (sessão 032)
 - Commits no repositório público de suporte: decidir se saem sem a linha `Claude-Session` (o `6919069` saiu com ela, e os anteriores não tinham) (`security-auditor` da 033)
+- Política, na próxima versão: citar "os termos de tratamento de dados do Firebase e do Google Cloud" (o Auth e o Firestore seguem o Cloud Data Processing Addendum, e o Crashlytics os termos do Firebase) (`security-auditor` da 033)

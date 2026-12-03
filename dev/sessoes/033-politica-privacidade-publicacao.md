@@ -35,7 +35,7 @@ Fechar a política de privacidade 2.0 para publicação (itens do PLANO: "Polít
 ### Achados do `/revisar` (aceitos pelo usuário)
 - [x] (1) Política: "Sem conta, […] não guarda dados seus fora do aparelho" contradiz o Crashlytics opt-in; corrigir e republicar. **Feito:** frase corrigida e republicada (`119ba13` no repositório de suporte, Pages conferido); a 2.0 manteve versão e vigência, por ser correção de texto no mesmo dia, sem dado novo
 - [x] (2, 3) Guarda do cache: regex do lock ancorada, com `\r?\n` e `expect(isNotNull)`; versão com limite depois do número
-- [ ] (4) Log: registrar sob qual termo de tratamento de dados ficam o Auth e o Firestore (Google Cloud ou Starter Tier), conferido pelo usuário no console
+- [x] (4) Log: termo de tratamento de dados do Auth e do Firestore. **Feito:** os Data Processing and Security Terms do Firebase cobrem o Crashlytics; o Auth e o Firestore seguem os Termos do Google Cloud com o Cloud Data Processing Addendum. O projeto não é Starter Tier: esse tipo é provisionado pelo Google a partir de um produto compatível (como o AI Studio) e não pode ser criado à mão (docs.cloud.google.com/docs/starter-tier), e o `ja-vi-esse-filme` foi criado pelo usuário no console do Firebase. O console não mostra um rótulo de tier. A frase da política (Google como operador) se sustenta; na próxima versão, citar "os termos de tratamento de dados do Firebase e do Google Cloud"
 - [x] (5) Guarda: `firebase_app_check` no `pubspec.yaml` ou host além do TMDB no `AppConfig.allowedHosts` exige a política citar o App Check ou o proxy
 - [x] (6, 7) Guarda da vigência presa à linha do cabeçalho; nome da guarda do cache diz que só confere a versão citada
 - [x] (8) Comentários internos da política: "marcador `A REVISAR`" e 2.0 publicada
