@@ -9,8 +9,8 @@ Fechar a política de privacidade 2.0 para publicação (itens do PLANO: "Polít
 
 ### Pendências do usuário (destravam a publicação)
 - [x] Primeira execução da limpeza mensal (`dev/LIMPEZA-MENSAL.md`, decisão 017). **Feita** em 2026-12-03: simulação e execução real zeradas, saída sem erro, credencial revogada no fim. A primeira tentativa falhou com `app/invalid-credential` porque o bloco colado inteiro rodou o `revoke` antes; nada foi gravado
-- [ ] Console: termos de tratamento de dados do Firebase aceitos (Configurações do projeto › Privacidade)
-- [ ] Console: S7, se o Firestore tem backup agendado, PITR ou export (se tiver, o prazo entra na seção 7 e na página de exclusão)
+- [x] Console: termos de tratamento de dados do Firebase. **Feito:** os Data Processing and Security Terms fazem parte dos Termos do Firebase, aceitos pela conta no console uma vez para todos os projetos (FAQ do Firebase); a aba Privacidade dos dados não tem mais um aceite separado, só a configuração dos Dados de Serviço
+- [x] Console: S7. **Feito:** banco `(default)` em `southamerica-east1` com backups programados desativados (Google Cloud › Firestore); PITR e export exigem faturamento, e o projeto está no Spark (decisão 011). Nada entra na seção 7
 
 ### Guardas da política (TDD, `test/docs/privacy_policy_test.dart`)
 - [ ] RED/GREEN: a política não tem marcador `A REVISAR` (RED confirmado; verde espera os 3 marcadores de publicação)
@@ -20,7 +20,7 @@ Fechar a política de privacidade 2.0 para publicação (itens do PLANO: "Polít
 
 ### Texto
 - [x] Marcadores do proxy (decisão 001) e do App Check (decisão 010): saíram da política para os itens do PLANO (combinado com o usuário)
-- [ ] Marcadores de publicação: termos do Firebase e S7 resolvidos com o resultado do console
+- [x] Marcadores de publicação: termos do Firebase e S7 resolvidos com o resultado do console
 - [x] Seção 12: incluir os relatórios de erro (Crashlytics, sessão 032) no que a 2.0 acrescenta
 - [x] Conferir os 30 dias e as ~200 imagens no código do `flutter_cache_manager` 3.4.5. **Feito:** `Config` com `stalePeriod` 30 dias e `maxNrOfCacheObjects` 200; o excesso só sai se sem uso há mais de 1 dia; limpeza agendada 10 s depois de cada leitura do cache; o app usa o `DefaultCacheManager` sem config própria. O texto bate
 

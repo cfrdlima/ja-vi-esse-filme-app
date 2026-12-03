@@ -129,8 +129,6 @@ Dois terceiros recebem dados pelo app:
 - **TMDB**, que fornece o conteúdo. O seu aparelho envia a ele os dados da seção 3.1, que ele trata conforme a [política de privacidade do TMDB](https://www.themoviedb.org/privacy-policy).
 - **Google**, como operador. Se você entrar com a conta, o Firebase Authentication e o Cloud Firestore guardam os dados da seção 3.2 em nome do app. Se você ligar os relatórios de erro, o Firebase Crashlytics recebe os dados da seção 3.3, conforme os termos de tratamento de dados do Firebase e a [política de privacidade do Google](https://policies.google.com/privacy). As mensagens que você manda ao e-mail de contato ficam no Gmail. A sua conta Google em si continua sendo tratada pelo Google, conforme a política dele.
 
-<!-- A REVISAR (publicação, sessão 026): conferir no console (Configurações do projeto › Privacidade) que os termos de tratamento de dados do Firebase foram aceitos; sem eles, a frase do Google como operador não se sustenta. -->
-
 Os filmes marcados ficam no Cloud Firestore em São Paulo. O Firebase Authentication, o Gmail e o TMDB processam dados em servidores de vários países, inclusive nos Estados Unidos, então os dados da conta, as mensagens de contato e os dados enviados ao TMDB são transferidos para fora do Brasil. A transferência é necessária para entregar o serviço que você pede e atender os seus pedidos (LGPD, art. 33, IX, combinado com o art. 7º, incisos II e V). O Firebase Crashlytics é um serviço global do Google, que pode processar os relatórios de erro em qualquer local do Google Cloud. Essa transferência só acontece com o seu consentimento específico, dado ao ligar o switch (LGPD, art. 33, VIII).
 
 ## 7. Por quanto tempo os dados ficam guardados
@@ -144,8 +142,6 @@ Os filmes marcados ficam no Cloud Firestore em São Paulo. O Firebase Authentica
 - **Pedidos por e-mail:** as mensagens de cada pedido ficam por **6 meses** depois do atendimento, como registro, e depois são apagadas.
 - **No TMDB:** pelo prazo definido na política de privacidade do TMDB.
 - O app **não faz backup** dos seus dados na nuvem do Android nem os transfere para outro aparelho. Ao entrar em outro aparelho, as marcas voltam pela conta.
-
-<!-- A REVISAR (publicação, S7 da sessão 025): conferir no console se o Firestore tem backup agendado, PITR ou export; se tiver, o prazo entra nesta seção e na página de exclusão. -->
 
 ## 8. Seus direitos
 
