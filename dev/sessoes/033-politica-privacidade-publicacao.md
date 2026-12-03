@@ -29,6 +29,9 @@ Fechar a política de privacidade 2.0 para publicação (itens do PLANO: "Polít
 - [x] Prova de rede sem conta e com o switch do Crashlytics desligado. **Feito** no `Pixel_9` (API 36), APK release x86_64 instalado limpo, `adb emu network capture` por ~50 s (abertura, Descobrir, Detalhes, Estante, Perfil): DNS, SNI e SYNs (IPv4 e IPv6) só para `api.themoviedb.org` e `image.tmdb.org`; nenhum host do Google
 - [x] Resumo do Sobre conferido no emulador (texto da 026 aparece; não cita os relatórios de erro, ver Notas)
 
+### UI (pedido do usuário)
+- [x] RED/GREEN: resumo do Sobre cita os relatórios de erro opt-in ("Os relatórios de erro só vão ao Google se você ligar no Perfil."); conferido no `Pixel_9` com o APK release
+
 ### Publicação (ação pública, confirmar antes)
 - [x] Vigência com a data real da publicação: 3 de dezembro de 2026
 - [x] Cópia no `ja-vi-esse-filme-suporte` pelo procedimento da decisão 006, com o ok do usuário: clone novo, comentários tirados, gitleaks 8.30.1 (checksum do CI) sem vazamento nos dois repositórios, commit `6919069` com o e-mail noreply; Pages gerado e conferido no ar (2.0, vigência certa, sem comentário interno). README e `_config.yml` com o nome novo
@@ -41,6 +44,6 @@ Fechar a política de privacidade 2.0 para publicação (itens do PLANO: "Polít
 
 ## Notas
 - `firestore/`: a limpeza rodou com `npm ci --omit=dev`; antes do `npm test` das regras, rodar o `npm ci --ignore-scripts` completo.
-- Resumo do Sobre: "Não há anúncios nem analytics" continua verdadeiro, mas não cita os relatórios de erro opt-in (sessão 032). Sugestão ao usuário: uma frase a mais no ARB.
+- Resumo do Sobre: não citava os relatórios de erro opt-in (sessão 032); frase incluída no ARB a pedido do usuário.
 - Emulador `Pixel_9` com 95% do `/data` cheio: o APK universal (62 MB) não instala; usar `--split-per-abi --target-platform android-x64`.
 - Não há `env/prod.json` na máquina; o build release da verificação usou o `env/dev.json` (as permissões não dependem dele).
