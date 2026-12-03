@@ -1,0 +1,50 @@
+# 023 — App Check do Firebase: Play Integrity em release, debug com token fixo, enforcement depois das métricas
+
+**Data**: 2026-12-03 · **Status**: aceita
+
+## Contexto
+A chave de API do Firebase vai dentro do APK e está pública no GitHub (decisão 011). Até hoje, a única barreira contra um cliente falso são as regras do Firestore, e elas não contam documentos. No plano Spark, qualquer conta Google esgota em minutos a cota diária (20 mil escritas, 20 mil exclusões e 50 mil leituras), e o app cai para todos. A sessão 021 (`security-auditor`) fez do App Check o portão de release de qualquer APK com login, e não só da loja. As decisões 010, 011 e 019 já o deixaram para a Fase 4.
+
+A documentação do Firebase (lida em 2026-12-03) diz:
+- o provedor Play Integrity serve para app publicado na Play, fora dela ou nos dois. Por padrão, o App Check exige o selo `PLAY_RECOGNIZED`, que um APK instalado por fora não recebe. Os requisitos são ajustados por app no console (App Check › Apps);
+- para os dois canais, a configuração indicada é o `PLAY_RECOGNIZED` dispensado e a integridade mínima do aparelho em `Device integrity`. A configuração "só Play" exige o `PLAY_RECOGNIZED` e o `LICENSED`;
+- o registro pede o SHA-256 do certificado de assinatura. A Play exige ainda vincular o projeto do Cloud no Play Console (Play Integrity API);
+- o Play Integrity tem uma cota diária de 10 mil chamadas no nível Standard. O token do App Check dura 1 hora por padrão (de 30 minutos a 7 dias) e é renovado na metade do prazo;
+- o enforcement do Authentication está em **Preview**. Com o enforcement ligado, toda requisição não verificada é recusada, e o efeito leva até 15 minutos. A doc pede para olhar as métricas (Verified, Outdated client, Unknown origin, Invalid) antes de ligar, porque o enforcement quebra versões sem o SDK;
+- o token de debug, junto com um build de debug, dá acesso ao backend a partir de qualquer aparelho. Ele não pode ir para um repositório público nem para um build de produção, e se vazar deve ser apagado no console na hora.
+
+O plugin `firebase_app_check` 0.5.2 traz no Android o `firebase-appcheck-debug` como `implementation`, ou seja, também no release. Quem escolhe o provedor é o Dart, no `activate`.
+
+Respostas do usuário na sessão 034:
+- o APK com login vai **pela Play e também como APK direto** (para teste);
+- o token de debug é **fixo, no `env/dev.json`**.
+
+## Opções consideradas
+Sobre a configuração do Play Integrity:
+1. **Play e APK direto:** `PLAY_RECOGNIZED` dispensado e `Device integrity` como mínimo. Funciona nos dois canais. Custo: sem o selo da Play, o que recusa um APK reempacotado é só a conferência do certificado de assinatura com o SHA-256 cadastrado, e a chave de assinatura passa a ser a âncora.
+2. **Só Play:** `PLAY_RECOGNIZED` e `LICENSED` exigidos. Proteção mais forte, mas um APK instalado por fora perde a conta quando o enforcement for ligado, e o vínculo no Play Console só existe depois que o app for criado lá.
+
+Sobre o token de debug:
+1. **Fixo no `env/dev.json`**, lido pelo `AppConfig`. Sobrevive a emulador apagado e app reinstalado.
+2. **Gerado pelo SDK e copiado do logcat.** Nada sai do aparelho, mas cada emulador novo pede um cadastro novo, e o token aparece no logcat.
+
+## Decisão
+- **Dependência:** `firebase_app_check: ^0.5.2`.
+- **Provedores:** Play Integrity em todo build release e o `AndroidDebugProvider` só fora do release. A escolha é uma função pura e testada.
+- **Token de debug:** `APP_CHECK_DEBUG_TOKEN`, opcional, no `env/dev.json` (já fora do git). Só o `AppConfig` lê o valor.
+  - Um build release recusa o token: se o `APP_CHECK_DEBUG_TOKEN` vier preenchido, a config lança erro e o build não sobe com ele. Assim um `env/prod.json` copiado do dev não leva o token para produção.
+  - O token não aparece em mensagem de erro, `toString` nem log. O redator de segredos mascara o UUID dele e o token do App Check (JWT, já coberto).
+  - Se vazar, o token é apagado no console (Security › App Check › Apps › Manage debug tokens) e outro é gerado.
+- **Ativação:** logo depois do `Firebase.initializeApp` e antes de qualquer uso do Auth ou do Firestore. Uma falha no `activate` vai para o `report` e o app sobe mesmo assim, como no `bootstrapApp`. Descobrir, Buscar e Detalhes não dependem do Firebase.
+- **Console, configuração "Play e APK direto":** `PLAY_RECOGNIZED` dispensado, `LICENSED` dispensado e `Device integrity` como mínimo. Entra o SHA-256 da chave de debug agora, e o da de release quando ela existir (Fase 4). A Firebase App Check API entra na restrição da chave (decisão 011).
+- **Enforcement:** primeiro o app sai com o SDK e as métricas são acompanhadas. O enforcement no Firestore e no Auth só é ligado quando quase tudo estiver em "Verified". Como o do Auth está em Preview, ele é conferido no emulador (login com o token e recusa sem ele) antes de ser considerado feito.
+- **Política 2.1:** com o App Check, o app fala com o Google (Play Integrity e `firebaseappcheck.googleapis.com`) ao abrir, mesmo sem conta. A política 2.1 é publicada no Pages antes de qualquer APK com App Check sair do desenvolvimento.
+- Quando o app for para a Play, esta decisão é revista: o vínculo do projeto do Cloud no Play Console e a possibilidade de exigir o `PLAY_RECOGNIZED` se o APK direto deixar de existir.
+
+## Consequências
+- O `CLAUDE.md` ganha o `firebase_app_check` na stack. O `env/example.json` e o README ganham o campo `APP_CHECK_DEBUG_TOKEN`.
+- O binário de release traz o código do provedor de debug, que vem do plugin. Sem o token, ele não serve para nada, e o Dart nunca o escolhe em release.
+- A cota de 10 mil chamadas por dia do Play Integrity limita o número de aparelhos novos por dia (cada um atesta uma vez por hora no máximo, com renovação na metade do prazo). Para o público previsto, sobra. O alerta de uso do Firebase entra junto.
+- Um cliente sem o SDK (versões antigas instaladas) perde o acesso quando o enforcement for ligado. Hoje não há versão publicada com login, então ninguém é afetado.
+- O App Check não substitui as regras do Firestore. Uma conta legítima num aparelho íntegro ainda pode abusar da cota; os tetos das regras e do domínio continuam valendo (decisão 019).
+- Os testes nunca usam o App Check real. O domínio e a composição usam fakes, e o `flutter test` não abre canal de plataforma.

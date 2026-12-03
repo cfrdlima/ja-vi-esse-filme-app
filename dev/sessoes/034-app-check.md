@@ -1,0 +1,50 @@
+# Sessão 034 — Fase 4: App Check do Firebase
+
+**Data**: 2026-12-03 · **Branch**: `feature/034-app-check` · **Status**: aberta
+
+## Objetivo
+Ligar o App Check do Firebase (item da Fase 4, portão de release de qualquer APK com login): Play Integrity em release, provedor de debug no desenvolvimento com o token fora do git, e enforcement no Firestore e no Auth depois de as métricas mostrarem só tráfego verificado. Junto: política 2.1 publicada, `localhost` fora dos domínios autorizados do Auth e alerta de uso no Firebase.
+
+## Checklist
+
+### Decisão e dependência (antes do código)
+- [x] Confirmar a dependência `firebase_app_check` (0.5.2, `firebase_core ^5.1.0`, Flutter >= 3.44) com o usuário. **Ok** do usuário; `flutter pub add` feito
+- [x] `/decisao` 023: provedores (Play Integrity em release, debug em desenvolvimento), onde vive o token de debug (`env/dev.json` via `AppConfig`, nunca no git nem em log), o que acontece com APK fora da Play Store, ordem do enforcement e falha do `activate` sem derrubar o app
+
+### Config do token de debug (TDD, `core/config`)
+- [ ] RED: `AppConfig` lê `APP_CHECK_DEBUG_TOKEN` opcional (vazio em release); teste do parse e de que o token nunca aparece no `toString`/mensagens
+- [ ] GREEN
+- [ ] REFACTOR; `env/example.json` com o campo de exemplo e README atualizado
+
+### Ativação do App Check (TDD)
+- [ ] RED: escolha do provedor (debug quando há token e o build não é release; Play Integrity no resto) como função pura testável
+- [ ] GREEN
+- [ ] RED: a ativação roda depois do `Firebase.initializeApp` e antes de qualquer uso do Firestore/Auth; uma falha no `activate` vai para o `report` e o app sobe (como o `bootstrapApp`)
+- [ ] GREEN
+- [ ] REFACTOR: composição só no `main.dart`
+- [ ] Redator de segredos: o token de debug (UUID do App Check) e o token do App Check não saem em log; RED/GREEN se o redator ainda não cobrir
+
+### Política 2.1 (guarda já existe em `test/docs/privacy_policy_test.dart`)
+- [ ] RED: a guarda "deve citar o App Check" fica vermelha quando o pacote entra no `pubspec`
+- [ ] GREEN: seções 2, 3, 6 e 9 da política citam o App Check (Play Integrity e `firebaseappcheck.googleapis.com` na abertura, mesmo sem conta); versão 2.1 com vigência; resumo do Sobre se mudar
+- [ ] Publicar a 2.1 no Pages (cópia igual ao `docs/PRIVACIDADE.md`) antes de qualquer APK com App Check sair do desenvolvimento
+
+### Console (usuário)
+- [ ] Registrar o app no App Check com Play Integrity (SHA-256 do app no Firebase)
+- [ ] Cadastrar o token de debug do emulador
+- [ ] Restrição da chave de API: incluir a Firebase App Check API (decisão 011)
+- [ ] Métricas do App Check com só tráfego verificado; depois, enforcement no Firestore e no Auth
+- [ ] Tirar `localhost` dos domínios autorizados do Firebase Auth
+- [ ] Alerta de uso no Firebase (cota do Spark)
+
+### Verificação
+- [ ] Emulador: login, Estante e listas funcionando com enforcement ligado e o token de debug; sem token, o Firestore recusa
+- [ ] Prova de rede sem conta atualizada (TMDB + App Check), conferida com a política 2.1
+- [ ] `security-auditor` (toca auth, rede e config)
+
+## Decisões
+- [023 — App Check do Firebase](../decisoes/023-app-check-do-firebase.md): Play Integrity em release com a configuração "Play e APK direto", debug com token fixo no `env/dev.json` (recusado em release) e enforcement depois das métricas
+
+## Commits
+
+## Notas
