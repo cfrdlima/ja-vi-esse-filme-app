@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**032 — Fase 4: crash reporting com Crashlytics (opt-in)** (fechada em 2026-12-03) · [log](sessoes/032-crash-reporting.md)
-Decisão 022: `firebase_crashlytics` com a coleta desligada até o switch do Perfil, descarte do que ficou no aparelho antes de ligar, barreira no Dart para o desligar valer na hora e só o texto mascarado enviado; política com base legal de consentimento, transferência e prazos. Conferido no `Pixel_9` e no console (só o erro com o switch ligado chegou).
-**Próximo passo:** o usuário confere o app no aparelho (fonte 2x e TalkBack com login, da 030); depois, o item da política de privacidade da Fase 4 (sem `A REVISAR`, vigência e permissões do manifest mesclado) ou o App Check, que é portão de release.
+**033 — Fase 4: política de privacidade 2.0 publicada** (fechada em 2026-12-03) · [log](sessoes/033-politica-privacidade-publicacao.md)
+Política 2.0 sem marcadores e publicada no Pages com a página de exclusão e o nome novo, depois da primeira limpeza mensal (zerada), do console (sem backup do Firestore; termos do Firebase e do Google Cloud) e da prova de rede sem conta (só TMDB). Guardas em `test/docs/privacy_policy_test.dart`, inclusive App Check ou proxy exigindo política nova; resumo do Sobre cita os relatórios de erro.
+**Próximo passo:** App Check do Firebase (portão de release de qualquer APK com login), com a política 2.1 antes do APK; ou os filtros de filmes da Fase 5.
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)

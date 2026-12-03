@@ -1,6 +1,6 @@
 # Sessão 033 — Fase 4: política de privacidade 2.0 pronta para publicar
 
-**Data**: 2026-12-03 · **Branch**: `feature/033-politica-privacidade-publicacao` · **Status**: aberta
+**Data**: 2026-12-03 · **Branch**: `feature/033-politica-privacidade-publicacao` · **Status**: fechada
 
 ## Objetivo
 Fechar a política de privacidade 2.0 para publicação (itens do PLANO: "Política de privacidade 2.0" e o da Fase 4): nenhum marcador `A REVISAR`, vigência com data real, permissões do manifest mesclado e números do cache de imagens conferidos, e a cópia publicada no Pages igual ao `docs/PRIVACIDADE.md`. Guardas automáticas em teste para a política não regredir.
@@ -50,10 +50,33 @@ Fechar a política de privacidade 2.0 para publicação (itens do PLANO: "Polít
 - [x] Marcar no PLANO os itens da 2.0 e da Fase 4
 
 ## Decisões
+Nenhuma nova. Seguidas: [006](../decisoes/006-politica-de-privacidade-publica.md) (procedimento de publicação), [011](../decisoes/011-arquivos-firebase-versionados-e-spark.md) (Spark, sem PITR nem export), [017](../decisoes/017-limpeza-mensal-com-admin-sdk.md) (primeira execução da limpeza) e [022](../decisoes/022-crash-reporting-com-crashlytics.md) (Crashlytics na 2.0).
 
 ## Commits
+- 58aee8b docs: termos de tratamento de dados do Auth e do Firestore registrados
+- 100abed docs: política corrigida republicada no Pages
+- 29bbfcb docs: achados do /revisar da 033 no PLANO, no BACKLOG e no log
+- be3554d fix: política sem a contradição entre o uso sem conta e os relatórios de erro
+- 2995ba5 add: resumo do Sobre diz que o envio é ligado no Perfil
+- 3650093 test: resumo do Sobre diz o que é ligado no Perfil
+- d93cc81 test: guardas da política ancoradas e App Check ou proxy exigem a política citá-los
+- dd6d85d add: resumo do Sobre cita os relatórios de erro opt-in
+- f93a82a test: resumo do Sobre cita os relatórios de erro opt-in
+- 173200a docs: política 2.0 publicada no Pages
+- 64a46cb docs: vigência da política 2.0 em 3 de dezembro de 2026, sem marcadores
+- 6aa1d82 docs: marcadores dos termos do Firebase e do backup do Firestore resolvidos
+- 89518fe docs: primeira execução da limpeza mensal registrada
+- 72d0e0d docs: verificação do manifest, do cache e da rede sem conta na sessão 033
+- e0b63f0 docs: pendências do proxy e do App Check saem da política para o PLANO; 2.0 cita os relatórios de erro
+- 5313d21 test: guardas da política de privacidade (marcadores, vigência e versão do cache)
+- (este) docs: fecha sessão 033
+
+Repositório de suporte: `6919069` (política 2.0, página de exclusão e nome novo) e `119ba13` (correção da frase do uso sem conta).
 
 ## Notas
+- Verificação final: `format`, `analyze --fatal-infos`, 2113 testes, `l10n` sem mudança, `pub get --enforce-lockfile`, gitleaks 8.30.1 e 290 testes do `firestore/` (regras e limpeza), tudo verde e local (CI travado).
+- Pendente: prova de rede mais longa, linha `Claude-Session` nos commits públicos e citar os termos do Google Cloud na próxima versão da política (BACKLOG).
+- O `security-auditor` não tinha o gitleaks no PATH; ele ficou no scratchpad, conferido pelo checksum do CI.
 - `firestore/`: a limpeza rodou com `npm ci --omit=dev`; antes do `npm test` das regras, rodar o `npm ci --ignore-scripts` completo.
 - Resumo do Sobre: não citava os relatórios de erro opt-in (sessão 032); frase incluída no ARB a pedido do usuário.
 - Emulador `Pixel_9` com 95% do `/data` cheio: o APK universal (62 MB) não instala; usar `--split-per-abi --target-platform android-x64`.
