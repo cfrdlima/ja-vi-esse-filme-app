@@ -49,3 +49,6 @@ Ligar o App Check do Firebase (item da Fase 4, portão de release de qualquer AP
 ## Commits
 
 ## Notas
+- Pixel_9 sem espaço (373 MB livres): o APK de debug (115 MB) e o de profile (50 MB) não instalam. Verificação no `Pixel_9_Pro` (2,3 GB livres), a pedido do usuário.
+- Debug no `Pixel_9_Pro` com conta: Estante carregou, filme marcado apareceu, nenhum erro de App Check no log do app. O token que o SDK imprime no logcat é o do `env/dev.json` (conferido pelo usuário sem expor o valor).
+- O SDK nativo imprime o token de debug no logcat em debug/profile; registrado na decisão 023.

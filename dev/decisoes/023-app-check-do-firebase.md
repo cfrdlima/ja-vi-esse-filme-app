@@ -48,4 +48,5 @@ Sobre o token de debug:
 - A cota de 10 mil chamadas por dia do Play Integrity limita o número de aparelhos novos por dia (cada um atesta uma vez por hora no máximo, com renovação na metade do prazo). Para o público previsto, sobra. O alerta de uso do Firebase entra junto.
 - Um cliente sem o SDK (versões antigas instaladas) perde o acesso quando o enforcement for ligado. Hoje não há versão publicada com login, então ninguém é afetado.
 - O App Check não substitui as regras do Firestore. Uma conta legítima num aparelho íntegro ainda pode abusar da cota; os tetos das regras e do domínio continuam valendo (decisão 019).
+- **O SDK nativo escreve o token de debug no logcat** (`DebugAppCheckProvider`, "This debug token is a secret") em todo build de debug e profile, mesmo com o token vindo do `env/dev.json` (sessão 034). Não é o nosso log e o redator não alcança. Por isso: logcat de debug não vai para issue, chat nem print; o release nunca usa o provedor de debug.
 - Os testes nunca usam o App Check real. O domínio e a composição usam fakes, e o `flutter test` não abre canal de plataforma.
