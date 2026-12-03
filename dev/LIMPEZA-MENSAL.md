@@ -50,3 +50,4 @@ Data e contagens da saída. Um mês sem linha é um mês esquecido.
 
 | Data | Sem conta apagados | Chaves sem lista (filmes, apagados) | Cópias vencidas | Renovadas | Filmes apagados | Falhas | Sem título | Puladas | Parada |
 |---|---|---|---|---|---|---|---|---|---|
+| 2026-12-03 | 0 | 0 (0, 0) | 0 | 0 | 0 | 0 | 0 | 0 | não |

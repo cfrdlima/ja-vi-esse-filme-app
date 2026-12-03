@@ -8,7 +8,7 @@ Fechar a política de privacidade 2.0 para publicação (itens do PLANO: "Polít
 ## Checklist
 
 ### Pendências do usuário (destravam a publicação)
-- [ ] Primeira execução da limpeza mensal (`dev/LIMPEZA-MENSAL.md`, decisão 017)
+- [x] Primeira execução da limpeza mensal (`dev/LIMPEZA-MENSAL.md`, decisão 017). **Feita** em 2026-12-03: simulação e execução real zeradas, saída sem erro, credencial revogada no fim. A primeira tentativa falhou com `app/invalid-credential` porque o bloco colado inteiro rodou o `revoke` antes; nada foi gravado
 - [ ] Console: termos de tratamento de dados do Firebase aceitos (Configurações do projeto › Privacidade)
 - [ ] Console: S7, se o Firestore tem backup agendado, PITR ou export (se tiver, o prazo entra na seção 7 e na página de exclusão)
 
@@ -40,6 +40,7 @@ Fechar a política de privacidade 2.0 para publicação (itens do PLANO: "Polít
 ## Commits
 
 ## Notas
+- `firestore/`: a limpeza rodou com `npm ci --omit=dev`; antes do `npm test` das regras, rodar o `npm ci --ignore-scripts` completo.
 - Resumo do Sobre: "Não há anúncios nem analytics" continua verdadeiro, mas não cita os relatórios de erro opt-in (sessão 032). Sugestão ao usuário: uma frase a mais no ARB.
 - Emulador `Pixel_9` com 95% do `/data` cheio: o APK universal (62 MB) não instala; usar `--split-per-abi --target-platform android-x64`.
 - Não há `env/prod.json` na máquina; o build release da verificação usou o `env/dev.json` (as permissões não dependem dele).
