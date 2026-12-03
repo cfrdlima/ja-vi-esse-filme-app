@@ -39,6 +39,7 @@ Enviar os erros não tratados ao Firebase Crashlytics, só com o consentimento d
   - ligado: `automatic data collection ENABLED by API` persistiu na reabertura, settings vieram do servidor (a chave aceita as APIs novas) e `teste-032 crashlytics #1` saiu para `crashlyticsreports-pa.googleapis.com` com `Status Code: 200`;
   - desligado de novo: `DISABLED by API`, e em 70 s (dois erros) nada foi tratado nem enviado (barreira do Dart);
   - manifest mesclado: nenhuma permissão nova; o Crashlytics só repete o `ACCESS_NETWORK_STATE`, que o `firebase-auth` já trazia;
+  - console do Firebase (conferido pelo usuário): 1 evento, 1 usuário, `FlutterError - Bad state: teste-032 crashlytics #1` em `main.<fn>.<fn>`, versão 0.1.0. Só o erro com o switch ligado chegou
   - não verificado: falha nativa anterior ao consentimento (exigiria código nativo temporário). Coberto pelos testes do `deleteUnsentReports` antes de ligar
 - [ ] `flutter analyze` limpo e `flutter test` verde
 - [ ] `/revisar` (`code-reviewer` e `security-auditor`: toca rede, manifest e dados enviados a terceiro)
