@@ -1,8 +1,6 @@
 # Política de Privacidade — Já vi este filme ?
 
-**Versão:** 2.0 · **Vigência:** a partir de 18 de novembro de 2026
-
-<!-- A REVISAR (publicação, sessão 026): a vigência é a data real da publicação no Pages, que só acontece depois do script de limpeza mensal pronto e da primeira execução (decisão 017). Trocar a data na publicação. -->
+**Versão:** 2.0 · **Vigência:** a partir de 3 de dezembro de 2026
 
 <!--
 Fonte da verdade da política (decisões 006 e 016). Toda sessão que mudar o que
