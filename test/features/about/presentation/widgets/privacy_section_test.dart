@@ -65,6 +65,19 @@ void main() {
     },
   );
 
+  // Os relatórios de erro opt-in entraram na 2.0 (sessões 032 e 033).
+  test(
+    'deve dizer no resumo que os relatórios de erro só vão ao Google com o switch do Perfil ligado',
+    () {
+      expect(
+        l10n.aboutPrivacySummary,
+        contains(
+          'Os relatórios de erro só vão ao Google se você ligar no Perfil',
+        ),
+      );
+    },
+  );
+
   testWidgets('deve abrir a política publicada ao tocar no link', (
     tester,
   ) async {
