@@ -8,6 +8,8 @@ import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_repository.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_notifier.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_state.dart';
+import 'package:ja_vi_esse_filme/features/diagnostics/data/repositories/unavailable_crash_reporting_repository.dart';
+import 'package:ja_vi_esse_filme/features/diagnostics/presentation/state/crash_reporting_consent_notifier.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/repositories/unavailable_movie_lists_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/repositories/unavailable_shelf_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_repository.dart';
@@ -15,6 +17,7 @@ import 'package:ja_vi_esse_filme/main.dart';
 import 'package:provider/provider.dart';
 
 import 'helpers/fake_auth_repository.dart';
+import 'helpers/fake_crash_reporting_repository.dart';
 import 'helpers/fake_link_opener.dart';
 import 'helpers/fake_movie_lists_repository.dart';
 import 'helpers/fake_shelf_repository.dart';
@@ -46,7 +49,17 @@ void main() {
         linkOpener: linkOpener ?? FakeLinkOpener(),
         appVersion: appVersion,
         evictPhoto: evictedPhotos.add,
+        crashReportingRepository: FakeCrashReportingRepository(),
       );
+
+  testWidgets('o app deve oferecer o switch de relatórios de erro', (
+    tester,
+  ) async {
+    await tester.pumpWidget(app());
+
+    final context = tester.element(find.byType(Scaffold).first);
+    expect(context.read<CrashReportingConsentNotifier>(), isNotNull);
+  });
 
   testWidgets('o app deve usar o tema escuro do design system', (tester) async {
     await tester.pumpWidget(app());
@@ -269,6 +282,28 @@ void main() {
       addTearDown(connected.close);
 
       final repository = composeAuthRepository(
+        firebaseAvailable: true,
+        connect: () => connected,
+      );
+
+      expect(repository, same(connected));
+    });
+  });
+
+  group('composeCrashReportingRepository', () {
+    test('deve desligar os relatórios quando o Firebase não subiu', () {
+      final repository = composeCrashReportingRepository(
+        firebaseAvailable: false,
+        connect: () => throw StateError('não deveria tocar no Firebase'),
+      );
+
+      expect(repository, isA<UnavailableCrashReportingRepository>());
+    });
+
+    test('deve conectar ao Crashlytics quando o Firebase subiu', () {
+      final connected = FakeCrashReportingRepository();
+
+      final repository = composeCrashReportingRepository(
         firebaseAvailable: true,
         connect: () => connected,
       );

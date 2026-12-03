@@ -1011,6 +1011,24 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Você saiu da conta. Suas listas voltam quando você entrar.'**
   String get listSignedOut;
+
+  /// Switch do Perfil que liga o envio de relatórios de erro ao Crashlytics (decisão 022)
+  ///
+  /// In pt, this message translates to:
+  /// **'Enviar relatórios de erro'**
+  String get crashReportsTitle;
+
+  /// Texto de apoio do switch de relatórios de erro
+  ///
+  /// In pt, this message translates to:
+  /// **'Se o app falhar, ele envia ao Firebase Crashlytics, do Google, a mensagem do erro e dados do aparelho, como o modelo e a versão do Android, que o Google pode processar fora do Brasil. Não vão nome, e-mail nem filmes. Mais detalhes na política de privacidade, em Sobre o app.'**
+  String get crashReportsDescription;
+
+  /// Erro ao gravar a escolha do switch de relatórios de erro
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível salvar a sua escolha.'**
+  String get crashReportsSaveFailed;
 }
 
 class _AppLocalizationsDelegate

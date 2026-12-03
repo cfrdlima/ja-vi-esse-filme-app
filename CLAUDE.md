@@ -20,7 +20,7 @@ Ele é a reescrita do projeto web `cfrdlima/Ja-vi-esse-filme` (Next.js + React +
 - **API TMDB** (`https://api.themoviedb.org/3`), com imagens em `https://image.tmdb.org/t/p/<tamanho>`.
 - `http` como cliente HTTP, `go_router` para rotas e `provider` + `ChangeNotifier` para estado.
 - `cached_network_image` para pôsteres e `shared_preferences` só para flags locais sem nada sensível.
-- **Conta própria no Firebase** (decisão 010): `firebase_core`, `firebase_auth` e `google_sign_in` para o login com o Google, e `cloud_firestore` para as listas. Cada pacote entra na sessão que o usar.
+- **Conta própria no Firebase** (decisão 010): `firebase_core`, `firebase_auth` e `google_sign_in` para o login com o Google, `cloud_firestore` para as listas e `firebase_crashlytics` para os relatórios de erro, só com o consentimento do usuário (decisão 022). Cada pacote entra na sessão que o usar.
 - Lints: `flutter_lints` via `analysis_options.yaml`.
 - Pacote: `ja_vi_esse_filme` · branch principal: `main`.
 
@@ -111,6 +111,7 @@ Siga o _Clean Code_ sempre que possível, sem dogma. Se um princípio brigar com
 - Toda URL externa (trailer do YouTube, site do filme) abre via `url_launcher` em modo externo, com host validado.
 - Entrada do usuário (busca, nome de lista) é validada e escapada. O tamanho máximo é definido no domínio.
 - `android:usesCleartextTraffic="false"`; só HTTPS.
+- Relatório de erro só sai do aparelho com o switch do Perfil ligado, e só o texto mascarado pelo `redactSecrets`, nunca a exceção crua; nada de `setUserIdentifier`, chave ou log personalizado com dado pessoal no Crashlytics (decisão 022).
 - Logs de debug nunca contêm chave da API, URL com `api_key=`, tokens do Google ou do Firebase (ID, acesso ou refresh), o e-mail do usuário, nem o `uid` junto com dados pessoais.
 - Antes de fechar sessão que toque **auth, storage ou rede**, rode o subagente `security-auditor`.
 

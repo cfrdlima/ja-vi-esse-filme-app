@@ -11,6 +11,7 @@ import 'package:ja_vi_esse_filme/features/about/presentation/screens/about_scree
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_repository.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_notifier.dart';
+import 'package:ja_vi_esse_filme/features/diagnostics/presentation/state/crash_reporting_consent_notifier.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/discover_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/movie_details_screen.dart';
@@ -26,6 +27,7 @@ import 'package:provider/provider.dart';
 
 import '../../helpers/back_navigation.dart';
 import '../../helpers/fake_auth_repository.dart';
+import '../../helpers/fake_crash_reporting_repository.dart';
 import '../../helpers/fake_movie_lists_repository.dart';
 import '../../helpers/fake_shelf_repository.dart';
 import '../../helpers/stub_movie_repository.dart';
@@ -56,6 +58,11 @@ Future<GoRouter> pumpAppRouter(
         Provider<AuthRepository>.value(value: account),
         ChangeNotifierProvider(
           create: (_) => SessionNotifier(repository: account),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => CrashReportingConsentNotifier(
+            repository: FakeCrashReportingRepository(),
+          ),
         ),
       ],
       child: testRouterApp(

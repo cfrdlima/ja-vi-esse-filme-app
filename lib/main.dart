@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -12,6 +13,7 @@ import 'package:provider/provider.dart';
 import 'core/bootstrap/app_bootstrap.dart';
 import 'core/config/app_config.dart';
 import 'core/error/error_handlers.dart';
+import 'core/error/secret_redactor.dart';
 import 'core/firestore/user_data_write_lock.dart';
 import 'core/l10n/app_locale.dart';
 import 'core/licenses/font_licenses.dart';
@@ -30,6 +32,12 @@ import 'features/auth/data/stale_account_cache.dart';
 import 'features/auth/domain/repositories/auth_repository.dart';
 import 'features/auth/presentation/state/account_photo_cleaner.dart';
 import 'features/auth/presentation/state/session_notifier.dart';
+import 'features/diagnostics/data/gateways/firebase_crashlytics_sdk_gateway.dart';
+import 'features/diagnostics/data/repositories/crashlytics_reporting_repository.dart';
+import 'features/diagnostics/data/repositories/unavailable_crash_reporting_repository.dart';
+import 'features/diagnostics/domain/repositories/crash_reporting_repository.dart';
+import 'features/diagnostics/domain/usecases/report_unhandled_error.dart';
+import 'features/diagnostics/presentation/state/crash_reporting_consent_notifier.dart';
 import 'features/movies/data/datasources/movie_remote_data_source.dart';
 import 'features/movies/data/repositories/tmdb_movie_repository.dart';
 import 'features/movies/domain/repositories/movie_repository.dart';
@@ -46,12 +54,25 @@ import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  registerErrorHandlers();
+  // Até o Firebase subir, só o log local (em debug).
+  registerErrorHandlers(report: localErrorLog());
   registerFontLicenses();
   await bootstrapApp(
     initialize: _initializeFirebase,
     run: () {
       final firebaseAvailable = Firebase.apps.isNotEmpty;
+      final crashReporting = composeCrashReportingRepository(
+        firebaseAvailable: firebaseAvailable,
+        connect: () => CrashlyticsReportingRepository(
+          FirebaseCrashlyticsSdkGateway(FirebaseCrashlytics.instance),
+        ),
+      );
+      registerErrorHandlers(
+        report: reportToAll([
+          localErrorLog(),
+          ReportUnhandledError(crashReporting, redact: redactSecrets).call,
+        ]),
+      );
       final writeLock = UserDataWriteLock();
       final shelfRepository = composeShelfRepository(
         firebaseAvailable: firebaseAvailable,
@@ -76,10 +97,11 @@ Future<void> main() async {
           linkOpener: UrlLauncherLinkOpener(),
           appVersion: AppConfig.appVersion,
           evictPhoto: _evictCachedImage,
+          crashReportingRepository: crashReporting,
         ),
       );
     },
-    report: logUnhandledError,
+    report: localErrorLog(),
   );
 }
 
@@ -137,6 +159,15 @@ AuthRepository composeAuthRepository({
   required AuthRepository Function() connect,
 }) => firebaseAvailable ? connect() : const UnavailableAuthRepository();
 
+/// Sem o Firebase, [connect] não é chamado: o `FirebaseCrashlytics.instance`
+/// lançaria `no-app`.
+@visibleForTesting
+CrashReportingRepository composeCrashReportingRepository({
+  required bool firebaseAvailable,
+  required CrashReportingRepository Function() connect,
+}) =>
+    firebaseAvailable ? connect() : const UnavailableCrashReportingRepository();
+
 // A foto da conta só fica no cache em memória (ver `AccountAvatar`).
 void _evictCachedImage(String url) => unawaited(NetworkImage(url).evict());
 
@@ -159,7 +190,7 @@ AuthRepository _connectFirebaseAuth(
     google: GoogleSignInSdkGateway(GoogleSignIn.instance),
     cache: cache,
     documents: cloudFirestoreAccountDocuments(firestore),
-    reportError: logUnhandledError,
+    reportError: localErrorLog(),
     writeLock: writeLock,
   );
   unawaited(
@@ -199,6 +230,7 @@ class MainApp extends StatefulWidget {
     required this.linkOpener,
     required this.appVersion,
     required this.evictPhoto,
+    required this.crashReportingRepository,
     super.key,
   });
 
@@ -211,6 +243,7 @@ class MainApp extends StatefulWidget {
 
   /// Tira uma imagem do cache. Serve para apagar a foto da conta no logout.
   final void Function(String url) evictPhoto;
+  final CrashReportingRepository crashReportingRepository;
 
   @override
   State<MainApp> createState() => _MainAppState();
@@ -251,6 +284,11 @@ class _MainAppState extends State<MainApp> {
             return session;
           },
           lazy: false,
+        ),
+        ChangeNotifierProvider(
+          create: (_) => CrashReportingConsentNotifier(
+            repository: widget.crashReportingRepository,
+          ),
         ),
       ],
       child: MaterialApp.router(

@@ -5,10 +5,12 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_sizes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../diagnostics/presentation/widgets/crash_reporting_switch.dart';
 import '../widgets/account_section.dart';
 import '../widgets/delete_account_section.dart';
 
-/// Aba Perfil: o bloco da conta e a entrada da tela Sobre.
+/// Aba Perfil: o bloco da conta, a entrada da tela Sobre e o switch dos
+/// relatórios de erro.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -44,6 +46,9 @@ class ProfileScreen extends StatelessWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.go(AppRoutes.about),
           ),
+          // Depois do "Sobre", que leva à atribuição ao TMDB e à política e
+          // fica na dobra; o texto de apoio do switch é longo.
+          const CrashReportingSwitch(),
           // No fim, longe do "Sair" (`destructive-nav-separation`).
           const DeleteAccountSection(),
         ],

@@ -32,7 +32,8 @@ O app usa a API do **The Movie Database (TMDB)**, mas não é endossado, certifi
 - A **conta é opcional** e só existe se você entrar com o Google. Sem conta, você busca e abre filmes normalmente, e o app não guarda dados seus fora do aparelho.
 - Com a conta, os dados dela e os filmes que você marca ficam guardados no **Firebase**, um serviço do Google; os filmes marcados ficam em servidores em São Paulo (seção 3.2).
 - O app **não usa** analytics, anúncios, localização, câmera, microfone nem contatos.
-- O app **não vende** dados. Ele só os compartilha com o TMDB, que fornece o conteúdo, e com o Google, que opera o login, o armazenamento da conta e o e-mail de contato (seção 6).
+- O app **não vende** dados. Ele só os compartilha com o TMDB, que fornece o conteúdo, e com o Google, que opera o login, o armazenamento da conta, o e-mail de contato e, se você ligar, os relatórios de erro (seção 6).
+- Os **relatórios de erro** começam desligados. Só são enviados se você ligar em **Perfil › Enviar relatórios de erro** (seção 3.3).
 - Você pode **excluir a conta** a qualquer momento, pelo app ou por e-mail (seção 8).
 
 <!-- A REVISAR (Fase 4, decisão 001): se entrar um proxy próprio entre o app e o TMDB, ele passa a receber IP e buscas. Rever as seções 2, 3, 6 e 9. -->
@@ -86,9 +87,18 @@ O SDK do Firebase Authentication escreve o identificador da conta no log do sist
 
 ### 3.3 Erros e falhas
 
-Quando o app encontra um erro inesperado, ele registra a mensagem só no log do sistema do aparelho, mascarando credenciais e o e-mail. O app não envia esses registros a ninguém. O Android e o Google Play podem coletar relatórios de falha, conforme as configurações de diagnóstico do seu aparelho.
+Os relatórios de erro são **opcionais e começam desligados**. Com eles desligados, o app não envia nada sobre erros e não grava os erros dele no log do sistema do aparelho.
 
-<!-- A REVISAR (Fase 4): se entrar crash reporting (Crashlytics ou Sentry), descrever o serviço, os dados do aparelho enviados, o país de processamento e a base legal, e incluí-lo nas seções 4 e 6. -->
+Se você ligar **Perfil › Enviar relatórios de erro**, a cada erro inesperado o app envia ao **Firebase Crashlytics**, do Google:
+- a mensagem e o caminho do erro no código. Nos erros do código do app, credenciais e e-mails são mascarados antes de sair do aparelho. Nas falhas do próprio sistema Android ou de bibliotecas dele, que derrubam o app, a mensagem vai como o sistema a escreveu;
+- dados técnicos que o Crashlytics coleta sozinho: o identificador e a versão do app, o nome e a versão do sistema, o modelo do aparelho, a arquitetura do processador, a memória e o espaço em disco, se o aparelho tem root e a data e a hora do erro;
+- dois identificadores aleatórios desta instalação do app (o UUID de instalação do Crashlytics e o ID de instalação do Firebase), que servem para contar quantos aparelhos tiveram o mesmo erro.
+
+O app **não põe** no relatório o seu nome, e-mail, foto, o identificador da conta, as buscas nem os filmes marcados. Uma falha do sistema pode citar, na mensagem dele, o caminho interno de um registro da conta, que inclui o identificador dela. Funciona com ou sem conta.
+
+Antes de ligar, o app apaga os erros que o Crashlytics tenha guardado no aparelho, para nada de antes da sua escolha ser enviado. Ao desligar, o envio para na hora e os relatórios que ainda não saíram são apagados. Se a gravação da escolha falhar, o app avisa e oferece tentar de novo, e o switch mostra a escolha anterior, que é a que continua valendo. Se a falha for ao desligar, o app já para de enviar os erros do código dele até ser fechado, mas as falhas do sistema e as próximas aberturas seguem a escolha anterior até você desligar de novo.
+
+O Android e o Google Play podem coletar relatórios de falha por conta própria, conforme as configurações de diagnóstico do seu aparelho.
 
 ### 3.4 Pedidos por e-mail
 
@@ -105,7 +115,7 @@ Quando você escreve para o e-mail da seção 10 (por exemplo, para pedir a excl
 | Nomes das listas, filmes de cada lista e datas em que entraram | Guardar e mostrar as suas listas em qualquer aparelho em que você entrar | Execução de contrato (inciso V) |
 | Cópia local das marcas, das listas e sessão da conta no aparelho | Mostrar a Estante rápido e guardar o que você muda sem internet | Execução de contrato (inciso V) |
 | Mensagens dos pedidos por e-mail | Atender o pedido e guardar o registro de que ele foi atendido | Atender um pedido sobre os seus dados: cumprimento de obrigação legal (inciso II). Guardar o registro: exercício regular de direitos (inciso VI) |
-| Registros locais de erro | Diagnosticar falhas do app | Legítimo interesse (inciso IX) |
+| Relatórios de erro enviados ao Firebase Crashlytics (mensagem e caminho do erro, dados técnicos do aparelho e identificadores aleatórios da instalação) | Encontrar e corrigir falhas do app | Consentimento (inciso I): só com o switch ligado, e você revoga desligando-o |
 | Cache local de pôsteres, fotos do elenco e índice com o endereço das imagens | Deixar a navegação mais rápida e gastar menos dados | Legítimo interesse (inciso IX); fica só no aparelho |
 
 Este app não usa seus dados para publicidade, perfil de consumo nem treinamento de modelos de IA.
@@ -121,11 +131,11 @@ As páginas desta política e de suporte ficam no GitHub Pages e carregam um scr
 Dois terceiros recebem dados pelo app:
 
 - **TMDB**, que fornece o conteúdo. O seu aparelho envia a ele os dados da seção 3.1, que ele trata conforme a [política de privacidade do TMDB](https://www.themoviedb.org/privacy-policy).
-- **Google**, como operador. Se você entrar com a conta, o Firebase Authentication e o Cloud Firestore guardam os dados da seção 3.2 em nome do app, conforme os termos de tratamento de dados do Firebase e a [política de privacidade do Google](https://policies.google.com/privacy). As mensagens que você manda ao e-mail de contato ficam no Gmail. A sua conta Google em si continua sendo tratada pelo Google, conforme a política dele.
+- **Google**, como operador. Se você entrar com a conta, o Firebase Authentication e o Cloud Firestore guardam os dados da seção 3.2 em nome do app. Se você ligar os relatórios de erro, o Firebase Crashlytics recebe os dados da seção 3.3, conforme os termos de tratamento de dados do Firebase e a [política de privacidade do Google](https://policies.google.com/privacy). As mensagens que você manda ao e-mail de contato ficam no Gmail. A sua conta Google em si continua sendo tratada pelo Google, conforme a política dele.
 
 <!-- A REVISAR (publicação, sessão 026): conferir no console (Configurações do projeto › Privacidade) que os termos de tratamento de dados do Firebase foram aceitos; sem eles, a frase do Google como operador não se sustenta. -->
 
-Os filmes marcados ficam no Cloud Firestore em São Paulo. O Firebase Authentication, o Gmail e o TMDB processam dados em servidores de vários países, inclusive nos Estados Unidos, então os dados da conta, as mensagens de contato e os dados enviados ao TMDB são transferidos para fora do Brasil. A transferência é necessária para entregar o serviço que você pede e atender os seus pedidos (LGPD, art. 33, IX, combinado com o art. 7º, incisos II e V).
+Os filmes marcados ficam no Cloud Firestore em São Paulo. O Firebase Authentication, o Gmail e o TMDB processam dados em servidores de vários países, inclusive nos Estados Unidos, então os dados da conta, as mensagens de contato e os dados enviados ao TMDB são transferidos para fora do Brasil. A transferência é necessária para entregar o serviço que você pede e atender os seus pedidos (LGPD, art. 33, IX, combinado com o art. 7º, incisos II e V). O Firebase Crashlytics é um serviço global do Google, que pode processar os relatórios de erro em qualquer local do Google Cloud. Essa transferência só acontece com o seu consentimento específico, dado ao ligar o switch (LGPD, art. 33, VIII).
 
 ## 7. Por quanto tempo os dados ficam guardados
 
@@ -134,6 +144,7 @@ Os filmes marcados ficam no Cloud Firestore em São Paulo. O Firebase Authentica
 - **No aparelho, com a conta:** a cópia local e a sessão ficam até você sair da conta. Ao sair, o app remove a cópia local do Firestore. Isso não é um apagamento seguro: os arquivos não são sobrescritos. As marcas, as notas e os dias feitos sem internet que ainda não chegaram ao servidor são apagados ao sair, e o app avisa antes. Se a limpeza falhar, a cópia fica até a próxima vez que você abrir o app sem conta, quando ele tenta de novo, ou até você usar "Limpar armazenamento" nas configurações do Android.
 - **Depois da exclusão da conta:** o Google remove os dados dos sistemas ativos e dos backups em até cerca de **180 dias**, e guarda os IPs dos acessos ao login por algumas semanas.
 - **Outros aparelhos:** se a conta estiver aberta em outro aparelho, ele guarda a cópia local das marcas até você sair da conta nele, ou até você abrir o app de novo depois que a conta deixou de existir. Saia da conta nos outros aparelhos antes de excluir. Uma marca feita em outro aparelho logo depois da exclusão pode ficar guardada sem conta ligada a ela. A limpeza mensal apaga esses dados, e você também pode pedir por e-mail (veja a página [Excluir a conta](https://cfrdlima.github.io/ja-vi-esse-filme-suporte/excluir-conta/)).
+- **Relatórios de erro:** o Firebase Crashlytics guarda os relatórios e o UUID de instalação do Crashlytics por **90 dias** e depois começa a removê-los dos sistemas ativos e dos backups. O ID de instalação do Firebase fica no Google sem prazo definido, porque o app não pede a remoção dele; para trocá-lo por um novo, use "Limpar armazenamento" nas configurações do Android ou desinstale o app. Desligar o switch não apaga os relatórios que já foram enviados.
 - **Pedidos por e-mail:** as mensagens de cada pedido ficam por **6 meses** depois do atendimento, como registro, e depois são apagadas.
 - **No TMDB:** pelo prazo definido na política de privacidade do TMDB.
 - O app **não faz backup** dos seus dados na nuvem do Android nem os transfere para outro aparelho. Ao entrar em outro aparelho, as marcas voltam pela conta.
@@ -154,6 +165,7 @@ Pela LGPD (art. 18), você pode pedir:
 Você também pode se opor a um tratamento baseado em legítimo interesse.
 
 - **Excluir a conta:** no app, vá em **Perfil › Excluir conta**, confirme e escolha a sua conta Google de novo. O app apaga os filmes marcados, com as notas e os dias, as listas, as cópias do TMDB e a conta no Firebase, tenta revogar o acesso do app à sua conta Google e remove a cópia local do aparelho. Se a revogação não acontecer, remova o acesso em <https://myaccount.google.com/permissions>. Se a conexão cair no meio, a conta pode continuar existindo com parte dos filmes, ou sem nenhum, até você tentar de novo. Sem o app, peça por e-mail. O passo a passo, o que é apagado e o que fica por um tempo estão na página [Excluir a conta](https://cfrdlima.github.io/ja-vi-esse-filme-suporte/excluir-conta/).
+- **Relatórios de erro:** desligue em **Perfil › Enviar relatórios de erro** quando quiser. Isso revoga o consentimento: o envio para e os relatórios ainda no aparelho são apagados.
 - **Sair da conta:** em **Perfil › Sair**. As marcas continuam na conta e voltam quando você entrar de novo.
 - **Corrigir os dados da conta:** o nome, o e-mail e a foto vêm da sua conta Google. Corrija-os na própria conta Google. Se o app continuar mostrando o dado antigo, peça a correção por e-mail.
 - **Portabilidade e acesso:** peça por e-mail, e mandamos os seus filmes marcados, com as datas, as notas e os dias, e as suas listas, num arquivo.

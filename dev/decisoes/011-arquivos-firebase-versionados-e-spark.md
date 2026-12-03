@@ -22,7 +22,7 @@ Sobre o plano:
 ## Decisão
 - **Versionar** o `lib/firebase_options.dart` e o `android/app/google-services.json` (opção 1). Antes do primeiro commit que os inclua, a chave é restrita no Google Cloud:
   - aplicativos Android: pacote `io.github.cfrdlima.ja_vi_esse_filme` com o SHA-1 de debug (e o de release quando houver assinatura própria, na Fase 4);
-  - APIs: só Identity Toolkit, Token Service e Cloud Firestore.
+  - APIs: só Identity Toolkit, Token Service e Cloud Firestore. A sessão 032 incluiu a Firebase Crashlytics API e a Firebase Installations API (decisão 022), em 2026-12-03.
 - A exceção do `gitleaks` vai **por fingerprint** no `.gitleaksignore`, uma linha por ocorrência. A regra nunca é desligada.
 - O `firebase.json` gerado pelo `flutterfire` também é versionado. Ele só traz o `projectId` e o `appId`, sem chave, e permite repetir o `configure`.
 - **Plano Spark.** O usuário voltou o projeto do Blaze para o Spark em 2026-11-17, o que mantém a premissa da decisão 010.

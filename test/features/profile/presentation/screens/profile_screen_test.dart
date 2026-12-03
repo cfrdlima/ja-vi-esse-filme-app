@@ -9,6 +9,8 @@ import 'package:ja_vi_esse_filme/features/auth/domain/entities/account_deletion_
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_notifier.dart';
+import 'package:ja_vi_esse_filme/features/diagnostics/presentation/state/crash_reporting_consent_notifier.dart';
+import 'package:ja_vi_esse_filme/features/diagnostics/presentation/widgets/crash_reporting_switch.dart';
 import 'package:ja_vi_esse_filme/features/profile/presentation/screens/profile_screen.dart';
 import 'package:ja_vi_esse_filme/features/profile/presentation/widgets/account_avatar.dart';
 import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
@@ -16,6 +18,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/fake_auth_repository.dart';
+import '../../../../helpers/fake_crash_reporting_repository.dart';
 import '../../../../helpers/test_app.dart';
 
 void main() {
@@ -32,8 +35,17 @@ void main() {
     TextScaler textScaler = TextScaler.noScaling,
     bool disableAnimations = false,
   }) => tester.pumpWidget(
-    ChangeNotifierProvider(
-      create: (_) => SessionNotifier(repository: repository),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => SessionNotifier(repository: repository),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => CrashReportingConsentNotifier(
+            repository: FakeCrashReportingRepository(),
+          ),
+        ),
+      ],
       child: MediaQuery(
         data: MediaQueryData(
           textScaler: textScaler,
@@ -53,6 +65,27 @@ void main() {
     );
   });
 
+  testWidgets('deve mostrar o switch de relatórios de erro sem conta', (
+    tester,
+  ) async {
+    await pumpProfile(tester);
+
+    expect(find.byType(CrashReportingSwitch), findsOneWidget);
+  });
+
+  // A entrada leva à atribuição ao TMDB e à política: fica na dobra, antes
+  // do texto longo do switch.
+  testWidgets('deve mostrar a entrada Sobre o app antes do switch', (
+    tester,
+  ) async {
+    await pumpProfile(tester);
+
+    expect(
+      tester.getTopLeft(find.text(l10n.profileAboutEntry)).dy,
+      lessThan(tester.getTopLeft(find.byType(CrashReportingSwitch)).dy),
+    );
+  });
+
   testWidgets('deve mostrar a entrada Sobre o app', (tester) async {
     await pumpProfile(tester);
 
@@ -64,7 +97,9 @@ void main() {
     await pumpProfile(tester);
 
     expect(
-      tester.getSemantics(find.byType(ListTile)),
+      tester.getSemantics(
+        find.widgetWithText(ListTile, l10n.profileAboutEntry),
+      ),
       matchesSemantics(
         label: l10n.profileAboutEntry,
         isButton: true,
@@ -380,7 +415,8 @@ void main() {
     // O Excluir conta fica no fim da lista, que pode passar da tela.
     Future<void> tapDeleteEntry(WidgetTester tester) async {
       final entry = find.widgetWithText(TextButton, l10n.profileDeleteAccount);
-      await tester.ensureVisible(entry);
+      // O item pode estar fora da área já construída da lista.
+      await tester.scrollUntilVisible(entry, 100);
       await tester.pumpAndSettle();
       await tester.tap(entry);
       await tester.pumpAndSettle();
@@ -761,6 +797,15 @@ void main() {
 
     for (final MapEntry(key: name, value: reach) in states.entries) {
       group(name, () {
+        testWidgets('deve mostrar o switch de relatórios de erro', (
+          tester,
+        ) async {
+          await pumpProfile(tester);
+          await reach(tester);
+
+          expect(find.byType(CrashReportingSwitch), findsOneWidget);
+        });
+
         testWidgets('deve mostrar a entrada Sobre o app', (tester) async {
           await pumpProfile(tester);
           await reach(tester);
@@ -831,7 +876,8 @@ void main() {
     Future<void> deleting(WidgetTester tester, TextScaler textScaler) async {
       await signedIn(tester, textScaler);
       final entry = find.widgetWithText(TextButton, l10n.profileDeleteAccount);
-      await tester.ensureVisible(entry);
+      // O item pode estar fora da área já construída da lista.
+      await tester.scrollUntilVisible(entry, 100);
       await tester.pumpAndSettle();
       await tester.tap(entry);
       await tester.pumpAndSettle();
@@ -880,7 +926,8 @@ void main() {
           TextButton,
           l10n.profileDeleteAccount,
         );
-        await tester.ensureVisible(entry);
+        // O item pode estar fora da área já construída da lista.
+        await tester.scrollUntilVisible(entry, 100);
         await tester.pumpAndSettle();
         await tester.tap(entry);
         await tester.pumpAndSettle();
