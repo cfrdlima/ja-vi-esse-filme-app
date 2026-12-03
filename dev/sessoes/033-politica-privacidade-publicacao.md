@@ -32,6 +32,17 @@ Fechar a política de privacidade 2.0 para publicação (itens do PLANO: "Polít
 ### UI (pedido do usuário)
 - [x] RED/GREEN: resumo do Sobre cita os relatórios de erro opt-in ("Os relatórios de erro só vão ao Google se você ligar no Perfil."); conferido no `Pixel_9` com o APK release
 
+### Achados do `/revisar` (aceitos pelo usuário)
+- [ ] (1) Política: "Sem conta, […] não guarda dados seus fora do aparelho" contradiz o Crashlytics opt-in; corrigir e republicar (texto corrigido; falta republicar)
+- [x] (2, 3) Guarda do cache: regex do lock ancorada, com `\r?\n` e `expect(isNotNull)`; versão com limite depois do número
+- [ ] (4) Log: registrar sob qual termo de tratamento de dados ficam o Auth e o Firestore (Google Cloud ou Starter Tier), conferido pelo usuário no console
+- [x] (5) Guarda: `firebase_app_check` no `pubspec.yaml` ou host além do TMDB no `AppConfig.allowedHosts` exige a política citar o App Check ou o proxy
+- [x] (6, 7) Guarda da vigência presa à linha do cabeçalho; nome da guarda do cache diz que só confere a versão citada
+- [x] (8) Comentários internos da política: "marcador `A REVISAR`" e 2.0 publicada
+- [x] (9) PLANO: texto do item da 2.0 no passado; item da Fase 4 separa o automatizado do conferido à mão
+- [x] (10) ARB: "se você ligar o envio no Perfil"
+- [x] (11–13) BACKLOG: prova de rede longa, itens já feitos, linha 126 e a linha `Claude-Session` em commits públicos
+
 ### Publicação (ação pública, confirmar antes)
 - [x] Vigência com a data real da publicação: 3 de dezembro de 2026
 - [x] Cópia no `ja-vi-esse-filme-suporte` pelo procedimento da decisão 006, com o ok do usuário: clone novo, comentários tirados, gitleaks 8.30.1 (checksum do CI) sem vazamento nos dois repositórios, commit `6919069` com o e-mail noreply; Pages gerado e conferido no ar (2.0, vigência certa, sem comentário interno). README e `_config.yml` com o nome novo
