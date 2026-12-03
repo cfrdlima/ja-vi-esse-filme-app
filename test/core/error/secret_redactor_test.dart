@@ -132,6 +132,28 @@ void main() {
     });
   });
 
+  group('token de debug do App Check (decisão 023)', () {
+    const uuid = '123a4567-b89c-12d3-e456-789012345678';
+
+    test('deve mascarar debugToken no toString de um provedor', () {
+      final text = redactSecrets('AndroidDebugProvider(debugToken: $uuid)');
+
+      expect(text, 'AndroidDebugProvider(debugToken: ***)');
+    });
+
+    test('deve mascarar debug_token em JSON', () {
+      final text = redactSecrets('{"debug_token": "$uuid"}');
+
+      expect(text, '{"debug_token": "***"}');
+    });
+
+    test('deve mascarar a variável APP_CHECK_DEBUG_TOKEN', () {
+      final text = redactSecrets('APP_CHECK_DEBUG_TOKEN=$uuid');
+
+      expect(text, 'APP_CHECK_DEBUG_TOKEN=***');
+    });
+  });
+
   group('e-mail', () {
     test('deve mascarar e-mail no texto', () {
       final text = redactSecrets('conta ana.silva+filmes@gmail.com desativada');
