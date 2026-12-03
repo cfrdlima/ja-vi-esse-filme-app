@@ -6,12 +6,13 @@
 Fonte da verdade da política (decisões 006 e 016). Toda sessão que mudar o que
 o app coleta, guarda ou envia atualiza este arquivo e a versão/vigência acima.
 Pendências que dependem de decisões futuras ficam no dev/PLANO.md, e não aqui:
-o teste test/docs/privacy_policy_test.dart barra marcadores de revisão neste
-arquivo. A cópia publicada sai sem estes comentários.
+o teste test/docs/privacy_policy_test.dart barra neste arquivo o marcador
+literal que ele procura. A cópia publicada sai sem estes comentários.
 A 2.0 (sessão 026) cobre a conta Google, as marcas no Firestore e a exclusão
 da conta, e substitui a 1.0 para todas as versões do app. A sessão 028 acrescentou
-à 2.0, ainda não publicada, a nota e o dia em que assistiu (decisão 018), e a
-sessão 029 as listas personalizadas (decisão 019).
+à 2.0 a nota e o dia em que assistiu (decisão 018), a sessão 029 as listas
+personalizadas (decisão 019) e a 032 os relatórios de erro (decisão 022). A
+2.0 foi publicada na sessão 033, em 3 de dezembro de 2026.
 -->
 
 Esta política explica quais dados o app **Já vi este filme ?** trata, para quê, com quem eles são compartilhados e como você pode exercer seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD). Ao criar a conta, você passa a usar o serviço da Estante como ele está descrito aqui.
@@ -27,7 +28,7 @@ O app usa a API do **The Movie Database (TMDB)**, mas não é endossado, certifi
 ## 2. Resumo
 
 - O app **não tem servidor próprio**. O seu aparelho busca os dados de filmes direto no TMDB.
-- A **conta é opcional** e só existe se você entrar com o Google. Sem conta, você busca e abre filmes normalmente, e o app não guarda dados seus fora do aparelho.
+- A **conta é opcional** e só existe se você entrar com o Google. Sem conta, você busca e abre filmes normalmente; fora do aparelho, só o TMDB recebe o necessário para mostrar os filmes (seção 3.1) e, se você ligar os relatórios de erro, o Google recebe os relatórios (seção 3.3).
 - Com a conta, os dados dela e os filmes que você marca ficam guardados no **Firebase**, um serviço do Google; os filmes marcados ficam em servidores em São Paulo (seção 3.2).
 - O app **não usa** analytics, anúncios, localização, câmera, microfone nem contatos.
 - O app **não vende** dados. Ele só os compartilha com o TMDB, que fornece o conteúdo, e com o Google, que opera o login, o armazenamento da conta, o e-mail de contato e, se você ligar, os relatórios de erro (seção 6).
