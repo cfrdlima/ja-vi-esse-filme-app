@@ -13,10 +13,10 @@ Fechar a política de privacidade 2.0 para publicação (itens do PLANO: "Polít
 - [x] Console: S7. **Feito:** banco `(default)` em `southamerica-east1` com backups programados desativados (Google Cloud › Firestore); PITR e export exigem faturamento, e o projeto está no Spark (decisão 011). Nada entra na seção 7
 
 ### Guardas da política (TDD, `test/docs/privacy_policy_test.dart`)
-- [ ] RED/GREEN: a política não tem marcador `A REVISAR` (RED confirmado; verde espera os 3 marcadores de publicação)
+- [x] RED/GREEN: a política não tem marcador `A REVISAR` (RED confirmado; verde depois dos 3 marcadores de publicação)
 - [x] Guarda: a vigência tem data explícita (`a partir de D de mês de AAAA`); já verde, protege contra regressão
 - [x] Guarda: a versão do `flutter_cache_manager` no `pubspec.lock` é a citada na política; já verde, quebra quando o pacote subir
-- [ ] REFACTOR
+- [x] REFACTOR: nada a limpar nos testes
 
 ### Texto
 - [x] Marcadores do proxy (decisão 001) e do App Check (decisão 010): saíram da política para os itens do PLANO (combinado com o usuário)
@@ -30,10 +30,10 @@ Fechar a política de privacidade 2.0 para publicação (itens do PLANO: "Polít
 - [x] Resumo do Sobre conferido no emulador (texto da 026 aparece; não cita os relatórios de erro, ver Notas)
 
 ### Publicação (ação pública, confirmar antes)
-- [ ] Vigência com a data real da publicação
-- [ ] Cópia no `ja-vi-esse-filme-suporte` pelo procedimento da decisão 006 (sem comentários, `gitleaks`, e-mail noreply)
-- [ ] Republicar a página de exclusão (nome novo da 031, frase da limpeza mensal, identificador da conta Google)
-- [ ] Marcar no PLANO os itens da 2.0 e da Fase 4
+- [x] Vigência com a data real da publicação: 3 de dezembro de 2026
+- [x] Cópia no `ja-vi-esse-filme-suporte` pelo procedimento da decisão 006, com o ok do usuário: clone novo, comentários tirados, gitleaks 8.30.1 (checksum do CI) sem vazamento nos dois repositórios, commit `6919069` com o e-mail noreply; Pages gerado e conferido no ar (2.0, vigência certa, sem comentário interno). README e `_config.yml` com o nome novo
+- [x] Republicar a página de exclusão (nome novo da 031, frase da limpeza mensal, identificador da conta Google, listas, notas e dias), no mesmo commit
+- [x] Marcar no PLANO os itens da 2.0 e da Fase 4
 
 ## Decisões
 
