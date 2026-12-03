@@ -505,7 +505,7 @@ abstract class AppLocalizations {
   /// Resumo da política de privacidade; acompanha a versão publicada (decisão 006)
   ///
   /// In pt, this message translates to:
-  /// **'O app não tem servidor próprio, e as buscas vão direto ao TMDB. A conta é opcional e só com o Google: com ela, a sua conta e os filmes que você marca ficam no Firebase, do Google. Os relatórios de erro só vão ao Google se você ligar no Perfil. Não há anúncios nem analytics.'**
+  /// **'O app não tem servidor próprio, e as buscas vão direto ao TMDB. A conta é opcional e só com o Google: com ela, a sua conta e os filmes que você marca ficam no Firebase, do Google. Os relatórios de erro só vão ao Google se você ligar o envio no Perfil. Não há anúncios nem analytics.'**
   String get aboutPrivacySummary;
 
   /// Link que abre a política publicada no GitHub Pages
