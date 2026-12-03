@@ -4,6 +4,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/config/app_config.dart';
 
 void main() {
   late String policy;
@@ -16,28 +17,64 @@ void main() {
     expect(policy, isNot(contains('A REVISAR')));
   });
 
-  test('deve declarar a vigência com data explícita', () {
-    expect(
-      policy,
-      matches(
-        RegExp(
-          r'\*\*Vigência:\*\* a partir de \d{1,2} de '
-          r'(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|'
-          r'outubro|novembro|dezembro) de \d{4}',
+  test(
+    'deve declarar no cabeçalho a versão e a vigência com data explícita',
+    () {
+      expect(
+        policy,
+        matches(
+          RegExp(
+            r'^\*\*Versão:\*\* \d+\.\d+ · \*\*Vigência:\*\* a partir de '
+            r'\d{1,2} de (janeiro|fevereiro|março|abril|maio|junho|julho|'
+            r'agosto|setembro|outubro|novembro|dezembro) de \d{4}\r?$',
+            multiLine: true,
+          ),
         ),
-      ),
-    );
-  });
+      );
+    },
+  );
 
+  // Confere só a versão citada no comentário dos números do cache (30 dias,
+  // cerca de 200): quando o pacote sobe, o teste quebra e obriga a reconferir
+  // os números no código da versão nova.
   test(
     'deve citar a versão do flutter_cache_manager que está no pubspec.lock',
     () {
       final lock = File('pubspec.lock').readAsStringSync();
-      final lockedVersion = RegExp(
-        r'flutter_cache_manager:\n(?:\s+.*\n)*?\s+version: "([^"]+)"',
-      ).firstMatch(lock)![1]!;
+      final match = RegExp(
+        r'^  flutter_cache_manager:\r?\n(?:    .*\r?\n)*?    version: "([^"]+)"',
+        multiLine: true,
+      ).firstMatch(lock);
+      expect(match, isNotNull, reason: 'flutter_cache_manager sumiu do lock');
 
-      expect(policy, contains('flutter_cache_manager $lockedVersion'));
+      expect(
+        policy,
+        matches(
+          RegExp(
+            'flutter_cache_manager ${RegExp.escape(match![1]!)}(?![\\d.])',
+          ),
+        ),
+      );
     },
   );
+
+  // Sem conta, a política diz que o app só fala com o TMDB (prova de rede da
+  // sessão 033). O App Check e um proxy mudam isso já na abertura do app.
+  test('deve citar o App Check quando o pacote dele entrar no pubspec', () {
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    final usesAppCheck = RegExp(
+      r'^\s+firebase_app_check:',
+      multiLine: true,
+    ).hasMatch(pubspec);
+
+    expect(!usesAppCheck || policy.contains('App Check'), isTrue);
+  });
+
+  test('deve citar o proxy quando a API sair de um host além do TMDB', () {
+    final usesProxy = AppConfig.allowedHosts.any(
+      (host) => host != 'api.themoviedb.org',
+    );
+
+    expect(!usesProxy || policy.contains('proxy'), isTrue);
+  });
 }
