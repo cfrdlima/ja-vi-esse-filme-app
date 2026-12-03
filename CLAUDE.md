@@ -11,7 +11,7 @@ Orientação para o Claude Code neste repositório.
 Ele é a reescrita do projeto web `cfrdlima/Ja-vi-esse-filme` (Next.js + React + Axios). **Não porte código do projeto antigo.** Use-o só como referência de produto e reimplemente cada parte com TDD e Clean Architecture.
 
 - Roadmap e o que vem a seguir: `dev/PLANO.md` (fonte da verdade).
-- Decisões: `dev/decisoes/`. Leia a **001** e a **010** antes de mexer em auth, rede ou chaves.
+- Decisões: `dev/decisoes/`. Leia a **001**, a **010** e a **023** antes de mexer em auth, rede ou chaves.
 - Design: `design-system/ja-vi-esse-filme/MASTER.md` (fonte da verdade, gerado pela skill `ui-ux-pro-max`). Regras de adaptação em `docs/DESIGN.md`.
 
 ## Stack
@@ -20,7 +20,7 @@ Ele é a reescrita do projeto web `cfrdlima/Ja-vi-esse-filme` (Next.js + React +
 - **API TMDB** (`https://api.themoviedb.org/3`), com imagens em `https://image.tmdb.org/t/p/<tamanho>`.
 - `http` como cliente HTTP, `go_router` para rotas e `provider` + `ChangeNotifier` para estado.
 - `cached_network_image` para pôsteres e `shared_preferences` só para flags locais sem nada sensível.
-- **Conta própria no Firebase** (decisão 010): `firebase_core`, `firebase_auth` e `google_sign_in` para o login com o Google, `cloud_firestore` para as listas e `firebase_crashlytics` para os relatórios de erro, só com o consentimento do usuário (decisão 022). Cada pacote entra na sessão que o usar.
+- **Conta própria no Firebase** (decisão 010): `firebase_core`, `firebase_auth` e `google_sign_in` para o login com o Google, `cloud_firestore` para as listas, `firebase_crashlytics` para os relatórios de erro, só com o consentimento do usuário (decisão 022), e `firebase_app_check` contra cliente falso (decisão 023). Cada pacote entra na sessão que o usar.
 - Lints: `flutter_lints` via `analysis_options.yaml`.
 - Pacote: `ja_vi_esse_filme` · branch principal: `main`.
 

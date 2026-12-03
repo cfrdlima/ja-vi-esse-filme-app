@@ -17,6 +17,7 @@ Flutter 3.47 (Material 3, tema escuro), `http`, `go_router`, `provider`, `cached
 1. Instale o Flutter 3.47 e o Android SDK.
 2. Em [themoviedb.org/settings/api](https://www.themoviedb.org/settings/api), copie o **API Read Access Token** (não a "API Key" v3). O app o envia no header `Authorization: Bearer` (decisão 001).
 3. Copie `env/example.json` para `env/dev.json` e preencha `TMDB_READ_ACCESS_TOKEN`. O arquivo é ignorado pelo git; nunca o commite.
+   - `APP_CHECK_DEBUG_TOKEN` (opcional) é o token de debug do App Check, um UUID cadastrado no console do Firebase (Security › App Check › Apps › Manage debug tokens). Vazio, o SDK gera um e o mostra no logcat. Ele dá acesso ao backend a partir de qualquer aparelho: só no `env/dev.json`, nunca no `prod.json`, que um build release recusa (decisão 023).
 4. Rode:
 
 ```bash

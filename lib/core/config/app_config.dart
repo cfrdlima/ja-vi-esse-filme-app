@@ -35,6 +35,13 @@ class AppConfig {
   /// o build não a informa, e aí a tela não mostra a versão.
   static const appVersion = String.fromEnvironment('APP_VERSION');
 
+  /// Token de debug do App Check, só do `env/dev.json` (decisão 023). Vazio
+  /// em produção; o `chooseAttestation` recusa um release que o traga. Libera
+  /// o backend a partir de qualquer aparelho, então nunca vai para log.
+  static const appCheckDebugToken = String.fromEnvironment(
+    'APP_CHECK_DEBUG_TOKEN',
+  );
+
   /// O token vai no header de toda requisição para este host. Um proxy
   /// (decisão 001) entra aqui quando existir.
   static const allowedHosts = {'api.themoviedb.org'};
