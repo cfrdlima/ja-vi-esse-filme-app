@@ -30,15 +30,15 @@ Ligar o App Check do Firebase (item da Fase 4, portão de release de qualquer AP
 - [ ] Publicar a 2.1 no Pages (cópia igual ao `docs/PRIVACIDADE.md`) antes de qualquer APK com App Check sair do desenvolvimento
 
 ### Console (usuário)
-- [ ] Registrar o app no App Check com Play Integrity (SHA-256 do app no Firebase)
-- [ ] Cadastrar o token de debug do emulador
-- [ ] Restrição da chave de API: incluir a Firebase App Check API (decisão 011)
-- [ ] Métricas do App Check com só tráfego verificado; depois, enforcement no Firestore e no Auth
+- [x] Registrar o app no App Check com Play Integrity (SHA-256 do app no Firebase). SHA-256 da chave de debug conferido com o `keytool`; TTL 1 h; `PLAY_RECOGNIZED` e `LICENSED` não exigidos; integridade mínima `Device integrity`
+- [x] Cadastrar o token de debug do emulador
+- [x] Restrição da chave de API: incluir a Firebase App Check API (decisão 011)
+- [x] Métricas do App Check com só tráfego verificado; depois, enforcement no Firestore e no Auth. Firestore 6/6 e Auth 2/2 verificados; os dois **aplicados** em 2026-12-03
 - [ ] Tirar `localhost` dos domínios autorizados do Firebase Auth
 - [ ] Alerta de uso no Firebase (cota do Spark)
 
 ### Verificação
-- [ ] Emulador: login, Estante e listas funcionando com enforcement ligado e o token de debug; sem token, o Firestore recusa
+- [x] Emulador: login, Estante e listas funcionando com enforcement ligado e o token de debug; sem token, o Firestore recusa. `Pixel_9_Pro`: com o token, sair, entrar e Estante ok. Com um UUID não cadastrado (e `pm clear`, porque o comprovante de 1 h fica guardado e o `install -r` o mantinha), o servidor devolve `403 App attestation failed` e o login falha com "Algo deu errado"
 - [x] Prova de rede sem conta: APK release x86_64 instalado limpo no `Pixel_9`, `adb emu network capture` na abertura (45 s) e navegando (Estante, Perfil, Descobrir, Detalhes): DNS e SNI só de `api.themoviedb.org` e `image.tmdb.org`. Sem conta, o SDK do App Check não atesta
 - [ ] Prova de rede com conta (login no release): ver o Play Integrity e o App Check e conferir com a seção 3.5
 - [ ] `security-auditor` (toca auth, rede e config)
