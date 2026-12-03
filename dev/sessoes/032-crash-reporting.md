@@ -9,7 +9,7 @@ Enviar os erros não tratados ao Firebase Crashlytics, só com o consentimento d
 ### Preparação
 - [x] Conferir no pub.dev/Context7 a versão do `firebase_crashlytics` compatível com `firebase_core ^5.2.0` e o minSdk 24, o plugin Gradle `com.google.firebase.crashlytics` e como a coleta desligada no manifest guarda ou descarta relatórios pendentes. **Feito:** 6.1.0; com a coleta desligada o SDK guarda as falhas e as envia ao ligar; desligar só vale na próxima abertura
 - [x] Decisão 022 (`/decisao`): Crashlytics, opt-in, onde o consentimento persiste (o próprio `setCrashlyticsCollectionEnabled`, que persiste entre aberturas, ou `shared_preferences`), o que é enviado (sem `setUserIdentifier`, sem `uid`, e-mail ou chave) e o descarte dos relatórios pendentes ao ligar
-- [ ] Usuário: incluir as APIs do Crashlytics e do Firebase Installations na restrição da chave do Google Cloud (decisão 011) antes do primeiro build que envie
+- [x] Usuário: incluir as APIs do Crashlytics e do Firebase Installations na restrição da chave do Google Cloud (decisão 011) antes do primeiro build que envie. **Feito** em 2026-12-03, no projeto `ja-vi-esse-filme` (cinco APIs na chave)
 - [x] Consultar a `ui-ux-pro-max` (stack Flutter) sobre o switch de consentimento no Perfil. **Feito:** sem resultado no banco (`ux` "toggle switch settings consent" e "toggle"; stack "switch toggle semantics" só o `Semantics` genérico); fallback das pro-rules, registrado no `perfil.md`
 
 ### Domínio e reporter (RED/GREEN/REFACTOR)
