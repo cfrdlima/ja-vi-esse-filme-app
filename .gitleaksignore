@@ -6,3 +6,9 @@ bee97e1dd4d26ec0dc3938b25d30d161740c0256:lib/firebase_options.dart:gcp-api-key:5
 # Mesmas ocorrências no formato do modo dir (sem commit).
 android/app/google-services.json:gcp-api-key:31
 lib/firebase_options.dart:gcp-api-key:56
+# UUID fictício dos testes do App Check (123a4567-…, exemplo da doc do
+# FlutterFire), não é token cadastrado: falso positivo do generic-api-key.
+a5029184620209a2222c59aac570dce45a5871f9:test/core/app_check/app_check_activation_test.dart:generic-api-key:16
+a5029184620209a2222c59aac570dce45a5871f9:test/core/app_check/app_check_attestation_test.dart:generic-api-key:6
+test/core/app_check/app_check_activation_test.dart:generic-api-key:16
+test/core/app_check/app_check_attestation_test.dart:generic-api-key:6
