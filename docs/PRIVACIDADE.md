@@ -113,7 +113,7 @@ Para o atestado, o Google recebe:
 - um **atestado do aparelho**, gerado pelo Google Play Services, que diz se ele é um Android íntegro;
 - o **endereço IP** e dados técnicos da conexão.
 
-O atestado não leva o seu nome, o e-mail, as buscas nem os filmes marcados. O Firebase App Check não guarda o atestado, e o comprovante vale por 1 hora. O Play Integrity apaga os dados dele depois de um prazo fixo definido pelo Google.
+O app não põe no atestado o seu nome, o e-mail, as buscas nem os filmes marcados. O Firebase App Check não guarda o atestado, e o comprovante vale por 1 hora. O Play Integrity apaga os dados dele depois de um prazo fixo definido pelo Google.
 
 Se a verificação falhar (por exemplo, num aparelho modificado), o Google pode recusar o acesso à conta. Descobrir, Buscar e Detalhes continuam funcionando.
 

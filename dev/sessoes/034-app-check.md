@@ -34,14 +34,23 @@ Ligar o App Check do Firebase (item da Fase 4, portão de release de qualquer AP
 - [x] Cadastrar o token de debug do emulador
 - [x] Restrição da chave de API: incluir a Firebase App Check API (decisão 011)
 - [x] Métricas do App Check com só tráfego verificado; depois, enforcement no Firestore e no Auth. Firestore 6/6 e Auth 2/2 verificados; os dois **aplicados** em 2026-12-03
-- [ ] Tirar `localhost` dos domínios autorizados do Firebase Auth
+- [x] Tirar `localhost` dos domínios autorizados do Firebase Auth (feito pelo usuário em 2026-12-08)
 - [ ] Alerta de uso no Firebase (cota do Spark)
 
 ### Verificação
 - [x] Emulador: login, Estante e listas funcionando com enforcement ligado e o token de debug; sem token, o Firestore recusa. `Pixel_9_Pro`: com o token, sair, entrar e Estante ok. Com um UUID não cadastrado (e `pm clear`, porque o comprovante de 1 h fica guardado e o `install -r` o mantinha), o servidor devolve `403 App attestation failed` e o login falha com "Algo deu errado"
 - [x] Prova de rede sem conta: APK release x86_64 instalado limpo no `Pixel_9`, `adb emu network capture` na abertura (45 s) e navegando (Estante, Perfil, Descobrir, Detalhes): DNS e SNI só de `api.themoviedb.org` e `image.tmdb.org`. Sem conta, o SDK do App Check não atesta
 - [ ] Prova de rede com conta (login no release): ver o Play Integrity e o App Check e conferir com a seção 3.5
-- [ ] `security-auditor` (toca auth, rede e config)
+- [x] `security-auditor` (toca auth, rede e config). Sem crítico nem alto; **não aprovou** por causa de M1 e M2. gitleaks fora do PATH dele
+
+### Achados do `security-auditor`
+- [x] M1: o token de debug entrava no `libapp.so` do release se viesse no define (a trava só agia na execução). Corrigido: `kReleaseMode ? '' : String.fromEnvironment(...)` no `AppConfig`; `strings` com um UUID falso deu 0 no release e 1 no profile de controle. README e 023 corrigidos ("o build recusa" era falso)
+- [ ] M2: vigência da 2.1 retroativa (3 de dezembro). Corrigir para a data real da publicação no Pages
+- [x] B1: a 023 dizia que o redator mascara "o UUID"; ele só mascara com nome de campo. Texto corrigido
+- [x] B2: falha no `activate` em release some sem telemetria. BACKLOG
+- [x] B3: APK de profile tem o token e o provedor de debug. Registrado na 023 e no README
+- [x] B4: "o atestado não leva o seu nome" virou "o app não põe no atestado o seu nome" na política
+- [x] I3 e I6: um token por máquina, revogar token exposto, revisar a lista; tirar o SHA-256 de debug do App Check quando houver chave de release; repetir o teste negativo a cada atualização do SDK. Registrados na 023
 
 ## Decisões
 - [023 — App Check do Firebase](../decisoes/023-app-check-do-firebase.md): Play Integrity em release com a configuração "Play e APK direto", debug com token fixo no `env/dev.json` (recusado em release) e enforcement depois das métricas

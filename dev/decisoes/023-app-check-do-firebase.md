@@ -32,8 +32,9 @@ Sobre o token de debug:
 - **Dependência:** `firebase_app_check: ^0.5.2`.
 - **Provedores:** Play Integrity em todo build release e o `AndroidDebugProvider` só fora do release. A escolha é uma função pura e testada.
 - **Token de debug:** `APP_CHECK_DEBUG_TOKEN`, opcional, no `env/dev.json` (já fora do git). Só o `AppConfig` lê o valor.
-  - Um build release recusa o token: se o `APP_CHECK_DEBUG_TOKEN` vier preenchido, a config lança erro e o build não sobe com ele. Assim um `env/prod.json` copiado do dev não leva o token para produção.
-  - O token não aparece em mensagem de erro, `toString` nem log. O redator de segredos mascara o UUID dele e o token do App Check (JWT, já coberto).
+  - No release, o `AppConfig.appCheckDebugToken` dobra para `''` na compilação (`kReleaseMode ? '' : String.fromEnvironment(...)`). Mesmo com o define num `env/prod.json` copiado do dev, o UUID não entra no `libapp.so`: conferido na sessão 034 com `strings` (0 ocorrências no release, 1 no profile de controle). O `chooseAttestation`, que recusa release com token na execução, fica como segunda barreira (achado M1 do `security-auditor` da 034).
+  - APKs de debug e de profile levam o token dentro e usam o provedor de debug: nunca saem da máquina de desenvolvimento. Para testar fora dela, só o release.
+  - O token não aparece em mensagem de erro, `toString` nem log. O redator de segredos mascara o token de debug quando ele vem com nome de campo (`debugToken`, `debug_token`, `APP_CHECK_DEBUG_TOKEN`), não um UUID solto; o token do App Check é JWT, já coberto.
   - Se vazar, o token é apagado no console (Security › App Check › Apps › Manage debug tokens) e outro é gerado.
 - **Ativação:** logo depois do `Firebase.initializeApp` e antes de qualquer uso do Auth ou do Firestore. Uma falha no `activate` vai para o `report` e o app sobe mesmo assim, como no `bootstrapApp`. Descobrir, Buscar e Detalhes não dependem do Firebase.
 - **Console, configuração "Play e APK direto":** `PLAY_RECOGNIZED` dispensado, `LICENSED` dispensado e `Device integrity` como mínimo. Entra o SHA-256 da chave de debug agora, e o da de release quando ela existir (Fase 4). A Firebase App Check API entra na restrição da chave (decisão 011).
@@ -49,4 +50,8 @@ Sobre o token de debug:
 - Um cliente sem o SDK (versões antigas instaladas) perde o acesso quando o enforcement for ligado. Hoje não há versão publicada com login, então ninguém é afetado.
 - O App Check não substitui as regras do Firestore. Uma conta legítima num aparelho íntegro ainda pode abusar da cota; os tetos das regras e do domínio continuam valendo (decisão 019).
 - **O SDK nativo escreve o token de debug no logcat** (`DebugAppCheckProvider`, "This debug token is a secret") em todo build de debug e profile, mesmo com o token vindo do `env/dev.json` (sessão 034). Não é o nosso log e o redator não alcança. Por isso: logcat de debug não vai para issue, chat nem print; o release nunca usa o provedor de debug.
+- Um token de debug por máquina e por pessoa, para revogar um sem afetar os outros. Token que aparecer num log compartilhado é revogado no console; logcat não vira artefato de CI. A lista de tokens cadastrados fica mínima e é revista no fim de cada sessão que a mexer.
+- Hoje o SHA-256 cadastrado é o da chave de debug, que vira a âncora de qualquer APK assinado com ela. Quando a chave de release existir (Fase 4), o SHA-256 de debug sai do App Check e o desenvolvimento usa só tokens de debug.
+- `Device integrity` é contornável com root e módulos que falsificam o veredito, e um token de 1 h pode ser extraído do app legítimo. O App Check reduz, mas não elimina, o abuso da cota do Spark: os tetos das regras e do domínio (decisão 019) e o alerta de uso continuam necessários.
+- O enforcement do Auth está em Preview: o teste negativo (UUID não cadastrado, com `pm clear`, dá 403) é repetido a cada atualização do `firebase_app_check`.
 - Os testes nunca usam o App Check real. O domínio e a composição usam fakes, e o `flutter test` não abre canal de plataforma.
