@@ -22,4 +22,42 @@ void main() {
   test('o build release deve falhar quando faltar o key.properties', () {
     expect(appGradle, contains('throw GradleException'));
   });
+
+  for (final path in ['CLAUDE.md', 'README.md']) {
+    group('comando de build release do $path', () {
+      late String command;
+
+      setUpAll(() {
+        command = buildApkCommand(File(path).readAsStringSync());
+      });
+
+      test('deve ofuscar o código Dart', () {
+        expect(command, contains('--obfuscate'));
+      });
+
+      test('deve separar os símbolos em build/symbols', () {
+        expect(command, contains('--split-debug-info=build/symbols'));
+      });
+
+      test('deve pôr aspas na substituição do APP_VERSION', () {
+        expect(command, contains(r'--dart-define=APP_VERSION="$('));
+      });
+    });
+  }
+}
+
+/// Junta as linhas do primeiro `flutter build apk`, seguindo as quebras com
+/// `\` do shell. Devolve vazio quando o documento não traz o comando.
+String buildApkCommand(String markdown) {
+  final lines = markdown.split(RegExp(r'\r?\n'));
+  final start = lines.indexWhere(
+    (line) => line.startsWith('flutter build apk'),
+  );
+  if (start < 0) return '';
+  final command = <String>[];
+  for (final line in lines.skip(start)) {
+    command.add(line);
+    if (!line.trimRight().endsWith(r'\')) break;
+  }
+  return command.join('\n');
 }

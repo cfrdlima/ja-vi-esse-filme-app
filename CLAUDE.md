@@ -37,9 +37,10 @@ flutter test --coverage                           # cobertura em coverage/lcov.i
 flutter analyze                                   # lint, deve ficar sem issues
 dart format lib/ test/                            # formatação (o hook já roda após cada edição)
 flutter run --dart-define-from-file=env/dev.json \
-  --dart-define=APP_VERSION=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)  # roda com a config local
+  --dart-define=APP_VERSION="$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)"  # roda com a config local
 flutter build apk --dart-define-from-file=env/prod.json \
-  --dart-define=APP_VERSION=$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)
+  --dart-define=APP_VERSION="$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)" \
+  --obfuscate --split-debug-info=build/symbols    # release: pede o android/key.properties (decisão 024)
 dart pub outdated                                 # dependências desatualizadas
 gitleaks detect --no-banner                       # vazamento de segredo antes de commitar
 (cd firestore && npm ci --ignore-scripts && npm test)  # regras do Firestore no emulador (Node 22, JDK 21)
