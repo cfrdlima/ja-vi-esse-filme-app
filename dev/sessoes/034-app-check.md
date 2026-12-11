@@ -1,6 +1,6 @@
 # Sessão 034 — Fase 4: App Check do Firebase
 
-**Data**: 2026-12-03 · **Branch**: `feature/034-app-check` · **Status**: aberta
+**Data**: 2026-12-03 · **Branch**: `feature/034-app-check` · **Status**: fechada (2026-12-11)
 
 ## Objetivo
 Ligar o App Check do Firebase (item da Fase 4, portão de release de qualquer APK com login): Play Integrity em release, provedor de debug no desenvolvimento com o token fora do git, e enforcement no Firestore e no Auth depois de as métricas mostrarem só tráfego verificado. Junto: política 2.1 publicada, `localhost` fora dos domínios autorizados do Auth e alerta de uso no Firebase.
@@ -56,8 +56,24 @@ Ligar o App Check do Firebase (item da Fase 4, portão de release de qualquer AP
 - [023 — App Check do Firebase](../decisoes/023-app-check-do-firebase.md): Play Integrity em release com a configuração "Play e APK direto", debug com token fixo no `env/dev.json` (recusado em release) e enforcement depois das métricas
 
 ## Commits
+- 278754f docs: decisão 023 sobre o App Check e log da sessão 034
+- 774c8c2 fix: redator mascara o token de debug do App Check
+- 7fe6a2a docs: política 2.1 com a verificação do App Check
+- a502918 add: App Check do Firebase com Play Integrity e provedor de debug
+- bcaeb31 docs: checklist da sessão 034 com o código e a prova de rede
+- 1f3d766 docs: token de debug no logcat registrado na decisão 023
+- 3b4d2e2 docs: enforcement do App Check aplicado e teste negativo no log
+- bf1f9f3 fix: token de debug do App Check fora do binário release
+- 268198c docs: achados do security-auditor da 034 na 023, na política e no log
+- 94f1688 chore: exceção do gitleaks para o UUID fictício dos testes do App Check
+- ebb391b docs: alerta de uso do Firestore registrado na 023 e no log
+- 8161150 docs: política 2.1 publicada no Pages e prova de rede com conta no PLANO
+
+Repositório de suporte: `0c3c8fa` (política 2.1).
 
 ## Notas
 - Pixel_9 sem espaço (373 MB livres): o APK de debug (115 MB) e o de profile (50 MB) não instalam. Verificação no `Pixel_9_Pro` (2,3 GB livres), a pedido do usuário.
 - Debug no `Pixel_9_Pro` com conta: Estante carregou, filme marcado apareceu, nenhum erro de App Check no log do app. O token que o SDK imprime no logcat é o do `env/dev.json` (conferido pelo usuário sem expor o valor).
 - O SDK nativo imprime o token de debug no logcat em debug/profile; registrado na decisão 023.
+- Fechamento (2026-12-11), equivalente local do CI (Actions travado): format sem mudança, `flutter analyze --fatal-infos` limpo, 2131 testes verdes, regras do Firestore 290/290, gitleaks 8.30.1 sem vazamento.
+- Pendente: prova de rede com conta no release (PLANO, portão do primeiro APK release); B2 (telemetria de falha no `activate`) e erro genérico quando o App Check recusa, no BACKLOG.

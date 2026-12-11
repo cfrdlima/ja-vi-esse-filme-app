@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**033 — Fase 4: política de privacidade 2.0 publicada** (fechada em 2026-12-03) · [log](sessoes/033-politica-privacidade-publicacao.md)
-Política 2.0 sem marcadores e publicada no Pages com a página de exclusão e o nome novo, depois da primeira limpeza mensal (zerada), do console (sem backup do Firestore; termos do Firebase e do Google Cloud) e da prova de rede sem conta (só TMDB). Guardas em `test/docs/privacy_policy_test.dart`, inclusive App Check ou proxy exigindo política nova; resumo do Sobre cita os relatórios de erro.
-**Próximo passo:** App Check do Firebase (portão de release de qualquer APK com login), com a política 2.1 antes do APK; ou os filtros de filmes da Fase 5.
+**034 — Fase 4: App Check do Firebase** (fechada em 2026-12-11) · [log](sessoes/034-app-check.md)
+App Check com Play Integrity em release e token de debug fora do binário release, enforcement no Firestore e no Auth (teste negativo 403), `localhost` fora do Auth, alerta de uso do Firestore no Cloud Monitoring e política 2.1 publicada no Pages (vigência 11/12/2026).
+**Próximo passo:** build release ofuscado e assinado (chave de release; tirar o SHA-256 de debug do App Check) com a prova de rede com conta num celular real; ou os filtros de filmes da Fase 5.
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
