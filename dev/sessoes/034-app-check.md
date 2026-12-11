@@ -35,7 +35,7 @@ Ligar o App Check do Firebase (item da Fase 4, portão de release de qualquer AP
 - [x] Restrição da chave de API: incluir a Firebase App Check API (decisão 011)
 - [x] Métricas do App Check com só tráfego verificado; depois, enforcement no Firestore e no Auth. Firestore 6/6 e Auth 2/2 verificados; os dois **aplicados** em 2026-12-03
 - [x] Tirar `localhost` dos domínios autorizados do Firebase Auth (feito pelo usuário em 2026-12-08)
-- [ ] Alerta de uso no Firebase (cota do Spark)
+- [x] Alerta de uso no Firebase (cota do Spark): política "Firestore perto da cota do Spark" no Cloud Monitoring (2026-12-11), criada pelo Claude no Chrome; canal de e-mail cadastrado pelo usuário. Leituras > 40 mil, gravações > 16 mil, exclusões > 16 mil em 1 dia; qualquer condição dispara. Preço da condição a partir de setembro de 2027 (decisão 023)
 
 ### Verificação
 - [x] Emulador: login, Estante e listas funcionando com enforcement ligado e o token de debug; sem token, o Firestore recusa. `Pixel_9_Pro`: com o token, sair, entrar e Estante ok. Com um UUID não cadastrado (e `pm clear`, porque o comprovante de 1 h fica guardado e o `install -r` o mantinha), o servidor devolve `403 App attestation failed` e o login falha com "Algo deu errado"
