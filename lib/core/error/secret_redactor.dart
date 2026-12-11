@@ -1,8 +1,9 @@
-// Do TMDB (`session_id`, `api_key`, `request_token`) e dos tokens do Firebase
-// e do Google, em snake_case ou camelCase (`id_token` e `idToken`).
+// Do TMDB (`session_id`, `api_key`, `request_token`), dos tokens do Firebase
+// e do Google e do token de debug do App Check, que libera o backend a partir
+// de qualquer aparelho (decisão 023), em snake_case ou camelCase.
 const _names =
     '(?:guest_)?session_id|api_key|request_token|'
-    'access_?token|id_?token|refresh_?token';
+    'access_?token|id_?token|refresh_?token|debug_?token';
 
 // `"session_id": "valor"`, aceitando aspas escapadas dentro do valor.
 final _jsonField = RegExp(
@@ -16,10 +17,11 @@ final _escapedJsonField = RegExp(
   caseSensitive: false,
 );
 
-// Query (`=`), URL codificada (`%3D`) e `toString` de Map (`: `). O nome não
-// pode ser fim de outra palavra, exceto depois de um escape `%XX` (`%3F`).
+// Query (`=`), URL codificada (`%3D`) e `toString` de Map ou de objeto
+// (`: `), que fecha em `}` ou `)`. O nome não pode ser fim de outra palavra,
+// exceto depois de um escape `%XX` (`%3F`).
 final _keyValue = RegExp(
-  '(?:(?<![A-Za-z0-9])|(?<=%[0-9A-Fa-f]{2}))($_names)(=|%3D|:\\s*)[^\\s&,}\\]"\']+',
+  '(?:(?<![A-Za-z0-9])|(?<=%[0-9A-Fa-f]{2}))($_names)(=|%3D|:\\s*)[^\\s&,})\\]"\']+',
   caseSensitive: false,
 );
 

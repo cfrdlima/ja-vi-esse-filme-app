@@ -1,15 +1,19 @@
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 
+import 'core/app_check/app_check_activation.dart';
+import 'core/app_check/app_check_attestation.dart';
 import 'core/bootstrap/app_bootstrap.dart';
 import 'core/config/app_config.dart';
 import 'core/error/error_handlers.dart';
@@ -105,8 +109,22 @@ Future<void> main() async {
   );
 }
 
-Future<void> _initializeFirebase() async {
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+Future<void> _initializeFirebase() => initializeWithAppCheck(
+  initializeFirebase: () =>
+      Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform),
+  activateAppCheck: _activateAppCheck,
+);
+
+// Debug e profile usam o provedor de debug; só o release atesta com o Play
+// Integrity (decisão 023).
+Future<void> _activateAppCheck() {
+  final attestation = chooseAttestation(
+    debugToken: AppConfig.appCheckDebugToken,
+    buildMode: kReleaseMode ? BuildMode.release : BuildMode.development,
+  );
+  return FirebaseAppCheck.instance.activate(
+    providerAndroid: androidProviderFor(attestation),
+  );
 }
 
 // Único ponto que monta as dependências concretas (CLAUDE.md). O

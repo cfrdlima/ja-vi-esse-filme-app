@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 /// Configuração do app vinda de `--dart-define-from-file=env/<ambiente>.json`.
 ///
 /// É o único lugar que lê `String.fromEnvironment`. O token embutido no APK
@@ -34,6 +36,16 @@ class AppConfig {
   /// `--dart-define=APP_VERSION=...` a partir do `pubspec.yaml`. Vazia quando
   /// o build não a informa, e aí a tela não mostra a versão.
   static const appVersion = String.fromEnvironment('APP_VERSION');
+
+  /// Token de debug do App Check, só do `env/dev.json` (decisão 023). Libera
+  /// o backend a partir de qualquer aparelho, então nunca vai para log.
+  ///
+  /// No release a constante dobra para `''` na compilação: mesmo com o define
+  /// num `env/prod.json` copiado do dev, o UUID não entra no `libapp.so`, de
+  /// onde sairia com um `strings`. O `chooseAttestation` é a segunda barreira.
+  static const appCheckDebugToken = kReleaseMode
+      ? ''
+      : String.fromEnvironment('APP_CHECK_DEBUG_TOKEN');
 
   /// O token vai no header de toda requisição para este host. Um proxy
   /// (decisão 001) entra aqui quando existir.

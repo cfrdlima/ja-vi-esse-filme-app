@@ -1,6 +1,6 @@
 # Política de Privacidade — Já vi este filme ?
 
-**Versão:** 2.0 · **Vigência:** a partir de 3 de dezembro de 2026
+**Versão:** 2.1 · **Vigência:** a partir de 11 de dezembro de 2026
 
 <!--
 Fonte da verdade da política (decisões 006 e 016). Toda sessão que mudar o que
@@ -12,7 +12,11 @@ A 2.0 (sessão 026) cobre a conta Google, as marcas no Firestore e a exclusão
 da conta, e substitui a 1.0 para todas as versões do app. A sessão 028 acrescentou
 à 2.0 a nota e o dia em que assistiu (decisão 018), a sessão 029 as listas
 personalizadas (decisão 019) e a 032 os relatórios de erro (decisão 022). A
-2.0 foi publicada na sessão 033, em 3 de dezembro de 2026.
+2.0 foi publicada na sessão 033, em 3 de dezembro de 2026. A 2.1 (sessão 034,
+decisão 023) acrescenta o App Check (seção 3.5), que só fala com o Google
+quando o app usa a conta: a prova de rede sem conta da 034 (abertura,
+Estante, Perfil e Detalhes) só viu os hosts do TMDB. A 2.1 foi publicada em
+11 de dezembro de 2026.
 -->
 
 Esta política explica quais dados o app **Já vi este filme ?** trata, para quê, com quem eles são compartilhados e como você pode exercer seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD). Ao criar a conta, você passa a usar o serviço da Estante como ele está descrito aqui.
@@ -29,9 +33,10 @@ O app usa a API do **The Movie Database (TMDB)**, mas não é endossado, certifi
 
 - O app **não tem servidor próprio**. O seu aparelho busca os dados de filmes direto no TMDB.
 - A **conta é opcional** e só existe se você entrar com o Google. Sem conta, você busca e abre filmes normalmente; fora do aparelho, só o TMDB recebe o necessário para mostrar os filmes (seção 3.1) e, se você ligar os relatórios de erro, o Google recebe os relatórios (seção 3.3).
+- Com a conta, o app também prova ao Google que é o app original, rodando num aparelho íntegro, antes de acessar a conta e os filmes marcados (seção 3.5).
 - Com a conta, os dados dela e os filmes que você marca ficam guardados no **Firebase**, um serviço do Google; os filmes marcados ficam em servidores em São Paulo (seção 3.2).
 - O app **não usa** analytics, anúncios, localização, câmera, microfone nem contatos.
-- O app **não vende** dados. Ele só os compartilha com o TMDB, que fornece o conteúdo, e com o Google, que opera o login, o armazenamento da conta, o e-mail de contato e, se você ligar, os relatórios de erro (seção 6).
+- O app **não vende** dados. Ele só os compartilha com o TMDB, que fornece o conteúdo, e com o Google, que opera o login, o armazenamento da conta, a verificação do app, o e-mail de contato e, se você ligar, os relatórios de erro (seção 6).
 - Os **relatórios de erro** começam desligados. Só são enviados se você ligar em **Perfil › Enviar relatórios de erro** (seção 3.3).
 - Você pode **excluir a conta** a qualquer momento, pelo app ou por e-mail (seção 8).
 
@@ -99,6 +104,20 @@ O Android e o Google Play podem coletar relatórios de falha por conta própria,
 
 Quando você escreve para o e-mail da seção 10 (por exemplo, para pedir a exclusão da conta ou o acesso aos seus dados), recebemos o seu endereço de e-mail e o que você escrever. O e-mail de contato é uma conta do Gmail, do Google. Para atender um pedido sobre a conta, o responsável pelo app vê no console do Firebase o e-mail, o identificador da conta e os filmes marcados.
 
+### 3.5 Verificação do app (App Check)
+
+Para impedir que um app falso ou modificado use o login e o armazenamento da conta (e esgote o serviço para todos), o app usa o **Firebase App Check**, do Google. Quando o app precisa falar com o Firebase Authentication ou com o Cloud Firestore, ou seja, quando você entra, sai, abre a Estante ou as listas, ou quando a conta já está aberta ao abrir o app, o aparelho pede ao **Google Play Services** um atestado do **Play Integrity** e o troca no Firebase App Check por um comprovante temporário, que vai junto com cada acesso à conta. O comprovante é renovado de tempos em tempos enquanto o app está aberto. Sem conta, o app não faz essa verificação; se você sair da conta, a renovação pode continuar até o app ser fechado.
+
+Para o atestado, o Google recebe:
+- o **nome do pacote**, a **versão** e o **certificado de assinatura** do app;
+- se o app foi instalado pelo Google Play e a **licença** do app para as contas Google do aparelho;
+- um **atestado do aparelho**, gerado pelo Google Play Services, que diz se ele é um Android íntegro;
+- o **endereço IP** e dados técnicos da conexão.
+
+O app não põe no atestado o seu nome, o e-mail, as buscas nem os filmes marcados. O Firebase App Check não guarda o atestado, e o comprovante vale por 1 hora. O Play Integrity apaga os dados dele depois de um prazo fixo definido pelo Google.
+
+Se a verificação falhar (por exemplo, num aparelho modificado), o Google pode recusar o acesso à conta. Descobrir, Buscar e Detalhes continuam funcionando.
+
 ## 4. Para que os dados são usados e com qual base legal
 
 | Dado | Finalidade | Base legal (LGPD, art. 7º) |
@@ -111,6 +130,7 @@ Quando você escreve para o e-mail da seção 10 (por exemplo, para pedir a excl
 | Cópia local das marcas, das listas e sessão da conta no aparelho | Mostrar a Estante rápido e guardar o que você muda sem internet | Execução de contrato (inciso V) |
 | Mensagens dos pedidos por e-mail | Atender o pedido e guardar o registro de que ele foi atendido | Atender um pedido sobre os seus dados: cumprimento de obrigação legal (inciso II). Guardar o registro: exercício regular de direitos (inciso VI) |
 | Relatórios de erro enviados ao Firebase Crashlytics (mensagem e caminho do erro, dados técnicos do aparelho e identificadores aleatórios da instalação) | Encontrar e corrigir falhas do app | Consentimento (inciso I): só com o switch ligado, e você revoga desligando-o |
+| Atestado do Play Integrity (pacote, versão e certificado do app, licença, atestado do aparelho e IP) e comprovante do App Check, recebidos pelo Google | Garantir que só o app original, num aparelho íntegro, acesse a conta e os filmes marcados, e que o serviço não seja esgotado por abuso | Execução de contrato (inciso V): só acontece quando você usa a conta, e protege o serviço da Estante que você usa com ela |
 | Cache local de pôsteres, fotos do elenco e índice com o endereço das imagens | Deixar a navegação mais rápida e gastar menos dados | Legítimo interesse (inciso IX); fica só no aparelho |
 
 Este app não usa seus dados para publicidade, perfil de consumo nem treinamento de modelos de IA.
@@ -126,9 +146,9 @@ As páginas desta política e de suporte ficam no GitHub Pages e carregam um scr
 Dois terceiros recebem dados pelo app:
 
 - **TMDB**, que fornece o conteúdo. O seu aparelho envia a ele os dados da seção 3.1, que ele trata conforme a [política de privacidade do TMDB](https://www.themoviedb.org/privacy-policy).
-- **Google**, como operador. Se você entrar com a conta, o Firebase Authentication e o Cloud Firestore guardam os dados da seção 3.2 em nome do app. Se você ligar os relatórios de erro, o Firebase Crashlytics recebe os dados da seção 3.3, conforme os termos de tratamento de dados do Firebase e a [política de privacidade do Google](https://policies.google.com/privacy). As mensagens que você manda ao e-mail de contato ficam no Gmail. A sua conta Google em si continua sendo tratada pelo Google, conforme a política dele.
+- **Google**, como operador. Se você entrar com a conta, o Firebase Authentication e o Cloud Firestore guardam os dados da seção 3.2 em nome do app, e o Firebase App Check e o Play Integrity verificam o app e o aparelho (seção 3.5). Se você ligar os relatórios de erro, o Firebase Crashlytics recebe os dados da seção 3.3, conforme os termos de tratamento de dados do Firebase e do Google Cloud e a [política de privacidade do Google](https://policies.google.com/privacy). As mensagens que você manda ao e-mail de contato ficam no Gmail. A sua conta Google em si continua sendo tratada pelo Google, conforme a política dele.
 
-Os filmes marcados ficam no Cloud Firestore em São Paulo. O Firebase Authentication, o Gmail e o TMDB processam dados em servidores de vários países, inclusive nos Estados Unidos, então os dados da conta, as mensagens de contato e os dados enviados ao TMDB são transferidos para fora do Brasil. A transferência é necessária para entregar o serviço que você pede e atender os seus pedidos (LGPD, art. 33, IX, combinado com o art. 7º, incisos II e V). O Firebase Crashlytics é um serviço global do Google, que pode processar os relatórios de erro em qualquer local do Google Cloud. Essa transferência só acontece com o seu consentimento específico, dado ao ligar o switch (LGPD, art. 33, VIII).
+Os filmes marcados ficam no Cloud Firestore em São Paulo. O Firebase Authentication, o Firebase App Check, o Play Integrity, o Gmail e o TMDB processam dados em servidores de vários países, inclusive nos Estados Unidos, então os dados da conta, o atestado do app e do aparelho, as mensagens de contato e os dados enviados ao TMDB são transferidos para fora do Brasil. A transferência é necessária para entregar o serviço que você pede e atender os seus pedidos (LGPD, art. 33, IX, combinado com o art. 7º, incisos II e V). O Firebase Crashlytics é um serviço global do Google, que pode processar os relatórios de erro em qualquer local do Google Cloud. Essa transferência só acontece com o seu consentimento específico, dado ao ligar o switch (LGPD, art. 33, VIII).
 
 ## 7. Por quanto tempo os dados ficam guardados
 
@@ -138,6 +158,7 @@ Os filmes marcados ficam no Cloud Firestore em São Paulo. O Firebase Authentica
 - **Depois da exclusão da conta:** o Google remove os dados dos sistemas ativos e dos backups em até cerca de **180 dias**, e guarda os IPs dos acessos ao login por algumas semanas.
 - **Outros aparelhos:** se a conta estiver aberta em outro aparelho, ele guarda a cópia local das marcas até você sair da conta nele, ou até você abrir o app de novo depois que a conta deixou de existir. Saia da conta nos outros aparelhos antes de excluir. Uma marca feita em outro aparelho logo depois da exclusão pode ficar guardada sem conta ligada a ela. A limpeza mensal apaga esses dados, e você também pode pedir por e-mail (veja a página [Excluir a conta](https://cfrdlima.github.io/ja-vi-esse-filme-suporte/excluir-conta/)).
 - **Relatórios de erro:** o Firebase Crashlytics guarda os relatórios e o UUID de instalação do Crashlytics por **90 dias** e depois começa a removê-los dos sistemas ativos e dos backups. O ID de instalação do Firebase fica no Google sem prazo definido, porque o app não pede a remoção dele; para trocá-lo por um novo, use "Limpar armazenamento" nas configurações do Android ou desinstale o app. Desligar o switch não apaga os relatórios que já foram enviados.
+- **Verificação do app:** o Firebase App Check não guarda o atestado, e o comprovante expira em 1 hora. O Play Integrity apaga os dados do atestado depois de um prazo fixo definido pelo Google (seção 3.5).
 - **Pedidos por e-mail:** as mensagens de cada pedido ficam por **6 meses** depois do atendimento, como registro, e depois são apagadas.
 - **No TMDB:** pelo prazo definido na política de privacidade do TMDB.
 - O app **não faz backup** dos seus dados na nuvem do Android nem os transfere para outro aparelho. Ao entrar em outro aparelho, as marcas voltam pela conta.
@@ -168,6 +189,7 @@ Você também pode se opor a um tratamento baseado em legítimo interesse.
 - Todas as conexões usam HTTPS, e o app recusa tráfego sem criptografia.
 - O login é feito pelo Google, e o app não recebe nem guarda a sua senha.
 - As regras do Firestore só deixam a própria conta ler e escrever os seus filmes marcados.
+- O Firebase App Check recusa o acesso à conta de apps falsos ou modificados (seção 3.5).
 - O app não pede nenhuma permissão durante o uso. Ao instalar, o Android registra as permissões que o app e as bibliotecas do Google declaram: acesso à internet e ao estado da rede; biometria e impressão digital, de uma biblioteca do Android para credenciais usada pelo login (o app não usa a sua biometria); e leitura de configurações do Google Play Services, de uma biblioteca de proteção contra abuso do Firebase Authentication.
 
 ## 10. Contato
