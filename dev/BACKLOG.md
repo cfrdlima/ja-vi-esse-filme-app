@@ -127,7 +127,6 @@ Ideias que surgiram e não estão no plano imediato. Marque **[prioritário]** o
 - Crashlytics: nota sobre a chave `FLUTTER_ERROR_EXCEPTION` que o plugin grava (`/revisar` da sessão 032)
 - Crashlytics: apagar o ID de instalação do Firebase ao desligar o switch, com o `firebase_app_installations` (dependência nova, com decisão) (decisão 022)
 - Verificar no emulador que uma falha nativa de antes do consentimento nunca chega ao console, com código nativo temporário (sessão 032)
-- Commits no repositório público de suporte: decidir se saem sem a linha `Claude-Session` (o `6919069` saiu com ela, e os anteriores não tinham) (`security-auditor` da 033)
 - Política, na próxima versão: citar "os termos de tratamento de dados do Firebase e do Google Cloud" (o Auth e o Firestore seguem o Cloud Data Processing Addendum, e o Crashlytics os termos do Firebase) (`security-auditor` da 033)
 - Login recusado pelo App Check (aparelho modificado ou APK adulterado) mostra o genérico "Algo deu errado. Tente de novo em instantes."; uma mensagem própria evitaria a pessoa tentar de novo sem fim (sessão 034)
 - Falha no `activate` do App Check (ou no `initializeApp`) em release não chega a lugar nenhum: o `localErrorLog` só escreve em debug e o Crashlytics é montado depois. Guardar a falha do bootstrap e reportá-la pelo `ReportUnhandledError` depois de montar o Crashlytics, respeitando o consentimento (`security-auditor` da 034, B2)

@@ -27,7 +27,7 @@ Ligar o App Check do Firebase (item da Fase 4, portão de release de qualquer AP
 ### Política 2.1 (guarda já existe em `test/docs/privacy_policy_test.dart`)
 - [x] RED: a guarda "deve citar o App Check" fica vermelha quando o pacote entra no `pubspec` (confirmado no `flutter test`)
 - [x] GREEN: seções 2, 3, 6 e 9 da política citam o App Check (Play Integrity e `firebaseappcheck.googleapis.com` na abertura, mesmo sem conta); versão 2.1 com vigência; resumo do Sobre se mudar. **Mudou:** a prova de rede mostrou que sem conta não há App Check; a 2.1 traz a seção 3.5 ligada à conta (execução de contrato), mais as seções 2, 4, 6, 7 e 9 e os termos do Google Cloud (BACKLOG da 033). Resumo do Sobre sem mudança, porque sem conta nada mudou
-- [ ] Publicar a 2.1 no Pages (cópia igual ao `docs/PRIVACIDADE.md`) antes de qualquer APK com App Check sair do desenvolvimento
+- [x] Publicar a 2.1 no Pages (cópia igual ao `docs/PRIVACIDADE.md`) antes de qualquer APK com App Check sair do desenvolvimento. Vigência 11 de dezembro de 2026; procedimento da 006 com o ok do usuário: clone novo, comentários tirados, gitleaks 8.30.1 (checksum do CI) sem vazamento, commit `0c3c8fa` com o e-mail noreply e a linha `Claude-Session` (decisão do usuário, item do BACKLOG da 033); Pages conferido no ar (2.1, seção 3.5, sem comentário interno)
 
 ### Console (usuário)
 - [x] Registrar o app no App Check com Play Integrity (SHA-256 do app no Firebase). SHA-256 da chave de debug conferido com o `keytool`; TTL 1 h; `PLAY_RECOGNIZED` e `LICENSED` não exigidos; integridade mínima `Device integrity`
@@ -40,12 +40,12 @@ Ligar o App Check do Firebase (item da Fase 4, portão de release de qualquer AP
 ### Verificação
 - [x] Emulador: login, Estante e listas funcionando com enforcement ligado e o token de debug; sem token, o Firestore recusa. `Pixel_9_Pro`: com o token, sair, entrar e Estante ok. Com um UUID não cadastrado (e `pm clear`, porque o comprovante de 1 h fica guardado e o `install -r` o mantinha), o servidor devolve `403 App attestation failed` e o login falha com "Algo deu errado"
 - [x] Prova de rede sem conta: APK release x86_64 instalado limpo no `Pixel_9`, `adb emu network capture` na abertura (45 s) e navegando (Estante, Perfil, Descobrir, Detalhes): DNS e SNI só de `api.themoviedb.org` e `image.tmdb.org`. Sem conta, o SDK do App Check não atesta
-- [ ] Prova de rede com conta (login no release): ver o Play Integrity e o App Check e conferir com a seção 3.5
+- [ ] Prova de rede com conta (login no release): ver o Play Integrity e o App Check e conferir com a seção 3.5. **Movida para o PLANO (Fase 4) como portão do primeiro APK release**, com o ok do usuário: precisa de celular real
 - [x] `security-auditor` (toca auth, rede e config). Sem crítico nem alto; **não aprovou** por causa de M1 e M2. gitleaks fora do PATH dele
 
 ### Achados do `security-auditor`
 - [x] M1: o token de debug entrava no `libapp.so` do release se viesse no define (a trava só agia na execução). Corrigido: `kReleaseMode ? '' : String.fromEnvironment(...)` no `AppConfig`; `strings` com um UUID falso deu 0 no release e 1 no profile de controle. README e 023 corrigidos ("o build recusa" era falso)
-- [ ] M2: vigência da 2.1 retroativa (3 de dezembro). Corrigir para a data real da publicação no Pages
+- [x] M2: vigência da 2.1 retroativa (3 de dezembro). Corrigida para a data real da publicação no Pages, 11 de dezembro de 2026
 - [x] B1: a 023 dizia que o redator mascara "o UUID"; ele só mascara com nome de campo. Texto corrigido
 - [x] B2: falha no `activate` em release some sem telemetria. BACKLOG
 - [x] B3: APK de profile tem o token e o provedor de debug. Registrado na 023 e no README

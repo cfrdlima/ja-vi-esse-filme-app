@@ -1,6 +1,6 @@
 # Política de Privacidade — Já vi este filme ?
 
-**Versão:** 2.1 · **Vigência:** a partir de 3 de dezembro de 2026
+**Versão:** 2.1 · **Vigência:** a partir de 11 de dezembro de 2026
 
 <!--
 Fonte da verdade da política (decisões 006 e 016). Toda sessão que mudar o que
@@ -15,7 +15,8 @@ personalizadas (decisão 019) e a 032 os relatórios de erro (decisão 022). A
 2.0 foi publicada na sessão 033, em 3 de dezembro de 2026. A 2.1 (sessão 034,
 decisão 023) acrescenta o App Check (seção 3.5), que só fala com o Google
 quando o app usa a conta: a prova de rede sem conta da 034 (abertura,
-Estante, Perfil e Detalhes) só viu os hosts do TMDB.
+Estante, Perfil e Detalhes) só viu os hosts do TMDB. A 2.1 foi publicada em
+11 de dezembro de 2026.
 -->
 
 Esta política explica quais dados o app **Já vi este filme ?** trata, para quê, com quem eles são compartilhados e como você pode exercer seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD). Ao criar a conta, você passa a usar o serviço da Estante como ele está descrito aqui.
