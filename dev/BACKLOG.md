@@ -47,14 +47,11 @@ Ideias que surgiram e não estão no plano imediato. Marque **[prioritário]** o
   - `MovieDetails._byRelevance` usa soma de pesos e tem `'pt'`/`'BR'` fixos no domínio. Comparar critério a critério e receber o idioma e o país preferidos quando houver um segundo locale;
   - `TmdbJson.nonEmpty` não faz `trim`, então um nome de trailer só com espaços vira título em branco no lugar do tipo.
 - Testes de fonte 2x numa tela de celular (ex.: 360x640 lógicos, `tester.view.physicalSize`), e não na tela padrão de 800x600 dos widget tests, que é larga e quase não deixa dar overflow (revisão da sessão 014, S6)
-- Aspas em `--dart-define=APP_VERSION="$(sed …)"` nos comandos do `CLAUDE.md` e do README, por robustez (auditoria da sessão 014)
 - Checklist de release, Fase 4 (auditoria da sessão 014):
-  - o comando de build do `CLAUDE.md` ainda não tem `--obfuscate --split-debug-info`. É o mesmo item da Fase 4, mas quem copiar o comando hoje gera um APK sem ofuscação;
   - decidir entre domínio próprio (com "verified domain" no GitHub) e `cfrdlima.github.io` antes do primeiro APK público, porque cada APK congela a URL da política. Apagar a conta ou o repositório de suporte também quebra o link (complemento à decisão 006);
   - a página publicada usa o tema padrão do Jekyll, que carrega o `anchor.min.js` do `cdnjs.cloudflare.com` (com SRI). O CDN recebe o IP de quem abre a política, e a seção 5 só cita o GitHub Pages. Trocar por um `_layouts/default.html` sem o script, ou citar o CDN na política;
   - revisão jurídica da base legal da política 1.0: a busca no art. 7º, V, e a transferência internacional no art. 33, IX, combinado com o art. 7º, V (sessão 014);
   - o commit antigo do repositório de suporte (`804d1b8`, com o e-mail `claudinei@mertins.com`) ainda responde por SHA no GitHub. Para tirá-lo antes da coleta de lixo, só pelo suporte do GitHub.
-- Instalar o `gitleaks` na máquina (`sudo dnf install gitleaks`). Na sessão 016 foi usado o binário do CI, com checksum conferido, numa pasta temporária
 - A "Browser key (auto created by Firebase)" existe no Google Cloud e o app não a usa. Restringir ou apagar quando houver página web com o Firebase JS (exclusão de conta, decisão 010) (sessão 016)
 - Subir para o `@firebase/rules-unit-testing` 6.x (e o `firebase` 13.x) quando a máquina e o CI usarem Node ≥ 24.12 (decisão 012, sessão 017)
 - O `CLAUDE.md` cita `gitleaks detect`, que está obsoleto na 8.x. Trocar por `gitleaks git --redact --no-banner .`, que é o que o CI roda (sessão 017)
@@ -131,3 +128,5 @@ Ideias que surgiram e não estão no plano imediato. Marque **[prioritário]** o
 - Login recusado pelo App Check (aparelho modificado ou APK adulterado) mostra o genérico "Algo deu errado. Tente de novo em instantes."; uma mensagem própria evitaria a pessoa tentar de novo sem fim (sessão 034)
 - Falha no `activate` do App Check (ou no `initializeApp`) em release não chega a lugar nenhum: o `localErrorLog` só escreve em debug e o Crashlytics é montado depois. Guardar a falha do bootstrap e reportá-la pelo `ReportUnhandledError` depois de montar o Crashlytics, respeitando o consentimento (`security-auditor` da 034, B2)
 - Teste negativo do App Check só no Firestore (conta já logada, comprovante inválido): a 034 só provou a recusa no login (sessão 034)
+- A guarda do build release em `test/docs/release_build_test.dart` é textual: pega a volta da chave de debug, não uma condição invertida no Gradle. Comparar o certificado com o SHA-256 esperado no próprio Gradle fecharia também o caso da chave errada (`security-auditor` da 035, B1 e I3)
+- O `libapp.so` do release traz o caminho local do projeto, com o nome de usuário da máquina; compilar de um caminho neutro evita (`security-auditor` da 035, I6)

@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**034 — Fase 4: App Check do Firebase** (fechada em 2026-12-11) · [log](sessoes/034-app-check.md)
-App Check com Play Integrity em release e token de debug fora do binário release, enforcement no Firestore e no Auth (teste negativo 403), `localhost` fora do Auth, alerta de uso do Firestore no Cloud Monitoring e política 2.1 publicada no Pages (vigência 11/12/2026).
-**Próximo passo:** build release ofuscado e assinado (chave de release; tirar o SHA-256 de debug do App Check) com a prova de rede com conta num celular real; ou os filtros de filmes da Fase 5.
+**035 — Fase 4: build release ofuscado e assinado** (fechada em 2026-12-15) · [log](sessoes/035-build-release-assinado.md)
+Release assinado com a chave de upload do Play App Signing (decisão 024) e ofuscado, com login, Estante e listas conferidos num celular real com o App Check ligado. O Crashlytics recebe as falhas do Dart e nativas legíveis, e o SHA-256 de debug saiu do App Check.
+**Próximo passo:** prova de rede com conta no release (portão do primeiro APK distribuído), com o celular e o APK já prontos; ou os filtros de filmes da Fase 5.
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -83,7 +83,8 @@ App Check com Play Integrity em release e token de debug fora do binário releas
 - [x] App Check do Firebase com enforcement no Firestore e no Auth, e o provedor de debug no desenvolvimento (decisões 010 e 023, **sessão 034**): Play Integrity em release ("Play e APK direto"), token de debug só fora do release (some do binário na compilação), enforcement aplicado no Firestore e no Auth com teste negativo (403), `localhost` fora do Auth, alerta de uso do Firestore no Cloud Monitoring e política 2.1 publicada em 2026-12-11. A prova de rede sem conta mostrou que o App Check **não** fala com o Google sem conta: ele só atesta quando o app usa o Auth ou o Firestore (seção 3.5 da política)
 - [ ] **Prova de rede com conta no release (portão do primeiro APK release, sessão 034):** num celular real, APK release com login, capturar DNS/SNI e conferir que o Play Integrity e o App Check só aparecem com a conta em uso, como diz a seção 3.5 da política 2.1. Divergência = política nova antes do APK sair
 - [ ] Rever a decisão 001 (proxy) antes da loja (se entrar, o proxy recebe IP e buscas: rever as seções 2, 3, 6 e 9 da política e publicar nova versão antes, sessão 033): host do proxy em `AppConfig.allowedHosts`, e atenção ao `replace(queryParameters:)`, que descarta a query da base URL
-- [ ] Build release ofuscado e assinado: pôr `--obfuscate --split-debug-info=build/symbols` no comando do `CLAUDE.md` e trocar a assinatura de debug. Junto (decisão 022): o plugin Gradle `com.google.firebase.crashlytics` para o mapping do R8 e o envio dos símbolos do Dart (`firebase crashlytics:symbols:upload`); no formulário de Segurança dos dados, as três categorias do Crashlytics da decisão 022
+- [x] Build release ofuscado e assinado. **Sessão 035, decisão 024:** chave de upload fora do git, build release que falha sem o `key.properties`, `--obfuscate --split-debug-info` nos comandos, plugin Gradle do Crashlytics (mapping do R8) e envio dos símbolos do Dart, com a simbolização conferida no console
+- [ ] Na criação do app no Play Console: SHA-1 e SHA-256 da chave de assinatura da Google no Firebase e o SHA-1 dela na restrição da chave de API (decisão 024); no formulário de Segurança dos dados, as três categorias do Crashlytics (decisão 022)
 
 ## Fase 5 — Paridade com o web
 O que o projeto web (`cfrdlima/Ja-vi-esse-filme`) tem e o app não. Referência só de produto: cada item é reimplementado com TDD, sem portar código. Ordem combinada com o usuário em 2026-12-03.

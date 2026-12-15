@@ -1,10 +1,21 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
     id("com.google.gms.google-services")
     // END: FlutterFire Configuration
+    id("com.google.firebase.crashlytics")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Chave de upload do Play App Signing (decisão 024). O key.properties e o
+// keystore ficam fora do git; sem eles, só o build release falha.
+val keystorePropertiesFile = rootProject.file("key.properties")
+val keystoreProperties = Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
 android {
@@ -28,11 +39,20 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        create("release") {
+            if (keystorePropertiesFile.exists()) {
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = keystoreProperties.getProperty("storeFile")?.let { file(it) }
+                storePassword = keystoreProperties.getProperty("storePassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 }
@@ -45,4 +65,17 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+// Sem a chave, o release nunca cai na assinatura de debug (decisão 024).
+// A checagem fica na execução para não quebrar o debug, o profile e o CI.
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    val missingKeystore = !keystorePropertiesFile.exists()
+    doFirst {
+        if (missingKeystore) {
+            throw GradleException(
+                "Build release sem android/key.properties. Veja a decisão 024 e o README.",
+            )
+        }
+    }
 }
