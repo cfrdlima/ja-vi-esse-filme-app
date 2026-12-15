@@ -47,4 +47,19 @@ void main() {
     );
     expect(requests, 0);
   });
+
+  test('deve devolver os detalhes da série', () async {
+    final repository = repositoryWith('{"id":7,"name":"Dark"}');
+
+    final details = await repository.details(7);
+
+    expect((details.id, details.title), (7, 'Dark'));
+  });
+
+  test('deve recusar id menor que 1 sem chamar o TMDB', () async {
+    final repository = repositoryWith('{}');
+
+    await expectLater(() => repository.details(0), throwsA(isA<RangeError>()));
+    expect(requests, 0);
+  });
 }

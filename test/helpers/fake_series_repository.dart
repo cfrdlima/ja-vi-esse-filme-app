@@ -3,14 +3,18 @@ import 'dart:async';
 import 'package:ja_vi_esse_filme/core/paging/paged_result.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_category.dart';
+import 'package:ja_vi_esse_filme/features/series/domain/entities/series_details.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/repositories/series_repository.dart';
 
 /// Repositório controlado pelo teste, como o `FakeMovieRepository`: cada
-/// pedido fica pendente até o [complete] ou o [fail].
+/// pedido fica pendente até o [complete] ou o [fail] (listas) e o
+/// [completeDetails] ou o [failDetails] (detalhes).
 class FakeSeriesRepository implements SeriesRepository {
   final List<int> requestedPages = [];
   final List<SeriesCategory> requestedCategories = [];
+  final List<int> requestedDetails = [];
   final List<Completer<PagedResult<Series>>> _pending = [];
+  final List<Completer<SeriesDetails>> _pendingDetails = [];
 
   @override
   Future<PagedResult<Series>> byCategory(
@@ -28,6 +32,20 @@ class FakeSeriesRepository implements SeriesRepository {
       _pending.removeAt(0).complete(page);
 
   void fail(Object error) => _pending.removeAt(0).completeError(error);
+
+  @override
+  Future<SeriesDetails> details(int id) {
+    requestedDetails.add(id);
+    final completer = Completer<SeriesDetails>();
+    _pendingDetails.add(completer);
+    return completer.future;
+  }
+
+  void completeDetails(SeriesDetails details) =>
+      _pendingDetails.removeAt(0).complete(details);
+
+  void failDetails(Object error) =>
+      _pendingDetails.removeAt(0).completeError(error);
 }
 
 PagedResult<Series> seriesPage({

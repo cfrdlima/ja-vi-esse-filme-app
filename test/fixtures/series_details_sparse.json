@@ -1,0 +1,41 @@
+{
+  "id": 7,
+  "name": "",
+  "original_name": "Série Sem Pôster",
+  "original_language": "ja",
+  "overview": "",
+  "poster_path": null,
+  "first_air_date": "",
+  "number_of_seasons": null,
+  "vote_average": 0,
+  "genres": null,
+  "aggregate_credits": {
+    "cast": [
+      {
+        "id": 55,
+        "name": "Sem papel",
+        "profile_path": null,
+        "roles": null
+      },
+      {
+        "id": 56,
+        "name": null,
+        "roles": []
+      }
+    ]
+  },
+  "translations": {
+    "translations": [
+      {
+        "iso_3166_1": "JP",
+        "iso_639_1": "ja",
+        "data": {
+          "overview": "あらすじ。"
+        }
+      }
+    ]
+  },
+  "videos": {
+    "results": []
+  }
+}
