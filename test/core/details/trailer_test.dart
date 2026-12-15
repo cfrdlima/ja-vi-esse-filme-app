@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ja_vi_esse_filme/features/movies/domain/entities/trailer.dart';
+import 'package:ja_vi_esse_filme/core/details/trailer.dart';
 
 void main() {
   Trailer trailerWithKey(String key) => Trailer(

@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/details/trailer.dart';
 import 'package:ja_vi_esse_filme/features/movies/data/models/movie_details_model.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_details.dart';
-import 'package:ja_vi_esse_filme/features/movies/domain/entities/trailer.dart';
 
 import '../../../../helpers/fixtures.dart';
 

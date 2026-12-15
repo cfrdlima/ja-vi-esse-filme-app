@@ -1,7 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ja_vi_esse_filme/features/movies/domain/entities/cast_member.dart';
+import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
+import 'package:ja_vi_esse_filme/core/details/title_details.dart';
+import 'package:ja_vi_esse_filme/core/details/trailer.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_details.dart';
-import 'package:ja_vi_esse_filme/features/movies/domain/entities/trailer.dart';
 
 void main() {
   List<CastMember> castOf(int count) => [
@@ -13,7 +14,7 @@ void main() {
       MovieDetails(id: 1, title: 'Filme', overview: '', cast: cast);
 
   test('deve manter o elenco até o teto de 15 pessoas', () {
-    final cast = castOf(MovieDetails.maxCast);
+    final cast = castOf(TitleDetails.maxCast);
 
     final details = detailsWith(cast);
 
@@ -159,7 +160,7 @@ void main() {
 
       final details = detailsWithTrailers(trailers);
 
-      expect(details.trailers, trailers.take(MovieDetails.maxTrailers));
+      expect(details.trailers, trailers.take(TitleDetails.maxTrailers));
     });
 
     test('deve cortar os trailers em 5', () {
@@ -167,7 +168,7 @@ void main() {
 
       final details = detailsWithTrailers(trailers);
 
-      expect(details.trailers, hasLength(MovieDetails.maxTrailers));
+      expect(details.trailers, hasLength(TitleDetails.maxTrailers));
     });
 
     test('deve ordenar antes de cortar', () {

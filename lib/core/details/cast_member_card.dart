@@ -1,12 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../core/network/tmdb_image_url.dart';
-import '../../../../core/theme/app_motion.dart';
-import '../../../../core/theme/app_sizes.dart';
-import '../../../../core/theme/app_theme_tokens.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../domain/entities/cast_member.dart';
+import '../../l10n/app_localizations.dart';
+import '../network/tmdb_image_url.dart';
+import '../theme/app_motion.dart';
+import '../theme/app_sizes.dart';
+import '../theme/app_theme_tokens.dart';
+import 'cast_member.dart';
 
 /// Uma pessoa do elenco: foto 2:3, nome e personagem. O leitor de tela lê
 /// tudo num nó só, e a foto é decorativa dentro dele.

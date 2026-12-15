@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/details/trailer.dart';
+import 'package:ja_vi_esse_filme/core/details/trailer_list.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/links/external_link_opener.dart';
-import 'package:ja_vi_esse_filme/features/movies/domain/entities/trailer.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/trailer_list.dart';
 import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../helpers/fake_link_opener.dart';
-import '../../../../helpers/test_app.dart';
+import '../../helpers/fake_link_opener.dart';
+import '../../helpers/test_app.dart';
 
 void main() {
   final l10n = lookupAppLocalizations(AppLocale.locale);
