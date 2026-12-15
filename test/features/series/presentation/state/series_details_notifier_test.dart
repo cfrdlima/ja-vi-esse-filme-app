@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/details/details_state.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_details.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/state/series_details_notifier.dart';
-import 'package:ja_vi_esse_filme/features/series/presentation/state/series_details_state.dart';
 
 import '../../../../helpers/fake_series_repository.dart';
 
@@ -25,7 +25,7 @@ void main() {
   }
 
   test('deve começar carregando', () {
-    expect(notifierFor(7).state, isA<SeriesDetailsLoading>());
+    expect(notifierFor(7).state, isA<DetailsLoading<SeriesDetails>>());
   });
 
   test('deve pedir os detalhes do id recebido', () {
@@ -42,7 +42,10 @@ void main() {
     repository.completeDetails(details);
     await future;
 
-    expect((notifier.state as SeriesDetailsLoaded).details, same(details));
+    expect(
+      (notifier.state as DetailsLoaded<SeriesDetails>).details,
+      same(details),
+    );
   });
 
   test('deve ir para não encontrada quando o TMDB responde 404', () async {
@@ -52,7 +55,7 @@ void main() {
     repository.failDetails(const NotFoundFailure());
     await future;
 
-    expect(notifier.state, isA<SeriesDetailsNotFound>());
+    expect(notifier.state, isA<DetailsNotFound<SeriesDetails>>());
   });
 
   test('deve guardar a falha quando o pedido falha', () async {
@@ -63,7 +66,7 @@ void main() {
     await future;
 
     expect(
-      (notifier.state as SeriesDetailsError).failure,
+      (notifier.state as DetailsError<SeriesDetails>).failure,
       isA<NetworkFailure>(),
     );
   });
@@ -73,6 +76,6 @@ void main() {
 
     await notifier.load();
 
-    expect(notifier.state, isA<SeriesDetailsNotFound>());
+    expect(notifier.state, isA<DetailsNotFound<SeriesDetails>>());
   });
 }

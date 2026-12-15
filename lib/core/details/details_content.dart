@@ -61,18 +61,18 @@ class DetailsContent extends StatelessWidget {
                 _Genres(genres: details.genres),
               ],
               SizedBox(height: spacing.lg),
-              SectionTitle(text: l10n.movieOverviewTitle),
+              SectionTitle(text: l10n.detailsOverviewTitle),
               SizedBox(height: spacing.sm),
               _Overview(text: details.overview),
               if (details.cast.isNotEmpty) ...[
                 SizedBox(height: spacing.lg),
-                SectionTitle(text: l10n.movieCastTitle),
+                SectionTitle(text: l10n.detailsCastTitle),
                 SizedBox(height: spacing.sm),
                 _CastRow(cast: details.cast),
               ],
               if (details.trailers.isNotEmpty) ...[
                 SizedBox(height: spacing.lg),
-                SectionTitle(text: l10n.movieTrailersTitle),
+                SectionTitle(text: l10n.detailsTrailersTitle),
                 SizedBox(height: spacing.sm),
                 TrailerList(trailers: details.trailers),
               ],
@@ -191,7 +191,7 @@ class _Overview extends StatelessWidget {
     final theme = Theme.of(context);
     if (text.isNotEmpty) return Text(text, style: theme.textTheme.bodyLarge);
     return Text(
-      AppLocalizations.of(context).movieNoOverview,
+      AppLocalizations.of(context).detailsNoOverview,
       style: theme.textTheme.bodyLarge?.copyWith(
         color: theme.colorScheme.onSurfaceVariant,
       ),

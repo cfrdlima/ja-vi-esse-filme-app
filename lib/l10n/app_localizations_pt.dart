@@ -218,16 +218,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get movieNotFound => 'Filme não encontrado.';
 
   @override
-  String get movieOverviewTitle => 'Sinopse';
+  String get detailsOverviewTitle => 'Sinopse';
 
   @override
-  String get movieNoOverview => 'Sinopse não disponível.';
+  String get detailsNoOverview => 'Sinopse não disponível.';
 
   @override
-  String get movieCastTitle => 'Elenco';
+  String get detailsCastTitle => 'Elenco';
 
   @override
-  String moviePosterOf(String title) {
+  String detailsPosterOf(String title) {
     return 'Pôster de $title';
   }
 
@@ -237,7 +237,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get movieTrailersTitle => 'Trailers';
+  String get detailsTrailersTitle => 'Trailers';
 
   @override
   String get trailerKindTrailer => 'Trailer';

@@ -8,8 +8,8 @@ import '../../domain/entities/series_details.dart';
 import '../models/series_details_model.dart';
 import '../models/series_model.dart';
 
-/// Séries do TMDB: listas e detalhes. O [TmdbClient] já converte status e erros de rede em
-/// falhas tipadas; aqui só o JSON vira entidade.
+/// Séries do TMDB: listas e detalhes. O [TmdbClient] já converte status e
+/// erros de rede em falhas tipadas; aqui só o JSON vira entidade.
 class SeriesRemoteDataSource {
   SeriesRemoteDataSource({required this._client});
 

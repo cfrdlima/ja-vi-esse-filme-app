@@ -31,7 +31,7 @@ class SeriesDetailsContent extends StatelessWidget {
         seriesId: details.id,
         child: SeriesPoster.labeled(
           posterPath: details.posterPath,
-          label: l10n.moviePosterOf(title),
+          label: l10n.detailsPosterOf(title),
         ),
       ),
       facts: [

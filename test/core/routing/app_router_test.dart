@@ -88,7 +88,7 @@ Future<GoRouter> pumpAppRouter(
 /// Detalhes, que pousa no fim do voo, lê "Pôster de…".
 bool isFirstMovie(MoviePoster poster) => {
   'Filme 1',
-  lookupAppLocalizations(AppLocale.locale).moviePosterOf('Filme 1'),
+  lookupAppLocalizations(AppLocale.locale).detailsPosterOf('Filme 1'),
 }.contains(poster.label);
 
 Future<void> tapDestination(WidgetTester tester, String label) async {
@@ -635,7 +635,7 @@ void main() {
       expect(previewOf(tester), isNull);
     });
 
-    testWidgets('deve voar com o pôster da grade', (tester) async {
+    testWidgets('deve pôr o pôster da grade no Hero da série', (tester) async {
       await openSeriesTab(tester);
 
       expect(

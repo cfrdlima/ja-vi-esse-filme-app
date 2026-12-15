@@ -185,7 +185,7 @@ void main() {
       await pumpWith(tester, complete);
 
       expect(
-        find.bySemanticsLabel(l10n.moviePosterOf('A Guerra dos Tronos')),
+        find.bySemanticsLabel(l10n.detailsPosterOf('A Guerra dos Tronos')),
         findsOneWidget,
       );
     });
@@ -205,8 +205,8 @@ void main() {
 
       expect(textsOf(tester), [
         'Série Sem Nada',
-        l10n.movieOverviewTitle,
-        l10n.movieNoOverview,
+        l10n.detailsOverviewTitle,
+        l10n.detailsNoOverview,
       ]);
     });
 

@@ -139,14 +139,14 @@
   "@movieDetailsLoading": { "description": "Anúncio do leitor de tela enquanto os detalhes do filme carregam" },
   "movieNotFound": "Filme não encontrado.",
   "@movieNotFound": { "description": "Detalhes de um filme que o TMDB não tem (404) ou endereço com id inválido" },
-  "movieOverviewTitle": "Sinopse",
-  "@movieOverviewTitle": { "description": "Título da seção de sinopse nos detalhes" },
-  "movieNoOverview": "Sinopse não disponível.",
-  "@movieNoOverview": { "description": "Quando o filme não tem sinopse em pt-BR nem no idioma original" },
-  "movieCastTitle": "Elenco",
-  "@movieCastTitle": { "description": "Título da seção de elenco nos detalhes" },
-  "moviePosterOf": "Pôster de {title}",
-  "@moviePosterOf": {
+  "detailsOverviewTitle": "Sinopse",
+  "@detailsOverviewTitle": { "description": "Título da seção de sinopse nos detalhes" },
+  "detailsNoOverview": "Sinopse não disponível.",
+  "@detailsNoOverview": { "description": "Quando o filme ou a série não tem sinopse em pt-BR nem no idioma original" },
+  "detailsCastTitle": "Elenco",
+  "@detailsCastTitle": { "description": "Título da seção de elenco nos detalhes" },
+  "detailsPosterOf": "Pôster de {title}",
+  "@detailsPosterOf": {
     "description": "Rótulo de acessibilidade do pôster no cabeçalho dos detalhes",
     "placeholders": { "title": { "type": "String" } }
   },
@@ -155,8 +155,8 @@
     "description": "O leitor de tela lê a pessoa do elenco e o personagem num nó só",
     "placeholders": { "name": { "type": "String" }, "character": { "type": "String" } }
   },
-  "movieTrailersTitle": "Trailers",
-  "@movieTrailersTitle": { "description": "Título da seção de trailers nos detalhes" },
+  "detailsTrailersTitle": "Trailers",
+  "@detailsTrailersTitle": { "description": "Título da seção de trailers nos detalhes" },
   "trailerKindTrailer": "Trailer",
   "@trailerKindTrailer": { "description": "Tipo de vídeo: trailer completo" },
   "trailerKindTeaser": "Teaser",

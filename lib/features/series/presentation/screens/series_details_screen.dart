@@ -9,7 +9,7 @@ import '../state/series_details_notifier.dart';
 import '../widgets/series_details_content.dart';
 import '../widgets/series_details_skeleton.dart';
 
-/// Detalhes de uma série, numa rota dentro da aba que o abriu.
+/// Detalhes de uma série, numa rota dentro da aba que a abriu.
 class SeriesDetailsScreen extends StatelessWidget {
   const SeriesDetailsScreen({this.preview, super.key});
 
