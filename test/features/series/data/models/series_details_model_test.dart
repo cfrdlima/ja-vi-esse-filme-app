@@ -50,7 +50,7 @@ void main() {
     });
 
     test('deve converter os gêneros na ordem do TMDB', () {
-      expect(details.genres, ['Sci-Fi & Fantasy', 'Drama']);
+      expect(details.genres, ['Ficção científica e fantasia', 'Drama']);
     });
 
     test('deve usar a sinopse em pt-BR', () {
@@ -72,6 +72,44 @@ void main() {
 
     test('deve ficar só com trailer e teaser', () {
       expect(details.trailers.map((trailer) => trailer.key), ['bjqEWgDVPe0']);
+    });
+  });
+
+  // O TMDB não traduz estes nomes, nem com `language=pt-BR`.
+  group('gêneros que chegam em inglês', () {
+    const translations = {
+      'Action & Adventure': 'Ação e aventura',
+      'Kids': 'Infantil',
+      'News': 'Notícias',
+      'Reality': 'Reality show',
+      'Sci-Fi & Fantasy': 'Ficção científica e fantasia',
+      'Soap': 'Novela',
+      'Talk': 'Programa de entrevistas',
+      'War & Politics': 'Guerra e política',
+    };
+    for (final MapEntry(key: english, value: portuguese)
+        in translations.entries) {
+      test('deve traduzir $english', () {
+        final details = parse({
+          'id': 1,
+          'genres': [
+            {'id': 1, 'name': english},
+          ],
+        });
+
+        expect(details.genres, [portuguese]);
+      });
+    }
+
+    test('deve manter o nome que não conhece', () {
+      final details = parse({
+        'id': 1,
+        'genres': [
+          {'id': 1, 'name': 'Mistério'},
+        ],
+      });
+
+      expect(details.genres, ['Mistério']);
     });
   });
 

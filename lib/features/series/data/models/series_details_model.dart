@@ -15,6 +15,19 @@ final class SeriesDetailsModel {
     return SeriesDetailsModel._(json, id);
   }
 
+  // Gêneros de TV que o TMDB manda em inglês mesmo com `language=pt-BR`. A
+  // chave é o nome, e não o id: se o TMDB traduzir um, vale a tradução dele.
+  static const _untranslatedGenres = {
+    'Action & Adventure': 'Ação e aventura',
+    'Kids': 'Infantil',
+    'News': 'Notícias',
+    'Reality': 'Reality show',
+    'Sci-Fi & Fantasy': 'Ficção científica e fantasia',
+    'Soap': 'Novela',
+    'Talk': 'Programa de entrevistas',
+    'War & Politics': 'Guerra e política',
+  };
+
   final Map<String, Object?> _json;
   final int _id;
 
@@ -32,7 +45,10 @@ final class SeriesDetailsModel {
       _ => null,
     },
     voteAverage: TmdbJson.voteAverage(_json['vote_average']),
-    genres: TmdbDetailsJson.genres(_json),
+    genres: [
+      for (final genre in TmdbDetailsJson.genres(_json))
+        _untranslatedGenres[genre] ?? genre,
+    ],
     cast: TmdbDetailsJson.cast(
       _json['aggregate_credits'],
       characterOf: _mainCharacter,
