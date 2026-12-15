@@ -9,6 +9,7 @@ import 'package:ja_vi_esse_filme/core/details/trailer_list.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/links/external_link_opener.dart';
+import 'package:ja_vi_esse_filme/core/theme/app_sizes.dart';
 import 'package:ja_vi_esse_filme/core/widgets/retry_button.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_details.dart';
@@ -16,6 +17,7 @@ import 'package:ja_vi_esse_filme/features/series/presentation/screens/series_det
 import 'package:ja_vi_esse_filme/features/series/presentation/state/series_details_notifier.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_details_content.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
+import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster_hero.dart';
 import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
@@ -56,22 +58,23 @@ void main() {
   );
   final bare = SeriesDetails(id: 7, title: 'Série Sem Nada', overview: '');
 
-  Widget screen({Series? preview}) => testApp(
-    home: Provider<ExternalLinkOpener>.value(
-      value: FakeLinkOpener(),
-      child: ChangeNotifierProvider(
-        create: (_) {
-          final notifier = SeriesDetailsNotifier(
-            repository: repository,
-            seriesId: 7,
-          );
-          unawaited(notifier.load());
-          return notifier;
-        },
-        child: SeriesDetailsScreen(preview: preview),
-      ),
+  Widget detailsScreen({Series? preview}) => Provider<ExternalLinkOpener>.value(
+    value: FakeLinkOpener(),
+    child: ChangeNotifierProvider(
+      create: (_) {
+        final notifier = SeriesDetailsNotifier(
+          repository: repository,
+          seriesId: 7,
+        );
+        unawaited(notifier.load());
+        return notifier;
+      },
+      child: SeriesDetailsScreen(preview: preview),
     ),
   );
+
+  Widget screen({Series? preview}) =>
+      testApp(home: detailsScreen(preview: preview));
 
   Future<void> pumpWith(WidgetTester tester, SeriesDetails details) async {
     await tester.pumpWidget(screen());
@@ -216,6 +219,68 @@ void main() {
       await pumpWith(tester, SeriesDetails(id: 7, title: '', overview: ''));
 
       expect(find.text(l10n.seriesUntitled), findsNWidgets(2));
+    });
+  });
+
+  group('transição', () {
+    const gridWidth = 60.0;
+    const preview = Series(id: 7, name: 'A Guerra dos Tronos');
+
+    // Uma grade de um pôster só, que empilha os detalhes como a aba faz.
+    Future<void> pumpGrid(WidgetTester tester) => tester.pumpWidget(
+      testApp(
+        home: Builder(
+          builder: (context) => Align(
+            alignment: Alignment.bottomRight,
+            child: SizedBox(
+              width: gridWidth,
+              child: SeriesPosterHero(
+                seriesId: 7,
+                child: SeriesPoster(
+                  series: preview,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => detailsScreen(preview: preview),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    Future<void> tapAndFlyHalfway(WidgetTester tester) async {
+      await tester.tap(find.byType(SeriesPoster));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    testWidgets('deve voar com o pôster da grade até os detalhes', (
+      tester,
+    ) async {
+      await pumpGrid(tester);
+
+      await tapAndFlyHalfway(tester);
+
+      expect(
+        tester.getSize(find.byType(SeriesPoster)).width,
+        inExclusiveRange(gridWidth, AppSizes.detailsPosterWidth),
+      );
+    });
+
+    testWidgets('deve seguir voando quando a série chega no meio do voo', (
+      tester,
+    ) async {
+      await pumpGrid(tester);
+      await tapAndFlyHalfway(tester);
+
+      repository.completeDetails(complete);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+
+      expect(find.byType(SeriesPoster), findsOneWidget);
     });
   });
 
