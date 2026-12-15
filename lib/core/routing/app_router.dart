@@ -5,15 +5,17 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../features/about/presentation/screens/about_screen.dart';
+import '../../features/discover/presentation/screens/discover_screen.dart';
 import '../../features/movies/domain/entities/movie.dart';
 import '../../features/movies/domain/repositories/movie_repository.dart';
-import '../../features/movies/presentation/screens/discover_screen.dart';
 import '../../features/movies/presentation/screens/movie_details_screen.dart';
 import '../../features/movies/presentation/screens/search_screen.dart';
 import '../../features/movies/presentation/state/discover_notifier.dart';
 import '../../features/movies/presentation/state/movie_details_notifier.dart';
 import '../../features/movies/presentation/state/search_notifier.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/series/domain/repositories/series_repository.dart';
+import '../../features/series/presentation/state/series_discover_notifier.dart';
 import '../../features/shelf/data/sources/tmdb_movie_copy_source.dart';
 import '../../features/shelf/domain/entities/movie_list.dart';
 import '../../features/shelf/domain/repositories/movie_copy_source.dart';
@@ -27,6 +29,7 @@ import 'not_found_screen.dart';
 /// testes).
 GoRouter createAppRouter({
   required MovieRepository movieRepository,
+  required SeriesRepository seriesRepository,
   required String appVersion,
 }) => GoRouter(
   initialLocation: AppRoutes.discover,
@@ -38,8 +41,18 @@ GoRouter createAppRouter({
         path: AppRoutes.discover,
         // O shell mantém a aba viva, então a lista e a rolagem sobrevivem à
         // troca de aba.
-        root: ChangeNotifierProvider(
-          create: (_) => DiscoverNotifier(repository: movieRepository),
+        root: MultiProvider(
+          providers: [
+            ChangeNotifierProvider(
+              create: (_) => DiscoverNotifier(repository: movieRepository),
+            ),
+            // Preguiçoso, que é o padrão: as séries só são pedidas ao TMDB
+            // quando a pessoa abre Séries.
+            ChangeNotifierProvider(
+              create: (_) =>
+                  SeriesDiscoverNotifier(repository: seriesRepository),
+            ),
+          ],
           child: const DiscoverScreen(),
         ),
         routes: [_movieDetailsRoute(movieRepository)],

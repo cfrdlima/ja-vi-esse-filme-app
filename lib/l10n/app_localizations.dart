@@ -154,6 +154,42 @@ abstract class AppLocalizations {
   /// **'Nenhum filme por aqui agora.'**
   String get discoverEmpty;
 
+  /// Opção do seletor no topo do Descobrir (decisão 026)
+  ///
+  /// In pt, this message translates to:
+  /// **'Filmes'**
+  String get mediaKindMovies;
+
+  /// Opção do seletor no topo do Descobrir (decisão 026)
+  ///
+  /// In pt, this message translates to:
+  /// **'Séries'**
+  String get mediaKindSeries;
+
+  /// Anúncio do leitor de tela enquanto uma grade de séries carrega
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando séries'**
+  String get seriesLoading;
+
+  /// Rótulo de acessibilidade do pôster quando o TMDB não manda nome nenhum
+  ///
+  /// In pt, this message translates to:
+  /// **'Série sem título'**
+  String get seriesUntitled;
+
+  /// Estado vazio da categoria de séries escolhida, que vem do TMDB e não do usuário
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma série por aqui agora.'**
+  String get discoverSeriesEmpty;
+
+  /// Categoria da Descobrir: séries com episódio nos próximos 7 dias
+  ///
+  /// In pt, this message translates to:
+  /// **'No ar'**
+  String get categoryOnTheAir;
+
   /// Título da tela Buscar; separado de tabSearch para que encurtar o rótulo da aba não mude o título
   ///
   /// In pt, this message translates to:

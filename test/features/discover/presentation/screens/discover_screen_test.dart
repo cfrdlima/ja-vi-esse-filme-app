@@ -6,18 +6,23 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
+import 'package:ja_vi_esse_filme/core/widgets/media_kind_selector.dart';
 import 'package:ja_vi_esse_filme/core/widgets/poster_skeleton.dart';
+import 'package:ja_vi_esse_filme/features/discover/presentation/screens/discover_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_category.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/screens/discover_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/state/category_movies_notifier.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/state/discover_notifier.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/poster_hero.dart';
+import 'package:ja_vi_esse_filme/features/series/domain/entities/series_category.dart';
+import 'package:ja_vi_esse_filme/features/series/presentation/state/series_discover_notifier.dart';
+import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
 import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/fake_movie_repository.dart';
+import '../../../../helpers/fake_series_repository.dart';
 import '../../../../helpers/test_app.dart';
 
 void main() {
@@ -523,6 +528,176 @@ void main() {
 
         await expectAccessible(tester);
       });
+    }
+  });
+
+  group('séries', () {
+    late FakeSeriesRepository seriesRepository;
+    final createdSeries = <SeriesDiscoverNotifier>[];
+
+    setUp(() => seriesRepository = FakeSeriesRepository());
+
+    tearDown(() {
+      for (final notifier in createdSeries) {
+        notifier.dispose();
+      }
+      createdSeries.clear();
+    });
+
+    Future<void> pumpBoth(WidgetTester tester) => tester.pumpWidget(
+      testApp(
+        home: MultiProvider(
+          providers: [
+            ChangeNotifierProvider.value(value: createDiscover()),
+            // Preguiçoso, como no router: nasce na primeira leitura.
+            ListenableProvider(
+              create: (_) {
+                final notifier = SeriesDiscoverNotifier(
+                  repository: seriesRepository,
+                );
+                createdSeries.add(notifier);
+                return notifier;
+              },
+            ),
+          ],
+          child: const DiscoverScreen(),
+        ),
+      ),
+    );
+
+    Future<void> openSeries(WidgetTester tester) async {
+      await tester.tap(find.text(l10n.mediaKindSeries));
+      await tester.pump();
+    }
+
+    Future<void> openLoadedSeries(WidgetTester tester, {int count = 2}) async {
+      await openSeries(tester);
+      seriesRepository.complete(
+        seriesPage(page: 1, count: count, totalPages: 1),
+      );
+      await tester.pump();
+    }
+
+    testWidgets('deve abrir em filmes', (tester) async {
+      await pumpBoth(tester);
+
+      final selector = tester.widget<MediaKindSelector>(
+        find.byType(MediaKindSelector),
+      );
+      expect(selector.selected, MediaKind.movies);
+    });
+
+    testWidgets('não deve pedir séries antes de abrir Séries', (tester) async {
+      await pumpBoth(tester);
+
+      expect(seriesRepository.requestedCategories, isEmpty);
+    });
+
+    testWidgets('deve pedir as em alta ao abrir Séries', (tester) async {
+      await pumpBoth(tester);
+      await openSeries(tester);
+
+      expect(seriesRepository.requestedCategories, [SeriesCategory.trending]);
+    });
+
+    testWidgets('deve oferecer as três categorias de séries', (tester) async {
+      await pumpBoth(tester);
+      await openSeries(tester);
+
+      final labels = tester
+          .widgetList<ChoiceChip>(find.byType(ChoiceChip))
+          .map((chip) => (chip.label as Text).data);
+      expect(labels, [
+        l10n.categoryTrending,
+        l10n.categoryOnTheAir,
+        l10n.categoryTopRated,
+      ]);
+    });
+
+    testWidgets('deve carregar a categoria tocada', (tester) async {
+      await pumpBoth(tester);
+      await openSeries(tester);
+
+      await tester.tap(find.text(l10n.categoryOnTheAir));
+      await tester.pump();
+
+      expect(
+        seriesRepository.requestedCategories.last,
+        SeriesCategory.onTheAir,
+      );
+    });
+
+    testWidgets('deve mostrar o skeleton enquanto carrega', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pumpBoth(tester);
+      await openSeries(tester);
+
+      expect(find.byType(PosterSkeleton), findsWidgets);
+      expect(find.bySemanticsLabel(l10n.seriesLoading), findsOneWidget);
+      semantics.dispose();
+    });
+
+    testWidgets('deve mostrar um pôster por série', (tester) async {
+      await pumpBoth(tester);
+      await openLoadedSeries(tester, count: 3);
+
+      expect(find.byType(SeriesPoster), findsNWidgets(3));
+      expect(find.byType(MoviePoster), findsNothing);
+    });
+
+    testWidgets('deve explicar que não há séries', (tester) async {
+      await pumpBoth(tester);
+      await openLoadedSeries(tester, count: 0);
+
+      expect(find.text(l10n.discoverSeriesEmpty), findsOneWidget);
+    });
+
+    testWidgets('deve tentar de novo depois de uma falha', (tester) async {
+      await pumpBoth(tester);
+      await openSeries(tester);
+      seriesRepository.fail(const NetworkFailure());
+      await tester.pump();
+
+      await tester.tap(find.text(l10n.retry));
+      await tester.pump();
+
+      expect(seriesRepository.requestedPages, [1, 1]);
+    });
+
+    testWidgets('deve voltar a Filmes no ponto em que estava', (tester) async {
+      await pumpBoth(tester);
+      await loadFirstPage(tester, count: 40, totalPages: 1);
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -500));
+      await tester.pump();
+      await openLoadedSeries(tester);
+
+      await tester.tap(find.text(l10n.mediaKindMovies));
+      await tester.pump();
+
+      final scrollable = tester.state<ScrollableState>(
+        find.descendant(
+          of: find.byType(CustomScrollView),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      expect(scrollable.position.pixels, greaterThan(0));
+      expect(repository.requestedPages, [1]);
+    });
+
+    for (final large in [false, true]) {
+      testWidgets(
+        'deve ser acessível num celular estreito${large ? ' com a fonte 2x' : ''}',
+        (tester) async {
+          useNarrowPhone(tester);
+          if (large) useLargeFont(tester);
+          await pumpBoth(tester);
+          await openLoadedSeries(tester);
+          // A cor do segmento muda com animação; o contraste vale no fim dela.
+          await tester.pump(const Duration(seconds: 1));
+
+          await expectAccessible(tester);
+        },
+      );
     }
   });
 }

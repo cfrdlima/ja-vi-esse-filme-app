@@ -22,6 +22,7 @@ import 'helpers/fake_link_opener.dart';
 import 'helpers/fake_movie_lists_repository.dart';
 import 'helpers/fake_shelf_repository.dart';
 import 'helpers/stub_movie_repository.dart';
+import 'helpers/stub_series_repository.dart';
 
 void main() {
   late FakeAuthRepository authRepository;
@@ -43,6 +44,7 @@ void main() {
   MainApp app({ExternalLinkOpener? linkOpener, String appVersion = ''}) =>
       MainApp(
         movieRepository: StubMovieRepository(),
+        seriesRepository: StubSeriesRepository(),
         authRepository: authRepository,
         shelfRepository: shelfRepository,
         movieListsRepository: movieListsRepository,

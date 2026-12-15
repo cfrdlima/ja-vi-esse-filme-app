@@ -39,6 +39,24 @@ class AppLocalizationsPt extends AppLocalizations {
   String get discoverEmpty => 'Nenhum filme por aqui agora.';
 
   @override
+  String get mediaKindMovies => 'Filmes';
+
+  @override
+  String get mediaKindSeries => 'Séries';
+
+  @override
+  String get seriesLoading => 'Carregando séries';
+
+  @override
+  String get seriesUntitled => 'Série sem título';
+
+  @override
+  String get discoverSeriesEmpty => 'Nenhuma série por aqui agora.';
+
+  @override
+  String get categoryOnTheAir => 'No ar';
+
+  @override
   String get searchTitle => 'Buscar';
 
   @override
