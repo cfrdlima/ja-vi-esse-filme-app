@@ -5,7 +5,7 @@
 ## Última sessão
 **035 — Fase 4: build release ofuscado e assinado** (fechada em 2026-12-15) · [log](sessoes/035-build-release-assinado.md)
 Release assinado com a chave de upload do Play App Signing (decisão 024) e ofuscado, com login, Estante e listas conferidos num celular real com o App Check ligado. O Crashlytics recebe as falhas do Dart e nativas legíveis, e o SHA-256 de debug saiu do App Check.
-**Próximo passo:** prova de rede com conta no release (portão do primeiro APK distribuído), com o celular e o APK já prontos; ou os filtros de filmes da Fase 5.
+**Próximo passo:** séries no Descobrir (Fase 5).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -81,14 +81,29 @@ Release assinado com a chave de upload do Play App Signing (decisão 024) e ofus
 - [x] Crash reporting. **Sessão 032, decisão 022:** Crashlytics opt-in, desligado no manifest e ligado pelo switch "Enviar relatórios de erro" do Perfil (o consentimento fica no próprio SDK); só o texto mascarado pelo `redactSecrets` sai, sem `setUserIdentifier`; o log local só em debug; a política 3.3, 4, 6, 7 e 8 descreve o serviço. APIs do Crashlytics e do Installations na restrição da chave. Conferido no emulador e no console
 - [x] Política de privacidade (sessão 033; automatizados em `test/docs/privacy_policy_test.dart`: o marcador, a vigência e a versão do cache citada; conferidos à mão e registrados no log: a cópia publicada, as permissões do manifest mesclado e os números do cache no código do pacote): nenhum marcador `A REVISAR`, vigência com data explícita, cópia publicada igual ao `docs/PRIVACIDADE.md` e permissões do manifest mesclado iguais às da política, e os números do cache de imagens (30 dias, cerca de 200) conferidos no `flutter_cache_manager` da versão em uso
 - [x] App Check do Firebase com enforcement no Firestore e no Auth, e o provedor de debug no desenvolvimento (decisões 010 e 023, **sessão 034**): Play Integrity em release ("Play e APK direto"), token de debug só fora do release (some do binário na compilação), enforcement aplicado no Firestore e no Auth com teste negativo (403), `localhost` fora do Auth, alerta de uso do Firestore no Cloud Monitoring e política 2.1 publicada em 2026-12-11. A prova de rede sem conta mostrou que o App Check **não** fala com o Google sem conta: ele só atesta quando o app usa o Auth ou o Firestore (seção 3.5 da política)
-- [ ] **Prova de rede com conta no release (portão do primeiro APK release, sessão 034):** num celular real, APK release com login, capturar DNS/SNI e conferir que o Play Integrity e o App Check só aparecem com a conta em uso, como diz a seção 3.5 da política 2.1. Divergência = política nova antes do APK sair
-- [ ] Rever a decisão 001 (proxy) antes da loja (se entrar, o proxy recebe IP e buscas: rever as seções 2, 3, 6 e 9 da política e publicar nova versão antes, sessão 033): host do proxy em `AppConfig.allowedHosts`, e atenção ao `replace(queryParameters:)`, que descarta a query da base URL
 - [x] Build release ofuscado e assinado. **Sessão 035, decisão 024:** chave de upload fora do git, build release que falha sem o `key.properties`, `--obfuscate --split-debug-info` nos comandos, plugin Gradle do Crashlytics (mapping do R8) e envio dos símbolos do Dart, com a simbolização conferida no console
-- [ ] Na criação do app no Play Console: SHA-1 e SHA-256 da chave de assinatura da Google no Firebase e o SHA-1 dela na restrição da chave de API (decisão 024); no formulário de Segurança dos dados, as três categorias do Crashlytics (decisão 022)
+- [x] Plano refeito para o uso da família, sem loja (decisão 025, sessão 036): saíram daqui o proxy, os itens do Play Console e a prova de rede com conta, que foi para o BACKLOG
 
-## Fase 5 — Paridade com o web
-O que o projeto web (`cfrdlima/Ja-vi-esse-filme`) tem e o app não. Referência só de produto: cada item é reimplementado com TDD, sem portar código. Ordem combinada com o usuário em 2026-12-03.
-- [ ] Filtros de filmes: gênero (`/genre/movie/list`) e ordenação (título, popularidade, média de votos e data de lançamento, crescente ou decrescente) pelo `/discover/movie` com `with_genres` e `sort_by`, paginado com o `PagedMoviesNotifier`. Conferir os campos no TMDB antes de modelar; `include_adult=false`
-- [ ] Recomendados e Semelhantes nos Detalhes do filme (`/movie/{id}/recommendations` e `/movie/{id}/similar`)
-- [ ] Onde assistir (`/movie/{id}/watch/providers`, região BR), com a atribuição ao JustWatch que o TMDB exige; o host dos logos validado como os demais
-- [ ] Séries (TV): Descobrir, Busca, Detalhes, filtros, Recomendados, Semelhantes e Onde assistir das séries. **Exige decisão** antes: feature própria, como a Estante, as listas e as regras do Firestore guardam uma série (hoje o documento é por filme) e a revisão da política de privacidade
+## Fase 5 — Séries (decisão 026)
+Filmes e séries separados por um seletor "Filmes | Séries" no topo das telas. Interface o mais simples possível, para quem tem pouca prática com o celular. Cada item é uma sessão, com TDD.
+- [ ] Séries no Descobrir: o seletor, e Em alta, No ar e Mais bem avaliadas, com a paginação infinita dos filmes. Nos filmes, "Em alta" no lugar de "Populares" e "Em breve" (decisão 027)
+- [ ] Detalhes da série: sinopse, gêneros, número de temporadas, nota, elenco (`aggregate_credits`) e trailers
+- [ ] Séries na Buscar, com o mesmo seletor (`/search/tv`, `include_adult=false`)
+- [ ] Estante das séries, dados: coleção `users/{uid}/series`, com as regras e os testes no emulador, o domínio, a camada `data`, a exclusão da conta e a limpeza mensal
+- [ ] Estante das séries, telas: marcar, nota e dia nos Detalhes, e o seletor na Estante, com as abas revistas para ficarem simples. Política de privacidade e página de exclusão novas antes de o APK sair
+
+## Fase 6 — Mais para descobrir (decisão 027)
+Vale para filmes e séries, com os endpoints da decisão 027. Referência só de produto: o projeto web (`cfrdlima/Ja-vi-esse-filme`), sem portar código. Cada item é uma sessão.
+- [ ] Onde assistir no Brasil, no alto dos Detalhes, com a atribuição ao JustWatch e o host dos logos validado
+- [ ] Classificação indicativa do Brasil nos Detalhes
+- [ ] Recomendados nos Detalhes, com os Semelhantes de reserva
+- [ ] Página do ator: foto, biografia e os filmes e séries em que atuou, aberta pelo elenco
+- [ ] A saga completa: os filmes da coleção, nos Detalhes do filme
+- [ ] Temporadas e episódios da série, só leitura
+- [ ] Explorar por gênero (`include_adult=false`)
+
+## Fase 7 — Entrega para a família (decisão 025)
+- [ ] Revisão de simplicidade: percorrer o app inteiro com a fonte grande, pensando em quem tem pouca prática com o celular (textos, número de opções por tela, abas escondidas pela rolagem)
+- [ ] Cópia do keystore e da senha fora da máquina (usuário; quanto antes, melhor)
+- [ ] Conta de distribuição limitada do Android e registro do pacote com o certificado de release (usuário)
+- [ ] APK release instalado e conferido num aparelho da família: login, Descobrir, Buscar, Estante, listas e atualização por cima da versão anterior

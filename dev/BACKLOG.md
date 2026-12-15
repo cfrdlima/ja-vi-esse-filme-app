@@ -130,3 +130,8 @@ Ideias que surgiram e não estão no plano imediato. Marque **[prioritário]** o
 - Teste negativo do App Check só no Firestore (conta já logada, comprovante inválido): a 034 só provou a recusa no login (sessão 034)
 - A guarda do build release em `test/docs/release_build_test.dart` é textual: pega a volta da chave de debug, não uma condição invertida no Gradle. Comparar o certificado com o SHA-256 esperado no próprio Gradle fecharia também o caso da chave errada (`security-auditor` da 035, B1 e I3)
 - O `libapp.so` do release traz o caminho local do projeto, com o nome de usuário da máquina; compilar de um caminho neutro evita (`security-auditor` da 035, I6)
+
+- Prova de rede com conta no release: num celular real, capturar DNS/SNI e conferir que o Play Integrity e o App Check só aparecem com a conta em uso (seção 3.5 da política 2.1). Deixou de ser portão com a decisão 025; volta a ser se o app ficar público (sessões 034 e 036)
+- Se o app for para a loja: rever o proxy (decisão 001) e a política junto, criar o app no Play Console, cadastrar os SHA da chave da Google (decisão 024) e preencher a Segurança dos dados com o Crashlytics (decisão 022) (decisão 025)
+- Séries nas listas personalizadas (decisão 026)
+- Marcar por temporada ou episódio (decisão 026)
