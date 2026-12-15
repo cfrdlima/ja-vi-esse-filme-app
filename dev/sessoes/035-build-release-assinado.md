@@ -1,6 +1,6 @@
 # Sessão 035 — Fase 4: build release ofuscado e assinado
 
-**Data**: 2026-12-11 · **Branch**: `feature/035-build-release-assinado` · **Status**: aberta
+**Data**: 2026-12-11 · **Branch**: `feature/035-build-release-assinado` · **Status**: fechada (2026-12-15)
 
 ## Objetivo
 Sair com um APK release ofuscado (`--obfuscate --split-debug-info`) e assinado com chave de release própria, no lugar da de debug. Junto (decisões 011, 022 e 023): plugin Gradle do Crashlytics para o mapping do R8, envio dos símbolos do Dart, SHA-1/SHA-256 de release no Firebase, na restrição da chave e no App Check, e o SHA-256 de debug fora do App Check. Destrava a prova de rede com conta num celular real.
@@ -42,6 +42,16 @@ Sair com um APK release ofuscado (`--obfuscate --split-debug-info`) e assinado c
 - [024 — Assinatura de release](../decisoes/024-assinatura-de-release.md): Play App Signing com chave de upload fora do git, build release falha sem o `key.properties`, plugin do Crashlytics 3.0.8 e o SHA-256 de debug fora do App Check
 
 ## Commits
+- 5f435ce docs: decisão 024 sobre a assinatura de release e log da sessão 035
+- 24fce9f add: assinatura de release pelo key.properties, sem cair na chave de debug
+- a5d29a2 docs: comando de build release ofuscado e passo a passo da chave de upload
+- 255897b add: plugin Gradle do Crashlytics para o mapping do R8
+- 7ba7534 docs: chave de upload e build release conferidos no log da sessão 035
+- 1a107ea chore: google-services.json com o certificado de upload
+- 5862a69 docs: login no release com o App Check conferido em celular real
+- 6a9d82b docs: simbolização do Crashlytics conferida no release
+- f0447f6 docs: SHA-256 de debug fora do App Check
+- 926f9ec fix: achados do security-auditor da 035 no README, na 024 e no .gitignore
 
 ## Notas
 - Certificado de upload (não é segredo): SHA-1 `E0:56:A2:1C:6F:B6:4A:B1:A9:0D:FB:88:7D:12:C7:13:19:19:C8:4A`, SHA-256 `3B:C1:B9:B3:6A:B2:85:EC:36:F3:B3:1D:A6:12:9E:AB:49:AD:29:34:D2:C8:5A:41:91:8B:C9:B1:62:D8:2A:66`.
@@ -49,3 +59,5 @@ Sair com um APK release ofuscado (`--obfuscate --split-debug-info`) e assinado c
 - O App Check usa a mesma lista de SHA-256 do app no Firebase: o de upload apareceu lá sozinho, e o de debug, excluído nas configurações do app, sumiu do App Check.
 - O `firebase crashlytics:symbols:upload` funcionou com o CLI logado numa conta sem acesso ao projeto. Ele cria a pasta `.crashlytics/` na raiz, agora no `.gitignore`.
 - Os dois problemas de teste ficaram abertos no Crashlytics ("teste de simbolizacao da sessao 035" e `FlutterFirebaseCrashlyticsPlugin.crash`) e podem ser fechados no console.
+- Fechamento (2026-12-15), equivalente local do CI (Actions travado): format sem mudança, `flutter analyze --fatal-infos` limpo, 2141 testes verdes, regras do Firestore 290/290 e gitleaks 8.30.0 sem vazamento.
+- Pendente: conferir o login no `flutter run` (token de debug) depois da retirada do SHA-256 de debug; a prova de rede com conta (PLANO) antes de distribuir qualquer APK; a cópia do keystore e da senha fora da máquina, com o usuário.
