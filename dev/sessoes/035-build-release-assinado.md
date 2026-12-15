@@ -32,7 +32,11 @@ Sair com um APK release ofuscado (`--obfuscate --split-debug-info`) e assinado c
 - [x] `strings` no `libapp.so`: nomes de classe Dart ofuscados e nenhum UUID de debug (0 e 0 nas três ABIs, por amostra de quatro nomes de classe)
 - [x] APK release instalado limpo, login, Estante e listas com o enforcement ligado. **Mudou:** feito num celular real (Galaxy SM-S931B, Android 17, arm64) no lugar do emulador, com o `env/prod.json`; o usuário fez o login e confirmou que deu tudo certo em 2026-12-15
 - [x] Falha forçada com o switch ligado chega ao Crashlytics simbolizada (Dart) e com o mapping (nativa, se viável). Conferido no console em 2026-12-15: o erro do Dart com nome de função, arquivo e linha, e a queda nativa (`b2.a` no logcat) como `FlutterFirebaseCrashlyticsPlugin.java:82`. Feito com um APK à parte, de entrada fora do repositório, trocado depois pelo release normal
-- [ ] `security-auditor` (toca build, assinatura e config)
+- [x] `security-auditor` (toca build, assinatura e config). **Aprovado**, sem crítico, alto nem médio
+  - [x] B1: o build aceita qualquer keystore válida. README com a conferência do certificado pelo `apksigner`, com teste (RED/GREEN)
+  - [x] B2: o APK de teste e o mapping dele sobravam em `build/`. Build release refeito por cima, com o certificado conferido
+  - [x] I2 e I5: só o SHA-1 na restrição da chave (README e 024 corrigidos); `*.p12` e `*.pfx` no `.gitignore`
+  - I3 e I6 no BACKLOG; I1, I4 e I7 sem ação nova
 
 ## Decisões
 - [024 — Assinatura de release](../decisoes/024-assinatura-de-release.md): Play App Signing com chave de upload fora do git, build release falha sem o `key.properties`, plugin do Crashlytics 3.0.8 e o SHA-256 de debug fora do App Check

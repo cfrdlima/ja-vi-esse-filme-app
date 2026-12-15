@@ -53,6 +53,8 @@ android/key.properties
 **/GoogleService-Info.plist
 *.jks
 *.keystore
+*.p12
+*.pfx
 
 # Cache do Python (scripts da skill ui-ux-pro-max)
 __pycache__/

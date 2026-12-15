@@ -33,8 +33,8 @@ Sobre o build sem a chave:
 - **Ofuscação:** o comando de build release do `CLAUDE.md` e do README passa a ter `--obfuscate --split-debug-info=build/symbols`. O `build/` já fica fora do git.
 - **Crashlytics:** plugin Gradle `com.google.firebase.crashlytics` 3.0.8, que envia o mapping do R8 no build release. Os símbolos do Dart saem com o `firebase crashlytics:symbols:upload` depois de cada build release que for distribuído, com o App ID do `google-services.json` (não é segredo).
 - **Certificados cadastrados no Google:**
-  - agora: SHA-1 e SHA-256 da chave de upload no app do Firebase e na restrição da chave de API (decisão 011), e o SHA-256 dela no App Check;
-  - quando o app existir no Play Console: o SHA-1 e o SHA-256 da chave de assinatura da Google, nos mesmos três lugares;
+  - agora: SHA-1 e SHA-256 da chave de upload no app do Firebase (o App Check usa a mesma lista de SHA-256) e só o SHA-1 na restrição da chave de API (decisão 011), que não aceita SHA-256;
+  - quando o app existir no Play Console: o SHA-1 e o SHA-256 da chave de assinatura da Google, nos mesmos lugares;
   - o SHA-256 de debug sai do App Check (decisão 023). O desenvolvimento usa só o token de debug. O SHA-1 de debug fica no Firebase e na restrição da chave, porque o login do Google no `flutter run` depende dele.
 
 ## Consequências

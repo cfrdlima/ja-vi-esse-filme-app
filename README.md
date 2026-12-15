@@ -68,7 +68,7 @@ O release é assinado com a **chave de upload** do Play App Signing (decisão 02
    keyPassword=...
    ```
 
-3. Cadastre o SHA-1 e o SHA-256 da chave (`keytool -list -v -keystore <arquivo> -alias upload`) no app do Firebase, na restrição da chave de API e, o SHA-256, no App Check (decisões 011, 023 e 024).
+3. Cadastre o SHA-1 e o SHA-256 da chave (`keytool -list -v -keystore <arquivo> -alias upload`) no app do Firebase (o App Check usa a mesma lista de SHA-256) e só o SHA-1 na restrição da chave de API (decisões 011, 023 e 024).
 4. Compile com o `env/prod.json`:
 
 ```bash
@@ -77,7 +77,16 @@ flutter build apk --dart-define-from-file=env/prod.json \
   --obfuscate --split-debug-info=build/symbols
 ```
 
-5. Antes de distribuir o APK, envie os símbolos do Dart ao Crashlytics e guarde a pasta `build/symbols` daquela versão. Sem eles, as stacks chegam ilegíveis (decisão 022). O App ID é o `mobilesdk_app_id` do `google-services.json`, que não é segredo:
+5. Confira o certificado do APK. O Gradle só garante que o `key.properties` existe, não que a chave é a certa:
+
+```bash
+"$ANDROID_HOME"/build-tools/36.0.0/apksigner verify --print-certs \
+  build/app/outputs/flutter-apk/app-release.apk
+```
+
+O SHA-256 tem que ser o da chave de upload: `3bc1b9b36ab285ec36f3b31da6129eab49ad2934d2c85a41918bc9b162d82a66`.
+
+6. Antes de distribuir o APK, envie os símbolos do Dart ao Crashlytics e guarde a pasta `build/symbols` daquela versão. Sem eles, as stacks chegam ilegíveis (decisão 022). O App ID é o `mobilesdk_app_id` do `google-services.json`, que não é segredo:
 
 ```bash
 firebase crashlytics:symbols:upload \

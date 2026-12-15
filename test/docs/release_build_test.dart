@@ -23,6 +23,21 @@ void main() {
     expect(appGradle, contains('throw GradleException'));
   });
 
+  // O Gradle só confere se o key.properties existe: uma chave errada passaria.
+  test('o README deve mandar conferir o certificado do APK de release', () {
+    final readme = File('README.md').readAsStringSync();
+
+    expect(
+      readme,
+      allOf(
+        contains('apksigner verify --print-certs'),
+        contains(
+          '3bc1b9b36ab285ec36f3b31da6129eab49ad2934d2c85a41918bc9b162d82a66',
+        ),
+      ),
+    );
+  });
+
   for (final path in ['CLAUDE.md', 'README.md']) {
     group('comando de build release do $path', () {
       late String command;
