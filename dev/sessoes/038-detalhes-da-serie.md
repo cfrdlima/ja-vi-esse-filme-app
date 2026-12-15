@@ -1,6 +1,6 @@
 # Sessão 038 — Fase 5: app na vertical e Detalhes da série
 
-**Data**: 2026-12-15 · **Branch**: `feature/038-detalhes-da-serie` · **Status**: aberta
+**Data**: 2026-12-15 · **Branch**: `feature/038-detalhes-da-serie` · **Status**: fechada
 
 ## Objetivo
 Travar o app na vertical e abrir os Detalhes da série pelo toque no pôster do Descobrir, com sinopse, gêneros, número de temporadas, nota, elenco e trailers. Sem marcas: a Estante das séries é outra sessão.
@@ -38,6 +38,7 @@ Travar o app na vertical e abrir os Detalhes da série pelo toque no pôster do 
 - [x] Comentários e item da política de privacidade no `PLANO.md`
 
 ## Decisões
+Segue as decisões [026](../decisoes/026-series-separadas-dos-filmes.md), [027](../decisoes/027-recursos-do-tmdb.md), [008](../decisoes/008-sinopse-original-via-translations.md) (sinopse original) e [020](../decisoes/020-piso-de-acessibilidade-nos-testes.md) (acessibilidade).
 
 ## Commits
 - `afdf06a` docs: abre sessão 038
@@ -49,8 +50,11 @@ Travar o app na vertical e abrir os Detalhes da série pelo toque no pôster do 
 - `fb6e5e0` add: gêneros de série em português quando o TMDB manda em inglês
 - `ceebcba` refactor: textos comuns dos detalhes com nome neutro e sem typedefs de estado
 - `e2bbdd0` test: voo do pôster da série quando os detalhes chegam no meio
+- `513598d` docs: achados do /revisar da sessão 038
 
 ## Notas
 - O `/tv/{id}` aceita `aggregate_credits`, `translations` e `videos` no `append_to_response`: conferido no emulador, porque a documentação não lista os itens.
 - O TMDB manda alguns gêneros de série em inglês mesmo com `language=pt-BR` ("Action & Adventure", "Sci-Fi & Fantasy"). O `SeriesDetailsModel` traduz pelo nome; um nome desconhecido aparece como veio.
 - A partir do Android 16, conforme o `targetSdk`, o sistema ignora a trava vertical em telas de 600dp ou mais (tablet). Por isso o `DiscoverLayout` continua tratando pouca altura. O `Info.plist` do iOS não mudou: o app é só Android por enquanto.
+- Pendente: os gêneros traduzidos só foram conferidos por teste, depois da verificação no emulador. Seis dos oito nomes em inglês não foram vistos numa resposta real do TMDB.
+- Pendente: a política de privacidade com as séries, antes de qualquer APK com séries (Fase 7).
