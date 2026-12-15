@@ -2,14 +2,14 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
+import 'package:ja_vi_esse_filme/core/paging/paged_state.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_category.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_page.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/state/category_movies_notifier.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/state/paged_movies_notifier.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/state/paged_movies_state.dart';
 
-import '../../../../helpers/fake_movie_repository.dart';
+import '../../helpers/fake_movie_repository.dart';
 
 void main() {
   late FakeMovieRepository repository;
@@ -33,14 +33,14 @@ void main() {
 
   group('primeira página', () {
     test('deve começar carregando', () {
-      expect(notifier.state, isA<PagedMoviesLoading>());
+      expect(notifier.state, isA<PagedLoading<Movie>>());
     });
 
     test('deve mostrar os filmes da primeira página', () async {
       await loadFirstPage();
 
-      final state = notifier.state as PagedMoviesLoaded;
-      expect(state.movies.map((m) => m.id), [100, 101]);
+      final state = notifier.state as PagedLoaded<Movie>;
+      expect(state.items.map((m) => m.id), [100, 101]);
     });
 
     test('deve ficar vazio quando a primeira página não tem filmes', () async {
@@ -48,7 +48,7 @@ void main() {
       repository.complete(moviePage(page: 1, count: 0, totalPages: 0));
       await future;
 
-      expect(notifier.state, isA<PagedMoviesEmpty>());
+      expect(notifier.state, isA<PagedEmpty<Movie>>());
     });
 
     test('deve guardar a falha quando a primeira página falha', () async {
@@ -58,7 +58,7 @@ void main() {
 
       expect(
         notifier.state,
-        isA<PagedMoviesError>().having(
+        isA<PagedError<Movie>>().having(
           (s) => s.failure,
           'failure',
           isA<NetworkFailure>(),
@@ -73,7 +73,7 @@ void main() {
 
       final retry = notifier.load();
 
-      expect(notifier.state, isA<PagedMoviesLoading>());
+      expect(notifier.state, isA<PagedLoading<Movie>>());
       repository.complete(moviePage(page: 1));
       await retry;
     });
@@ -93,7 +93,7 @@ void main() {
       final future = notifier.load();
       repository.complete(
         const MoviePage(
-          movies: [
+          items: [
             Movie(id: 1, title: 'A'),
             Movie(id: 1, title: 'A'),
           ],
@@ -103,8 +103,8 @@ void main() {
       );
       await future;
 
-      final state = notifier.state as PagedMoviesLoaded;
-      expect(state.movies.map((m) => m.id), [1]);
+      final state = notifier.state as PagedLoaded<Movie>;
+      expect(state.items.map((m) => m.id), [1]);
     });
 
     test(
@@ -116,7 +116,7 @@ void main() {
 
         expect(
           notifier.state,
-          isA<PagedMoviesError>().having(
+          isA<PagedError<Movie>>().having(
             (s) => s.failure,
             'failure',
             isA<UnexpectedFailure>(),
@@ -134,8 +134,8 @@ void main() {
       repository.complete(moviePage(page: 2));
       await future;
 
-      final state = notifier.state as PagedMoviesLoaded;
-      expect(state.movies.map((m) => m.id), [100, 101, 200, 201]);
+      final state = notifier.state as PagedLoaded<Movie>;
+      expect(state.items.map((m) => m.id), [100, 101, 200, 201]);
     });
 
     test('deve sinalizar o carregamento da próxima página', () async {
@@ -143,7 +143,7 @@ void main() {
 
       final future = notifier.loadMore();
 
-      final state = notifier.state as PagedMoviesLoaded;
+      final state = notifier.state as PagedLoaded<Movie>;
       expect(state.nextPage, isA<NextPageLoading>());
       repository.complete(moviePage(page: 2));
       await future;
@@ -181,8 +181,8 @@ void main() {
       repository.fail(const RateLimitFailure());
       await future;
 
-      final state = notifier.state as PagedMoviesLoaded;
-      expect(state.movies.length, 2);
+      final state = notifier.state as PagedLoaded<Movie>;
+      expect(state.items.length, 2);
     });
 
     test('deve guardar a falha da próxima página', () async {
@@ -192,7 +192,7 @@ void main() {
       repository.fail(const RateLimitFailure(retryAfter: Duration(seconds: 7)));
       await future;
 
-      final state = notifier.state as PagedMoviesLoaded;
+      final state = notifier.state as PagedLoaded<Movie>;
       expect(
         state.nextPage,
         isA<NextPageFailed>().having(
@@ -249,7 +249,7 @@ void main() {
       repository.complete(moviePage(page: 2, totalPages: 2));
       await future;
 
-      final state = notifier.state as PagedMoviesLoaded;
+      final state = notifier.state as PagedLoaded<Movie>;
       expect(state.hasMore, isFalse);
     });
 
@@ -259,7 +259,7 @@ void main() {
       final future = notifier.loadMore();
       repository.complete(
         const MoviePage(
-          movies: [
+          items: [
             Movie(id: 101, title: 'Repetido'),
             Movie(id: 200, title: 'Novo'),
           ],
@@ -269,8 +269,8 @@ void main() {
       );
       await future;
 
-      final state = notifier.state as PagedMoviesLoaded;
-      expect(state.movies.map((m) => m.id), [100, 101, 200]);
+      final state = notifier.state as PagedLoaded<Movie>;
+      expect(state.items.map((m) => m.id), [100, 101, 200]);
     });
 
     test(
@@ -297,7 +297,7 @@ void main() {
         repository.complete(moviePage(page: 2));
         await stale;
 
-        expect(notifier.state, isA<PagedMoviesLoading>());
+        expect(notifier.state, isA<PagedLoading<Movie>>());
         repository.complete(moviePage(page: 1, count: 1));
         await reload;
       },
@@ -312,7 +312,7 @@ void main() {
         repository.fail(Exception('inesperada'));
         await future;
 
-        final state = notifier.state as PagedMoviesLoaded;
+        final state = notifier.state as PagedLoaded<Movie>;
         expect(
           state.nextPage,
           isA<NextPageFailed>().having(

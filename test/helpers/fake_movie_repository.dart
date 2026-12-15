@@ -59,7 +59,7 @@ class FakeMovieRepository implements MovieRepository {
 
 MoviePage moviePage({required int page, int totalPages = 3, int count = 2}) =>
     MoviePage(
-      movies: [
+      items: [
         for (var i = 0; i < count; i++)
           Movie(id: page * 100 + i, title: 'Filme ${page * 100 + i}'),
       ],

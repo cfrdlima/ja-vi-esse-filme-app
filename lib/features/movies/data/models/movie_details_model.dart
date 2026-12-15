@@ -1,7 +1,7 @@
+import '../../../../core/network/tmdb_json.dart';
 import '../../domain/entities/cast_member.dart';
 import '../../domain/entities/movie_details.dart';
 import '../../domain/entities/trailer.dart';
-import 'tmdb_json.dart';
 
 /// Resposta de `/movie/{id}` com
 /// `append_to_response=credits,translations,videos`, com parse defensivo

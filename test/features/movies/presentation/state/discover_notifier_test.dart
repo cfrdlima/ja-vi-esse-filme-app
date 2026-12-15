@@ -15,12 +15,12 @@ void main() {
 
   tearDown(() => discover.dispose());
 
-  test('deve começar em populares', () {
-    expect(discover.category, MovieCategory.popular);
+  test('deve começar em alta', () {
+    expect(discover.category, MovieCategory.trending);
   });
 
-  test('deve carregar populares ao ser criado', () {
-    expect(repository.requestedCategories, [MovieCategory.popular]);
+  test('deve carregar os em alta ao ser criado', () {
+    expect(repository.requestedCategories, [MovieCategory.trending]);
   });
 
   test('deve carregar a categoria escolhida', () {
@@ -37,25 +37,25 @@ void main() {
 
   test('não deve recarregar uma categoria já aberta', () {
     discover
-      ..select(MovieCategory.popular)
+      ..select(MovieCategory.trending)
       ..select(MovieCategory.topRated)
-      ..select(MovieCategory.popular);
+      ..select(MovieCategory.trending);
 
     expect(repository.requestedCategories, [
-      MovieCategory.popular,
+      MovieCategory.trending,
       MovieCategory.topRated,
     ]);
   });
 
   test('deve manter a lista de cada categoria entre as trocas', () {
-    discover.select(MovieCategory.popular);
-    final popular = discover.current;
+    discover.select(MovieCategory.trending);
+    final trending = discover.current;
 
     discover
       ..select(MovieCategory.nowPlaying)
-      ..select(MovieCategory.popular);
+      ..select(MovieCategory.trending);
 
-    expect(discover.current, same(popular));
+    expect(discover.current, same(trending));
   });
 
   test('deve notificar ao trocar de categoria', () {
@@ -68,11 +68,11 @@ void main() {
   });
 
   test('não deve notificar ao escolher a categoria já mostrada', () {
-    discover.select(MovieCategory.popular);
+    discover.select(MovieCategory.trending);
     var notifications = 0;
     discover.addListener(() => notifications++);
 
-    discover.select(MovieCategory.popular);
+    discover.select(MovieCategory.trending);
 
     expect(notifications, 0);
   });

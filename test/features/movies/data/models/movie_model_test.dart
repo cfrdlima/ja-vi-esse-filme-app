@@ -11,7 +11,7 @@ void main() {
 
   setUp(() {
     final json =
-        jsonDecode(readFixture('movie_popular_page1.json'))
+        jsonDecode(readFixture('movie_trending_page1.json'))
             as Map<String, Object?>;
     results = (json['results']! as List<Object?>).cast();
   });

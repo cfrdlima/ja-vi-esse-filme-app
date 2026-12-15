@@ -1,0 +1,21 @@
+import '../../../../core/paging/paged_result.dart';
+import '../../domain/entities/series.dart';
+import '../../domain/entities/series_category.dart';
+import '../../domain/repositories/series_repository.dart';
+import '../datasources/series_remote_data_source.dart';
+
+class TmdbSeriesRepository implements SeriesRepository {
+  TmdbSeriesRepository({required this._remote});
+
+  final SeriesRemoteDataSource _remote;
+
+  @override
+  Future<PagedResult<Series>> byCategory(
+    SeriesCategory category, {
+    required int page,
+  }) {
+    // O TMDB responderia 400 a uma página inválida; pedir isso é bug do app.
+    if (page < 1) throw RangeError.range(page, 1, null, 'page');
+    return _remote.byCategory(category, page: page);
+  }
+}

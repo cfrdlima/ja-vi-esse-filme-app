@@ -12,8 +12,8 @@ import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_repository.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_notifier.dart';
 import 'package:ja_vi_esse_filme/features/diagnostics/presentation/state/crash_reporting_consent_notifier.dart';
+import 'package:ja_vi_esse_filme/features/discover/presentation/screens/discover_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/screens/discover_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/movie_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/search_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/state/search_notifier.dart';
@@ -31,6 +31,7 @@ import '../../helpers/fake_crash_reporting_repository.dart';
 import '../../helpers/fake_movie_lists_repository.dart';
 import '../../helpers/fake_shelf_repository.dart';
 import '../../helpers/stub_movie_repository.dart';
+import '../../helpers/stub_series_repository.dart';
 import '../../helpers/test_app.dart';
 
 Future<GoRouter> pumpAppRouter(
@@ -41,6 +42,7 @@ Future<GoRouter> pumpAppRouter(
 }) async {
   final router = createAppRouter(
     movieRepository: StubMovieRepository(movies: movies),
+    seriesRepository: StubSeriesRepository(),
     appVersion: appVersion,
   );
   addTearDown(router.dispose);

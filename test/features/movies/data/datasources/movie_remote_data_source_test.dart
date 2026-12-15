@@ -35,26 +35,29 @@ void main() {
     return MovieRemoteDataSource(client: client);
   }
 
-  group('popular', () {
-    test('deve pedir movie/popular com a página na query', () async {
-      final dataSource = dataSourceRespondingWith(
-        readFixture('movie_popular_page1.json'),
-      );
+  group('em alta', () {
+    test(
+      'deve pedir os filmes em alta na semana com a página na query',
+      () async {
+        final dataSource = dataSourceRespondingWith(
+          readFixture('movie_trending_page1.json'),
+        );
 
-      await dataSource.byCategory(MovieCategory.popular, page: 2);
+        await dataSource.byCategory(MovieCategory.trending, page: 2);
 
-      expect(captured.url.path, '/3/movie/popular');
-      expect(captured.url.queryParameters['page'], '2');
-    });
+        expect(captured.url.path, '/3/trending/movie/week');
+        expect(captured.url.queryParameters['page'], '2');
+      },
+    );
 
     test('deve devolver a página com os filmes e o total', () async {
       final dataSource = dataSourceRespondingWith(
-        readFixture('movie_popular_page1.json'),
+        readFixture('movie_trending_page1.json'),
       );
 
-      final page = await dataSource.byCategory(MovieCategory.popular, page: 1);
+      final page = await dataSource.byCategory(MovieCategory.trending, page: 1);
 
-      expect((page.page, page.totalPages, page.movies.length), (1, 48213, 3));
+      expect((page.page, page.totalPages, page.items.length), (1, 48213, 3));
     });
 
     test('deve descartar o item sem id e manter os outros', () async {
@@ -62,24 +65,24 @@ void main() {
         '{"page":1,"total_pages":1,"results":[{"title":"Sem id"},{"id":7,"title":"Com id"}]}',
       );
 
-      final page = await dataSource.byCategory(MovieCategory.popular, page: 1);
+      final page = await dataSource.byCategory(MovieCategory.trending, page: 1);
 
-      expect(page.movies.map((m) => m.id), [7]);
+      expect(page.items.map((m) => m.id), [7]);
     });
 
     test('deve tratar results ausente como página vazia', () async {
       final dataSource = dataSourceRespondingWith('{"page":1,"total_pages":0}');
 
-      final page = await dataSource.byCategory(MovieCategory.popular, page: 1);
+      final page = await dataSource.byCategory(MovieCategory.trending, page: 1);
 
-      expect(page.movies, isEmpty);
+      expect(page.items, isEmpty);
     });
 
     test('deve lançar UnexpectedFailure sem page ou total_pages', () async {
       final dataSource = dataSourceRespondingWith('{"results":[]}');
 
       await expectLater(
-        () => dataSource.byCategory(MovieCategory.popular, page: 1),
+        () => dataSource.byCategory(MovieCategory.trending, page: 1),
         throwsA(isA<UnexpectedFailure>()),
       );
     });
@@ -88,7 +91,7 @@ void main() {
       final dataSource = dataSourceRespondingWith('{}', 429);
 
       await expectLater(
-        () => dataSource.byCategory(MovieCategory.popular, page: 1),
+        () => dataSource.byCategory(MovieCategory.trending, page: 1),
         throwsA(isA<RateLimitFailure>()),
       );
     });
@@ -135,7 +138,29 @@ void main() {
         page: 1,
       );
 
-      expect(page.movies.map((m) => m.id), [1220564, 1311031]);
+      expect(page.items.map((m) => m.id), [1220564, 1311031]);
+    });
+  });
+
+  group('em breve', () {
+    test('deve pedir movie/upcoming', () async {
+      final dataSource = dataSourceRespondingWith(
+        readFixture('movie_now_playing_page1.json'),
+      );
+
+      await dataSource.byCategory(MovieCategory.upcoming, page: 1);
+
+      expect(captured.url.path, '/3/movie/upcoming');
+    });
+
+    test('deve pedir com a região do Brasil', () async {
+      final dataSource = dataSourceRespondingWith(
+        readFixture('movie_now_playing_page1.json'),
+      );
+
+      await dataSource.byCategory(MovieCategory.upcoming, page: 1);
+
+      expect(captured.url.queryParameters['region'], 'BR');
     });
   });
 
@@ -157,26 +182,26 @@ void main() {
 
       final page = await dataSource.byCategory(MovieCategory.topRated, page: 1);
 
-      expect(page.movies.map((m) => m.title), [
+      expect(page.items.map((m) => m.title), [
         'O Poderoso Chefão',
         'Cidade de Deus',
       ]);
     });
   });
 
-  test('só o em cartaz deve mandar a região', () async {
+  test('em alta e melhor avaliados não devem mandar a região', () async {
     final dataSource = dataSourceRespondingWith(
       readFixture('movie_top_rated_page1.json'),
     );
 
     await dataSource.byCategory(MovieCategory.topRated, page: 1);
     final topRatedQuery = captured.url.queryParameters;
-    await dataSource.byCategory(MovieCategory.popular, page: 1);
-    final popularQuery = captured.url.queryParameters;
+    await dataSource.byCategory(MovieCategory.trending, page: 1);
+    final trendingQuery = captured.url.queryParameters;
 
     expect([
       topRatedQuery,
-      popularQuery,
+      trendingQuery,
     ], everyElement(isNot(contains('region'))));
   });
 
@@ -249,7 +274,7 @@ void main() {
 
       final page = await dataSource.search(SearchQuery('matrix'), page: 1);
 
-      expect(page.movies.map((m) => m.id), [603, 1287536]);
+      expect(page.items.map((m) => m.id), [603, 1287536]);
     });
 
     test('deve devolver página vazia quando nada é encontrado', () async {
@@ -259,7 +284,7 @@ void main() {
 
       final page = await dataSource.search(SearchQuery('xyzxyz'), page: 1);
 
-      expect(page.movies, isEmpty);
+      expect(page.items, isEmpty);
     });
 
     test('deve repassar a falha tipada do cliente', () async {

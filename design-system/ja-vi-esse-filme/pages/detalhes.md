@@ -50,7 +50,7 @@
 
 ## Estados
 - **Carregando:** skeleton com o bloco do pôster, três linhas de texto do cabeçalho e um bloco de parágrafo, no pulso da Descobrir (parado com "reduzir movimento"). `Semantics` de "carregando". O título da `AppBar` fica vazio até o filme chegar.
-- **Não encontrado (404 ou id inválido na rota):** a mensagem centralizada da grade (`MoviesMessage`), "Filme não encontrado.", e nenhuma ação além do voltar da `AppBar`. Repetir daria o mesmo resultado.
+- **Não encontrado (404 ou id inválido na rota):** a mensagem centralizada da grade (`StateMessage`), "Filme não encontrado.", e nenhuma ação além do voltar da `AppBar`. Repetir daria o mesmo resultado.
 - **Erro:** mensagem por tipo de falha e o `RetryButton` com a espera do 429, como na grade.
 - **Sucesso:** conteúdo acima.
 - A mensagem do não encontrado e do erro é região viva (`liveRegion`), como na grade.

@@ -62,11 +62,34 @@ abstract final class AppTheme {
             ),
       ),
       // O selecionado já se distingue pelo preenchimento e pela semântica
-      // `selected`. Sem o check e com respiro `xs` no rótulo, os três chips
+      // `selected`. Sem o check e com respiro `xs` no rótulo, os quatro chips
       // da Descobrir cabem numa linha num celular de 412dp.
       chipTheme: ChipThemeData(
         showCheckmark: false,
         labelPadding: EdgeInsets.symmetric(horizontal: AppSpacing.standard.xs),
+      ),
+      // O escolhido usa o mesmo dourado do indicador da barra de baixo.
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          // O `SegmentedButton` não usa a altura do `minimumSize`: os 56dp
+          // vêm do respiro em volta da linha de texto, e crescem com a fonte.
+          padding: WidgetStatePropertyAll(
+            EdgeInsets.symmetric(vertical: AppSpacing.standard.md),
+          ),
+          shape: WidgetStatePropertyAll(_rounded(radii.sm)),
+          textStyle: WidgetStatePropertyAll(
+            AppTypography.textTheme.titleMedium,
+          ),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) =>
+                states.contains(WidgetState.selected) ? scheme.primary : null,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? scheme.onPrimary
+                : scheme.onSurface,
+          ),
+        ),
       ),
       cardTheme: CardThemeData(
         color: scheme.surfaceContainer,

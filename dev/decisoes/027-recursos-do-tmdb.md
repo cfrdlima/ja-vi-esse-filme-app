@@ -24,6 +24,7 @@ Entram, com os endpoints da documentação do TMDB:
 
 Para caber numa interface simples:
 - **Descobrir:** "Em alta" entra no lugar de "Populares", que responde à mesma pergunta. Filmes: Em alta, Em cartaz, Em breve e Mais bem avaliados. Séries: Em alta, No ar e Mais bem avaliadas.
+  **Emenda (sessão 037):** na tela, "Mais bem avaliados" e "Mais bem avaliadas" viraram "Melhores", para os quatro chips caberem numa linha.
 - **Detalhes:** "Onde assistir" fica no alto, logo depois das marcas. Uma seção sem dado não aparece.
 - **Um "Recomendados" só.** Os Semelhantes (`/similar`, por gênero e palavra-chave) servem de reserva quando ele vem vazio.
 - **Gênero sem ordenação** na tela: só a escolha do gênero, por popularidade.

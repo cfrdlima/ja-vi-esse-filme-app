@@ -7,12 +7,12 @@ import 'package:provider/provider.dart';
 import '../../../../core/l10n/failure_message.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
+import '../../../../core/widgets/poster_grid.dart';
+import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/state/session_notifier.dart';
 import '../../../auth/presentation/state/session_state.dart';
 import '../../../auth/presentation/widgets/google_sign_in_button.dart';
-import '../../../movies/presentation/widgets/paged_movies_view.dart';
-import '../../../movies/presentation/widgets/poster_grid.dart';
 import '../../domain/entities/shelf_mark.dart';
 import '../widgets/movie_lists_tab.dart';
 import '../widgets/shelf_tab.dart';
@@ -173,7 +173,7 @@ class _SignOutFailed extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return MoviesMessage(
+    return StateMessage(
       message: l10n.shelfSignOutFailed,
       action: FilledButton(
         onPressed: () => context.go(AppRoutes.profile),

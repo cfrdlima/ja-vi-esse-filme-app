@@ -4,13 +4,13 @@ import 'package:provider/provider.dart';
 import '../../../../core/error/retry_wait.dart';
 import '../../../../core/l10n/failure_message.dart';
 import '../../../../core/widgets/retry_button.dart';
+import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/movie.dart';
 import '../state/movie_details_notifier.dart';
 import '../state/movie_details_state.dart';
 import '../widgets/movie_details_content.dart';
 import '../widgets/movie_details_skeleton.dart';
-import '../widgets/paged_movies_view.dart';
 
 /// Detalhes de um filme, numa rota dentro da aba que o abriu.
 class MovieDetailsScreen extends StatefulWidget {
@@ -52,8 +52,8 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
           posterKey: _posterKey,
         ),
         // Repetir daria o mesmo resultado: a saída é o voltar da barra.
-        MovieDetailsNotFound() => MoviesMessage(message: l10n.movieNotFound),
-        MovieDetailsError(:final failure) => MoviesMessage(
+        MovieDetailsNotFound() => StateMessage(message: l10n.movieNotFound),
+        MovieDetailsError(:final failure) => StateMessage(
           message: failureMessage(l10n, failure),
           action: RetryButton.filled(
             onPressed: notifier.load,

@@ -12,12 +12,25 @@
 > - `ux` "Disabled States": o estado desabilitado precisa ser visualmente distinto do habilitado;
 > - a stack Flutter não trouxe nada para seletor nem contagem regressiva (duas buscas sem resultado), então a contagem abaixo é padrão geral (fallback).
 
+>
+> Consulta na sessão 037 (seletor "Filmes | Séries"):
+> - `ux` "Touch Target Size": pelo menos 48dp no Android; aqui 56dp, porque é a escolha principal da tela;
+> - `ux` "Compact Label Semantics": o escolhido não se distingue só pela cor (o segmento tem ícone, texto e o estado marcado na semântica);
+> - a stack Flutter não trouxe nada para `SegmentedButton` (busca sem resultado), então o componente é o padrão do Material 3 (fallback).
+
+## Seletor "Filmes | Séries" (decisão 026)
+- `SegmentedButton` de escolha única na largura da tela, com padding `md` nas laterais, **acima** dos chips de categoria. O mesmo componente vai para a Buscar e a Estante, sempre no topo (`MediaKindSelector`).
+- Cada segmento tem ícone e texto, com 56dp de altura. O escolhido usa `primary`/`onPrimary`, como o indicador da barra de baixo, e não troca o ícone por um check.
+- Começa em Filmes. As séries só são pedidas ao TMDB quando a pessoa abre Séries. Trocar de um para o outro volta à categoria e à rolagem em que estava.
+- Num celular em pé, o seletor e os chips ficam presos no topo. Quando sobrariam menos de cerca de 240dp para a grade (celular deitado, ou celular pequeno com a fonte grande), eles rolam junto com a grade, para os pôsteres não sumirem (`DiscoverLayout`).
+- As séries usam a mesma grade e os mesmos quatro estados dos filmes, com os textos de série.
+
 ## Seletor de categoria
-- Acima da grade: `ChoiceChip` de seleção única (Populares, Em cartaz, Mais bem avaliados) dentro de um `Wrap`, com espaçamento `sm` e padding `md` nas laterais. Com fonte grande, os chips descem para a linha seguinte.
-- Sem o ícone de check (`chipTheme`): o selecionado se distingue pelo preenchimento e pela semântica `selected`. O rótulo tem respiro `xs` dos lados, e assim os três chips cabem numa linha num celular de 412dp com a fonte padrão.
-- Escolha única e sempre uma selecionada; começa em Populares.
+- Acima da grade: `ChoiceChip` de seleção única (filmes: Em alta, Em cartaz, Em breve e Melhores; séries: Em alta, No ar e Melhores) dentro de um `Wrap`, com espaçamento `sm` e padding `md` nas laterais. Com fonte grande, os chips descem para a linha seguinte.
+- Sem o ícone de check (`chipTheme`): o selecionado se distingue pelo preenchimento e pela semântica `selected`. O rótulo tem respiro `xs` dos lados, e assim os quatro chips cabem numa linha num celular de 412dp com a fonte padrão.
+- Escolha única e sempre uma selecionada; começa em Em alta.
 - Cada categoria carrega na primeira vez que é aberta e depois fica viva: voltar a ela mostra os filmes e a rolagem em que estava, sem pedir de novo ao TMDB.
-- Em cartaz usa `region=BR`.
+- Em cartaz e Em breve usam `region=BR`.
 
 ## Grade
 - Grade preguiçosa (`SliverGrid` com builder, num `CustomScrollView` para o rodapé caber na mesma rolagem), usando `SliverGridDelegateWithMaxCrossAxisExtent` com **largura máxima de célula de 180dp**. Assim o número de colunas acompanha a largura (3 colunas num celular de 400dp e mais no tablet), sem largura fixa.

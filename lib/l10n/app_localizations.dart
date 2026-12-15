@@ -154,6 +154,42 @@ abstract class AppLocalizations {
   /// **'Nenhum filme por aqui agora.'**
   String get discoverEmpty;
 
+  /// Opção do seletor no topo do Descobrir (decisão 026)
+  ///
+  /// In pt, this message translates to:
+  /// **'Filmes'**
+  String get mediaKindMovies;
+
+  /// Opção do seletor no topo do Descobrir (decisão 026)
+  ///
+  /// In pt, this message translates to:
+  /// **'Séries'**
+  String get mediaKindSeries;
+
+  /// Anúncio do leitor de tela enquanto uma grade de séries carrega
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando séries'**
+  String get seriesLoading;
+
+  /// Rótulo de acessibilidade do pôster quando o TMDB não manda nome nenhum
+  ///
+  /// In pt, this message translates to:
+  /// **'Série sem título'**
+  String get seriesUntitled;
+
+  /// Estado vazio da categoria de séries escolhida, que vem do TMDB e não do usuário
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma série por aqui agora.'**
+  String get discoverSeriesEmpty;
+
+  /// Categoria da Descobrir: séries com episódio nos próximos 7 dias
+  ///
+  /// In pt, this message translates to:
+  /// **'No ar'**
+  String get categoryOnTheAir;
+
   /// Título da tela Buscar; separado de tabSearch para que encurtar o rótulo da aba não mude o título
   ///
   /// In pt, this message translates to:
@@ -190,11 +226,11 @@ abstract class AppLocalizations {
   /// **'Use até {max} caracteres na busca.'**
   String searchTooLong(int max);
 
-  /// Categoria da Descobrir: filmes populares no TMDB
+  /// Categoria da Descobrir: filmes ou séries em alta na semana no TMDB (decisão 027)
   ///
   /// In pt, this message translates to:
-  /// **'Populares'**
-  String get categoryPopular;
+  /// **'Em alta'**
+  String get categoryTrending;
 
   /// Categoria da Descobrir: filmes nos cinemas do Brasil agora
   ///
@@ -202,17 +238,23 @@ abstract class AppLocalizations {
   /// **'Em cartaz'**
   String get categoryNowPlaying;
 
-  /// Categoria da Descobrir: filmes com as maiores notas no TMDB
+  /// Categoria da Descobrir: filmes que vão estrear nos cinemas do Brasil
   ///
   /// In pt, this message translates to:
-  /// **'Mais bem avaliados'**
+  /// **'Em breve'**
+  String get categoryUpcoming;
+
+  /// Categoria da Descobrir: filmes ou séries com as maiores notas no TMDB; curto para os quatro chips caberem numa linha
+  ///
+  /// In pt, this message translates to:
+  /// **'Melhores'**
   String get categoryTopRated;
 
-  /// Rodapé da grade quando a próxima página falha; os filmes já carregados continuam
+  /// Rodapé da grade quando a próxima página falha; os itens já carregados continuam
   ///
   /// In pt, this message translates to:
-  /// **'Não foi possível carregar mais filmes.'**
-  String get moviesLoadMoreFailed;
+  /// **'Não foi possível carregar mais.'**
+  String get loadMoreFailed;
 
   /// Botão que repete a última ação que falhou
   ///

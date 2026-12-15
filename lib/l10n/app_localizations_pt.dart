@@ -39,6 +39,24 @@ class AppLocalizationsPt extends AppLocalizations {
   String get discoverEmpty => 'Nenhum filme por aqui agora.';
 
   @override
+  String get mediaKindMovies => 'Filmes';
+
+  @override
+  String get mediaKindSeries => 'Séries';
+
+  @override
+  String get seriesLoading => 'Carregando séries';
+
+  @override
+  String get seriesUntitled => 'Série sem título';
+
+  @override
+  String get discoverSeriesEmpty => 'Nenhuma série por aqui agora.';
+
+  @override
+  String get categoryOnTheAir => 'No ar';
+
+  @override
   String get searchTitle => 'Buscar';
 
   @override
@@ -61,16 +79,19 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get categoryPopular => 'Populares';
+  String get categoryTrending => 'Em alta';
 
   @override
   String get categoryNowPlaying => 'Em cartaz';
 
   @override
-  String get categoryTopRated => 'Mais bem avaliados';
+  String get categoryUpcoming => 'Em breve';
 
   @override
-  String get moviesLoadMoreFailed => 'Não foi possível carregar mais filmes.';
+  String get categoryTopRated => 'Melhores';
+
+  @override
+  String get loadMoreFailed => 'Não foi possível carregar mais.';
 
   @override
   String get retry => 'Tentar de novo';

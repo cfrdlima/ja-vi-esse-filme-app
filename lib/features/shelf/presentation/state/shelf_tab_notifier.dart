@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../../../core/error/failures.dart';
+import '../../../../core/paging/paged_state.dart';
 import '../../../auth/domain/entities/auth_state.dart';
-import '../../../movies/presentation/state/paged_movies_state.dart';
 import '../../domain/entities/shelf_movie.dart';
 import '../../domain/entities/shelf_page.dart';
 import '../../domain/usecases/expired_copy_renewer.dart';

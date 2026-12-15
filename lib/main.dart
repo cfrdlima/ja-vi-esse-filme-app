@@ -45,6 +45,9 @@ import 'features/diagnostics/presentation/state/crash_reporting_consent_notifier
 import 'features/movies/data/datasources/movie_remote_data_source.dart';
 import 'features/movies/data/repositories/tmdb_movie_repository.dart';
 import 'features/movies/domain/repositories/movie_repository.dart';
+import 'features/series/data/datasources/series_remote_data_source.dart';
+import 'features/series/data/repositories/tmdb_series_repository.dart';
+import 'features/series/domain/repositories/series_repository.dart';
 import 'features/shelf/data/gateways/cloud_firestore_movie_lists_gateway.dart';
 import 'features/shelf/data/gateways/cloud_firestore_shelf_gateway.dart';
 import 'features/shelf/data/repositories/firestore_movie_lists_repository.dart';
@@ -86,9 +89,15 @@ Future<void> main() async {
         firebaseAvailable: firebaseAvailable,
         connect: () => _connectFirestoreLists(writeLock),
       );
+      final tmdb = _composeTmdbClient();
       runApp(
         MainApp(
-          movieRepository: _composeMovieRepository(),
+          movieRepository: TmdbMovieRepository(
+            remote: MovieRemoteDataSource(client: tmdb),
+          ),
+          seriesRepository: TmdbSeriesRepository(
+            remote: SeriesRemoteDataSource(client: tmdb),
+          ),
           authRepository: composeAuthRepository(
             firebaseAvailable: firebaseAvailable,
             connect: () => _connectFirebaseAuth(
@@ -129,13 +138,8 @@ Future<void> _activateAppCheck() {
 
 // Único ponto que monta as dependências concretas (CLAUDE.md). O
 // `http.Client` vive o app inteiro, por isso não é fechado.
-MovieRepository _composeMovieRepository() {
-  final client = TmdbClient(
-    httpClient: http.Client(),
-    config: AppConfig.fromEnvironment(),
-  );
-  return TmdbMovieRepository(remote: MovieRemoteDataSource(client: client));
-}
+TmdbClient _composeTmdbClient() =>
+    TmdbClient(httpClient: http.Client(), config: AppConfig.fromEnvironment());
 
 /// Sem o Firebase (o `bootstrapApp` sobe o app mesmo com falha no
 /// `initializeApp`), [connect] não é chamado: o `FirebaseFirestore.instance`
@@ -242,6 +246,7 @@ MovieListsRepository _connectFirestoreLists(UserDataWriteLock writeLock) =>
 class MainApp extends StatefulWidget {
   const MainApp({
     required this.movieRepository,
+    required this.seriesRepository,
     required this.authRepository,
     required this.shelfRepository,
     required this.movieListsRepository,
@@ -253,6 +258,7 @@ class MainApp extends StatefulWidget {
   });
 
   final MovieRepository movieRepository;
+  final SeriesRepository seriesRepository;
   final AuthRepository authRepository;
   final ShelfRepository shelfRepository;
   final MovieListsRepository movieListsRepository;
@@ -272,6 +278,7 @@ class _MainAppState extends State<MainApp> {
   // navegação.
   late final GoRouter _router = createAppRouter(
     movieRepository: widget.movieRepository,
+    seriesRepository: widget.seriesRepository,
     appVersion: widget.appVersion,
   );
 

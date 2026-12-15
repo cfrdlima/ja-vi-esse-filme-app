@@ -1,5 +1,5 @@
 import '../../../../core/error/failures.dart';
-import '../../../movies/presentation/state/paged_movies_state.dart';
+import '../../../../core/paging/paged_state.dart';
 import '../../domain/entities/shelf_movie.dart';
 
 /// Uma aba da Estante. A tela faz `switch` exaustivo nele.

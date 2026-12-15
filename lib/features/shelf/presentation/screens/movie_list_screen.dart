@@ -10,11 +10,11 @@ import '../../../../core/l10n/failure_message.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/action_snack_bar.dart';
+import '../../../../core/widgets/poster_grid.dart';
 import '../../../../core/widgets/retry_button.dart';
+import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
-import '../../../movies/presentation/widgets/paged_movies_view.dart';
-import '../../../movies/presentation/widgets/poster_grid.dart';
 import '../../domain/entities/movie_list.dart';
 import '../../domain/entities/shelf_movie.dart';
 import '../../domain/repositories/movie_copy_source.dart';
@@ -86,7 +86,7 @@ class _MovieListScaffold extends StatelessWidget {
       ),
       body: switch (state) {
         MovieListLoading() => PosterGridSkeleton(label: l10n.shelfLoading),
-        MovieListError(:final failure) => MoviesMessage(
+        MovieListError(:final failure) => StateMessage(
           message: failureMessage(l10n, failure),
           action: RetryButton.filled(
             onPressed: notifier.retry,
@@ -121,7 +121,7 @@ class _BackToLists extends StatelessWidget {
   final String message;
 
   @override
-  Widget build(BuildContext context) => MoviesMessage(
+  Widget build(BuildContext context) => StateMessage(
     message: message,
     action: FilledButton(
       onPressed: () => context.go(AppRoutes.shelf),
