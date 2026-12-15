@@ -12,24 +12,24 @@ Sair com um APK release ofuscado (`--obfuscate --split-debug-info`) e assinado c
 - [x] Confirmar com o usuário a versão do plugin Gradle `com.google.firebase.crashlytics` (conferir na doc antes) e o uso do `firebase` CLI para os símbolos. **Ok** do usuário; Play App Signing; plugin 3.0.8 (Maven do Google), `firebase` CLI 14.12.1 já instalado
 
 ### Guarda do build (TDD, `test/docs/`)
-- [ ] RED: teste que lê o `android/app/build.gradle.kts` e falha se o `release` usar `signingConfigs.getByName("debug")`
-- [ ] GREEN: `signingConfig` de release lendo o `key.properties`, com erro claro quando ele faltar em build release
-- [ ] RED: teste que falha se o comando `flutter build apk` do `CLAUDE.md` e do README não tiver `--obfuscate --split-debug-info=build/symbols`
-- [ ] GREEN: comandos atualizados (com as aspas no `APP_VERSION`, item do BACKLOG)
-- [ ] REFACTOR
+- [x] RED: teste que lê o `android/app/build.gradle.kts` e falha se o `release` usar `signingConfigs.getByName("debug")` (3 testes em `test/docs/release_build_test.dart`)
+- [x] GREEN: `signingConfig` de release lendo o `key.properties`, com erro claro quando ele faltar em build release. Conferido: release sem a chave falha no `preReleaseBuild` com a mensagem; debug e profile compilam
+- [x] RED: teste que falha se o comando `flutter build apk` do `CLAUDE.md` e do README não tiver `--obfuscate --split-debug-info=build/symbols`
+- [x] GREEN: comandos atualizados (com as aspas no `APP_VERSION`, item do BACKLOG); README ganhou a seção "Build release"
+- [x] REFACTOR (nada a limpar)
 
 ### Crashlytics (decisão 022)
-- [ ] Plugin Gradle `com.google.firebase.crashlytics` no `settings.gradle.kts` e no `app/build.gradle.kts` (mapping do R8)
-- [ ] Procedimento de envio dos símbolos do Dart (`firebase crashlytics:symbols:upload`) documentado no README; `build/symbols` fora do git
+- [x] Plugin Gradle `com.google.firebase.crashlytics` no `settings.gradle.kts` e no `app/build.gradle.kts` (mapping do R8)
+- [x] Procedimento de envio dos símbolos do Dart (`firebase crashlytics:symbols:upload`) documentado no README; `build/symbols` fora do git
 
 ### Console (usuário)
-- [ ] Gerar a keystore de release (o usuário roda o `keytool`; o Claude não lê o `.jks` nem o `key.properties`)
+- [x] Gerar a keystore de release (o usuário roda o `keytool`; o Claude não lê o `.jks` nem o `key.properties`). A primeira chave teve a senha perdida antes de qualquer cadastro e foi refeita em 2026-12-15, com `CN=xbtechnologies, C=BR`
 - [ ] SHA-1 e SHA-256 de release no app do Firebase e na restrição da chave (decisão 011); `google-services.json` regenerado se mudar
 - [ ] SHA-256 de release no App Check e o de debug retirado (decisão 023); o desenvolvimento segue com o token de debug
 
 ### Verificação
-- [ ] `flutter build apk` release com os flags; `apksigner verify --print-certs` mostra o certificado de release, não o de debug
-- [ ] `strings` no `libapp.so`: nomes de classe Dart ofuscados e nenhum UUID de debug
+- [x] `flutter build apk` release com os flags; `apksigner verify --print-certs` mostra o certificado de release, não o de debug. SHA-1 e SHA-256 iguais aos do `keytool -list`. Build de conferência com o `env/dev.json`, porque o `env/prod.json` ainda não existe na máquina
+- [x] `strings` no `libapp.so`: nomes de classe Dart ofuscados e nenhum UUID de debug (0 e 0 nas três ABIs, por amostra de quatro nomes de classe)
 - [ ] Emulador: APK release instalado limpo, login, Estante e listas com o enforcement ligado (Play Integrity no emulador pode falhar; registrar)
 - [ ] Falha forçada com o switch ligado chega ao Crashlytics simbolizada (Dart) e com o mapping (nativa, se viável)
 - [ ] `security-auditor` (toca build, assinatura e config)
@@ -40,3 +40,5 @@ Sair com um APK release ofuscado (`--obfuscate --split-debug-info`) e assinado c
 ## Commits
 
 ## Notas
+- Certificado de upload (não é segredo): SHA-1 `E0:56:A2:1C:6F:B6:4A:B1:A9:0D:FB:88:7D:12:C7:13:19:19:C8:4A`, SHA-256 `3B:C1:B9:B3:6A:B2:85:EC:36:F3:B3:1D:A6:12:9E:AB:49:AD:29:34:D2:C8:5A:41:91:8B:C9:B1:62:D8:2A:66`.
+- Falta criar o `env/prod.json` antes de qualquer APK distribuído.
