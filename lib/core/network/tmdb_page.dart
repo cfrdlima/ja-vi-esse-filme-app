@@ -4,7 +4,8 @@ import '../paging/paged_result.dart';
 /// Lê uma lista paginada do TMDB (`page`, `total_pages` e `results`).
 ///
 /// [parseItem] lança [FormatException] no item que não serve. Um item
-/// quebrado não derruba a página inteira: ele só some da lista.
+/// quebrado não derruba a página inteira: ele só some da lista. O item adulto
+/// também some.
 PagedResult<T> parseTmdbPage<T>(
   Map<String, Object?> json,
   T Function(Map<String, Object?> item) parseItem,
@@ -30,6 +31,9 @@ List<T>? _tryParse<T>(
   T Function(Map<String, Object?> item) parseItem,
 ) {
   if (item is! Map<String, Object?>) return null;
+  // O app é para 13+ (política de privacidade, seção 11), e nem toda lista do
+  // TMDB aceita o `include_adult=false` (ex.: as em alta).
+  if (item['adult'] == true) return null;
   try {
     return [parseItem(item)];
   } on FormatException {
