@@ -5,7 +5,7 @@
 ## Última sessão
 **037 — Fase 5: séries no Descobrir** (fechada em 2026-12-15) · [log](sessoes/037-series-no-descobrir.md)
 Seletor "Filmes | Séries" no Descobrir, com as séries Em alta, No ar e Melhores, e os filmes Em alta e Em breve. Paginação, grade e pôster agora são comuns, em `core/`.
-**Próximo passo:** Detalhes da série, porque o toque numa série ainda não abre nada (Fase 5).
+**Próximo passo:** sessão 038: travar o app na vertical e fazer os Detalhes da série, porque o toque numa série ainda não abre nada (Fase 5).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -87,6 +87,7 @@ Seletor "Filmes | Séries" no Descobrir, com as séries Em alta, No ar e Melhore
 ## Fase 5 — Séries (decisão 026)
 Filmes e séries separados por um seletor "Filmes | Séries" no topo das telas. Interface o mais simples possível, para quem tem pouca prática com o celular. Cada item é uma sessão, com TDD.
 - [x] Séries no Descobrir (sessão 037): o seletor, e Em alta, No ar e Mais bem avaliadas, com a paginação infinita dos filmes. Nos filmes, "Em alta" no lugar de "Populares" e "Em breve" (decisão 027)
+- [ ] App só na vertical: não deixar a tela virar na horizontal (pedido do usuário; entra na sessão 038, junto com os Detalhes da série)
 - [ ] Detalhes da série: sinopse, gêneros, número de temporadas, nota, elenco (`aggregate_credits`) e trailers
 - [ ] Séries na Buscar, com o mesmo seletor (`/search/tv`, `include_adult=false`)
 - [ ] Estante das séries, dados: coleção `users/{uid}/series`, com as regras e os testes no emulador, o domínio, a camada `data`, a exclusão da conta e a limpeza mensal
