@@ -1,6 +1,6 @@
 # 024 — Assinatura de release com Play App Signing e chave de upload fora do git
 
-**Data**: 2026-12-11 · **Status**: aceita
+**Data**: 2026-12-11 · **Status**: aceita; a parte do Play App Signing foi substituída pela [025](025-uso-da-familia-sem-loja.md): a chave de upload é a chave definitiva do app
 
 ## Contexto
 O `android/app/build.gradle.kts` ainda assina o release com a chave de debug (`signingConfigs.getByName("debug")`, do template do Flutter). Hoje essa chave é a âncora do App Check (decisão 023: o SHA-256 dela está cadastrado, e a configuração "Play e APK direto" confere só o certificado) e da restrição da chave de API (decisão 011: SHA-1 de debug). Qualquer pessoa com a `~/.android/debug.keystore` desta máquina, ou com uma chave de debug que gere o mesmo certificado, assina um APK que o Google aceita como o app.
