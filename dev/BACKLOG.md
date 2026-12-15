@@ -135,3 +135,4 @@ Ideias que surgiram e não estão no plano imediato. Marque **[prioritário]** o
 - Séries nas listas personalizadas (decisão 026)
 - Marcar por temporada ou episódio (decisão 026)
 - `paged_notifier_test.dart`, em `test/core/`, testa pelo `CategoryMoviesNotifier`: usar uma subclasse mínima, e criar testes próprios do `PagedCategoriesNotifier`, do `PagedGridView` e do `TitlePoster`, hoje cobertos pelas features (`/revisar` da sessão 037)
+- Testes genéricos de `core/details` (`DetailsNotifier`, `TitleDetails`, `TmdbDetailsJson`) ainda na feature de filmes: mover para `test/core/details/` (`/revisar` da sessão 038)

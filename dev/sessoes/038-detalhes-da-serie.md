@@ -28,13 +28,29 @@ Travar o app na vertical e abrir os Detalhes da série pelo toque no pôster do 
 
 ### Fechamento
 - [x] Verificação no emulador (`Pixel_9_Pro`, debug, TMDB real): sucesso, erro sem rede, fonte 2x, trailer no YouTube, volta à grade na mesma rolagem e tela em pé com o celular deitado
-- [ ] `/revisar` (toca rede: `security-auditor`)
+- [x] `/revisar` (toca rede: `security-auditor`): sem bloqueantes e sem achados de segurança
+
+### Achados do `/revisar` aceitos
+- [x] RED/GREEN: gêneros de série que o TMDB manda em inglês aparecem em português
+- [x] Teste de caracterização, conferido por mutação: o pôster da série segue voando quando os detalhes chegam no meio do voo
+- [x] REFACTOR: apagar os typedefs de estado dos detalhes, usados só por testes
+- [x] REFACTOR: chaves comuns do ARB com nome neutro
+- [x] Comentários e item da política de privacidade no `PLANO.md`
 
 ## Decisões
 
 ## Commits
+- `afdf06a` docs: abre sessão 038
+- `5ffdd5d` add: app só na vertical
+- `452393a` refactor: partes comuns dos detalhes em core
+- `a69b055` add: detalhes da série no domínio e nos dados
+- `46c94a1` add: tela de detalhes da série aberta pelo Descobrir
+- `50204c2` docs: log da sessão 038 com a verificação no emulador
+- `fb6e5e0` add: gêneros de série em português quando o TMDB manda em inglês
+- `ceebcba` refactor: textos comuns dos detalhes com nome neutro e sem typedefs de estado
+- `e2bbdd0` test: voo do pôster da série quando os detalhes chegam no meio
 
 ## Notas
 - O `/tv/{id}` aceita `aggregate_credits`, `translations` e `videos` no `append_to_response`: conferido no emulador, porque a documentação não lista os itens.
-- O TMDB manda alguns gêneros de série em inglês mesmo com `language=pt-BR` ("Action & Adventure", "Sci-Fi & Fantasy").
+- O TMDB manda alguns gêneros de série em inglês mesmo com `language=pt-BR` ("Action & Adventure", "Sci-Fi & Fantasy"). O `SeriesDetailsModel` traduz pelo nome; um nome desconhecido aparece como veio.
 - A partir do Android 16, conforme o `targetSdk`, o sistema ignora a trava vertical em telas de 600dp ou mais (tablet). Por isso o `DiscoverLayout` continua tratando pouca altura. O `Info.plist` do iOS não mudou: o app é só Android por enquanto.
