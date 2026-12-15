@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+
+import '../../../../core/details/details_content.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/series_details.dart';
+import 'series_poster.dart';
+import 'series_poster_hero.dart';
+
+/// Sucesso dos detalhes da série (override `detalhes.md`, seção "Série").
+class SeriesDetailsContent extends StatelessWidget {
+  const SeriesDetailsContent({
+    required this.details,
+    this.posterKey,
+    super.key,
+  });
+
+  final SeriesDetails details;
+
+  /// Ver `DetailsScaffold`: é a mesma chave do skeleton.
+  final Key? posterKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final title = details.title.isEmpty ? l10n.seriesUntitled : details.title;
+    return DetailsContent(
+      details: details,
+      title: title,
+      poster: SeriesPosterHero(
+        key: posterKey,
+        seriesId: details.id,
+        child: SeriesPoster.labeled(
+          posterPath: details.posterPath,
+          label: l10n.moviePosterOf(title),
+        ),
+      ),
+      facts: [
+        if (details.firstAirDate case final date?) l10n.releaseDate(date),
+        if (details.seasonCount case final count?) l10n.seasonCount(count),
+      ],
+    );
+  }
+}

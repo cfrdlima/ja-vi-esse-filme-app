@@ -48,6 +48,23 @@ class AppLocalizationsPt extends AppLocalizations {
   String get seriesLoading => 'Carregando séries';
 
   @override
+  String get seriesDetailsLoading => 'Carregando a série';
+
+  @override
+  String get seriesNotFound => 'Série não encontrada.';
+
+  @override
+  String seasonCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count temporadas',
+      one: '1 temporada',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get seriesUntitled => 'Série sem título';
 
   @override

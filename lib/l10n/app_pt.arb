@@ -26,6 +26,15 @@
   "@mediaKindSeries": { "description": "Opção do seletor no topo do Descobrir (decisão 026)" },
   "seriesLoading": "Carregando séries",
   "@seriesLoading": { "description": "Anúncio do leitor de tela enquanto uma grade de séries carrega" },
+  "seriesDetailsLoading": "Carregando a série",
+  "@seriesDetailsLoading": { "description": "Anúncio do leitor de tela enquanto os detalhes da série carregam" },
+  "seriesNotFound": "Série não encontrada.",
+  "@seriesNotFound": { "description": "Detalhes de uma série que o TMDB não tem (404) ou endereço com id inválido" },
+  "seasonCount": "{count, plural, =1{1 temporada} other{{count} temporadas}}",
+  "@seasonCount": {
+    "description": "Número de temporadas da série, no cabeçalho dos detalhes",
+    "placeholders": { "count": { "type": "int" } }
+  },
   "seriesUntitled": "Série sem título",
   "@seriesUntitled": { "description": "Rótulo de acessibilidade do pôster quando o TMDB não manda nome nenhum" },
   "discoverSeriesEmpty": "Nenhuma série por aqui agora.",
