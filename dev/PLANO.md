@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**035 — Fase 4: build release ofuscado e assinado** (fechada em 2026-12-15) · [log](sessoes/035-build-release-assinado.md)
-Release assinado com a chave de upload do Play App Signing (decisão 024) e ofuscado, com login, Estante e listas conferidos num celular real com o App Check ligado. O Crashlytics recebe as falhas do Dart e nativas legíveis, e o SHA-256 de debug saiu do App Check.
-**Próximo passo:** séries no Descobrir (Fase 5).
+**036 — Plano para uso da família e decisão das séries** (fechada em 2026-12-15) · [log](sessoes/036-plano-familia-e-series.md)
+App por APK direto, sem loja (decisão 025), séries separadas dos filmes por um seletor no topo das telas (026) e os recursos do TMDB que entram (027). Só documentação.
+**Próximo passo:** séries no Descobrir, com "Em alta" e "Em breve" (Fase 5).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
