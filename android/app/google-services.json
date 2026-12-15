@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "548091210069-95j2np9jrgph7233n2mopu13pnuhdv6t.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.github.cfrdlima.ja_vi_esse_filme",
+            "certificate_hash": "e056a21c6fb64ab1a90dfb887d12c7131919c84a"
+          }
+        },
+        {
           "client_id": "548091210069-bm8o1qanbbmr8j9d4r3ilml1ca31b6kf.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

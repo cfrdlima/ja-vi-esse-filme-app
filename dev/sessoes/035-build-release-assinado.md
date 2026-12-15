@@ -24,7 +24,7 @@ Sair com um APK release ofuscado (`--obfuscate --split-debug-info`) e assinado c
 
 ### Console (usuário)
 - [x] Gerar a keystore de release (o usuário roda o `keytool`; o Claude não lê o `.jks` nem o `key.properties`). A primeira chave teve a senha perdida antes de qualquer cadastro e foi refeita em 2026-12-15, com `CN=xbtechnologies, C=BR`
-- [ ] SHA-1 e SHA-256 de release no app do Firebase e na restrição da chave (decisão 011); `google-services.json` regenerado se mudar
+- [x] SHA-1 e SHA-256 de release no app do Firebase e na restrição da chave (decisão 011); `google-services.json` regenerado se mudar. Feito pelo Claude no Chrome, com o ok do usuário, em 2026-12-15: na restrição da chave entra só o SHA-1; o `google-services.json` ganhou o cliente OAuth do certificado novo, com a mesma chave de API
 - [ ] SHA-256 de release no App Check e o de debug retirado (decisão 023); o desenvolvimento segue com o token de debug
 
 ### Verificação
@@ -42,3 +42,4 @@ Sair com um APK release ofuscado (`--obfuscate --split-debug-info`) e assinado c
 ## Notas
 - Certificado de upload (não é segredo): SHA-1 `E0:56:A2:1C:6F:B6:4A:B1:A9:0D:FB:88:7D:12:C7:13:19:19:C8:4A`, SHA-256 `3B:C1:B9:B3:6A:B2:85:EC:36:F3:B3:1D:A6:12:9E:AB:49:AD:29:34:D2:C8:5A:41:91:8B:C9:B1:62:D8:2A:66`.
 - Falta criar o `env/prod.json` antes de qualquer APK distribuído.
+- O App Check usa a mesma lista de SHA-256 do app no Firebase: o de upload apareceu lá sozinho. Antes de retirar o de debug, conferir se ele sai também das configurações do app.
