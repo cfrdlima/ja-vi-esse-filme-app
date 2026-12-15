@@ -501,6 +501,89 @@ void main() {
     });
   });
 
+  // Celular deitado ou fonte grande: o seletor e os chips presos no topo não
+  // deixariam lugar para os pôsteres.
+  group('pouca altura', () {
+    Future<void> pumpLow(WidgetTester tester, {double height = 200}) async {
+      tester.view
+        ..physicalSize = Size(640, height)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      useLargeFont(tester);
+      await pumpScreen(tester);
+    }
+
+    final states = <String, Future<void> Function(WidgetTester)>{
+      'carregando': (_) async {},
+      'no sucesso': (tester) => loadFirstPage(tester, totalPages: 1),
+      'no vazio': (tester) => loadFirstPage(tester, count: 0, totalPages: 0),
+      'no erro': (tester) async {
+        repository.fail(const NetworkFailure());
+        await tester.pump();
+      },
+    };
+    for (final MapEntry(key: state, value: reach) in states.entries) {
+      testWidgets('não deve vazar $state', (tester) async {
+        await pumpLow(tester);
+        await reach(tester);
+
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('deve rolar o seletor junto com a grade', (tester) async {
+      await pumpLow(tester, height: 360);
+      await loadFirstPage(tester, count: 40, totalPages: 1);
+
+      await tester.ensureVisible(find.byType(MoviePoster).first);
+      await tester.pump();
+
+      expect(find.byType(MediaKindSelector).hitTestable(), findsNothing);
+      expect(find.byType(MoviePoster).hitTestable(), findsWidgets);
+    });
+
+    testWidgets('deve mostrar o tentar de novo ao rolar', (tester) async {
+      await pumpLow(tester);
+      repository.fail(const NetworkFailure());
+      await tester.pump();
+
+      await tester.ensureVisible(find.text(l10n.retry));
+      await tester.pump();
+      await tester.tap(find.text(l10n.retry));
+      await tester.pump();
+
+      expect(repository.requestedPages, [1, 1]);
+    });
+
+    testWidgets('deve manter o seletor à vista ao trocar de categoria', (
+      tester,
+    ) async {
+      await pumpLow(tester);
+      await loadFirstPage(tester, count: 40, totalPages: 1);
+
+      await tester.tap(find.text(l10n.categoryNowPlaying));
+      await tester.pump();
+
+      expect(find.byType(MediaKindSelector).hitTestable(), findsOneWidget);
+    });
+  });
+
+  testWidgets('deve manter o seletor no topo num celular em pé', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(412, 915)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpScreen(tester);
+    await loadFirstPage(tester, count: 40, totalPages: 1);
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -500));
+    await tester.pump();
+
+    expect(find.byType(MediaKindSelector).hitTestable(), findsOneWidget);
+  });
+
   // Testes de caracterização (decisão 020): a tela já passava na auditoria.
   group('acessibilidade num celular estreito', () {
     final states = <String, Future<void> Function(WidgetTester)>{
@@ -682,6 +765,43 @@ void main() {
       );
       expect(scrollable.position.pixels, greaterThan(0));
       expect(repository.requestedPages, [1]);
+    });
+
+    double scrollOffset(WidgetTester tester) => tester
+        .state<ScrollableState>(
+          find.descendant(
+            of: find.byType(CustomScrollView),
+            matching: find.byType(Scrollable),
+          ),
+        )
+        .position
+        .pixels;
+
+    testWidgets('deve abrir Séries no topo depois de rolar Filmes', (
+      tester,
+    ) async {
+      await pumpBoth(tester);
+      await loadFirstPage(tester, count: 40, totalPages: 1);
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -500));
+      await tester.pump();
+
+      await openLoadedSeries(tester, count: 40);
+
+      expect(scrollOffset(tester), 0);
+    });
+
+    testWidgets('deve voltar a Séries no ponto em que estava', (tester) async {
+      await pumpBoth(tester);
+      await openLoadedSeries(tester, count: 40);
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -500));
+      await tester.pump();
+      await tester.tap(find.text(l10n.mediaKindMovies));
+      await tester.pump();
+
+      await openSeries(tester);
+
+      expect(scrollOffset(tester), greaterThan(0));
+      expect(seriesRepository.requestedPages, [1]);
     });
 
     for (final large in [false, true]) {

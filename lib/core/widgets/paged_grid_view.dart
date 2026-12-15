@@ -20,6 +20,7 @@ class PagedGridView<T> extends StatelessWidget {
     required this.loadingLabel,
     required this.itemBuilder,
     this.scrollKey,
+    this.header,
     super.key,
   });
 
@@ -28,6 +29,10 @@ class PagedGridView<T> extends StatelessWidget {
   /// Chave do `PageStorage` em que a rolagem da grade fica guardada. Sem ela,
   /// a rolagem só vive enquanto a grade estiver montada.
   final String? scrollKey;
+
+  /// Rola junto com a grade e os outros estados. Sem ele, o que houver acima
+  /// fica por conta da tela.
+  final Widget? header;
 
   final Widget empty;
 
@@ -39,15 +44,19 @@ class PagedGridView<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => switch (notifier.state) {
-    PagedLoading<T>() => PosterGridSkeleton(label: loadingLabel),
-    PagedEmpty<T>() => empty,
-    PagedError<T>(:final failure) => _ErrorView(
-      failure: failure,
-      onRetry: notifier.load,
+    PagedLoading() => _UnderHeader(
+      header: header,
+      child: PosterGridSkeleton(label: loadingLabel),
+    ),
+    PagedEmpty() => _UnderHeader(header: header, child: empty),
+    PagedError(:final failure) => _UnderHeader(
+      header: header,
+      child: _ErrorView(failure: failure, onRetry: notifier.load),
     ),
     final PagedLoaded<T> state => PosterGridWidthGuard(
-      child: _PagedGrid(
+      child: _PagedGrid<T>(
         scrollKey: scrollKey,
+        header: header,
         state: state,
         onLoadMore: notifier.loadMore,
         onRetryNextPage: notifier.retryNextPage,
@@ -55,6 +64,31 @@ class PagedGridView<T> extends StatelessWidget {
       ),
     ),
   };
+}
+
+/// Um estado sem grade abaixo do [header], que rola junto. O [child] ocupa a
+/// altura da tela inteira, para nunca ficar espremido.
+class _UnderHeader extends StatelessWidget {
+  const _UnderHeader({required this.header, required this.child});
+
+  final Widget? header;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final header = this.header;
+    if (header == null) return child;
+    return LayoutBuilder(
+      builder: (_, constraints) => SingleChildScrollView(
+        child: Column(
+          children: [
+            header,
+            SizedBox(height: constraints.maxHeight, child: child),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _ErrorView extends StatelessWidget {
@@ -73,6 +107,7 @@ class _ErrorView extends StatelessWidget {
 class _PagedGrid<T> extends StatefulWidget {
   const _PagedGrid({
     required this.scrollKey,
+    required this.header,
     required this.state,
     required this.onLoadMore,
     required this.onRetryNextPage,
@@ -80,6 +115,7 @@ class _PagedGrid<T> extends StatefulWidget {
   });
 
   final String? scrollKey;
+  final Widget? header;
   final PagedLoaded<T> state;
   final VoidCallback onLoadMore;
   final VoidCallback onRetryNextPage;
@@ -142,6 +178,7 @@ class _PagedGridState<T> extends State<_PagedGrid<T>> {
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       controller: _controller,
       slivers: [
+        if (widget.header case final header?) SliverToBoxAdapter(child: header),
         SliverPadding(
           padding: PosterGrid.padding(tokens),
           sliver: SliverGrid.builder(

@@ -51,7 +51,7 @@
     "placeholders": { "max": { "type": "int" } }
   },
   "categoryTrending": "Em alta",
-  "@categoryTrending": { "description": "Categoria da Descobrir: filmes ou séries mais vistos da semana no TMDB (decisão 027)" },
+  "@categoryTrending": { "description": "Categoria da Descobrir: filmes ou séries em alta na semana no TMDB (decisão 027)" },
   "categoryNowPlaying": "Em cartaz",
   "@categoryNowPlaying": { "description": "Categoria da Descobrir: filmes nos cinemas do Brasil agora" },
   "categoryUpcoming": "Em breve",

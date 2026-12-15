@@ -226,7 +226,7 @@ abstract class AppLocalizations {
   /// **'Use até {max} caracteres na busca.'**
   String searchTooLong(int max);
 
-  /// Categoria da Descobrir: filmes ou séries mais vistos da semana no TMDB (decisão 027)
+  /// Categoria da Descobrir: filmes ou séries em alta na semana no TMDB (decisão 027)
   ///
   /// In pt, this message translates to:
   /// **'Em alta'**

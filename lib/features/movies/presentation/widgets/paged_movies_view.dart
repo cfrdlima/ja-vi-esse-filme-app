@@ -14,6 +14,7 @@ class PagedMoviesView extends StatelessWidget {
     required this.empty,
     required this.onMovieTap,
     this.scrollKey,
+    this.header,
     super.key,
   });
 
@@ -21,6 +22,9 @@ class PagedMoviesView extends StatelessWidget {
 
   /// Ver [PagedGridView.scrollKey].
   final String? scrollKey;
+
+  /// Ver [PagedGridView.header].
+  final Widget? header;
 
   final Widget empty;
 
@@ -31,6 +35,7 @@ class PagedMoviesView extends StatelessWidget {
   Widget build(BuildContext context) => PagedGridView<Movie>(
     notifier: notifier,
     scrollKey: scrollKey,
+    header: header,
     empty: empty,
     loadingLabel: AppLocalizations.of(context).moviesLoading,
     itemBuilder: (movie) => PosterHero(

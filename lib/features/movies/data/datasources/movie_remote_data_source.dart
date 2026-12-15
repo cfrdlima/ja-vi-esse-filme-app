@@ -15,8 +15,8 @@ class MovieRemoteDataSource {
 
   final TmdbClient _client;
 
-  // "Em cartaz" e "Em breve" dependem do país: sem a região, o TMDB devolve os lançamentos
-  // de outros mercados.
+  // "Em cartaz" e "Em breve" dependem do país: sem a região, o TMDB devolve
+  // os lançamentos de outros mercados.
   static const _region = 'BR';
 
   Future<MoviePage> byCategory(

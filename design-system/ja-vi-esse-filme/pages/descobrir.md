@@ -22,6 +22,7 @@
 - `SegmentedButton` de escolha única na largura da tela, com padding `md` nas laterais, **acima** dos chips de categoria. O mesmo componente vai para a Buscar e a Estante, sempre no topo (`MediaKindSelector`).
 - Cada segmento tem ícone e texto, com 56dp de altura. O escolhido usa `primary`/`onPrimary`, como o indicador da barra de baixo, e não troca o ícone por um check.
 - Começa em Filmes. As séries só são pedidas ao TMDB quando a pessoa abre Séries. Trocar de um para o outro volta à categoria e à rolagem em que estava.
+- Num celular em pé, o seletor e os chips ficam presos no topo. Quando sobrariam menos de cerca de 240dp para a grade (celular deitado, ou celular pequeno com a fonte grande), eles rolam junto com a grade, para os pôsteres não sumirem (`DiscoverLayout`).
 - As séries usam a mesma grade e os mesmos quatro estados dos filmes, com os textos de série.
 
 ## Seletor de categoria

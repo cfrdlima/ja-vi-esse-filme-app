@@ -18,22 +18,23 @@ class DiscoverScreen extends StatefulWidget {
 class _DiscoverScreenState extends State<DiscoverScreen> {
   MediaKind _kind = MediaKind.movies;
 
+  // O seletor passa dos filmes para as séries sem perder o foco do leitor de
+  // tela nem a animação.
+  final _selectorKey = GlobalKey();
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text(AppLocalizations.of(context).discoverTitle)),
-    body: Column(
-      children: [
-        MediaKindSelector(
-          selected: _kind,
-          onSelected: (kind) => setState(() => _kind = kind),
-        ),
-        Expanded(
-          child: switch (_kind) {
-            MediaKind.movies => const DiscoverMovies(),
-            MediaKind.series => const DiscoverSeries(),
-          },
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final selector = MediaKindSelector(
+      key: _selectorKey,
+      selected: _kind,
+      onSelected: (kind) => setState(() => _kind = kind),
+    );
+    return Scaffold(
+      appBar: AppBar(title: Text(AppLocalizations.of(context).discoverTitle)),
+      body: switch (_kind) {
+        MediaKind.movies => DiscoverMovies(selector: selector),
+        MediaKind.series => DiscoverSeries(selector: selector),
+      },
+    );
+  }
 }

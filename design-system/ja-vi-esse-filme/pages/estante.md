@@ -26,7 +26,7 @@
 
 ## Estados (por aba)
 - **Carregando:** skeleton da grade, como no Descobrir.
-- **Vazio:** uma frase da aba ("Nenhum filme assistido ainda.", "Nada na lista de quero assistir.", "Nenhum favorito ainda.") e o botão "Descobrir filmes", que leva à aba Descobrir. Sem ícone: a mensagem segue a mesma do Descobrir e da Buscar (`MoviesMessage`).
+- **Vazio:** uma frase da aba ("Nenhum filme assistido ainda.", "Nada na lista de quero assistir.", "Nenhum favorito ainda.") e o botão "Descobrir filmes", que leva à aba Descobrir. Sem ícone: a mensagem segue a mesma do Descobrir e da Buscar (`StateMessage`).
 - **Erro:** mensagem por tipo de falha e "Tentar de novo" (alvo ≥ 48dp), que reassina.
 - **Sucesso:** grade.
 
