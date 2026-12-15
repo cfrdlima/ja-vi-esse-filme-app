@@ -82,7 +82,6 @@ Ideias que surgiram e não estão no plano imediato. Marque **[prioritário]** o
 - Respeitar o `retryAfter` do 429 no `ExpiredCopyRenewer`: hoje a fila parada é liberada no próximo snapshot, ainda dentro da janela do limite (`code-reviewer` da 023, S6)
 - Um relógio só para a cópia vencida: o `_ShelfPoster` usa `DateTime.now()` no `build`, e o renovador recebe o `now` injetado; o notifier pode expor se a cópia está vencida (`code-reviewer` da 023, S7)
 - Tirar o parâmetro `index` do `ShelfTab`/`ShelfTabView`, que é sempre o `mark.index` (`code-reviewer` da 023, S8)
-- Mover `PosterGrid*` e `MoviesMessage` para `core/widgets/`, agora que a Estante usa os dois (`code-reviewer` da 023, S9)
 - Estante além de 200 filmes por aba: cursor (`startAfterDocument` + `get()`) depois do teto, sem reler a aba inteira (decisão 014)
 - Guardar os fluxos do Maestro da sessão 023 (abas, marcar e ver na aba, offline, logout, login pelo convite) junto com os da 022 em `.maestro/` (sessão 023)
 - Aviso para a exclusão (e o login) offline: com modo avião, o Play Services devolve `GetCredentialCancellationException` depois de escolher a conta, e o app trata como cancelamento, sem mensagem. Avaliar um aviso neutro no cancelamento ("Se não aconteceu nada, confira a conexão") ou checar a rede antes de abrir o seletor (sessão 024)
@@ -135,3 +134,4 @@ Ideias que surgiram e não estão no plano imediato. Marque **[prioritário]** o
 - Se o app for para a loja: rever o proxy (decisão 001) e a política junto, criar o app no Play Console, cadastrar os SHA da chave da Google (decisão 024) e preencher a Segurança dos dados com o Crashlytics (decisão 022) (decisão 025)
 - Séries nas listas personalizadas (decisão 026)
 - Marcar por temporada ou episódio (decisão 026)
+- `paged_notifier_test.dart`, em `test/core/`, testa pelo `CategoryMoviesNotifier`: usar uma subclasse mínima, e criar testes próprios do `PagedCategoriesNotifier`, do `PagedGridView` e do `TitlePoster`, hoje cobertos pelas features (`/revisar` da sessão 037)
