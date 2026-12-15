@@ -31,7 +31,7 @@ Sair com um APK release ofuscado (`--obfuscate --split-debug-info`) e assinado c
 - [x] `flutter build apk` release com os flags; `apksigner verify --print-certs` mostra o certificado de release, não o de debug. SHA-1 e SHA-256 iguais aos do `keytool -list`. Build de conferência com o `env/dev.json`, porque o `env/prod.json` ainda não existe na máquina
 - [x] `strings` no `libapp.so`: nomes de classe Dart ofuscados e nenhum UUID de debug (0 e 0 nas três ABIs, por amostra de quatro nomes de classe)
 - [x] APK release instalado limpo, login, Estante e listas com o enforcement ligado. **Mudou:** feito num celular real (Galaxy SM-S931B, Android 17, arm64) no lugar do emulador, com o `env/prod.json`; o usuário fez o login e confirmou que deu tudo certo em 2026-12-15
-- [ ] Falha forçada com o switch ligado chega ao Crashlytics simbolizada (Dart) e com o mapping (nativa, se viável)
+- [x] Falha forçada com o switch ligado chega ao Crashlytics simbolizada (Dart) e com o mapping (nativa, se viável). Conferido no console em 2026-12-15: o erro do Dart com nome de função, arquivo e linha, e a queda nativa (`b2.a` no logcat) como `FlutterFirebaseCrashlyticsPlugin.java:82`. Feito com um APK à parte, de entrada fora do repositório, trocado depois pelo release normal
 - [ ] `security-auditor` (toca build, assinatura e config)
 
 ## Decisões
@@ -43,3 +43,5 @@ Sair com um APK release ofuscado (`--obfuscate --split-debug-info`) e assinado c
 - Certificado de upload (não é segredo): SHA-1 `E0:56:A2:1C:6F:B6:4A:B1:A9:0D:FB:88:7D:12:C7:13:19:19:C8:4A`, SHA-256 `3B:C1:B9:B3:6A:B2:85:EC:36:F3:B3:1D:A6:12:9E:AB:49:AD:29:34:D2:C8:5A:41:91:8B:C9:B1:62:D8:2A:66`.
 - `env/prod.json` criado e preenchido pelo usuário em 2026-12-15.
 - O App Check usa a mesma lista de SHA-256 do app no Firebase: o de upload apareceu lá sozinho. Antes de retirar o de debug, conferir se ele sai também das configurações do app.
+- O `firebase crashlytics:symbols:upload` funcionou com o CLI logado numa conta sem acesso ao projeto. Ele cria a pasta `.crashlytics/` na raiz, agora no `.gitignore`.
+- Os dois problemas de teste ficaram abertos no Crashlytics ("teste de simbolizacao da sessao 035" e `FlutterFirebaseCrashlyticsPlugin.crash`) e podem ser fechados no console.

@@ -64,3 +64,6 @@ firebase-debug.log
 
 # Procedimento interno de atendimento: só local (decisão 016)
 dev/ATENDIMENTO-EXCLUSAO.md
+
+# Ferramenta que o `firebase crashlytics:symbols:upload` baixa (decisão 024)
+.crashlytics/
