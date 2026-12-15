@@ -14,7 +14,10 @@ import '../../features/movies/presentation/state/discover_notifier.dart';
 import '../../features/movies/presentation/state/movie_details_notifier.dart';
 import '../../features/movies/presentation/state/search_notifier.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/series/domain/entities/series.dart';
 import '../../features/series/domain/repositories/series_repository.dart';
+import '../../features/series/presentation/screens/series_details_screen.dart';
+import '../../features/series/presentation/state/series_details_notifier.dart';
 import '../../features/series/presentation/state/series_discover_notifier.dart';
 import '../../features/shelf/data/sources/tmdb_movie_copy_source.dart';
 import '../../features/shelf/domain/entities/movie_list.dart';
@@ -55,7 +58,10 @@ GoRouter createAppRouter({
           ],
           child: const DiscoverScreen(),
         ),
-        routes: [_movieDetailsRoute(movieRepository)],
+        routes: [
+          _movieDetailsRoute(movieRepository),
+          _seriesDetailsRoute(seriesRepository),
+        ],
       ),
       tabBranch(
         path: AppRoutes.search,
@@ -95,7 +101,7 @@ GoRoute _movieDetailsRoute(MovieRepository movieRepository) => GoRoute(
   // o do `flutter/material.dart`; sem achá-lo, monta páginas sem transição,
   // e o Hero não voa. A página do Material vem daqui, explícita.
   pageBuilder: (_, state) {
-    final movieId = _movieIdOf(state.pathParameters['id']!);
+    final movieId = _titleIdOf(state.pathParameters['id']!);
     return MaterialPage(
       key: state.pageKey,
       child: ChangeNotifierProvider(
@@ -116,6 +122,34 @@ GoRoute _movieDetailsRoute(MovieRepository movieRepository) => GoRoute(
         child: MovieDetailsScreen(
           preview: switch (state.extra) {
             final Movie movie when movie.id == movieId => movie,
+            _ => null,
+          },
+        ),
+      ),
+    );
+  },
+);
+
+/// Detalhes da série, com as mesmas regras da rota do filme.
+GoRoute _seriesDetailsRoute(SeriesRepository seriesRepository) => GoRoute(
+  path: 'serie/:id',
+  pageBuilder: (_, state) {
+    final seriesId = _titleIdOf(state.pathParameters['id']!);
+    return MaterialPage(
+      key: state.pageKey,
+      child: ChangeNotifierProvider(
+        key: ValueKey(state.pathParameters['id']),
+        create: (_) {
+          final notifier = SeriesDetailsNotifier(
+            repository: seriesRepository,
+            seriesId: seriesId,
+          );
+          unawaited(notifier.load());
+          return notifier;
+        },
+        child: SeriesDetailsScreen(
+          preview: switch (state.extra) {
+            final Series series when series.id == seriesId => series,
             _ => null,
           },
         ),
@@ -160,7 +194,7 @@ GoRoute _aboutRoute(String appVersion) => GoRoute(
 /// O id vem da URL e pode ser qualquer texto. Só dígitos em base 10 viram
 /// id: o `int.tryParse` sozinho aceitaria `0x1F`, `+7` e espaços. O resto
 /// vira `null`, e o notifier mostra o "não encontrado" (também para id < 1).
-int? _movieIdOf(String raw) =>
+int? _titleIdOf(String raw) =>
     _digitsOnly.hasMatch(raw) ? int.tryParse(raw, radix: 10) : null;
 
 final _digitsOnly = RegExp(r'^\d+$');

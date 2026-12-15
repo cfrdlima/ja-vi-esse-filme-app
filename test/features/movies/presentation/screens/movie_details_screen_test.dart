@@ -2,6 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
+import 'package:ja_vi_esse_filme/core/details/cast_member_card.dart';
+import 'package:ja_vi_esse_filme/core/details/trailer.dart';
+import 'package:ja_vi_esse_filme/core/details/trailer_list.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/links/external_link_opener.dart';
@@ -11,17 +15,13 @@ import 'package:ja_vi_esse_filme/core/widgets/retry_button.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_repository.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_notifier.dart';
-import 'package:ja_vi_esse_filme/features/movies/domain/entities/cast_member.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_details.dart';
-import 'package:ja_vi_esse_filme/features/movies/domain/entities/trailer.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/movie_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/state/movie_details_notifier.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/cast_member_card.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_details_content.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/poster_hero.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/trailer_list.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/widgets/shelf_marks_bar.dart';
 import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
@@ -322,7 +322,7 @@ void main() {
       await pumpWith(tester, complete);
 
       expect(
-        find.bySemanticsLabel(l10n.moviePosterOf('Duna: Parte Dois')),
+        find.bySemanticsLabel(l10n.detailsPosterOf('Duna: Parte Dois')),
         findsOneWidget,
       );
     });
@@ -377,7 +377,7 @@ void main() {
 
       expect(
         [
-          l10n.movieOverviewTitle,
+          l10n.detailsOverviewTitle,
           'Paul Atreides se une a Chani e aos Fremen.',
         ].map((text) => find.text(text).evaluate().length),
         [1, 1],
@@ -404,7 +404,7 @@ void main() {
     testWidgets('deve mostrar a seção de trailers', (tester) async {
       await pumpWith(tester, complete);
 
-      expect(find.text(l10n.movieTrailersTitle), findsOneWidget);
+      expect(find.text(l10n.detailsTrailersTitle), findsOneWidget);
     });
 
     testWidgets('deve mostrar os trailers do filme', (tester) async {
@@ -420,8 +420,8 @@ void main() {
       await pumpWith(tester, complete);
 
       expect(
-        tester.getTopLeft(find.text(l10n.movieTrailersTitle)).dy,
-        greaterThan(tester.getTopLeft(find.text(l10n.movieCastTitle)).dy),
+        tester.getTopLeft(find.text(l10n.detailsTrailersTitle)).dy,
+        greaterThan(tester.getTopLeft(find.text(l10n.detailsCastTitle)).dy),
       );
     });
 
@@ -430,12 +430,12 @@ void main() {
     ) async {
       await pumpWith(tester, complete);
       // Fora da tela, o nó vem marcado como escondido.
-      await tester.ensureVisible(find.text(l10n.movieTrailersTitle));
+      await tester.ensureVisible(find.text(l10n.detailsTrailersTitle));
       await tester.pump();
 
       expect(
-        tester.getSemantics(find.text(l10n.movieTrailersTitle)),
-        matchesSemantics(label: l10n.movieTrailersTitle, isHeader: true),
+        tester.getSemantics(find.text(l10n.detailsTrailersTitle)),
+        matchesSemantics(label: l10n.detailsTrailersTitle, isHeader: true),
       );
     });
 
@@ -464,13 +464,13 @@ void main() {
     testWidgets('deve avisar que não há sinopse', (tester) async {
       await pumpWith(tester, bare);
 
-      expect(find.text(l10n.movieNoOverview), findsOneWidget);
+      expect(find.text(l10n.detailsNoOverview), findsOneWidget);
     });
 
     testWidgets('não deve mostrar seção de elenco sem elenco', (tester) async {
       await pumpWith(tester, bare);
 
-      expect(find.text(l10n.movieCastTitle), findsNothing);
+      expect(find.text(l10n.detailsCastTitle), findsNothing);
     });
 
     testWidgets('não deve mostrar seção de trailers sem trailers', (
@@ -478,7 +478,7 @@ void main() {
     ) async {
       await pumpWith(tester, bare);
 
-      expect(find.text(l10n.movieTrailersTitle), findsNothing);
+      expect(find.text(l10n.detailsTrailersTitle), findsNothing);
     });
 
     // A lista exata de textos pega também um traço ou "desconhecido" no
@@ -501,8 +501,8 @@ void main() {
           l10n.shelfMarkWatchlist,
           l10n.shelfMarkFavorite,
           l10n.addToListAction,
-          l10n.movieOverviewTitle,
-          l10n.movieNoOverview,
+          l10n.detailsOverviewTitle,
+          l10n.detailsNoOverview,
         ],
       );
     });

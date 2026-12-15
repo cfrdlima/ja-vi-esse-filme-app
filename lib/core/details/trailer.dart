@@ -1,7 +1,7 @@
 /// Tipo de vídeo do TMDB que a tela mostra como trailer.
 enum TrailerKind { trailer, teaser }
 
-/// Trailer de um filme hospedado no YouTube.
+/// Trailer de um filme ou de uma série, hospedado no YouTube.
 final class Trailer {
   /// Recusa com [FormatException] a [key] fora do formato do YouTube: ela vem
   /// do TMDB, que é editado pela comunidade, e vira parte de uma URL.

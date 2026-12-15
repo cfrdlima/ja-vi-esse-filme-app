@@ -117,3 +117,15 @@
 - Conteúdo, com padding `lg`: título "Entre para guardar seus filmes" em `titleLarge`; texto "Com a conta Google, suas marcas ficam salvas e aparecem em qualquer aparelho." em `bodyMedium` `onSurfaceVariant`; e o botão "Entrar com o Google" do Perfil (override `perfil.md`), com o mesmo estado de "entrando".
 - **Falha no login:** a mensagem da falha acima do botão, como região viva, e o botão volta a ser "tentar de novo".
 - **Sucesso:** a folha fecha sozinha e a marca entra. **Cancelar o seletor do Google** deixa a folha aberta, sem erro.
+
+## Série (sessão 038)
+> Consulta à `ui-ux-pro-max` na sessão 038: `ux` "Back Button" (o voltar preserva a tela anterior) e "Loading Indicators" (skeleton estável, com o estado ocupado anunciado). As buscas por hierarquia e por metadados de uma tela de detalhes na stack Flutter não trouxeram resultado.
+
+A tela da série é a mesma do filme, com os mesmos componentes (`core/details/`), para quem usa não precisar aprender outra. O que muda:
+
+- **Cabeçalho:** nome, data de estreia no formato curto, número de temporadas ("1 temporada", "8 temporadas") no lugar da duração, e a nota. Temporadas nulas ou 0 somem.
+- **Elenco:** cada pessoa aparece uma vez. Quem fez mais de um papel mostra o personagem com mais episódios. O TMDB não conta a temporada mais nova nesse elenco; se a lista vier vazia, a seção some.
+- **Marcas:** não há, até a Estante das séries (decisão 026).
+- **Placeholder do pôster:** o ícone de TV da grade.
+- **Não encontrada:** "Série não encontrada."
+- **Navegação:** `/descobrir/serie/:id`. O pôster voa com `Hero(tag: 'series-poster-<id>')`, porque um filme e uma série podem ter o mesmo id.

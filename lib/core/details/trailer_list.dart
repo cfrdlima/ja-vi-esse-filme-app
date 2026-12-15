@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/widgets/external_link_tile.dart';
-import '../../../../l10n/app_localizations.dart';
-import '../../domain/entities/trailer.dart';
+import '../../l10n/app_localizations.dart';
+import '../widgets/external_link_tile.dart';
+import 'trailer.dart';
 
-/// Trailers do filme, que abrem no YouTube fora do app (override
+/// Trailers do filme ou da série, que abrem no YouTube fora do app (override
 /// `detalhes.md`, seção "Trailers").
 class TrailerList extends StatelessWidget {
   const TrailerList({required this.trailers, super.key});

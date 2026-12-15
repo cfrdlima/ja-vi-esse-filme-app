@@ -13,4 +13,7 @@ abstract final class AppRoutes {
   /// Detalhes do filme [id] dentro da aba [tabPath] ([discover] ou [search]),
   /// com a barra das abas visível e o voltar devolvendo a grade.
   static String movieDetails(String tabPath, int id) => '$tabPath/filme/$id';
+
+  /// Detalhes da série [id] dentro da aba [tabPath], como os do filme.
+  static String seriesDetails(String tabPath, int id) => '$tabPath/serie/$id';
 }

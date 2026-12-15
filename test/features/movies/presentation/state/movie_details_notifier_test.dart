@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/details/details_state.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_details.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/state/movie_details_notifier.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/state/movie_details_state.dart';
 
 import '../../../../helpers/fake_movie_repository.dart';
 
@@ -26,7 +26,7 @@ void main() {
   test('deve começar carregando', () {
     final notifier = notifierFor(7);
 
-    expect(notifier.state, isA<MovieDetailsLoading>());
+    expect(notifier.state, isA<DetailsLoading<MovieDetails>>());
   });
 
   test('deve pedir os detalhes do id recebido', () {
@@ -44,7 +44,10 @@ void main() {
     repository.completeDetails(details);
     await future;
 
-    expect((notifier.state as MovieDetailsLoaded).details, same(details));
+    expect(
+      (notifier.state as DetailsLoaded<MovieDetails>).details,
+      same(details),
+    );
   });
 
   test('deve ir para não encontrado quando o TMDB responde 404', () async {
@@ -54,7 +57,7 @@ void main() {
     repository.failDetails(const NotFoundFailure());
     await future;
 
-    expect(notifier.state, isA<MovieDetailsNotFound>());
+    expect(notifier.state, isA<DetailsNotFound<MovieDetails>>());
   });
 
   test('deve guardar a falha quando o pedido falha', () async {
@@ -65,7 +68,10 @@ void main() {
     repository.failDetails(failure);
     await future;
 
-    expect((notifier.state as MovieDetailsError).failure, same(failure));
+    expect(
+      (notifier.state as DetailsError<MovieDetails>).failure,
+      same(failure),
+    );
   });
 
   test('deve tratar exceção fora das falhas tipadas como inesperada', () async {
@@ -76,7 +82,7 @@ void main() {
     await future;
 
     expect(
-      (notifier.state as MovieDetailsError).failure,
+      (notifier.state as DetailsError<MovieDetails>).failure,
       isA<UnexpectedFailure>(),
     );
   });
@@ -92,7 +98,7 @@ void main() {
 
         await notifier.load();
 
-        expect(notifier.state, isA<MovieDetailsNotFound>());
+        expect(notifier.state, isA<DetailsNotFound<MovieDetails>>());
       });
 
       test('não deve pedir ao TMDB com id $description', () async {
@@ -123,7 +129,10 @@ void main() {
       repository.completeDetails(details);
       await retry;
 
-      expect(states, [MovieDetailsLoading, MovieDetailsLoaded]);
+      expect(states, [
+        DetailsLoading<MovieDetails>,
+        DetailsLoaded<MovieDetails>,
+      ]);
     });
 
     test('deve pedir de novo ao TMDB', () async {
@@ -165,7 +174,7 @@ void main() {
       repository.completeDetails(details);
       await future;
 
-      expect(notifier.state, isA<MovieDetailsLoading>());
+      expect(notifier.state, isA<DetailsLoading<MovieDetails>>());
     });
   });
 }

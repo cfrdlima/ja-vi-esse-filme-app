@@ -172,6 +172,24 @@ abstract class AppLocalizations {
   /// **'Carregando séries'**
   String get seriesLoading;
 
+  /// Anúncio do leitor de tela enquanto os detalhes da série carregam
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando a série'**
+  String get seriesDetailsLoading;
+
+  /// Detalhes de uma série que o TMDB não tem (404) ou endereço com id inválido
+  ///
+  /// In pt, this message translates to:
+  /// **'Série não encontrada.'**
+  String get seriesNotFound;
+
+  /// Número de temporadas da série, no cabeçalho dos detalhes
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 temporada} other{{count} temporadas}}'**
+  String seasonCount(int count);
+
   /// Rótulo de acessibilidade do pôster quando o TMDB não manda nome nenhum
   ///
   /// In pt, this message translates to:
@@ -386,25 +404,25 @@ abstract class AppLocalizations {
   ///
   /// In pt, this message translates to:
   /// **'Sinopse'**
-  String get movieOverviewTitle;
+  String get detailsOverviewTitle;
 
-  /// Quando o filme não tem sinopse em pt-BR nem no idioma original
+  /// Quando o filme ou a série não tem sinopse em pt-BR nem no idioma original
   ///
   /// In pt, this message translates to:
   /// **'Sinopse não disponível.'**
-  String get movieNoOverview;
+  String get detailsNoOverview;
 
   /// Título da seção de elenco nos detalhes
   ///
   /// In pt, this message translates to:
   /// **'Elenco'**
-  String get movieCastTitle;
+  String get detailsCastTitle;
 
   /// Rótulo de acessibilidade do pôster no cabeçalho dos detalhes
   ///
   /// In pt, this message translates to:
   /// **'Pôster de {title}'**
-  String moviePosterOf(String title);
+  String detailsPosterOf(String title);
 
   /// O leitor de tela lê a pessoa do elenco e o personagem num nó só
   ///
@@ -416,7 +434,7 @@ abstract class AppLocalizations {
   ///
   /// In pt, this message translates to:
   /// **'Trailers'**
-  String get movieTrailersTitle;
+  String get detailsTrailersTitle;
 
   /// Tipo de vídeo: trailer completo
   ///

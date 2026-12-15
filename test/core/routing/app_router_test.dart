@@ -18,6 +18,9 @@ import 'package:ja_vi_esse_filme/features/movies/presentation/screens/movie_deta
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/search_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
+import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
+import 'package:ja_vi_esse_filme/features/series/presentation/screens/series_details_screen.dart';
+import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/movie_lists_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/screens/movie_list_screen.dart';
@@ -38,11 +41,12 @@ Future<GoRouter> pumpAppRouter(
   WidgetTester tester, {
   TextScaler textScaler = TextScaler.noScaling,
   List<Movie> movies = const [],
+  List<Series> series = const [],
   String appVersion = '',
 }) async {
   final router = createAppRouter(
     movieRepository: StubMovieRepository(movies: movies),
-    seriesRepository: StubSeriesRepository(),
+    seriesRepository: StubSeriesRepository(series: series),
     appVersion: appVersion,
   );
   addTearDown(router.dispose);
@@ -84,7 +88,7 @@ Future<GoRouter> pumpAppRouter(
 /// Detalhes, que pousa no fim do voo, lê "Pôster de…".
 bool isFirstMovie(MoviePoster poster) => {
   'Filme 1',
-  lookupAppLocalizations(AppLocale.locale).moviePosterOf('Filme 1'),
+  lookupAppLocalizations(AppLocale.locale).detailsPosterOf('Filme 1'),
 }.contains(poster.label);
 
 Future<void> tapDestination(WidgetTester tester, String label) async {
@@ -578,6 +582,122 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(router.state.matchedLocation, AppRoutes.search);
+    });
+  });
+
+  group('detalhes da série', () {
+    final l10n = lookupAppLocalizations(AppLocale.locale);
+    final series = [
+      for (var i = 1; i <= 40; i++) Series(id: i, name: 'Série $i'),
+    ];
+
+    Future<GoRouter> openSeriesTab(WidgetTester tester) async {
+      final router = await pumpAppRouter(tester, series: series);
+      await tester.tap(find.text(l10n.mediaKindSeries));
+      await tester.pumpAndSettle();
+      return router;
+    }
+
+    Series? previewOf(WidgetTester tester) => tester
+        .widget<SeriesDetailsScreen>(find.byType(SeriesDetailsScreen))
+        .preview;
+
+    testWidgets('deve abrir a série tocada no Descobrir', (tester) async {
+      final router = await openSeriesTab(tester);
+
+      await tester.tap(find.byType(SeriesPoster).at(1));
+      await tester.pumpAndSettle();
+
+      expect(
+        router.state.matchedLocation,
+        AppRoutes.seriesDetails(AppRoutes.discover, 2),
+      );
+    });
+
+    testWidgets('deve levar a série tocada aos detalhes', (tester) async {
+      await openSeriesTab(tester);
+
+      await tester.tap(find.byType(SeriesPoster).at(1));
+      await tester.pumpAndSettle();
+
+      expect(previewOf(tester), series[1]);
+    });
+
+    testWidgets('deve ignorar uma série de outro id no extra', (tester) async {
+      final router = await pumpAppRouter(tester);
+
+      router.go(
+        AppRoutes.seriesDetails(AppRoutes.discover, 2),
+        extra: const Series(id: 99, name: 'Outra'),
+      );
+      await tester.pumpAndSettle();
+
+      expect(previewOf(tester), isNull);
+    });
+
+    testWidgets('deve pôr o pôster da grade no Hero da série', (tester) async {
+      await openSeriesTab(tester);
+
+      expect(
+        tester
+            .widget<Hero>(
+              find
+                  .ancestor(
+                    of: find.byType(SeriesPoster).first,
+                    matching: find.byType(Hero),
+                  )
+                  .first,
+            )
+            .tag,
+        'series-poster-1',
+      );
+    });
+
+    for (final id in ['abc', '0', '0x1F']) {
+      testWidgets('deve mostrar não encontrada com o id $id', (tester) async {
+        final router = await pumpAppRouter(tester);
+
+        router.go('${AppRoutes.discover}/serie/$id');
+        await tester.pumpAndSettle();
+
+        expect(find.text(l10n.seriesNotFound), findsOneWidget);
+      });
+    }
+
+    testWidgets('deve trocar de série quando só o id da rota muda', (
+      tester,
+    ) async {
+      final router = await pumpAppRouter(tester);
+      router.go(AppRoutes.seriesDetails(AppRoutes.discover, 1));
+      await tester.pumpAndSettle();
+
+      router.go(AppRoutes.seriesDetails(AppRoutes.discover, 2));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Série 2'), findsWidgets);
+    });
+
+    testWidgets('deve voltar às séries na mesma rolagem', (tester) async {
+      final router = await openSeriesTab(tester);
+      double offset() => tester
+          .state<ScrollableState>(
+            find.descendant(
+              of: find.byType(CustomScrollView),
+              matching: find.byType(Scrollable),
+            ),
+          )
+          .position
+          .pixels;
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
+      await tester.pumpAndSettle();
+      final before = offset();
+
+      await tester.tap(find.byType(SeriesPoster).first);
+      await tester.pumpAndSettle();
+      await router.routerDelegate.popRoute();
+      await tester.pumpAndSettle();
+
+      expect((before > 0, offset()), (true, before));
     });
   });
 

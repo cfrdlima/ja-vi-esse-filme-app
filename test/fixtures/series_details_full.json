@@ -1,0 +1,95 @@
+{
+  "id": 1399,
+  "name": "A Guerra dos Tronos",
+  "original_name": "Game of Thrones",
+  "original_language": "en",
+  "overview": "Sete famílias nobres lutam pelo controle da terra de Westeros.",
+  "poster_path": "/poster-got.jpg",
+  "first_air_date": "2011-04-17",
+  "number_of_seasons": 8,
+  "number_of_episodes": 73,
+  "vote_average": 8.46,
+  "genres": [
+    {
+      "id": 10765,
+      "name": "Sci-Fi & Fantasy"
+    },
+    {
+      "id": 18,
+      "name": "Drama"
+    }
+  ],
+  "aggregate_credits": {
+    "cast": [
+      {
+        "id": 239019,
+        "name": "Kit Harington",
+        "profile_path": "/kit.jpg",
+        "order": 1,
+        "total_episode_count": 62,
+        "roles": [
+          {
+            "credit_id": "a",
+            "character": "Jon Snow",
+            "episode_count": 62
+          }
+        ]
+      },
+      {
+        "id": 22970,
+        "name": "Peter Dinklage",
+        "profile_path": null,
+        "order": 0,
+        "total_episode_count": 67,
+        "roles": [
+          {
+            "credit_id": "b",
+            "character": "Narrador",
+            "episode_count": 2
+          },
+          {
+            "credit_id": "c",
+            "character": "Tyrion Lannister",
+            "episode_count": 65
+          }
+        ]
+      }
+    ],
+    "crew": []
+  },
+  "translations": {
+    "translations": [
+      {
+        "iso_3166_1": "US",
+        "iso_639_1": "en",
+        "data": {
+          "overview": "Seven noble families fight for control."
+        }
+      }
+    ]
+  },
+  "videos": {
+    "results": [
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Official Trailer",
+        "key": "bjqEWgDVPe0",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Trailer",
+        "official": true
+      },
+      {
+        "iso_639_1": "en",
+        "iso_3166_1": "US",
+        "name": "Bastidores",
+        "key": "bjqEWgDVPe1",
+        "site": "YouTube",
+        "size": 1080,
+        "type": "Featurette",
+        "official": true
+      }
+    ]
+  }
+}

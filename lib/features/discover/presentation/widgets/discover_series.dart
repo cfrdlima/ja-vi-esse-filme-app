@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/routing/app_routes.dart';
 import '../../../../core/widgets/paged_grid_view.dart';
 import '../../../../core/widgets/retry_button.dart';
 import '../../../../core/widgets/state_message.dart';
@@ -9,6 +11,7 @@ import '../../../series/domain/entities/series.dart';
 import '../../../series/domain/entities/series_category.dart';
 import '../../../series/presentation/state/series_discover_notifier.dart';
 import '../../../series/presentation/widgets/series_poster.dart';
+import '../../../series/presentation/widgets/series_poster_hero.dart';
 import 'category_selector.dart';
 import 'discover_layout.dart';
 
@@ -53,8 +56,17 @@ class DiscoverSeries extends StatelessWidget {
               : null,
           header: scrollingHeader,
           loadingLabel: l10n.seriesLoading,
-          itemBuilder: (series) =>
-              SeriesPoster(key: ValueKey(series.id), series: series),
+          itemBuilder: (series) => SeriesPosterHero(
+            key: ValueKey(series.id),
+            seriesId: series.id,
+            child: SeriesPoster(
+              series: series,
+              onTap: () => context.go(
+                AppRoutes.seriesDetails(AppRoutes.discover, series.id),
+                extra: series,
+              ),
+            ),
+          ),
           empty: StateMessage(
             message: l10n.discoverSeriesEmpty,
             action: RetryButton.filled(onPressed: list.load),

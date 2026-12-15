@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
+import 'package:ja_vi_esse_filme/core/details/cast_member_card.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_sizes.dart';
-import 'package:ja_vi_esse_filme/features/movies/domain/entities/cast_member.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/cast_member_card.dart';
 
-import '../../../../helpers/test_app.dart';
+import '../../helpers/test_app.dart';
 
 void main() {
   const member = CastMember(

@@ -1,12 +1,15 @@
+import '../../../../core/error/failures.dart';
 import '../../../../core/network/tmdb_client.dart';
 import '../../../../core/network/tmdb_page.dart';
 import '../../../../core/paging/paged_result.dart';
 import '../../domain/entities/series.dart';
 import '../../domain/entities/series_category.dart';
+import '../../domain/entities/series_details.dart';
+import '../models/series_details_model.dart';
 import '../models/series_model.dart';
 
-/// Séries do TMDB. O [TmdbClient] já converte status e erros de rede em
-/// falhas tipadas; aqui só o JSON vira entidade.
+/// Séries do TMDB: listas e detalhes. O [TmdbClient] já converte status e
+/// erros de rede em falhas tipadas; aqui só o JSON vira entidade.
 class SeriesRemoteDataSource {
   SeriesRemoteDataSource({required this._client});
 
@@ -18,6 +21,25 @@ class SeriesRemoteDataSource {
   }) async {
     final json = await _client.get(_pathOf(category), query: {'page': '$page'});
     return parseTmdbPage(json, (item) => SeriesModel.fromJson(item).toEntity());
+  }
+
+  /// Detalhes com o elenco da série toda, as traduções (decisão 008) e os
+  /// vídeos no mesmo pedido.
+  Future<SeriesDetails> details(int id) async {
+    final json = await _client.get(
+      'tv/$id',
+      query: {
+        'append_to_response': 'aggregate_credits,translations,videos',
+        // O mesmo filtro dos filmes: só o `language=pt-BR` deixaria a maioria
+        // das séries sem trailer.
+        'include_video_language': 'pt-BR,pt,en',
+      },
+    );
+    try {
+      return SeriesDetailsModel.fromJson(json).toEntity();
+    } on FormatException {
+      throw const UnexpectedFailure('detalhes da série sem id');
+    }
   }
 
   String _pathOf(SeriesCategory category) => switch (category) {

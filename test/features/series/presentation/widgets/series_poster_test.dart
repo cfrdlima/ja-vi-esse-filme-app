@@ -38,4 +38,20 @@ void main() {
 
     expect(find.byIcon(Icons.tv_outlined), findsOneWidget);
   });
+
+  testWidgets('deve avisar o toque no pôster', (tester) async {
+    var taps = 0;
+    await tester.pumpWidget(
+      testApp(
+        home: SeriesPoster(
+          series: const Series(id: 1, name: 'Dark'),
+          onTap: () => taps++,
+        ),
+      ),
+    );
+
+    await tester.tap(find.byType(SeriesPoster));
+
+    expect(taps, 1);
+  });
 }

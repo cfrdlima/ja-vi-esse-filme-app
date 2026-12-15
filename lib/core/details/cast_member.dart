@@ -1,4 +1,4 @@
-/// Pessoa do elenco de um filme, no papel que fez nele.
+/// Pessoa do elenco de um filme ou de uma série, no papel que fez nele.
 final class CastMember {
   const CastMember({
     required this.id,

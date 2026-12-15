@@ -95,4 +95,76 @@ void main() {
       throwsA(isA<RateLimitFailure>()),
     );
   });
+
+  group('detalhes', () {
+    test('deve pedir a série do id', () async {
+      final dataSource = dataSourceRespondingWith(
+        readFixture('series_details_full.json'),
+      );
+
+      await dataSource.details(1399);
+
+      expect(captured.url.path, '/3/tv/1399');
+    });
+
+    test('deve pedir elenco, traduções e vídeos no mesmo pedido', () async {
+      final dataSource = dataSourceRespondingWith(
+        readFixture('series_details_full.json'),
+      );
+
+      await dataSource.details(1399);
+
+      expect(
+        captured.url.queryParameters['append_to_response'],
+        'aggregate_credits,translations,videos',
+      );
+    });
+
+    test('deve pedir vídeos em português e em inglês', () async {
+      final dataSource = dataSourceRespondingWith(
+        readFixture('series_details_full.json'),
+      );
+
+      await dataSource.details(1399);
+
+      expect(
+        captured.url.queryParameters['include_video_language'],
+        'pt-BR,pt,en',
+      );
+    });
+
+    test('deve devolver os detalhes da série', () async {
+      final dataSource = dataSourceRespondingWith(
+        readFixture('series_details_full.json'),
+      );
+
+      final details = await dataSource.details(1399);
+
+      expect((details.id, details.title), (1399, 'A Guerra dos Tronos'));
+    });
+
+    test(
+      'deve lançar UnexpectedFailure quando a resposta vem sem id',
+      () async {
+        final dataSource = dataSourceRespondingWith('{"name":"Sem id"}');
+
+        await expectLater(
+          () => dataSource.details(1),
+          throwsA(isA<UnexpectedFailure>()),
+        );
+      },
+    );
+
+    test('deve repassar o não encontrado do cliente', () async {
+      final dataSource = dataSourceRespondingWith(
+        readFixture('tmdb_error_404.json'),
+        404,
+      );
+
+      await expectLater(
+        () => dataSource.details(1),
+        throwsA(isA<NotFoundFailure>()),
+      );
+    });
+  });
 }

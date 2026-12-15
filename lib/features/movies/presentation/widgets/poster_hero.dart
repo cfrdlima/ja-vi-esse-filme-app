@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// Pôster que voa da grade até os detalhes. A tag só precisa ser única no
-/// navigator da aba, e a grade já tira os filmes repetidos entre as páginas.
-/// Com o movimento reduzido, não há voo: a troca é a da rota.
+import '../../../../core/widgets/title_hero.dart';
+
+/// Pôster de um filme no voo da grade até os detalhes. A grade já tira os
+/// filmes repetidos entre as páginas, e a tag fica única na aba.
 class PosterHero extends StatelessWidget {
   const PosterHero({required this.movieId, required this.child, super.key});
 
@@ -10,8 +11,6 @@ class PosterHero extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    if (MediaQuery.disableAnimationsOf(context)) return child;
-    return Hero(tag: 'poster-$movieId', child: child);
-  }
+  Widget build(BuildContext context) =>
+      TitleHero(tag: 'poster-$movieId', child: child);
 }
