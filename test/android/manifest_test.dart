@@ -39,6 +39,16 @@ void main() {
     expect(applicationTag, contains('android:usesCleartextTraffic="false"'));
   });
 
+  // Pedido da família: a tela não vira quando o celular deita. No manifest, a
+  // trava já vale na tela de abertura, antes de o Flutter subir.
+  test('deve manter o app na vertical', () {
+    final activityTag = RegExp(
+      r'<activity\b[^>]*android:name="\.MainActivity"[^>]*>',
+    ).firstMatch(manifest)![0]!;
+
+    expect(activityTag, contains('android:screenOrientation="portrait"'));
+  });
+
   // `allowBackup="false"` não impede a transferência entre aparelhos a partir
   // do Android 12, e o token do Auth e o cache do Firestore ficam nos dados do
   // app (decisão 010).
