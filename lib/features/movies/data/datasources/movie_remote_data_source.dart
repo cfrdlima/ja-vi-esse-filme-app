@@ -81,7 +81,7 @@ class MovieRemoteDataSource {
     }
     final results = json['results'];
     return MoviePage(
-      movies: [
+      items: [
         if (results is List<Object?>)
           for (final item in results)
             if (_tryParse(item) case final model?) model.toEntity(),

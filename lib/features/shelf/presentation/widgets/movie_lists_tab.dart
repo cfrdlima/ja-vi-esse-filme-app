@@ -9,9 +9,9 @@ import '../../../../core/l10n/failure_message.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/retry_button.dart';
+import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
-import '../../../movies/presentation/widgets/paged_movies_view.dart';
 import '../../domain/entities/movie_list.dart';
 import '../../domain/repositories/movie_lists_repository.dart';
 import '../../domain/usecases/create_movie_list.dart';
@@ -71,14 +71,14 @@ class MovieListsTabView extends StatelessWidget {
       MovieListsLoading() || MovieListsSignedOut() => SingleChildScrollView(
         child: ListRowsSkeleton(label: l10n.listsLoading),
       ),
-      MovieListsEmpty() => MoviesMessage(
+      MovieListsEmpty() => StateMessage(
         message: l10n.listsEmpty,
         action: FilledButton(
           onPressed: () => unawaited(createList(context)),
           child: Text(l10n.listsCreateAction),
         ),
       ),
-      MovieListsError(:final failure) => MoviesMessage(
+      MovieListsError(:final failure) => StateMessage(
         message: failureMessage(l10n, failure),
         action: RetryButton.filled(
           onPressed: notifier.retry,

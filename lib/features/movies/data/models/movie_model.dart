@@ -1,5 +1,5 @@
+import '../../../../core/network/tmdb_json.dart';
 import '../../domain/entities/movie.dart';
-import 'tmdb_json.dart';
 
 /// Item de lista de filmes do TMDB (`results[]`), com parse defensivo
 /// ([TmdbJson]).

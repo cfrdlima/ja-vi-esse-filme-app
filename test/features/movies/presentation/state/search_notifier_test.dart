@@ -3,8 +3,9 @@ import 'dart:async';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
+import 'package:ja_vi_esse_filme/core/paging/paged_state.dart';
+import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/search_query.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/state/paged_movies_state.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/state/search_results_notifier.dart';
 
@@ -180,7 +181,7 @@ void main() {
         // A tela continua no termo novo, ainda esperando a resposta dele.
         final shown = resultsOf(notifier);
         expect(
-          (shown.query, shown.state is PagedMoviesLoading),
+          (shown.query, shown.state is PagedLoading<Movie>),
           (SearchQuery('matriz'), true),
         );
       });

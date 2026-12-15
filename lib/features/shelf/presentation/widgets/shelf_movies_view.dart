@@ -5,15 +5,15 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/error/retry_wait.dart';
 import '../../../../core/l10n/failure_message.dart';
+import '../../../../core/paging/paged_state.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
+import '../../../../core/widgets/poster_grid.dart';
 import '../../../../core/widgets/retry_button.dart';
+import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../movies/domain/entities/movie.dart';
-import '../../../movies/presentation/state/paged_movies_state.dart';
 import '../../../movies/presentation/widgets/movie_poster.dart';
-import '../../../movies/presentation/widgets/paged_movies_view.dart';
-import '../../../movies/presentation/widgets/poster_grid.dart';
 import '../../../movies/presentation/widgets/poster_hero.dart';
 import '../../domain/entities/shelf_movie.dart';
 import '../state/shelf_tab_notifier.dart';
@@ -59,14 +59,14 @@ class ShelfMoviesView extends StatelessWidget {
       // aqui no instante em que a conta sai.
       ShelfTabLoading() ||
       ShelfTabSignedOut() => PosterGridSkeleton(label: l10n.shelfLoading),
-      ShelfTabEmpty() => MoviesMessage(
+      ShelfTabEmpty() => StateMessage(
         message: emptyMessage,
         action: FilledButton(
           onPressed: () => context.go(AppRoutes.discover),
           child: Text(l10n.shelfDiscoverAction),
         ),
       ),
-      ShelfTabError(:final failure) => MoviesMessage(
+      ShelfTabError(:final failure) => StateMessage(
         message: failureMessage(l10n, failure),
         action: RetryButton.filled(
           onPressed: notifier.retry,

@@ -27,5 +27,5 @@ class StubMovieRepository implements MovieRepository {
   Future<MovieDetails> details(int id) async =>
       MovieDetails(id: id, title: 'Filme $id', overview: '');
 
-  MoviePage get _page => MoviePage(movies: movies, page: 1, totalPages: 1);
+  MoviePage get _page => MoviePage(items: movies, page: 1, totalPages: 1);
 }

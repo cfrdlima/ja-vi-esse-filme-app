@@ -4,9 +4,10 @@ import 'package:flutter/foundation.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/error/retry_wait.dart';
+import '../../../../core/paging/paged_state.dart';
+import '../../domain/entities/movie.dart';
 import '../../domain/entities/search_query.dart';
 import '../../domain/repositories/movie_repository.dart';
-import 'paged_movies_state.dart';
 import 'search_results_notifier.dart';
 import 'search_state.dart';
 
@@ -105,9 +106,9 @@ class SearchNotifier extends ChangeNotifier {
     }
   }
 
-  RateLimitFailure? _rateLimitOf(PagedMoviesState state) => switch (state) {
-    PagedMoviesError(failure: final RateLimitFailure failure) => failure,
-    PagedMoviesLoaded(
+  RateLimitFailure? _rateLimitOf(PagedState<Movie> state) => switch (state) {
+    PagedError<Movie>(failure: final RateLimitFailure failure) => failure,
+    PagedLoaded<Movie>(
       nextPage: NextPageFailed(failure: final RateLimitFailure failure),
     ) =>
       failure,

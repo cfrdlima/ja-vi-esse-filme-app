@@ -1,15 +1,14 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../../core/error/failures.dart';
-import '../../domain/entities/movie.dart';
-import '../../domain/entities/movie_page.dart';
-import 'paged_movies_state.dart';
+import '../error/failures.dart';
+import 'paged_result.dart';
+import 'paged_state.dart';
 
-/// Uma lista paginada de filmes. A subclasse diz de onde vem cada página
+/// Uma lista paginada do TMDB. A subclasse diz de onde vem cada página
 /// ([fetchPage]); a paginação, os repetidos e as falhas ficam aqui.
-abstract class PagedMoviesNotifier extends ChangeNotifier {
-  PagedMoviesState _state = const PagedMoviesLoading();
-  PagedMoviesState get state => _state;
+abstract class PagedNotifier<T> extends ChangeNotifier {
+  PagedState<T> _state = const PagedLoading();
+  PagedState<T> get state => _state;
 
   bool _loadingFirstPage = false;
   bool _disposed = false;
@@ -25,18 +24,18 @@ abstract class PagedMoviesNotifier extends ChangeNotifier {
     if (_disposed || _loadingFirstPage) return;
     _loadingFirstPage = true;
     final generation = ++_generation;
-    _emit(const PagedMoviesLoading());
+    _emit(const PagedLoading());
     try {
       final page = await _fetch(1);
       if (generation != _generation) return;
-      final movies = _withoutRepeated(const [], page.movies);
+      final items = _withoutRepeated(const [], page.items);
       _emit(
-        movies.isEmpty
-            ? const PagedMoviesEmpty()
-            : PagedMoviesLoaded(movies: movies, page: 1, hasMore: page.hasMore),
+        items.isEmpty
+            ? const PagedEmpty()
+            : PagedLoaded<T>(items: items, page: 1, hasMore: page.hasMore),
       );
     } on Failure catch (failure) {
-      if (generation == _generation) _emit(PagedMoviesError(failure));
+      if (generation == _generation) _emit(PagedError<T>(failure));
     } finally {
       _loadingFirstPage = false;
     }
@@ -47,7 +46,7 @@ abstract class PagedMoviesNotifier extends ChangeNotifier {
   /// de novo, para a rolagem não martelar o TMDB (ex.: num 429).
   Future<void> loadMore() async {
     final current = _state;
-    if (current is PagedMoviesLoaded &&
+    if (current is PagedLoaded<T> &&
         current.hasMore &&
         current.nextPage is NextPageIdle) {
       await _fetchNextPage(current);
@@ -57,12 +56,12 @@ abstract class PagedMoviesNotifier extends ChangeNotifier {
   /// "Tentar de novo" do rodapé, depois de a próxima página falhar.
   Future<void> retryNextPage() async {
     final current = _state;
-    if (current is PagedMoviesLoaded && current.nextPage is NextPageFailed) {
+    if (current is PagedLoaded<T> && current.nextPage is NextPageFailed) {
       await _fetchNextPage(current);
     }
   }
 
-  Future<void> _fetchNextPage(PagedMoviesLoaded current) async {
+  Future<void> _fetchNextPage(PagedLoaded<T> current) async {
     if (_disposed) return;
     final generation = _generation;
     final nextPage = current.page + 1;
@@ -71,8 +70,8 @@ abstract class PagedMoviesNotifier extends ChangeNotifier {
       final page = await _fetch(nextPage);
       if (generation != _generation) return;
       _emit(
-        PagedMoviesLoaded(
-          movies: _withoutRepeated(current.movies, page.movies),
+        PagedLoaded<T>(
+          items: _withoutRepeated(current.items, page.items),
           // A página pedida, e não a que a resposta diz, para o avanço não
           // depender do eco do servidor.
           page: nextPage,
@@ -86,14 +85,18 @@ abstract class PagedMoviesNotifier extends ChangeNotifier {
     }
   }
 
+  /// O id do [item] no TMDB, que tira os repetidos entre as páginas.
+  @protected
+  int idOf(T item);
+
   /// Pede a [page] (começa em 1) ao repositório.
   @protected
-  Future<MoviePage> fetchPage(int page);
+  Future<PagedResult<T>> fetchPage(int page);
 
   /// O `TmdbClient` só lança [Failure]; qualquer outra exceção vira falha
   /// inesperada, para a tela não ficar carregando para sempre. `Error` (bug)
   /// continua subindo de propósito.
-  Future<MoviePage> _fetch(int page) async {
+  Future<PagedResult<T>> _fetch(int page) async {
     try {
       return await fetchPage(page);
     } on Failure {
@@ -104,14 +107,14 @@ abstract class PagedMoviesNotifier extends ChangeNotifier {
   }
 
   // A ordem das listas (popularidade, nota) muda entre pedidos, e o TMDB
-  // pode repetir um filme, até na mesma página; repetido quebraria as chaves
+  // pode repetir um item, até na mesma página; repetido quebraria as chaves
   // da grade.
-  List<Movie> _withoutRepeated(List<Movie> current, List<Movie> incoming) {
-    final known = {for (final movie in current) movie.id};
-    return [...current, ...incoming.where((movie) => known.add(movie.id))];
+  List<T> _withoutRepeated(List<T> current, List<T> incoming) {
+    final known = {for (final item in current) idOf(item)};
+    return [...current, ...incoming.where((item) => known.add(idOf(item)))];
   }
 
-  void _emit(PagedMoviesState state) {
+  void _emit(PagedState<T> state) {
     if (_disposed) return;
     _state = state;
     notifyListeners();

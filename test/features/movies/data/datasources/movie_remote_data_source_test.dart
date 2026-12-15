@@ -54,7 +54,7 @@ void main() {
 
       final page = await dataSource.byCategory(MovieCategory.popular, page: 1);
 
-      expect((page.page, page.totalPages, page.movies.length), (1, 48213, 3));
+      expect((page.page, page.totalPages, page.items.length), (1, 48213, 3));
     });
 
     test('deve descartar o item sem id e manter os outros', () async {
@@ -64,7 +64,7 @@ void main() {
 
       final page = await dataSource.byCategory(MovieCategory.popular, page: 1);
 
-      expect(page.movies.map((m) => m.id), [7]);
+      expect(page.items.map((m) => m.id), [7]);
     });
 
     test('deve tratar results ausente como página vazia', () async {
@@ -72,7 +72,7 @@ void main() {
 
       final page = await dataSource.byCategory(MovieCategory.popular, page: 1);
 
-      expect(page.movies, isEmpty);
+      expect(page.items, isEmpty);
     });
 
     test('deve lançar UnexpectedFailure sem page ou total_pages', () async {
@@ -135,7 +135,7 @@ void main() {
         page: 1,
       );
 
-      expect(page.movies.map((m) => m.id), [1220564, 1311031]);
+      expect(page.items.map((m) => m.id), [1220564, 1311031]);
     });
   });
 
@@ -157,7 +157,7 @@ void main() {
 
       final page = await dataSource.byCategory(MovieCategory.topRated, page: 1);
 
-      expect(page.movies.map((m) => m.title), [
+      expect(page.items.map((m) => m.title), [
         'O Poderoso Chefão',
         'Cidade de Deus',
       ]);
@@ -249,7 +249,7 @@ void main() {
 
       final page = await dataSource.search(SearchQuery('matrix'), page: 1);
 
-      expect(page.movies.map((m) => m.id), [603, 1287536]);
+      expect(page.items.map((m) => m.id), [603, 1287536]);
     });
 
     test('deve devolver página vazia quando nada é encontrado', () async {
@@ -259,7 +259,7 @@ void main() {
 
       final page = await dataSource.search(SearchQuery('xyzxyz'), page: 1);
 
-      expect(page.movies, isEmpty);
+      expect(page.items, isEmpty);
     });
 
     test('deve repassar a falha tipada do cliente', () async {

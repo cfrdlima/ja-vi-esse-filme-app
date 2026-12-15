@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/retry_button.dart';
+import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/movie_category.dart';
 import '../state/discover_notifier.dart';
@@ -40,7 +41,7 @@ class DiscoverScreen extends StatelessWidget {
                   AppRoutes.movieDetails(AppRoutes.discover, movie.id),
                   extra: movie,
                 ),
-                empty: MoviesMessage(
+                empty: StateMessage(
                   message: AppLocalizations.of(context).discoverEmpty,
                   action: RetryButton.filled(onPressed: list.load),
                 ),

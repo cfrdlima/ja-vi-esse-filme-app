@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_sizes.dart';
-import '../../../../core/theme/app_theme_tokens.dart';
-import '../../../../core/widgets/skeleton_pulse.dart';
+import '../theme/app_sizes.dart';
+import '../theme/app_theme_tokens.dart';
 import 'poster_skeleton.dart';
+import 'skeleton_pulse.dart';
 
 /// Padding e delegate comuns às grades de pôsteres (Descobrir, Buscar e
 /// Estante) e ao skeleton delas, para o layout não pular entre os estados.

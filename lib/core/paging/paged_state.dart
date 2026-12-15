@@ -1,43 +1,42 @@
-import '../../../../core/error/failures.dart';
-import '../../domain/entities/movie.dart';
+import '../error/failures.dart';
 
-/// Estado de uma lista paginada de filmes. A tela faz `switch` exaustivo nele.
-sealed class PagedMoviesState {
-  const PagedMoviesState();
+/// Estado de uma lista paginada. A tela faz `switch` exaustivo nele.
+sealed class PagedState<T> {
+  const PagedState();
 }
 
-final class PagedMoviesLoading extends PagedMoviesState {
-  const PagedMoviesLoading();
+final class PagedLoading<T> extends PagedState<T> {
+  const PagedLoading();
 }
 
-final class PagedMoviesEmpty extends PagedMoviesState {
-  const PagedMoviesEmpty();
+final class PagedEmpty<T> extends PagedState<T> {
+  const PagedEmpty();
 }
 
-/// A primeira página falhou; não há filmes para mostrar.
-final class PagedMoviesError extends PagedMoviesState {
-  const PagedMoviesError(this.failure);
+/// A primeira página falhou; não há nada para mostrar.
+final class PagedError<T> extends PagedState<T> {
+  const PagedError(this.failure);
 
   final Failure failure;
 }
 
-final class PagedMoviesLoaded extends PagedMoviesState {
-  const PagedMoviesLoaded({
-    required this.movies,
+final class PagedLoaded<T> extends PagedState<T> {
+  const PagedLoaded({
+    required this.items,
     required this.page,
     required this.hasMore,
     this.nextPage = const NextPageIdle(),
   });
 
-  final List<Movie> movies;
+  final List<T> items;
 
   /// Última página já carregada.
   final int page;
   final bool hasMore;
   final NextPageStatus nextPage;
 
-  PagedMoviesLoaded withNextPage(NextPageStatus status) => PagedMoviesLoaded(
-    movies: movies,
+  PagedLoaded<T> withNextPage(NextPageStatus status) => PagedLoaded<T>(
+    items: items,
     page: page,
     hasMore: hasMore,
     nextPage: status,

@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_sizes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
+import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/search_query.dart';
 import '../state/search_notifier.dart';
@@ -116,7 +117,7 @@ class _SearchBody extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return switch (state) {
       SearchIdle() => const _IdleView(),
-      SearchTooLong() => MoviesMessage(
+      SearchTooLong() => StateMessage(
         message: l10n.searchTooLong(SearchQuery.maxLength),
       ),
       SearchActive(:final results) => ListenableBuilder(
@@ -130,7 +131,7 @@ class _SearchBody extends StatelessWidget {
             extra: movie,
           ),
           // Repetir a mesma busca daria o mesmo vazio: a ação é mudar o termo.
-          empty: MoviesMessage(message: l10n.searchEmpty(results.query.text)),
+          empty: StateMessage(message: l10n.searchEmpty(results.query.text)),
         ),
       ),
     };

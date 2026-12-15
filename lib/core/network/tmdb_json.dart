@@ -1,4 +1,4 @@
-import '../../../../core/network/tmdb_image_url.dart';
+import 'tmdb_image_url.dart';
 
 /// Leituras defensivas de campos do JSON do TMDB, que manda `null`, string
 /// vazia e número inteiro onde se espera outro tipo.

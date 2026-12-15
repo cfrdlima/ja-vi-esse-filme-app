@@ -3,7 +3,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// `domain/` é Dart puro (CLAUDE.md): só a biblioteca básica do Dart, outros
-/// arquivos de `domain/` e as falhas de `core/error/failures.dart`.
+/// arquivos de `domain/` e os de `core/` em `allowedCoreFiles`, que também são
+/// conferidos aqui.
 ///
 /// O teste é transversal a todas as features, por isso não espelha nenhum
 /// arquivo de `lib/`.
@@ -13,6 +14,10 @@ void main() {
     'dart:async',
     'dart:collection',
     'dart:math',
+  };
+  const allowedCoreFiles = {
+    'core/error/failures.dart',
+    'core/paging/paged_result.dart',
   };
   const packagePrefix = 'package:ja_vi_esse_filme/';
 
@@ -51,8 +56,7 @@ void main() {
         segments.length > 2 &&
         segments.first == 'features' &&
         segments.contains('domain');
-    final isFailures = segments.join('/') == 'core/error/failures.dart';
-    return isDomain || isFailures;
+    return isDomain || allowedCoreFiles.contains(segments.join('/'));
   }
 
   bool isAllowed(File file, String uri) {
@@ -75,6 +79,16 @@ void main() {
       for (final file in domainFiles())
         for (final uri in urisOf(file))
           if (!isAllowed(file, uri)) '${file.path}: $uri',
+    ];
+
+    expect(violations, isEmpty);
+  });
+
+  test('os arquivos de core aceitos pelo domain também são Dart puro', () {
+    final violations = [
+      for (final path in allowedCoreFiles)
+        for (final uri in urisOf(File('lib/$path')))
+          if (!isAllowed(File('lib/$path'), uri)) '$path: $uri',
     ];
 
     expect(violations, isEmpty);

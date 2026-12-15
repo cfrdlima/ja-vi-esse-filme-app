@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_theme_tokens.dart';
+import '../theme/app_theme_tokens.dart';
 
 /// Célula 2:3 de carregamento, com o mesmo formato do pôster. A opacidade
 /// vem de fora, para a grade inteira pulsar com um controller só.
