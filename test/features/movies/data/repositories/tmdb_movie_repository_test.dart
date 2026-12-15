@@ -33,7 +33,7 @@ void main() {
       '{"page":2,"total_pages":5,"results":[{"id":1,"title":"A"}]}',
     );
 
-    final page = await repository.byCategory(MovieCategory.popular, page: 2);
+    final page = await repository.byCategory(MovieCategory.trending, page: 2);
 
     expect((page.page, page.hasMore), (2, true));
   });

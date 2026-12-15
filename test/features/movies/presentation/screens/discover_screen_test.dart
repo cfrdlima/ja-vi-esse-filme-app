@@ -24,7 +24,7 @@ void main() {
   final l10n = lookupAppLocalizations(AppLocale.locale);
   late FakeMovieRepository repository;
   late DiscoverNotifier discover;
-  // A lista de populares, que abre carregando.
+  // A lista dos em alta, que abre carregando.
   late CategoryMoviesNotifier notifier;
   final created = <DiscoverNotifier>[];
 
@@ -79,23 +79,24 @@ void main() {
         .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, label))
         .selected;
 
-    testWidgets('deve oferecer as três categorias', (tester) async {
+    testWidgets('deve oferecer as quatro categorias', (tester) async {
       await pumpScreen(tester);
 
       final labels = tester
           .widgetList<ChoiceChip>(find.byType(ChoiceChip))
           .map((chip) => (chip.label as Text).data);
       expect(labels, [
-        l10n.categoryPopular,
+        l10n.categoryTrending,
         l10n.categoryNowPlaying,
+        l10n.categoryUpcoming,
         l10n.categoryTopRated,
       ]);
     });
 
-    testWidgets('deve marcar populares ao abrir', (tester) async {
+    testWidgets('deve marcar os em alta ao abrir', (tester) async {
       await pumpScreen(tester);
 
-      expect(isSelected(tester, l10n.categoryPopular), isTrue);
+      expect(isSelected(tester, l10n.categoryTrending), isTrue);
     });
 
     testWidgets('deve carregar a categoria tocada', (tester) async {
@@ -136,7 +137,7 @@ void main() {
       await tester.tap(find.text(l10n.categoryTopRated));
       await tester.pump();
 
-      await tester.tap(find.text(l10n.categoryPopular));
+      await tester.tap(find.text(l10n.categoryTrending));
       await tester.pump();
 
       expect(find.byType(MoviePoster), findsNWidgets(2));
@@ -152,7 +153,7 @@ void main() {
       await tester.tap(find.text(l10n.categoryTopRated));
       await tester.pump();
 
-      await tester.tap(find.text(l10n.categoryPopular));
+      await tester.tap(find.text(l10n.categoryTrending));
       await tester.pump();
 
       final scrollable = tester.state<ScrollableState>(
@@ -425,7 +426,7 @@ void main() {
       await tester.tap(find.text(l10n.retry));
       await tester.pump();
 
-      expect(find.text(l10n.moviesLoadMoreFailed), findsNothing);
+      expect(find.text(l10n.loadMoreFailed), findsNothing);
       expect(repository.requestedPages, [1, 2, 2]);
     });
 
@@ -484,7 +485,7 @@ void main() {
       await tester.pump();
 
       expect(tester.takeException(), isNull);
-      expect(find.text(l10n.moviesLoadMoreFailed), findsOneWidget);
+      expect(find.text(l10n.loadMoreFailed), findsOneWidget);
     });
 
     testWidgets('não deve pedir a próxima página sem rolar', (tester) async {

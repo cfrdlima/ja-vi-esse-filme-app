@@ -88,8 +88,9 @@ class _CategorySelector extends StatelessWidget {
 
   String _labelOf(AppLocalizations l10n, MovieCategory category) =>
       switch (category) {
-        MovieCategory.popular => l10n.categoryPopular,
+        MovieCategory.trending => l10n.categoryTrending,
         MovieCategory.nowPlaying => l10n.categoryNowPlaying,
+        MovieCategory.upcoming => l10n.categoryUpcoming,
         MovieCategory.topRated => l10n.categoryTopRated,
       };
 }

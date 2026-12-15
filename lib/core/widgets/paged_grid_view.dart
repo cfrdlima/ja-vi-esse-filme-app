@@ -180,7 +180,7 @@ class _NextPageFooter extends StatelessWidget {
         NextPageFailed(:final failure) => Column(
           children: [
             Text(
-              l10n.moviesLoadMoreFailed,
+              l10n.loadMoreFailed,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,

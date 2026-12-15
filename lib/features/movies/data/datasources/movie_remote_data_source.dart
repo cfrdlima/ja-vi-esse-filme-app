@@ -14,7 +14,7 @@ class MovieRemoteDataSource {
 
   final TmdbClient _client;
 
-  // "Em cartaz" depende do país: sem a região, o TMDB devolve os lançamentos
+  // "Em cartaz" e "Em breve" dependem do país: sem a região, o TMDB devolve os lançamentos
   // de outros mercados.
   static const _region = 'BR';
 
@@ -26,7 +26,7 @@ class MovieRemoteDataSource {
       _pathOf(category),
       query: {
         'page': '$page',
-        if (category == MovieCategory.nowPlaying) 'region': _region,
+        if (_dependsOnRegion(category)) 'region': _region,
       },
     );
     return _parsePage(json);
@@ -67,9 +67,15 @@ class MovieRemoteDataSource {
     }
   }
 
+  bool _dependsOnRegion(MovieCategory category) => switch (category) {
+    MovieCategory.nowPlaying || MovieCategory.upcoming => true,
+    MovieCategory.trending || MovieCategory.topRated => false,
+  };
+
   String _pathOf(MovieCategory category) => switch (category) {
-    MovieCategory.popular => 'movie/popular',
+    MovieCategory.trending => 'trending/movie/week',
     MovieCategory.nowPlaying => 'movie/now_playing',
+    MovieCategory.upcoming => 'movie/upcoming',
     MovieCategory.topRated => 'movie/top_rated',
   };
 

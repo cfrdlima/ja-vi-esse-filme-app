@@ -14,7 +14,7 @@ class DiscoverNotifier extends ChangeNotifier {
   /// ninguém pediu.
   DiscoverNotifier({
     required this._repository,
-    MovieCategory initial = MovieCategory.popular,
+    MovieCategory initial = MovieCategory.trending,
   }) : _category = initial {
     _open(initial);
   }

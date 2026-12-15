@@ -61,16 +61,19 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get categoryPopular => 'Populares';
+  String get categoryTrending => 'Em alta';
 
   @override
   String get categoryNowPlaying => 'Em cartaz';
 
   @override
-  String get categoryTopRated => 'Mais bem avaliados';
+  String get categoryUpcoming => 'Em breve';
 
   @override
-  String get moviesLoadMoreFailed => 'Não foi possível carregar mais filmes.';
+  String get categoryTopRated => 'Melhores';
+
+  @override
+  String get loadMoreFailed => 'Não foi possível carregar mais.';
 
   @override
   String get retry => 'Tentar de novo';

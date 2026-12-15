@@ -190,11 +190,11 @@ abstract class AppLocalizations {
   /// **'Use até {max} caracteres na busca.'**
   String searchTooLong(int max);
 
-  /// Categoria da Descobrir: filmes populares no TMDB
+  /// Categoria da Descobrir: filmes ou séries mais vistos da semana no TMDB (decisão 027)
   ///
   /// In pt, this message translates to:
-  /// **'Populares'**
-  String get categoryPopular;
+  /// **'Em alta'**
+  String get categoryTrending;
 
   /// Categoria da Descobrir: filmes nos cinemas do Brasil agora
   ///
@@ -202,17 +202,23 @@ abstract class AppLocalizations {
   /// **'Em cartaz'**
   String get categoryNowPlaying;
 
-  /// Categoria da Descobrir: filmes com as maiores notas no TMDB
+  /// Categoria da Descobrir: filmes que vão estrear nos cinemas do Brasil
   ///
   /// In pt, this message translates to:
-  /// **'Mais bem avaliados'**
+  /// **'Em breve'**
+  String get categoryUpcoming;
+
+  /// Categoria da Descobrir: filmes ou séries com as maiores notas no TMDB; curto para os quatro chips caberem numa linha
+  ///
+  /// In pt, this message translates to:
+  /// **'Melhores'**
   String get categoryTopRated;
 
-  /// Rodapé da grade quando a próxima página falha; os filmes já carregados continuam
+  /// Rodapé da grade quando a próxima página falha; os itens já carregados continuam
   ///
   /// In pt, this message translates to:
-  /// **'Não foi possível carregar mais filmes.'**
-  String get moviesLoadMoreFailed;
+  /// **'Não foi possível carregar mais.'**
+  String get loadMoreFailed;
 
   /// Botão que repete a última ação que falhou
   ///
