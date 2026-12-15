@@ -50,7 +50,7 @@ Convenções, TDD e regras de segurança: [`CLAUDE.md`](CLAUDE.md). Design: [`de
 
 ## Build release
 
-O release é assinado com a **chave de upload** do Play App Signing (decisão 024). Sem ela, o build release falha de propósito; debug e profile usam a chave de debug e nunca saem da máquina.
+O release é assinado com a **chave de upload** (decisão 024), que é a chave definitiva do app, porque ele não está em loja (decisão 025): se ela se perder, não há como atualizar o app sem desinstalar. Sem ela, o build release falha de propósito; debug e profile usam a chave de debug e nunca saem da máquina.
 
 1. Gere a chave uma vez, **fora da pasta do projeto**, e guarde uma cópia do arquivo e da senha fora da máquina:
 
