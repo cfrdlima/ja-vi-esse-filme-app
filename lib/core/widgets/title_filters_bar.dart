@@ -33,6 +33,7 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
   // Seis chips tomariam o lugar dos pôsteres: os menos usados esperam o toque
   // em "Mais filtros". Abertos, ficam, para não sumirem debaixo do dedo.
   bool _showsAll = false;
+  final _decadeFocus = FocusNode();
 
   bool get _hasHiddenChoice =>
       widget.filter.decade != null ||
@@ -46,9 +47,17 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
   }
 
   @override
-  void didUpdateWidget(TitleFiltersBar oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    _showsAll = _showsAll || _hasHiddenChoice;
+  void dispose() {
+    _decadeFocus.dispose();
+    super.dispose();
+  }
+
+  void _showAll() {
+    setState(() => _showsAll = true);
+    // O chip tocado sai da tela; sem isto, o foco se perderia com ele.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _decadeFocus.requestFocus();
+    });
   }
 
   @override
@@ -87,7 +96,11 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
                 _DecadeChip(filter: filter, onChanged: onChanged),
               ],
               MediaKind.movies when _showsAll => [
-                _DecadeChip(filter: filter, onChanged: onChanged),
+                _DecadeChip(
+                  filter: filter,
+                  onChanged: onChanged,
+                  focusNode: _decadeFocus,
+                ),
                 RuntimeFilterChip(filter: filter, onChanged: onChanged),
                 _AgeChip(filter: filter, onChanged: onChanged),
               ],
@@ -95,7 +108,7 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
                 ActionChip(
                   avatar: const Icon(Icons.tune),
                   label: Text(l10n.filterMore),
-                  onPressed: () => setState(() => _showsAll = true),
+                  onPressed: _showAll,
                 ),
               ],
             },
@@ -125,7 +138,13 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
 }
 
 class _DecadeChip extends StatelessWidget {
-  const _DecadeChip({required this.filter, required this.onChanged});
+  const _DecadeChip({
+    required this.filter,
+    required this.onChanged,
+    this.focusNode,
+  });
+
+  final FocusNode? focusNode;
 
   final TitleFilter filter;
   final ValueChanged<TitleFilter> onChanged;
@@ -134,6 +153,7 @@ class _DecadeChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return FilterChipMenu<Decade>(
+      focusNode: focusNode,
       title: l10n.filterDecade,
       anyLabel: l10n.filterDecadeAny,
       options: Decade.values,

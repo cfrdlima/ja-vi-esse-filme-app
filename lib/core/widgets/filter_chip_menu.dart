@@ -14,6 +14,7 @@ class FilterChipMenu<T extends Object> extends StatelessWidget {
     required this.selected,
     required this.labelOf,
     required this.onSelected,
+    this.focusNode,
     super.key,
   });
 
@@ -30,10 +31,13 @@ class FilterChipMenu<T extends Object> extends StatelessWidget {
   /// Recebe `null` quando a pessoa tira o filtro.
   final ValueChanged<T?> onSelected;
 
+  final FocusNode? focusNode;
+
   @override
   Widget build(BuildContext context) {
     final selected = this.selected;
     return FilterChip(
+      focusNode: focusNode,
       label: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
