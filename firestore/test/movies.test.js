@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { after, before, beforeEach, describe, test } from 'node:test';
+import { after, before, beforeEach, test } from 'node:test';
 import { assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
 import {
   collection,
@@ -21,11 +21,12 @@ import {
   OTHER_UID,
   OWNER_UID,
   createTestEnvironment,
+  describeShelf,
   googleContext,
   validMovie,
 } from './environment.js';
 
-describe('users/{uid}/movies/{movieId}', () => {
+describeShelf('acesso do dono', (shelf) => {
   let testEnv;
 
   before(async () => {
@@ -45,7 +46,7 @@ describe('users/{uid}/movies/{movieId}', () => {
   }
 
   function ownerMovie(db) {
-    return doc(db, 'users', OWNER_UID, 'movies', MOVIE_ID);
+    return doc(db, 'users', OWNER_UID, shelf, MOVIE_ID);
   }
 
   test('deve deixar o dono gravar o próprio filme', async () => {
@@ -87,8 +88,8 @@ describe('users/{uid}/movies/{movieId}', () => {
     await assertFails(setDoc(ownerMovie(db), validMovie()));
   });
 
-  test('deve negar a consulta collectionGroup de movies', async () => {
-    await assertFails(getDocs(collectionGroup(ownerDb(), 'movies')));
+  test('deve negar a consulta collectionGroup', async () => {
+    await assertFails(getDocs(collectionGroup(ownerDb(), shelf)));
   });
 
   async function seedOwnerMovie() {
@@ -98,7 +99,7 @@ describe('users/{uid}/movies/{movieId}', () => {
   }
 
   function ownerMovies(db) {
-    return collection(db, 'users', OWNER_UID, 'movies');
+    return collection(db, 'users', OWNER_UID, shelf);
   }
 
   test('deve deixar o dono listar os próprios filmes', async () => {
@@ -179,10 +180,10 @@ describe('users/{uid}/movies/{movieId}', () => {
     await assertFails(updateDoc(ownerMovie(db), { favoriteAt: serverTimestamp() }));
   });
 
-  test('deve negar a consulta collectionGroup de movies sem login', async () => {
+  test('deve negar a consulta collectionGroup sem login', async () => {
     const db = testEnv.unauthenticatedContext().firestore();
 
-    await assertFails(getDocs(collectionGroup(db, 'movies')));
+    await assertFails(getDocs(collectionGroup(db, shelf)));
   });
 
   function ownerDbSignedInWith(provider) {

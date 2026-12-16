@@ -67,49 +67,65 @@ service cloud.firestore {
         && joined.matches('^[A-Za-z0-9]{20}(,[A-Za-z0-9]{20})*$');
     }
 
-    // Formato das decisões 013, 018 e 019. Chaves fixas e tipos fechados limitam o
-    // tamanho do documento, a única barreira contra abuso da cota do Spark
-    // até o App Check (decisão 010). Sem nenhuma marca e fora de qualquer
-    // lista, o documento é apagado, e não gravado.
+    function shelfMarks() {
+      return ['watchedAt', 'watchlistAt', 'favoriteAt'];
+    }
+
+    // O que o filme e a série têm igual (decisões 013, 018 e 026). Chaves
+    // fixas e tipos fechados limitam o tamanho do documento, a única barreira
+    // contra abuso da cota do Spark até o App Check (decisão 010). As chaves
+    // só de um dos dois vêm em extraKeys, e quem chama valida o valor delas.
+    function isValidShelfTitle(title, extraKeys) {
+      return title.keys().hasOnly(shelfMarks().concat(['title', 'posterPath', 'cachedAt', 'rating', 'watchedOn']).concat(extraKeys))
+        && title.keys().hasAll(['title', 'cachedAt'])
+        && title.title is string
+        && title.title.trim().size() >= 1
+        && title.title.size() <= 300
+        && (!('posterPath' in title) || isTmdbImagePath(title.posterPath))
+        && title.cachedAt is timestamp
+        && (!('watchedAt' in title) || title.watchedAt is timestamp)
+        && (!('watchlistAt' in title) || title.watchlistAt is timestamp)
+        && (!('favoriteAt' in title) || title.favoriteAt is timestamp)
+        && (!('rating' in title) || ('watchedAt' in title && isRating(title.rating)))
+        && (!('watchedOn' in title) || ('watchedAt' in title && isWatchedOn(title.watchedOn)));
+    }
+
+    // Sem nenhuma marca e fora de qualquer lista, o documento é apagado, e
+    // não gravado (decisão 019).
     function isValidMovie(movie) {
-      let marks = ['watchedAt', 'watchlistAt', 'favoriteAt'];
-      return movie.keys().hasOnly(marks.concat(['title', 'posterPath', 'cachedAt', 'rating', 'watchedOn', 'lists']))
-        && movie.keys().hasAll(['title', 'cachedAt'])
-        && (movie.keys().hasAny(marks) || 'lists' in movie)
-        && movie.title is string
-        && movie.title.trim().size() >= 1
-        && movie.title.size() <= 300
-        && (!('posterPath' in movie) || isTmdbImagePath(movie.posterPath))
-        && movie.cachedAt is timestamp
-        && (!('watchedAt' in movie) || movie.watchedAt is timestamp)
-        && (!('watchlistAt' in movie) || movie.watchlistAt is timestamp)
-        && (!('favoriteAt' in movie) || movie.favoriteAt is timestamp)
-        && (!('rating' in movie) || ('watchedAt' in movie && isRating(movie.rating)))
-        && (!('watchedOn' in movie) || ('watchedAt' in movie && isWatchedOn(movie.watchedOn)))
+      return isValidShelfTitle(movie, ['lists'])
+        && (movie.keys().hasAny(shelfMarks()) || 'lists' in movie)
         && (!('lists' in movie) || isListsMap(movie.lists));
+    }
+
+    // As listas ficam só com filmes (decisão 026): a série sem marca é
+    // apagada, e não gravada.
+    function isValidSeries(series) {
+      return isValidShelfTitle(series, [])
+        && series.keys().hasAny(shelfMarks());
     }
 
     // As datas são do servidor (decisão 013): o cliente não escolhe quando
     // marcou nem quando copiou do TMDB. Uma data só entra como request.time
     // ou fica igual à salva. Na criação, resource é null.
     function isServerTimeOrKept(field) {
-      let movie = request.resource.data;
-      return !(field in movie)
-        || movie[field] == request.time
+      let title = request.resource.data;
+      return !(field in title)
+        || title[field] == request.time
         || (resource != null
           && field in resource.data
-          && movie[field] == resource.data[field]);
+          && title[field] == resource.data[field]);
     }
 
     // Mudar a cópia do TMDB renova o cachedAt, que conta o prazo de 6 meses
     // dos termos do TMDB (§1.C).
     function isCopyRenewedOrKept() {
-      let movie = request.resource.data;
-      return movie.cachedAt == request.time
+      let title = request.resource.data;
+      return title.cachedAt == request.time
         || (resource != null
-          && movie.cachedAt == resource.data.cachedAt
-          && movie.title == resource.data.title
-          && movie.get('posterPath', null) == resource.data.get('posterPath', null));
+          && title.cachedAt == resource.data.cachedAt
+          && title.title == resource.data.title
+          && title.get('posterPath', null) == resource.data.get('posterPath', null));
     }
 
     // Uma lista por escrita, a hora da que entra é request.time e a das
@@ -129,8 +145,7 @@ service cloud.firestore {
       return isServerTimeOrKept('watchedAt')
         && isServerTimeOrKept('watchlistAt')
         && isServerTimeOrKept('favoriteAt')
-        && isCopyRenewedOrKept()
-        && isListsChangeServerTime();
+        && isCopyRenewedOrKept();
     }
 
     match /users/{uid}/movies/{movieId} {
@@ -138,6 +153,17 @@ service cloud.firestore {
       allow create, update: if isOwner(uid)
         && isTmdbId(movieId)
         && isValidMovie(request.resource.data)
+        && hasServerTimes()
+        && isListsChangeServerTime();
+    }
+
+    // Coleção própria: filme e série têm numerações separadas no TMDB, e o
+    // mesmo id pode ser os dois (decisão 026).
+    match /users/{uid}/series/{seriesId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && isTmdbId(seriesId)
+        && isValidSeries(request.resource.data)
         && hasServerTimes();
     }
 

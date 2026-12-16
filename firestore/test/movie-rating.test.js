@@ -1,4 +1,4 @@
-import { after, before, beforeEach, describe, test } from 'node:test';
+import { after, before, beforeEach, test } from 'node:test';
 import { assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
 import {
   Timestamp,
@@ -12,13 +12,14 @@ import {
   MOVIE_ID,
   OWNER_UID,
   createTestEnvironment,
+  describeShelf,
   googleContext,
   validMovie,
 } from './environment.js';
 
 // Nota de meia em meia estrela (rating, 1 a 10) e dia em que assistiu
 // (watchedOn, AAAA-MM-DD), só com a marca Assistido (decisão 018).
-describe('nota e dia em que assistiu', () => {
+describeShelf('nota e dia em que assistiu', (shelf) => {
   let testEnv;
 
   before(async () => {
@@ -35,7 +36,7 @@ describe('nota e dia em que assistiu', () => {
 
   function movieRef() {
     const db = googleContext(testEnv, OWNER_UID).firestore();
-    return doc(db, 'users', OWNER_UID, 'movies', MOVIE_ID);
+    return doc(db, 'users', OWNER_UID, shelf, MOVIE_ID);
   }
 
   // Só na lista de quero assistir, sem o watchedAt.

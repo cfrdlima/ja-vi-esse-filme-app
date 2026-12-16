@@ -1,4 +1,4 @@
-import { after, before, beforeEach, describe, test } from 'node:test';
+import { after, before, beforeEach, test } from 'node:test';
 import { assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
 import {
   deleteField,
@@ -11,12 +11,13 @@ import {
   MOVIE_ID,
   OWNER_UID,
   createTestEnvironment,
+  describeShelf,
   googleContext,
   validMovie,
 } from './environment.js';
 
 // Formato do documento da decisão 013.
-describe('validação do documento do filme', () => {
+describeShelf('validação do documento do filme', (shelf) => {
   let testEnv;
 
   before(async () => {
@@ -33,7 +34,7 @@ describe('validação do documento do filme', () => {
 
   function movieRef(movieId) {
     const db = googleContext(testEnv, OWNER_UID).firestore();
-    return doc(db, 'users', OWNER_UID, 'movies', movieId);
+    return doc(db, 'users', OWNER_UID, shelf, movieId);
   }
 
   function without(movie, key) {

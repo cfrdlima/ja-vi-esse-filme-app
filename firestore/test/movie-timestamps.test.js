@@ -1,4 +1,4 @@
-import { after, before, beforeEach, describe, test } from 'node:test';
+import { after, before, beforeEach, test } from 'node:test';
 import { assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
 import {
   Timestamp,
@@ -13,13 +13,14 @@ import {
   POSTER_PATH,
   OWNER_UID,
   createTestEnvironment,
+  describeShelf,
   googleContext,
   validMovie,
 } from './environment.js';
 
 // As datas são sempre do servidor (decisão 013): uma marca ou o cachedAt
 // entram com request.time, ou ficam iguais ao que já estava salvo.
-describe('datas do documento do filme', () => {
+describeShelf('datas do documento do filme', (shelf) => {
   let testEnv;
 
   before(async () => {
@@ -36,7 +37,7 @@ describe('datas do documento do filme', () => {
 
   function movieRef() {
     const db = googleContext(testEnv, OWNER_UID).firestore();
-    return doc(db, 'users', OWNER_UID, 'movies', MOVIE_ID);
+    return doc(db, 'users', OWNER_UID, shelf, MOVIE_ID);
   }
 
   const clientTime = Timestamp.fromMillis(0);
