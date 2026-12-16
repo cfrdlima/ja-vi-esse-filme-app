@@ -1,5 +1,5 @@
-import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
+import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_category.dart';

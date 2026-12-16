@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
+import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/widgets/poster_grid.dart';
 import 'package:ja_vi_esse_filme/core/widgets/retry_button.dart';
@@ -109,7 +109,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text(option));
     await tester.tap(find.text(option));
-    await tester.pumpAndSettle();
+    // O skeleton anima sem parar: só espera a folha fechar.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
   }
 
   testWidgets('sem gênero, deve mostrar "Todos os gêneros" na barra', (

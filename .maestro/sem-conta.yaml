@@ -28,6 +28,18 @@ name: Sem conta
 - tapOn: "Voltar"
 - assertVisible: "Ou escolha um gênero"
 
+# Filtros: país e nota, em todos os gêneros
+- tapOn: "Todos os gêneros"
+- tapOn: "País"
+- tapOn: "Brasil"
+- tapOn: "Nota"
+- tapOn: "Nota 7 ou mais"
+- assertVisible: "Brasil"
+- assertNotVisible: "Nenhuma série com esses filtros."
+- takeScreenshot: filtros
+- tapOn: "Voltar"
+- assertVisible: "Ou escolha um gênero"
+
 # Filme com saga
 - tapOn: "Filmes"
 - tapOn: "Título do filme"

@@ -285,11 +285,14 @@ void _openPerson(BuildContext context, GoRouterState from, CastMember member) =>
       location: AppRoutes.person(_originOf(from), member.id),
     );
 
+bool _isGenre(GoRouterState state, Enum? genre) =>
+    genre != null || state.pathParameters['genre'] == AppRoutes.allGenres;
+
 /// A grade de um gênero. Um nome que não é de gênero nenhum volta à Buscar.
 GoRoute _movieGenreRoute(MovieRepository movieRepository) => GoRoute(
   path: 'genero/filmes/:genre',
   redirect: (_, state) =>
-      _movieGenreOf(state) == null ? AppRoutes.search : null,
+      _isGenre(state, _movieGenreOf(state)) ? null : AppRoutes.search,
   pageBuilder: (context, state) => MaterialPage(
     key: state.pageKey,
     child: ChangeNotifierProvider(
@@ -297,7 +300,7 @@ GoRoute _movieGenreRoute(MovieRepository movieRepository) => GoRoute(
       create: (_) {
         final notifier = ExploreMoviesNotifier(
           repository: movieRepository,
-          genre: _movieGenreOf(state)!,
+          genre: _movieGenreOf(state),
         );
         unawaited(notifier.load());
         return notifier;
@@ -321,7 +324,7 @@ MovieGenre? _movieGenreOf(GoRouterState state) =>
 GoRoute _seriesGenreRoute(SeriesRepository seriesRepository) => GoRoute(
   path: 'genero/series/:genre',
   redirect: (_, state) =>
-      _seriesGenreOf(state) == null ? AppRoutes.search : null,
+      _isGenre(state, _seriesGenreOf(state)) ? null : AppRoutes.search,
   pageBuilder: (context, state) => MaterialPage(
     key: state.pageKey,
     child: ChangeNotifierProvider(
@@ -329,7 +332,7 @@ GoRoute _seriesGenreRoute(SeriesRepository seriesRepository) => GoRoute(
       create: (_) {
         final notifier = ExploreSeriesNotifier(
           repository: seriesRepository,
-          genre: _seriesGenreOf(state)!,
+          genre: _seriesGenreOf(state),
         );
         unawaited(notifier.load());
         return notifier;

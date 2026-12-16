@@ -1,4 +1,6 @@
 import '../../../../core/error/failures.dart';
+import '../../../../core/explore/discover_query.dart';
+import '../../../../core/explore/title_filter.dart';
 import '../../../../core/network/tmdb_client.dart';
 import '../../../../core/network/tmdb_page.dart';
 import '../../../../core/paging/paged_result.dart';
@@ -68,20 +70,16 @@ class SeriesRemoteDataSource {
     number: number,
   );
 
-  /// Os mais populares do gênero primeiro.
+  /// Os mais populares primeiro. Sem [genre], todos os gêneros.
   Future<PagedResult<Series>> explore(
-    SeriesGenre genre, {
+    SeriesGenre? genre,
+    TitleFilter filter, {
     required int page,
   }) async {
+    final genreId = genre == null ? null : _idOf(genre);
     final json = await _client.get(
       'discover/tv',
-      query: {
-        'with_genres': '${_idOf(genre)}',
-        'sort_by': 'popularity.desc',
-        'page': '$page',
-        // Explícito, como na busca: o app é para 13+.
-        'include_adult': 'false',
-      },
+      query: discoverQuery(filter, genreId: genreId, page: page),
     );
     return _parsePage(json);
   }

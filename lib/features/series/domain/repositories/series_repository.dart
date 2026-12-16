@@ -1,3 +1,4 @@
+import '../../../../core/explore/title_filter.dart';
 import '../../../../core/paging/paged_result.dart';
 import '../../../../core/search/search_query.dart';
 import '../entities/season.dart';
@@ -19,9 +20,13 @@ abstract interface class SeriesRepository {
   /// sem séries adultas. [page] começa em 1.
   Future<PagedResult<Series>> search(SearchQuery query, {required int page});
 
-  /// Os títulos de um gênero, do mais popular ao menos, sem conteúdo adulto.
-  /// [page] começa em 1.
-  Future<PagedResult<Series>> explore(SeriesGenre genre, {required int page});
+  /// Os títulos do [genre] (`null` é todos) que cabem no [filter], do mais
+  /// popular ao menos, sem conteúdo adulto. [page] começa em 1.
+  Future<PagedResult<Series>> explore(
+    SeriesGenre? genre,
+    TitleFilter filter, {
+    required int page,
+  });
 
   /// Detalhes da série [id], que é positivo. Série que o TMDB não tem é
   /// `NotFoundFailure`.

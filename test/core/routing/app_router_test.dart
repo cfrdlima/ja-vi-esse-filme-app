@@ -9,8 +9,6 @@ import 'package:ja_vi_esse_filme/core/details/recommended_card.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/screens/explore_movies_screen.dart';
-import 'package:ja_vi_esse_filme/features/series/presentation/screens/explore_series_screen.dart';
 import 'package:ja_vi_esse_filme/core/routing/app_router.dart';
 import 'package:ja_vi_esse_filme/core/routing/app_routes.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_sizes.dart';
@@ -22,6 +20,7 @@ import 'package:ja_vi_esse_filme/features/diagnostics/presentation/state/crash_r
 import 'package:ja_vi_esse_filme/features/discover/presentation/screens/discover_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
+import 'package:ja_vi_esse_filme/features/movies/presentation/screens/explore_movies_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/movie_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
 import 'package:ja_vi_esse_filme/features/people/presentation/screens/person_screen.dart';
@@ -30,6 +29,7 @@ import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notif
 import 'package:ja_vi_esse_filme/features/series/domain/entities/season.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.dart';
+import 'package:ja_vi_esse_filme/features/series/presentation/screens/explore_series_screen.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/screens/series_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/sources/tmdb_movie_copy_source.dart';

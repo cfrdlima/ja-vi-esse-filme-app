@@ -37,8 +37,17 @@ abstract class PagedNotifier<T> extends ChangeNotifier {
     } on Failure catch (failure) {
       if (generation == _generation) _emit(PagedError<T>(failure));
     } finally {
-      _loadingFirstPage = false;
+      // Um [restart] no meio já tem o próprio pedido da primeira página.
+      if (generation == _generation) _loadingFirstPage = false;
     }
+  }
+
+  /// Começa a lista de novo mesmo com a primeira página a caminho, porque o
+  /// que ela pede mudou.
+  @protected
+  Future<void> restart() {
+    _loadingFirstPage = false;
+    return load();
   }
 
   /// Pedido da rolagem. Não faz nada sem lista, na última página, com um
