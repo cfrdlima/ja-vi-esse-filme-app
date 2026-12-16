@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**044 — Fase 6: Recomendados nos Detalhes** (fechada em 2026-12-16) · [log](sessoes/044-recomendados.md)
-Os Detalhes do filme e da série terminam com uma fileira de até 15 recomendados, com os Semelhantes do TMDB de reserva. Tocar empilha os Detalhes do título, e o voltar devolve os anteriores um a um.
-**Próximo passo:** sessão 045: Página do ator, com foto, biografia e os filmes e séries em que atuou, aberta pelo elenco (Fase 6).
+**045 — Fase 6: Página do ator** (fechada em 2026-12-16) · [log](sessoes/045-pagina-do-ator.md)
+Tocar numa pessoa do elenco abre a página dela, com foto, biografia recolhida e os filmes e as séries em que atuou, os mais conhecidos primeiro. Tocar num título empilha os Detalhes.
+**Próximo passo:** sessão 046: A saga completa, com os filmes da coleção nos Detalhes do filme (Fase 6).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -104,7 +104,7 @@ Vale para filmes e séries, com os endpoints da decisão 027. Referência só de
 - [x] Onde assistir no Brasil (sessão 042), no alto dos Detalhes, com a atribuição ao JustWatch e o host dos logos validado
 - [x] Classificação indicativa do Brasil nos Detalhes (sessão 043), por extenso no cabeçalho
 - [x] Recomendados nos Detalhes (sessão 044), com os Semelhantes de reserva e os Detalhes empilhados
-- [ ] Página do ator: foto, biografia e os filmes e séries em que atuou, aberta pelo elenco
+- [x] Página do ator (sessão 045): foto, biografia e os filmes e séries em que atuou, aberta pelo elenco
 - [ ] A saga completa: os filmes da coleção, nos Detalhes do filme
 - [ ] Temporadas e episódios da série, só leitura
 - [ ] Explorar por gênero (`include_adult=false`)
