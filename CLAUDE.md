@@ -149,7 +149,7 @@ O acompanhamento vive em `dev/` e é dirigido por slash commands (`.claude/comma
 | `/decisao <desc>` | Registra decisão em `dev/decisoes/` |
 | `/status` | Fase atual, última sessão, próximo item e pendências |
 | `/revisar` | Roda os subagentes `code-reviewer` e `security-auditor` no diff da sessão |
-| `/fechar-sessao` | Só fecha com analyze limpo e testes verdes; atualiza log e plano; integra a branch |
+| `/fechar-sessao` | Só fecha com tudo verde; atualiza log e plano; envia a branch, abre o PR, faz o merge e apaga a branch, sem perguntar |
 
 Commits: `add:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`, com mensagem curta em PT-BR. Um commit por unidade lógica.
 
