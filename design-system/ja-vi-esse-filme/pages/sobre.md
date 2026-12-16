@@ -31,6 +31,8 @@
 - O logo é imagem com conteúdo: `Semantics` com "Logo do TMDB" e `excludeSemantics` na imagem.
 - Aviso em `bodyMedium`: "Este app usa o TMDB e as APIs do TMDB, mas não é endossado, certificado nem aprovado de outra forma pelo TMDB." Logo abaixo, o texto exato dos termos em `bodySmall` `onSurfaceVariant`: "This application uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB." O original fica fora da tradução do ARB e é lido com `locale` `en` no `Semantics`, para o leitor de tela pronunciar em inglês.
 
+- Crédito ao JustWatch em `bodyMedium`, depois dos avisos do TMDB: "As informações de onde assistir são do JustWatch." (sessão 042). O TMDB exige o crédito pelo nome.
+
 ## Privacidade
 - Título de seção "Privacidade" (cabeçalho para o leitor de tela) e um resumo curto em `bodyMedium` com entrelinha 1,5: o que o app guarda no aparelho hoje e que não há conta nem anúncio. O texto acompanha a versão publicada da política (decisão 006).
 - Link "Política de privacidade" como `ListTile`: ícone `privacy_tip_outlined` decorativo à esquerda, título em `bodyLarge`, subtítulo "Abre no navegador" em `bodySmall` `onSurfaceVariant` e o ícone `open_in_new` decorativo à direita. Altura mínima de 48dp e ripple do Material.
