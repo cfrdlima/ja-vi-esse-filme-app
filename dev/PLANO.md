@@ -107,5 +107,5 @@ Vale para filmes e séries, com os endpoints da decisão 027. Referência só de
 - [ ] Revisão de simplicidade: percorrer o app inteiro com a fonte grande, pensando em quem tem pouca prática com o celular (textos, número de opções por tela, abas escondidas pela rolagem)
 - [ ] Cópia do keystore e da senha fora da máquina (usuário; quanto antes, melhor)
 - [ ] Conta de distribuição limitada do Android e registro do pacote com o certificado de release (usuário)
-- [ ] Política de privacidade com as séries e as listas abertas no Descobrir e as séries abertas nos Detalhes (seções 2, 3.1 e 4), publicada **antes de qualquer APK com séries** chegar à família (`security-auditor` da 037); se a Fase 5 já tiver publicado o texto, só conferir
+- [ ] Política de privacidade com as séries buscadas na Buscar, as listas abertas no Descobrir e as séries abertas nos Detalhes, também pela Buscar (seções 2, 3.1 e 4), publicada **antes de qualquer APK com séries** chegar à família (`security-auditor` da 037); se a Fase 5 já tiver publicado o texto, só conferir
 - [ ] APK release instalado e conferido num aparelho da família: login, Descobrir, Buscar, Estante, listas e atualização por cima da versão anterior
