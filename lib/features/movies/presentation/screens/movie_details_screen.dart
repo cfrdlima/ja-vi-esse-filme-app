@@ -11,7 +11,14 @@ import '../widgets/movie_details_skeleton.dart';
 
 /// Detalhes de um filme, numa rota dentro da aba que o abriu.
 class MovieDetailsScreen extends StatelessWidget {
-  const MovieDetailsScreen({this.preview, super.key});
+  const MovieDetailsScreen({
+    required this.onRecommendedTap,
+    this.preview,
+    super.key,
+  });
+
+  /// O filme tocado em "Recomendados".
+  final ValueChanged<Movie> onRecommendedTap;
 
   /// O filme tocado na grade, para o pôster aparecer antes dos detalhes.
   final Movie? preview;
@@ -27,8 +34,11 @@ class MovieDetailsScreen extends StatelessWidget {
       onRetry: notifier.load,
       skeletonBuilder: (posterKey) =>
           MovieDetailsSkeleton(preview: preview, posterKey: posterKey),
-      contentBuilder: (details, posterKey) =>
-          MovieDetailsContent(details: details, posterKey: posterKey),
+      contentBuilder: (details, posterKey) => MovieDetailsContent(
+        details: details,
+        posterKey: posterKey,
+        onRecommendedTap: onRecommendedTap,
+      ),
     );
   }
 }

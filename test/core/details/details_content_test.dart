@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/details/age_rating.dart';
 import 'package:ja_vi_esse_filme/core/details/details_content.dart';
+import 'package:ja_vi_esse_filme/core/details/recommended_card.dart';
+import 'package:ja_vi_esse_filme/core/details/trailer.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_details.dart';
 
 import '../../helpers/accessibility.dart';
@@ -79,5 +81,45 @@ void main() {
     await pumpContent(tester, AgeRating.from12);
 
     await expectAccessible(tester);
+  });
+
+  testWidgets('deve pôr os recomendados depois dos trailers', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        home: Scaffold(
+          body: DetailsContent(
+            details: MovieDetails(
+              id: 7,
+              title: 'Duna',
+              overview: '',
+              trailers: [
+                Trailer(
+                  key: 'Way9Dexny3w',
+                  name: 'Trailer oficial',
+                  kind: TrailerKind.trailer,
+                  official: true,
+                  language: 'pt',
+                ),
+              ],
+            ),
+            title: 'Duna',
+            poster: const SizedBox(height: 180),
+            facts: const [],
+            recommended: [
+              RecommendedCard(
+                title: 'Blade Runner',
+                poster: const SizedBox(height: 180),
+                onTap: () {},
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      tester.getTopLeft(find.text('Recomendados')).dy,
+      greaterThan(tester.getTopLeft(find.text('Trailer oficial')).dy),
+    );
   });
 }

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/details/details_content.dart';
+import '../../../../core/details/recommended_card.dart';
 import '../../../../core/media/media_kind.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../shelf/domain/entities/title_copy.dart';
 import '../../../shelf/presentation/widgets/shelf_marks_section.dart';
+import '../../domain/entities/series.dart';
 import '../../domain/entities/series_details.dart';
 import 'series_poster.dart';
 import 'series_poster_hero.dart';
@@ -13,11 +15,13 @@ import 'series_poster_hero.dart';
 class SeriesDetailsContent extends StatelessWidget {
   const SeriesDetailsContent({
     required this.details,
+    required this.onRecommendedTap,
     this.posterKey,
     super.key,
   });
 
   final SeriesDetails details;
+  final ValueChanged<Series> onRecommendedTap;
 
   /// Ver `DetailsScaffold`: é a mesma chave do skeleton.
   final Key? posterKey;
@@ -49,6 +53,15 @@ class SeriesDetailsContent extends StatelessWidget {
               posterPath: details.posterPath,
             )
           : null,
+      recommended: [
+        for (final series in details.recommended)
+          RecommendedCard(
+            key: ValueKey(series.id),
+            title: series.name.isEmpty ? l10n.seriesUntitled : series.name,
+            poster: SeriesPoster(series: series),
+            onTap: () => onRecommendedTap(series),
+          ),
+      ],
     );
   }
 }

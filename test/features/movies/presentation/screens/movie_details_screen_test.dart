@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/details/age_rating.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member_card.dart';
+import 'package:ja_vi_esse_filme/core/details/recommended_card.dart';
 import 'package:ja_vi_esse_filme/core/details/trailer.dart';
 import 'package:ja_vi_esse_filme/core/details/trailer_list.dart';
 import 'package:ja_vi_esse_filme/core/details/watch_options.dart';
@@ -43,8 +44,10 @@ void main() {
   late FakeMovieRepository repository;
   late FakeShelfRepository shelf;
   late FakeAuthRepository auth;
+  late List<Movie> tapped;
 
   setUp(() {
+    tapped = [];
     repository = FakeMovieRepository();
     shelf = FakeShelfRepository();
     // Deslogado: as marcas ficam paradas, sem o pulso do skeleton, que não
@@ -112,7 +115,10 @@ void main() {
             unawaited(notifier.load());
             return notifier;
           },
-          child: MovieDetailsScreen(preview: preview),
+          child: MovieDetailsScreen(
+            preview: preview,
+            onRecommendedTap: tapped.add,
+          ),
         ),
       ),
     );
@@ -585,7 +591,10 @@ void main() {
                             unawaited(notifier.load());
                             return notifier;
                           },
-                          child: const MovieDetailsScreen(preview: preview),
+                          child: MovieDetailsScreen(
+                            preview: preview,
+                            onRecommendedTap: tapped.add,
+                          ),
                         ),
                       ),
                     ),
@@ -729,5 +738,78 @@ void main() {
         await expectAccessible(tester);
       });
     }
+  });
+
+  group('recomendados', () {
+    const duna = Movie(id: 8, title: 'Filme 8');
+    final details = MovieDetails(
+      id: 7,
+      title: 'Filme 7',
+      // Comprida, para as marcas saírem da tela no fim da rolagem em vez de
+      // pararem cortadas pela barra do topo.
+      overview: 'Sinopse do título. ' * 20,
+      recommendations: const [
+        duna,
+        Movie(id: 9, title: ''),
+      ],
+    );
+
+    Future<void> pumpDetails(WidgetTester tester, MovieDetails details) async {
+      await tester.pumpWidget(screen());
+      repository.completeDetails(details);
+      await tester.pump();
+    }
+
+    testWidgets('deve mostrar a seção com os títulos', (tester) async {
+      await pumpDetails(tester, details);
+
+      expect(
+        tester
+            .widgetList<RecommendedCard>(find.byType(RecommendedCard))
+            .map((card) => card.title),
+        ['Filme 8', 'Filme sem título'],
+      );
+    });
+
+    testWidgets('deve avisar qual título foi tocado', (tester) async {
+      await pumpDetails(tester, details);
+
+      final card = find.widgetWithText(RecommendedCard, 'Filme 8');
+      await tester.ensureVisible(card);
+      await tester.tap(card);
+
+      expect(tapped, [duna]);
+    });
+
+    testWidgets('não deve voar com o pôster de um recomendado', (tester) async {
+      await pumpDetails(tester, details);
+
+      expect(
+        find.descendant(
+          of: find.byType(RecommendedCard),
+          matching: find.byType(Hero),
+        ),
+        findsNothing,
+      );
+    });
+
+    testWidgets('não deve mostrar a seção sem recomendados', (tester) async {
+      await pumpDetails(
+        tester,
+        MovieDetails(id: 7, title: 'Filme 7', overview: ''),
+      );
+
+      expect(find.text('Recomendados'), findsNothing);
+    });
+
+    testWidgets('deve ser acessível com a fonte 2x em 320dp', (tester) async {
+      useNarrowPhone(tester);
+      useLargeFont(tester);
+      await pumpDetails(tester, details);
+      await tester.ensureVisible(find.byType(RecommendedCard).first);
+      await tester.pumpAndSettle();
+
+      await expectAccessible(tester);
+    });
   });
 }

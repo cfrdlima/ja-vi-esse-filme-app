@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ja_vi_esse_filme/core/details/recommended_card.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/core/routing/app_router.dart';
@@ -46,11 +47,19 @@ Future<GoRouter> pumpAppRouter(
   TextScaler textScaler = TextScaler.noScaling,
   List<Movie> movies = const [],
   List<Series> series = const [],
+  List<Movie> recommendedMovies = const [],
+  List<Series> recommendedSeries = const [],
   String appVersion = '',
 }) async {
   final router = createAppRouter(
-    movieRepository: StubMovieRepository(movies: movies),
-    seriesRepository: StubSeriesRepository(series: series),
+    movieRepository: StubMovieRepository(
+      movies: movies,
+      recommended: recommendedMovies,
+    ),
+    seriesRepository: StubSeriesRepository(
+      series: series,
+      recommended: recommendedSeries,
+    ),
     appVersion: appVersion,
   );
   addTearDown(router.dispose);
@@ -956,6 +965,144 @@ void main() {
             .pixels,
         offset,
       );
+    });
+  });
+
+  group('recomendados', () {
+    const movies = [
+      Movie(id: 1, title: 'Filme 1'),
+      Movie(id: 2, title: 'Filme 2'),
+    ];
+    const series = [
+      Series(id: 1, name: 'Série 1'),
+      Series(id: 2, name: 'Série 2'),
+    ];
+
+    String? openTitle(WidgetTester tester) => tester
+        .widget<Text>(
+          find.descendant(of: find.byType(AppBar), matching: find.byType(Text)),
+        )
+        .data;
+
+    Future<void> tapRecommended(WidgetTester tester, String title) async {
+      final card = find.widgetWithText(RecommendedCard, title);
+      await tester.ensureVisible(card);
+      await tester.pumpAndSettle();
+      await tester.tap(card);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> goBack(WidgetTester tester) async {
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+    }
+
+    for (final (origin, path) in [
+      ('da Descobrir', AppRoutes.discover),
+      ('da Buscar', AppRoutes.search),
+      ('da Estante', AppRoutes.shelf),
+      ('de uma lista', AppRoutes.shelfList('Lst0aBcDeFgHiJkLmNoP')),
+    ]) {
+      testWidgets('deve abrir o filme tocado nos Detalhes $origin', (
+        tester,
+      ) async {
+        final router = await pumpAppRouter(tester, recommendedMovies: movies);
+        router.go(AppRoutes.movieDetails(path, 1));
+        await tester.pumpAndSettle();
+
+        await tapRecommended(tester, 'Filme 2');
+
+        expect(openTitle(tester), 'Filme 2');
+      });
+
+      testWidgets('o voltar deve devolver o filme anterior $origin', (
+        tester,
+      ) async {
+        final router = await pumpAppRouter(tester, recommendedMovies: movies);
+        router.go(AppRoutes.movieDetails(path, 1));
+        await tester.pumpAndSettle();
+        await tapRecommended(tester, 'Filme 2');
+
+        await goBack(tester);
+
+        expect(openTitle(tester), 'Filme 1');
+      });
+    }
+
+    testWidgets('o voltar deve devolver a série anterior', (tester) async {
+      final router = await pumpAppRouter(tester, recommendedSeries: series);
+      router.go(AppRoutes.seriesDetails(AppRoutes.discover, 1));
+      await tester.pumpAndSettle();
+      await tapRecommended(tester, 'Série 2');
+      final opened = openTitle(tester);
+
+      await goBack(tester);
+
+      expect((opened, openTitle(tester)), ('Série 2', 'Série 1'));
+    });
+
+    testWidgets('deve desfazer passo a passo a volta ao mesmo filme', (
+      tester,
+    ) async {
+      final router = await pumpAppRouter(tester, recommendedMovies: movies);
+      router.go(AppRoutes.movieDetails(AppRoutes.discover, 1));
+      await tester.pumpAndSettle();
+      await tapRecommended(tester, 'Filme 2');
+      await tapRecommended(tester, 'Filme 1');
+
+      final titles = [openTitle(tester)];
+      for (var i = 0; i < 2; i++) {
+        await goBack(tester);
+        titles.add(openTitle(tester));
+      }
+
+      expect(titles, ['Filme 1', 'Filme 2', 'Filme 1']);
+    });
+
+    testWidgets('dois toques rápidos devem abrir uma tela só', (tester) async {
+      final router = await pumpAppRouter(tester, recommendedMovies: movies);
+      router.go(AppRoutes.movieDetails(AppRoutes.discover, 1));
+      await tester.pumpAndSettle();
+      final card = find.widgetWithText(RecommendedCard, 'Filme 2');
+      await tester.ensureVisible(card);
+      await tester.pumpAndSettle();
+      final position = tester.getCenter(card);
+
+      await tester.tapAt(position);
+      await tester.tapAt(position);
+      await tester.pumpAndSettle();
+      await goBack(tester);
+
+      expect(openTitle(tester), 'Filme 1');
+    });
+
+    testWidgets('deve manter a pilha ao trocar de aba e voltar', (
+      tester,
+    ) async {
+      final router = await pumpAppRouter(tester, recommendedMovies: movies);
+      router.go(AppRoutes.movieDetails(AppRoutes.discover, 1));
+      await tester.pumpAndSettle();
+      await tapRecommended(tester, 'Filme 2');
+
+      await tapDestination(tester, 'Buscar');
+      await tapDestination(tester, 'Descobrir');
+      final kept = openTitle(tester);
+      await goBack(tester);
+
+      expect((kept, openTitle(tester)), ('Filme 2', 'Filme 1'));
+    });
+
+    testWidgets('tocar na aba aberta deve voltar para a raiz dela', (
+      tester,
+    ) async {
+      final router = await pumpAppRouter(tester, recommendedMovies: movies);
+      router.go(AppRoutes.movieDetails(AppRoutes.discover, 1));
+      await tester.pumpAndSettle();
+      await tapRecommended(tester, 'Filme 2');
+
+      await tapDestination(tester, 'Descobrir');
+
+      expect(find.byType(MovieDetailsScreen), findsNothing);
     });
   });
 }

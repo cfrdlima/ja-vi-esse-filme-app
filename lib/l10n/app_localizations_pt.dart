@@ -294,6 +294,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get detailsTrailersTitle => 'Trailers';
 
   @override
+  String get detailsRecommendedTitle => 'Recomendados';
+
+  @override
   String get trailerKindTrailer => 'Trailer';
 
   @override

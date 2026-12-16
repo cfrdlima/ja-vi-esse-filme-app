@@ -12,6 +12,9 @@ abstract final class AppSizes {
   /// Largura da foto de cada pessoa do elenco (override `detalhes.md`).
   static const castPhotoWidth = 96.0;
 
+  /// Largura do pôster em "Recomendados" (override `detalhes.md`).
+  static const recommendedPosterWidth = 120.0;
+
   /// Logo de serviço em "Onde assistir" (override `detalhes.md`).
   static const providerLogo = 32.0;
 

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/details/age_rating.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member_card.dart';
+import 'package:ja_vi_esse_filme/core/details/recommended_card.dart';
 import 'package:ja_vi_esse_filme/core/details/trailer.dart';
 import 'package:ja_vi_esse_filme/core/details/trailer_list.dart';
 import 'package:ja_vi_esse_filme/core/details/watch_options.dart';
@@ -48,8 +49,10 @@ void main() {
   late FakeShelfRepository movieShelf;
   late FakeShelfRepository seriesShelf;
   late FakeAuthRepository auth;
+  late List<Series> tapped;
 
   setUp(() {
+    tapped = [];
     repository = FakeSeriesRepository();
     movieShelf = FakeShelfRepository();
     seriesShelf = FakeShelfRepository();
@@ -116,7 +119,10 @@ void main() {
         unawaited(notifier.load());
         return notifier;
       },
-      child: SeriesDetailsScreen(preview: preview),
+      child: SeriesDetailsScreen(
+        preview: preview,
+        onRecommendedTap: tapped.add,
+      ),
     ),
   );
 
@@ -516,5 +522,78 @@ void main() {
         );
       }
     }
+  });
+
+  group('recomendados', () {
+    const duna = Series(id: 8, name: 'Série 8');
+    final details = SeriesDetails(
+      id: 7,
+      title: 'Série 7',
+      // Comprida, para as marcas saírem da tela no fim da rolagem em vez de
+      // pararem cortadas pela barra do topo.
+      overview: 'Sinopse do título. ' * 20,
+      recommendations: const [
+        duna,
+        Series(id: 9, name: ''),
+      ],
+    );
+
+    Future<void> pumpDetails(WidgetTester tester, SeriesDetails details) async {
+      await tester.pumpWidget(screen());
+      repository.completeDetails(details);
+      await tester.pump();
+    }
+
+    testWidgets('deve mostrar a seção com os títulos', (tester) async {
+      await pumpDetails(tester, details);
+
+      expect(
+        tester
+            .widgetList<RecommendedCard>(find.byType(RecommendedCard))
+            .map((card) => card.title),
+        ['Série 8', 'Série sem título'],
+      );
+    });
+
+    testWidgets('deve avisar qual título foi tocado', (tester) async {
+      await pumpDetails(tester, details);
+
+      final card = find.widgetWithText(RecommendedCard, 'Série 8');
+      await tester.ensureVisible(card);
+      await tester.tap(card);
+
+      expect(tapped, [duna]);
+    });
+
+    testWidgets('não deve voar com o pôster de um recomendado', (tester) async {
+      await pumpDetails(tester, details);
+
+      expect(
+        find.descendant(
+          of: find.byType(RecommendedCard),
+          matching: find.byType(Hero),
+        ),
+        findsNothing,
+      );
+    });
+
+    testWidgets('não deve mostrar a seção sem recomendados', (tester) async {
+      await pumpDetails(
+        tester,
+        SeriesDetails(id: 7, title: 'Série 7', overview: ''),
+      );
+
+      expect(find.text('Recomendados'), findsNothing);
+    });
+
+    testWidgets('deve ser acessível com a fonte 2x em 320dp', (tester) async {
+      useNarrowPhone(tester);
+      useLargeFont(tester);
+      await pumpDetails(tester, details);
+      await tester.ensureVisible(find.byType(RecommendedCard).first);
+      await tester.pumpAndSettle();
+
+      await expectAccessible(tester);
+    });
   });
 }
