@@ -17,6 +17,10 @@ void main() {
     expect(policy, isNot(contains('A REVISAR')));
   });
 
+  test('deve declarar que as séries marcadas viram registro', () {
+    expect(policy, contains('cada filme e cada série que você marca'));
+  });
+
   test(
     'deve declarar no cabeçalho a versão e a vigência com data explícita',
     () {
