@@ -59,20 +59,48 @@ class SagaSection extends StatelessWidget {
         DetailsLoaded(:final details) when details.movies.length < 2 =>
           const SizedBox.shrink(),
         DetailsLoaded(:final details) => _Titled(
-          child: CardRow(
-            cards: [
-              for (final movie in details.movies)
-                _SagaCard(
-                  key: ValueKey(movie.id),
-                  movie: movie,
-                  onTap: movie.id == movieId ? null : () => onMovieTap(movie),
-                ),
-            ],
+          child: _SagaRow(
+            movies: details.movies,
+            openMovieId: movieId,
+            onMovieTap: onMovieTap,
           ),
         ),
       },
     ),
   );
+}
+
+/// Começa no filme anterior ao aberto: numa saga longa, o aberto não fica
+/// escondido no fim da fileira.
+class _SagaRow extends StatelessWidget {
+  const _SagaRow({
+    required this.movies,
+    required this.openMovieId,
+    required this.onMovieTap,
+  });
+
+  final List<Movie> movies;
+  final int openMovieId;
+  final ValueChanged<Movie> onMovieTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
+    final cardExtent =
+        textScaledWidth(context, AppSizes.recommendedPosterWidth) + spacing.sm;
+    final openIndex = movies.indexWhere((movie) => movie.id == openMovieId);
+    return CardRow(
+      initialOffset: openIndex > 1 ? (openIndex - 1) * cardExtent : 0,
+      cards: [
+        for (final movie in movies)
+          _SagaCard(
+            key: ValueKey(movie.id),
+            movie: movie,
+            onTap: movie.id == openMovieId ? null : () => onMovieTap(movie),
+          ),
+      ],
+    );
+  }
 }
 
 /// O respiro de cima vem junto: sem a seção, ele não pode sobrar.

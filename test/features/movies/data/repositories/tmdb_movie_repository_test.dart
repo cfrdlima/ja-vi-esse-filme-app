@@ -75,7 +75,7 @@ void main() {
       final repository = repositoryWith(
         '{"id":10,"parts":['
         '{"id":2,"title":"O segundo","release_date":"1980-05-20"},'
-        '{"id":3,"name":"Com name","release_date":""},'
+        '{"id":3,"title":"","name":"Com name","release_date":""},'
         '{"id":1,"title":"O primeiro","release_date":"1977-05-25"},'
         '{"title":"Sem id"},'
         '{"id":4,"title":"Adulto","adult":true}]}',

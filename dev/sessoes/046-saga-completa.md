@@ -21,8 +21,14 @@ Mostrar nos Detalhes do filme todos os filmes da coleção dele, na ordem de lan
 
 ### Fechamento
 - [x] `flutter analyze` e `flutter test`
-- [ ] Emulador, com a API real
-- [ ] `/revisar` (toca rede: `security-auditor`)
+- [x] Emulador, com a API real
+- [x] `/revisar` (toca rede: `security-auditor`): nenhum bloqueante
+
+### Achados do `/revisar` aceitos
+- [x] Teste do caminho `/collection/{id}`
+- [x] RED/GREEN: a fileira começa perto do filme aberto
+- [x] RED/GREEN: `title` vazio usa o `name`
+- [x] Política de privacidade: a coleção pedida sozinha, no item do `PLANO.md`
 
 ## Decisões
 

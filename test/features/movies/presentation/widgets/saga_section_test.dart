@@ -123,6 +123,24 @@ void main() {
     );
   });
 
+  testWidgets('numa saga longa, o filme aberto deve aparecer sem rolar', (
+    tester,
+  ) async {
+    useNarrowPhone(tester);
+    await pumpWith(tester, [
+      for (var id = 20; id > 1; id--)
+        Movie(id: id, title: 'Filme $id', releaseDate: DateTime(1990 - id)),
+      Movie(id: 1, title: 'O aberto', releaseDate: DateTime(1991)),
+      Movie(id: 30, title: 'O seguinte', releaseDate: DateTime(1992)),
+      Movie(id: 31, title: 'O último', releaseDate: DateTime(1993)),
+    ]);
+
+    expect(
+      tester.getRect(find.text('O aberto')).left,
+      inInclusiveRange(0, 320 - 60),
+    );
+  });
+
   testWidgets('deve abrir outro filme da saga', (tester) async {
     await pumpWith(tester, [first, second]);
 

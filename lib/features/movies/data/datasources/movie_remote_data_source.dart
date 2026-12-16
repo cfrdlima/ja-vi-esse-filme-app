@@ -1,5 +1,6 @@
 import '../../../../core/error/failures.dart';
 import '../../../../core/network/tmdb_client.dart';
+import '../../../../core/network/tmdb_json.dart';
 import '../../../../core/network/tmdb_page.dart';
 import '../../../../core/search/search_query.dart';
 import '../../domain/entities/movie_category.dart';
@@ -81,7 +82,7 @@ class MovieRemoteDataSource {
         // respondeu com `title`: vale o que vier.
         (item) => MovieModel.fromJson({
           ...item,
-          'title': item['title'] ?? item['name'],
+          'title': TmdbJson.nonEmpty(item['title']) ?? item['name'],
         }).toEntity(),
       ),
     );

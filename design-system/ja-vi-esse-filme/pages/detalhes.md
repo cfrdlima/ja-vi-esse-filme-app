@@ -77,7 +77,7 @@
 - **Onde:** só no filme, depois dos trailers e antes dos recomendados. O filme sem coleção, ou sozinho na dele, não tem a seção.
 - Título de seção "A saga completa" e uma fileira horizontal com **todos** os filmes da coleção, na ordem de lançamento; os ainda sem data ficam no fim.
 - **Cada filme:** o cartão dos recomendados (132dp, nome em até 2 linhas), com o ano em `bodySmall` `onSurfaceVariant`. Sem data, "Sem data".
-- **O filme aberto** aparece na ordem, com "Este filme" no lugar do ano, e não é tocável.
+- **O filme aberto** aparece na ordem, com "Este filme" no lugar do ano, e não é tocável. A fileira já começa no filme anterior a ele, para ele aparecer sem rolar numa saga longa.
 - Vem num pedido à parte (`/collection/{id}`), para uma falha nele não derrubar os Detalhes. **Carregando:** três blocos de pôster no pulso. **Erro:** mensagem curta e "Tentar de novo" na própria seção. **Coleção que o TMDB não tem mais:** a seção some.
 
 ## Recomendados (sessão 044, decisão 027)
