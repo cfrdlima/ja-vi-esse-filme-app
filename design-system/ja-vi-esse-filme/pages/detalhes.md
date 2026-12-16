@@ -77,7 +77,7 @@
 - **Onde:** a última seção, depois dos trailers, porque responde "o que vejo depois?". No filme, só filmes; na série, só séries.
 - Título de seção "Recomendados", também quando a lista é a reserva (os Semelhantes do TMDB): para quem usa, é a mesma coisa.
 - **Fileira horizontal** com até **15** títulos, na ordem do TMDB, sem o título aberto e sem repetidos. É uma `Row` como a do elenco, pelo mesmo motivo.
-- **Cada título:** pôster 2:3 com **120dp** de largura na fonte padrão (`AppSizes.recommendedPosterWidth`, `w342`), crescendo com a fonte do sistema como a foto do elenco, e o nome abaixo em `bodyMedium`, com até 2 linhas e reticências. O nome aparece porque nem todo mundo reconhece o filme pela capa.
+- **Cada título:** pôster 2:3 com **132dp** de largura na fonte padrão (`AppSizes.recommendedPosterWidth`, `w342`; com 120dp cabiam três exatos em 411dp, e nada mostrava que a fileira rola), crescendo com a fonte do sistema como a foto do elenco, e o nome abaixo em `bodyMedium`, com até 2 linhas e reticências. O nome aparece porque nem todo mundo reconhece o filme pela capa.
 - **Toque:** o cartão inteiro, pôster e nome, é um botão só, com o ripple por cima. O leitor de tela lê o nome completo uma vez.
 - Sem recomendados nem semelhantes, a seção some.
 

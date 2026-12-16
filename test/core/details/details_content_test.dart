@@ -122,4 +122,55 @@ void main() {
       greaterThan(tester.getTopLeft(find.text('Trailer oficial')).dy),
     );
   });
+
+  for (final width in [360.0, 384.0, 393.0, 411.0, 430.0]) {
+    testWidgets('deve cortar um recomendado na borda em ${width.toInt()}dp, '
+        'para mostrar que a fileira rola', (tester) async {
+      tester.view
+        ..physicalSize = Size(width * 3, 2400)
+        ..devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        testApp(
+          home: Scaffold(
+            body: DetailsContent(
+              details: MovieDetails(id: 7, title: 'Duna', overview: ''),
+              title: 'Duna',
+              poster: const SizedBox(height: 180),
+              facts: const [],
+              recommended: [
+                for (var i = 0; i < 6; i++)
+                  RecommendedCard(
+                    title: 'Filme $i',
+                    poster: const SizedBox(height: 180),
+                    onTap: () {},
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      final row = tester.getRect(
+        find
+            .ancestor(
+              of: find.byType(RecommendedCard).first,
+              matching: find.byType(SingleChildScrollView),
+            )
+            .first,
+      );
+      final cards = [
+        for (var i = 0; i < 6; i++)
+          tester.getRect(find.byType(RecommendedCard).at(i)),
+      ];
+
+      // Pelo menos 8dp à vista e 8dp escondidos, para o corte se notar.
+      expect(
+        cards.any(
+          (card) => card.left <= row.right - 8 && card.right >= row.right + 8,
+        ),
+        isTrue,
+      );
+    });
+  }
 }
