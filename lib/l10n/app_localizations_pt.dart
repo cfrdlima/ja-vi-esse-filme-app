@@ -236,6 +236,26 @@ class AppLocalizationsPt extends AppLocalizations {
   String get detailsNoOverview => 'Sinopse não disponível.';
 
   @override
+  String get detailsWatchTitle => 'Onde assistir';
+
+  @override
+  String get watchSubscription => 'Na assinatura';
+
+  @override
+  String get watchFree => 'De graça';
+
+  @override
+  String get watchRentOrBuy => 'Alugar ou comprar';
+
+  @override
+  String watchGroupSemantics(String group, String providers) {
+    return '$group: $providers';
+  }
+
+  @override
+  String get watchSource => 'Fonte: JustWatch';
+
+  @override
   String get detailsCastTitle => 'Elenco';
 
   @override
@@ -320,6 +340,10 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get aboutTmdbNotice =>
       'Este app usa o TMDB e as APIs do TMDB, mas não é endossado, certificado nem aprovado de outra forma pelo TMDB.';
+
+  @override
+  String get aboutJustWatchNotice =>
+      'As informações de onde assistir são do JustWatch.';
 
   @override
   String get aboutPrivacyTitle => 'Privacidade';

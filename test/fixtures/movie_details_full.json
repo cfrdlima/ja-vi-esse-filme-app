@@ -397,5 +397,36 @@
       },
       "não é objeto"
     ]
+  },
+  "watch/providers": {
+    "results": {
+      "BR": {
+        "link": "https://www.themoviedb.org/movie/693134/watch?locale=BR",
+        "flatrate": [
+          {
+            "logo_path": "/max.jpg",
+            "provider_id": 1899,
+            "provider_name": "Max",
+            "display_priority": 1899
+          }
+        ],
+        "rent": [
+          {
+            "logo_path": "/apple.jpg",
+            "provider_id": 2,
+            "provider_name": "Apple TV",
+            "display_priority": 2
+          }
+        ],
+        "buy": [
+          {
+            "logo_path": "/apple.jpg",
+            "provider_id": 2,
+            "provider_name": "Apple TV",
+            "display_priority": 2
+          }
+        ]
+      }
+    }
   }
 }

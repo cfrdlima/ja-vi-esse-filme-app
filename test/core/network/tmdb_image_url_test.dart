@@ -21,6 +21,19 @@ void main() {
     );
   });
 
+  test('deve montar a URL do logo do serviço em w92', () {
+    final url = TmdbImageUrl.providerLogo('/netflix.jpg');
+
+    expect(url.toString(), 'https://image.tmdb.org/t/p/w92/netflix.jpg');
+  });
+
+  test('deve recusar caminho de logo fora do formato', () {
+    expect(
+      () => TmdbImageUrl.providerLogo('//outro.host/x.jpg'),
+      throwsArgumentError,
+    );
+  });
+
   test('deve recusar caminho que não começa com barra', () {
     expect(
       () => TmdbImageUrl.poster('https://outro.host/x.jpg'),

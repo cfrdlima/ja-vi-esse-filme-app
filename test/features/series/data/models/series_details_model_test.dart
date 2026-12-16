@@ -185,4 +185,13 @@ void main() {
       throwsFormatException,
     );
   });
+
+  test('deve converter onde assistir no Brasil', () {
+    final details = SeriesDetailsModel.fromJson(
+      jsonDecode(readFixture('series_details_full.json'))
+          as Map<String, Object?>,
+    ).toEntity();
+
+    expect(details.watchOptions.subscription.single.name, 'Max');
+  });
 }

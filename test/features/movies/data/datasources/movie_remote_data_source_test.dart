@@ -309,7 +309,7 @@ void main() {
     });
 
     test(
-      'deve anexar o elenco, as traduções e os vídeos no mesmo pedido',
+      'deve anexar elenco, traduções, vídeos e onde assistir no mesmo pedido',
       () async {
         final dataSource = dataSourceRespondingWith(
           readFixture('movie_details_full.json'),
@@ -319,7 +319,7 @@ void main() {
 
         expect(
           captured.url.queryParameters['append_to_response'],
-          'credits,translations,videos',
+          'credits,translations,videos,watch/providers',
         );
       },
     );

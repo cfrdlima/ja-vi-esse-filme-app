@@ -8,9 +8,11 @@ import 'cast_member.dart';
 import 'cast_member_card.dart';
 import 'title_details.dart';
 import 'trailer_list.dart';
+import 'watch_section.dart';
 
-/// Sucesso dos detalhes: cabeçalho, marcas, gêneros, sinopse, elenco e
-/// trailers (override `detalhes.md`). O que o TMDB não mandou some, sem traço.
+/// Sucesso dos detalhes: cabeçalho, marcas, onde assistir, gêneros, sinopse,
+/// elenco e trailers (override `detalhes.md`). O que o TMDB não mandou some,
+/// sem traço.
 class DetailsContent extends StatelessWidget {
   const DetailsContent({
     required this.details,
@@ -55,6 +57,10 @@ class DetailsContent extends StatelessWidget {
               if (marks case final marks?) ...[
                 SizedBox(height: spacing.md),
                 marks,
+              ],
+              if (!details.watchOptions.isEmpty) ...[
+                SizedBox(height: spacing.lg),
+                WatchSection(options: details.watchOptions),
               ],
               if (details.genres.isNotEmpty) ...[
                 SizedBox(height: spacing.md),

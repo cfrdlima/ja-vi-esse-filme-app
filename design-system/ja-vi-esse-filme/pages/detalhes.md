@@ -14,7 +14,7 @@
 ## Estrutura
 - `Scaffold` com `AppBar` de voltar (seta padrão, com tooltip do Material) e o título do filme numa linha, com reticências. A barra inferior das abas continua visível, porque a tela é uma rota dentro da aba.
 - O conteúdo rola inteiro na vertical, com padding `md`, e a largura do texto fica limitada a **640dp** (`AppSizes.readableWidth`), centralizada no tablet.
-- Ordem de leitura: cabeçalho, gêneros, sinopse, elenco, trailers.
+- Ordem de leitura: cabeçalho, marcas, onde assistir, gêneros, sinopse, elenco, trailers.
 
 ## Cabeçalho
 - Linha com o pôster à esquerda (**120dp** de largura, 2:3, `w342`, raio `md`) e, à direita, numa coluna que quebra linha:
@@ -24,6 +24,20 @@
   - nota com uma casa decimal e vírgula ("8,2"), com ícone de estrela decorativo e rótulo de leitor de tela "Nota 8,2 de 10".
 - O que o TMDB não mandar (sem data, duração nula ou 0, nota 0) some, sem traço nem "desconhecido".
 - O pôster aqui é imagem com conteúdo: o `Semantics` diz "Pôster de <título>". Sem `poster_path`, mostra o placeholder desenhado.
+
+## Onde assistir (sessão 042, decisão 027)
+> Consulta à `ui-ux-pro-max` (stack Flutter) na sessão 042: `ux` "Alt Text" (o nome do serviço acompanha o logo, em texto), `ux` "Compact Label Overflow" (o nome não é cortado), stack Flutter "Use Semantics widget" e "Support large fonts". As buscas não trouxeram regra para uma lista de serviços de streaming; o layout abaixo é padrão geral (fallback).
+
+- **Onde:** logo abaixo das marcas, antes dos gêneros. No filme e na série, com os mesmos componentes. Sem nenhum serviço no Brasil, a seção some, com o crédito junto.
+- Título de seção "Onde assistir" em `titleMedium`, marcado como cabeçalho.
+- **Três grupos**, nesta ordem: "Na assinatura", "De graça" (com ou sem anúncios) e "Alugar ou comprar". Rótulo em `titleSmall` `onSurfaceVariant`; o grupo vazio some. Um serviço aparece uma vez por grupo.
+- **Entre grupos:** 16dp (duas vezes `sm`), mais que os 8dp entre as linhas de um grupo, para ver onde cada um acaba.
+- **Plano com anúncios:** o TMDB o manda como outro serviço ("Netflix Standard with Ads"). Ele some quando o serviço principal está no mesmo grupo, e fica quando é a única forma de ver ali. Os canais ("HBO Max Amazon Channel") ficam, porque são outra assinatura.
+- **Cada serviço:** o logo quadrado de **32dp** (`AppSizes.providerLogo`, `w92`, raio `sm`) e o nome em `bodyMedium`, sem limite de linhas. Um `Wrap` com espaçamento `md` quebra a linha. Sem logo, um quadro com o ícone `live_tv`.
+- **Só informativo:** nada é tocável. O TMDB não dá o link do serviço, só o de uma página dele.
+- **Leitor de tela:** um nó por grupo, "Na assinatura: Netflix, Max". Logos e textos ficam fora da árvore de semântica.
+- **Crédito obrigatório:** "Fonte: JustWatch" em `bodySmall` `onSurfaceVariant`, no fim da seção. A tela Sobre repete o crédito.
+- **Fonte grande:** o logo não cresce, porque é marca, e o nome quebra linha ao lado dele.
 
 ## Gêneros
 - `Wrap` de rótulos não interativos (`Chip` sem ação), espaçamento `sm`, que quebram linha com fonte grande. Sem gêneros, a seção some.

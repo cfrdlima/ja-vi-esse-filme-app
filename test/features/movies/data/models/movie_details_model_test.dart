@@ -273,4 +273,13 @@ void main() {
 
     expect(details.trailers, isEmpty);
   });
+
+  test('deve converter onde assistir no Brasil', () {
+    final details = MovieDetailsModel.fromJson(
+      jsonDecode(readFixture('movie_details_full.json'))
+          as Map<String, Object?>,
+    ).toEntity();
+
+    expect(details.watchOptions.subscription.single.name, 'Max');
+  });
 }

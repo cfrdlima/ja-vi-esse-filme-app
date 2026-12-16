@@ -13,6 +13,7 @@ final class SeriesDetails extends TitleDetails {
     super.genres,
     super.cast,
     super.trailers,
+    super.watchOptions,
   });
 
   /// Estreia do primeiro episódio; nula quando o TMDB não informa.

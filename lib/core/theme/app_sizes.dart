@@ -12,6 +12,9 @@ abstract final class AppSizes {
   /// Largura da foto de cada pessoa do elenco (override `detalhes.md`).
   static const castPhotoWidth = 96.0;
 
+  /// Logo de serviço em "Onde assistir" (override `detalhes.md`).
+  static const providerLogo = 32.0;
+
   /// Largura máxima do texto corrido, para a linha não passar de ~75
   /// caracteres no tablet (override `detalhes.md`).
   static const readableWidth = 640.0;

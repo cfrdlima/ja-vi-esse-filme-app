@@ -2,9 +2,9 @@ import '../../../../core/details/tmdb_details_json.dart';
 import '../../../../core/network/tmdb_json.dart';
 import '../../domain/entities/movie_details.dart';
 
-/// Resposta de `/movie/{id}` com
-/// `append_to_response=credits,translations,videos`, com parse defensivo
-/// ([TmdbJson]).
+/// Resposta de `/movie/{id}` com o `append_to_response`
+/// `credits,translations,videos,watch/providers`, com parse
+/// defensivo ([TmdbJson]).
 final class MovieDetailsModel {
   const MovieDetailsModel._(this._json, this._id);
 
@@ -38,5 +38,6 @@ final class MovieDetailsModel {
       characterOf: (person) => person['character'],
     ),
     trailers: TmdbDetailsJson.trailers(_json),
+    watchOptions: TmdbDetailsJson.watchOptions(_json),
   );
 }

@@ -430,6 +430,42 @@ abstract class AppLocalizations {
   /// **'Sinopse não disponível.'**
   String get detailsNoOverview;
 
+  /// Título da seção dos serviços em que o filme ou a série está disponível no Brasil
+  ///
+  /// In pt, this message translates to:
+  /// **'Onde assistir'**
+  String get detailsWatchTitle;
+
+  /// Grupo dos serviços que incluem o título na assinatura
+  ///
+  /// In pt, this message translates to:
+  /// **'Na assinatura'**
+  String get watchSubscription;
+
+  /// Grupo dos serviços que mostram o título de graça, com ou sem anúncios
+  ///
+  /// In pt, this message translates to:
+  /// **'De graça'**
+  String get watchFree;
+
+  /// Grupo dos serviços que alugam ou vendem o título
+  ///
+  /// In pt, this message translates to:
+  /// **'Alugar ou comprar'**
+  String get watchRentOrBuy;
+
+  /// O leitor de tela lê o grupo e os serviços dele num nó só
+  ///
+  /// In pt, this message translates to:
+  /// **'{group}: {providers}'**
+  String watchGroupSemantics(String group, String providers);
+
+  /// Crédito ao JustWatch, exigido pelo TMDB para mostrar onde assistir
+  ///
+  /// In pt, this message translates to:
+  /// **'Fonte: JustWatch'**
+  String get watchSource;
+
   /// Título da seção de elenco nos detalhes
   ///
   /// In pt, this message translates to:
@@ -573,6 +609,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Este app usa o TMDB e as APIs do TMDB, mas não é endossado, certificado nem aprovado de outra forma pelo TMDB.'**
   String get aboutTmdbNotice;
+
+  /// Crédito ao JustWatch na tela Sobre, exigido pelo TMDB
+  ///
+  /// In pt, this message translates to:
+  /// **'As informações de onde assistir são do JustWatch.'**
+  String get aboutJustWatchNotice;
 
   /// Título da seção de privacidade da tela Sobre
   ///

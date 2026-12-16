@@ -8,7 +8,8 @@ import '../../../../core/widgets/section_title.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// Atribuição que os termos do TMDB exigem (§3): o logo, menor que o nome
-/// do app, e o aviso de não endosso.
+/// do app, e o aviso de não endosso. O crédito ao JustWatch, fonte de onde
+/// assistir, também é exigência do TMDB.
 class TmdbAttribution extends StatelessWidget {
   const TmdbAttribution({super.key});
 
@@ -65,6 +66,8 @@ class TmdbAttribution extends StatelessWidget {
             ),
           ),
         ),
+        SizedBox(height: spacing.md),
+        Text(l10n.aboutJustWatchNotice, style: theme.textTheme.bodyMedium),
       ],
     );
   }
