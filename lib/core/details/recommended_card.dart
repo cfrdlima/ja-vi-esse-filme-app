@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_sizes.dart';
 import '../theme/app_theme_tokens.dart';
+import 'card_button.dart';
 import 'text_scaled_width.dart';
 
 /// Um título de "Recomendados": o pôster e o nome, num botão só. O leitor de
@@ -22,44 +23,21 @@ class RecommendedCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final tokens = theme.extension<AppThemeTokens>()!;
-    return Semantics(
+    final spacing = theme.extension<AppThemeTokens>()!.spacing;
+    return CardButton(
       label: title,
-      button: true,
-      // O `excludeSemantics` tira a ação do InkWell da árvore; ela é repetida
-      // aqui para o leitor de tela poder tocar.
+      width: textScaledWidth(context, AppSizes.recommendedPosterWidth),
       onTap: onTap,
-      excludeSemantics: true,
-      child: SizedBox(
-        width: textScaledWidth(context, AppSizes.recommendedPosterWidth),
-        child: Stack(
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                poster,
-                SizedBox(height: tokens.spacing.xs),
-                Text(
-                  title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodyMedium,
-                ),
-              ],
-            ),
-            // O ripple fica por cima: por baixo, a imagem o esconderia.
-            Positioned.fill(
-              child: Material(
-                type: MaterialType.transparency,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(tokens.radii.md),
-                  onTap: onTap,
-                ),
-              ),
-            ),
-          ],
+      children: [
+        poster,
+        SizedBox(height: spacing.xs),
+        Text(
+          title,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.bodyMedium,
         ),
-      ),
+      ],
     );
   }
 }

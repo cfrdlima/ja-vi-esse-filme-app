@@ -1,7 +1,7 @@
 import '../error/failures.dart';
 
-/// Estado da tela de detalhes de um filme ou de uma série. A tela faz `switch`
-/// exaustivo nele.
+/// Estado da tela de detalhes de um filme, de uma série ou de uma pessoa. A
+/// tela faz `switch` exaustivo nele.
 sealed class DetailsState<D> {
   const DetailsState();
 }

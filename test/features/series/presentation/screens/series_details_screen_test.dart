@@ -122,6 +122,7 @@ void main() {
       child: SeriesDetailsScreen(
         preview: preview,
         onRecommendedTap: tapped.add,
+        onCastTap: (_) {},
       ),
     ),
   );

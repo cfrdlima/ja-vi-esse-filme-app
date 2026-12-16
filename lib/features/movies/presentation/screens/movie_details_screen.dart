@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/details/cast_member.dart';
 import '../../../../core/details/details_scaffold.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/movie.dart';
@@ -13,12 +14,16 @@ import '../widgets/movie_details_skeleton.dart';
 class MovieDetailsScreen extends StatelessWidget {
   const MovieDetailsScreen({
     required this.onRecommendedTap,
+    required this.onCastTap,
     this.preview,
     super.key,
   });
 
   /// O filme tocado em "Recomendados".
   final ValueChanged<Movie> onRecommendedTap;
+
+  /// A pessoa tocada no elenco.
+  final ValueChanged<CastMember> onCastTap;
 
   /// O filme tocado na grade, para o pôster aparecer antes dos detalhes.
   final Movie? preview;
@@ -29,6 +34,7 @@ class MovieDetailsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return DetailsScaffold<MovieDetails>(
       state: notifier.state,
+      titleOf: (details) => details.title,
       untitledLabel: l10n.movieUntitled,
       notFoundMessage: l10n.movieNotFound,
       onRetry: notifier.load,
@@ -38,6 +44,7 @@ class MovieDetailsScreen extends StatelessWidget {
         details: details,
         posterKey: posterKey,
         onRecommendedTap: onRecommendedTap,
+        onCastTap: onCastTap,
       ),
     );
   }

@@ -4,15 +4,12 @@ import 'package:ja_vi_esse_filme/features/people/domain/entities/person.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 
 void main() {
-  PersonCredit<Movie> movie(
-    int id, {
-    int votes = 0,
-    bool appearance = false,
-  }) => PersonCredit(
-    title: Movie(id: id, title: 'Filme $id'),
-    voteCount: votes,
-    isAppearance: appearance,
-  );
+  PersonCredit<Movie> movie(int id, {int votes = 0, bool appearance = false}) =>
+      PersonCredit(
+        title: Movie(id: id, title: 'Filme $id'),
+        voteCount: votes,
+        isAppearance: appearance,
+      );
 
   PersonCredit<Series> series(int id, {bool appearance = false}) =>
       PersonCredit(
@@ -58,10 +55,13 @@ void main() {
       series: [series(1, appearance: true)],
     );
 
-    expect([movieIds(result), result.series], [
-      [1],
-      isEmpty,
-    ]);
+    expect(
+      [movieIds(result), result.series],
+      [
+        [1],
+        isEmpty,
+      ],
+    );
   });
 
   test('deve mostrar as participações de quem não tem nenhum papel', () {

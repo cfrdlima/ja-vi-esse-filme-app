@@ -6,12 +6,13 @@ import '../l10n/failure_message.dart';
 import '../widgets/retry_button.dart';
 import '../widgets/state_message.dart';
 import 'details_state.dart';
-import 'title_details.dart';
 
-/// A tela de detalhes de um filme ou de uma série, com os quatro estados.
-class DetailsScaffold<D extends TitleDetails> extends StatefulWidget {
+/// A tela de detalhes de um filme, de uma série ou de uma pessoa, com os quatro
+/// estados.
+class DetailsScaffold<D> extends StatefulWidget {
   const DetailsScaffold({
     required this.state,
+    required this.titleOf,
     required this.untitledLabel,
     required this.notFoundMessage,
     required this.onRetry,
@@ -21,6 +22,9 @@ class DetailsScaffold<D extends TitleDetails> extends StatefulWidget {
   });
 
   final DetailsState<D> state;
+
+  /// O título da barra, vazio quando o TMDB não manda nenhum.
+  final String Function(D details) titleOf;
 
   /// O título da barra quando o TMDB não manda nenhum.
   final String untitledLabel;
@@ -38,8 +42,7 @@ class DetailsScaffold<D extends TitleDetails> extends StatefulWidget {
   State<DetailsScaffold<D>> createState() => _DetailsScaffoldState<D>();
 }
 
-class _DetailsScaffoldState<D extends TitleDetails>
-    extends State<DetailsScaffold<D>> {
+class _DetailsScaffoldState<D> extends State<DetailsScaffold<D>> {
   final _posterKey = GlobalKey();
 
   @override
@@ -50,8 +53,9 @@ class _DetailsScaffoldState<D extends TitleDetails>
         // Vazio até os detalhes chegarem: o título da rota anterior não serve.
         title: Text(
           switch (state) {
-            DetailsLoaded(:final details) when details.title.isNotEmpty =>
-              details.title,
+            DetailsLoaded(:final details)
+                when widget.titleOf(details).isNotEmpty =>
+              widget.titleOf(details),
             DetailsLoaded() => widget.untitledLabel,
             _ => '',
           },

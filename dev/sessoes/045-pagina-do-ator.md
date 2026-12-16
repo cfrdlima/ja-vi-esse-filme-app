@@ -8,23 +8,23 @@ Tocar numa pessoa do elenco abre a página dela, com foto, biografia e os filmes
 ## Checklist
 
 ### Domínio e dados
-- [ ] RED/GREEN: regra dos títulos da pessoa (mais conhecidos primeiro, sem repetidos, teto de 30, participações só de reserva)
-- [ ] RED/GREEN: parse defensivo de `/person/{id}` com `combined_credits` e `translations`
-- [ ] RED/GREEN: datasource e repositório, num pedido só
+- [x] RED/GREEN: regra dos títulos da pessoa (mais conhecidos primeiro, sem repetidos, teto de 30, participações só de reserva)
+- [x] RED/GREEN: parse defensivo de `/person/{id}` com `combined_credits` e `translations`
+- [x] RED/GREEN: datasource e repositório, num pedido só
 
 ### Estado e tela
-- [ ] Override `pessoa.md` (consulta à `ui-ux-pro-max`)
-- [ ] RED/GREEN: estado da página
-- [ ] RED/GREEN: tela com os 4 estados, biografia recolhida, filmes e séries separados
-- [ ] RED/GREEN: leitor de tela e fonte 2x sem overflow
+- [x] Override `pessoa.md` (consulta à `ui-ux-pro-max`)
+- [x] RED/GREEN: estado da página
+- [x] RED/GREEN: tela com os 4 estados, biografia recolhida, filmes e séries separados
+- [x] RED/GREEN: leitor de tela e fonte 2x sem overflow
 
 ### Navegação
-- [ ] RED/GREEN: pessoa do elenco tocável, no filme e na série
-- [ ] RED/GREEN: rota da pessoa nas quatro origens, e a série aberta a partir de uma lista
-- [ ] REFACTOR
+- [x] RED/GREEN: pessoa do elenco tocável, no filme e na série
+- [x] RED/GREEN: rota da pessoa nas quatro origens, e a série aberta a partir de uma lista
+- [x] REFACTOR
 
 ### Fechamento
-- [ ] `flutter analyze` e `flutter test`
+- [x] `flutter analyze` e `flutter test`
 - [ ] Emulador, com a API real
 - [ ] `/revisar` (toca rede: `security-auditor`)
 

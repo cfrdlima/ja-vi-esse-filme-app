@@ -291,6 +291,32 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get personLoading => 'Carregando a página da pessoa';
+
+  @override
+  String get personNotFound => 'Pessoa não encontrada.';
+
+  @override
+  String get personUnnamed => 'Pessoa sem nome';
+
+  @override
+  String personPhotoOf(String name) {
+    return 'Foto de $name';
+  }
+
+  @override
+  String get personBiographyTitle => 'Biografia';
+
+  @override
+  String get personNoTitles => 'Nenhum filme ou série para mostrar.';
+
+  @override
+  String get readMore => 'Ler mais';
+
+  @override
+  String get readLess => 'Ler menos';
+
+  @override
   String get detailsTrailersTitle => 'Trailers';
 
   @override

@@ -118,6 +118,7 @@ void main() {
           child: MovieDetailsScreen(
             preview: preview,
             onRecommendedTap: tapped.add,
+            onCastTap: (_) {},
           ),
         ),
       ),
@@ -594,6 +595,7 @@ void main() {
                           child: MovieDetailsScreen(
                             preview: preview,
                             onRecommendedTap: tapped.add,
+                            onCastTap: (_) {},
                           ),
                         ),
                       ),

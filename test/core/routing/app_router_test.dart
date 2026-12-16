@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
+import 'package:ja_vi_esse_filme/core/details/cast_member_card.dart';
 import 'package:ja_vi_esse_filme/core/details/recommended_card.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
@@ -18,6 +20,7 @@ import 'package:ja_vi_esse_filme/features/discover/presentation/screens/discover
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/movie_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
+import 'package:ja_vi_esse_filme/features/people/presentation/screens/person_screen.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/screens/search_screen.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
@@ -39,6 +42,7 @@ import '../../helpers/fake_crash_reporting_repository.dart';
 import '../../helpers/fake_movie_lists_repository.dart';
 import '../../helpers/fake_shelf_repository.dart';
 import '../../helpers/stub_movie_repository.dart';
+import '../../helpers/stub_person_repository.dart';
 import '../../helpers/stub_series_repository.dart';
 import '../../helpers/test_app.dart';
 
@@ -49,17 +53,21 @@ Future<GoRouter> pumpAppRouter(
   List<Series> series = const [],
   List<Movie> recommendedMovies = const [],
   List<Series> recommendedSeries = const [],
+  List<CastMember> cast = const [],
   String appVersion = '',
 }) async {
   final router = createAppRouter(
     movieRepository: StubMovieRepository(
       movies: movies,
       recommended: recommendedMovies,
+      cast: cast,
     ),
     seriesRepository: StubSeriesRepository(
       series: series,
       recommended: recommendedSeries,
+      cast: cast,
     ),
+    personRepository: StubPersonRepository(movies: movies, series: series),
     appVersion: appVersion,
   );
   addTearDown(router.dispose);
@@ -1138,6 +1146,106 @@ void main() {
       await tapDestination(tester, 'Descobrir');
 
       expect(find.byType(MovieDetailsScreen), findsNothing);
+    });
+  });
+
+  group('pessoa do elenco', () {
+    const cast = [CastMember(id: 5, name: 'Sônia Braga', character: 'Clara')];
+
+    String? openTitle(WidgetTester tester) => tester
+        .widget<Text>(
+          find.descendant(of: find.byType(AppBar), matching: find.byType(Text)),
+        )
+        .data;
+
+    Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    for (final (origin, path) in [
+      ('da Descobrir', AppRoutes.discover),
+      ('da Buscar', AppRoutes.search),
+      ('da Estante', AppRoutes.shelf),
+      ('de uma lista', AppRoutes.shelfList('Lst0aBcDeFgHiJkLmNoP')),
+    ]) {
+      testWidgets('deve ir do filme à pessoa, à série dela e voltar passo a '
+          'passo $origin', (tester) async {
+        final router = await pumpAppRouter(
+          tester,
+          cast: cast,
+          series: const [Series(id: 3, name: 'Série 3')],
+        );
+        router.go(AppRoutes.movieDetails(path, 1));
+        await tester.pumpAndSettle();
+
+        await tapVisible(tester, find.byType(CastMemberCard));
+        final titles = [openTitle(tester)];
+        await tapVisible(
+          tester,
+          find.descendant(
+            of: find.byType(PersonScreen),
+            matching: find.byType(SeriesPoster),
+          ),
+        );
+        titles.add(openTitle(tester));
+        for (var i = 0; i < 2; i++) {
+          await tester.tap(find.byType(BackButton));
+          await tester.pumpAndSettle();
+          titles.add(openTitle(tester));
+        }
+
+        expect(titles, ['Pessoa 5', 'Série 3', 'Pessoa 5', 'Filme 1']);
+      });
+    }
+
+    testWidgets('deve abrir a pessoa do elenco da série', (tester) async {
+      final router = await pumpAppRouter(tester, cast: cast);
+      router.go(AppRoutes.seriesDetails(AppRoutes.discover, 1));
+      await tester.pumpAndSettle();
+
+      await tapVisible(tester, find.byType(CastMemberCard));
+
+      expect(
+        router.state.matchedLocation,
+        AppRoutes.person(AppRoutes.discover, 5),
+      );
+    });
+
+    testWidgets('deve abrir o filme tocado na página da pessoa', (
+      tester,
+    ) async {
+      const movie = Movie(id: 2, title: 'Filme 2');
+      final router = await pumpAppRouter(tester, movies: const [movie]);
+      router.go(AppRoutes.person(AppRoutes.search, 5));
+      await tester.pumpAndSettle();
+
+      await tapVisible(
+        tester,
+        find.descendant(
+          of: find.byType(PersonScreen),
+          matching: find.byType(MoviePoster),
+        ),
+      );
+
+      expect(
+        tester
+            .widget<MovieDetailsScreen>(find.byType(MovieDetailsScreen))
+            .preview,
+        movie,
+      );
+    });
+
+    testWidgets('deve mostrar não encontrada com o id inválido', (
+      tester,
+    ) async {
+      final router = await pumpAppRouter(tester);
+      router.go('${AppRoutes.discover}/pessoa/abc');
+      await tester.pumpAndSettle();
+
+      expect(find.text('Pessoa não encontrada.'), findsOneWidget);
     });
   });
 }

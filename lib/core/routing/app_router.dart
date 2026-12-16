@@ -11,6 +11,9 @@ import '../../features/movies/domain/repositories/movie_repository.dart';
 import '../../features/movies/presentation/screens/movie_details_screen.dart';
 import '../../features/movies/presentation/state/discover_notifier.dart';
 import '../../features/movies/presentation/state/movie_details_notifier.dart';
+import '../../features/people/domain/repositories/person_repository.dart';
+import '../../features/people/presentation/screens/person_screen.dart';
+import '../../features/people/presentation/state/person_notifier.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/search/presentation/screens/search_screen.dart';
 import '../../features/search/presentation/state/search_notifier.dart';
@@ -25,6 +28,7 @@ import '../../features/shelf/domain/entities/movie_list.dart';
 import '../../features/shelf/domain/repositories/title_copy_source.dart';
 import '../../features/shelf/presentation/screens/movie_list_screen.dart';
 import '../../features/shelf/presentation/screens/shelf_screen.dart';
+import '../details/cast_member.dart';
 import '../media/by_media_kind.dart';
 import 'app_routes.dart';
 import 'app_shell.dart';
@@ -35,72 +39,78 @@ import 'not_found_screen.dart';
 GoRouter createAppRouter({
   required MovieRepository movieRepository,
   required SeriesRepository seriesRepository,
+  required PersonRepository personRepository,
   required String appVersion,
-}) => GoRouter(
-  initialLocation: AppRoutes.discover,
-  errorBuilder: (context, _) =>
-      NotFoundScreen(onGoHome: () => context.go(AppRoutes.discover)),
-  routes: [
-    appShellRoute([
-      firstTabBranch(
-        path: AppRoutes.discover,
-        // O shell mantém a aba viva, então a lista e a rolagem sobrevivem à
-        // troca de aba.
-        root: MultiProvider(
-          providers: [
-            ChangeNotifierProvider(
-              create: (_) => DiscoverNotifier(repository: movieRepository),
+}) {
+  // Cada origem tem as suas: o voltar devolve a tela de onde a pessoa saiu.
+  List<RouteBase> detailsRoutes() => [
+    _movieDetailsRoute(movieRepository),
+    _seriesDetailsRoute(seriesRepository),
+    _personRoute(personRepository),
+  ];
+  return GoRouter(
+    initialLocation: AppRoutes.discover,
+    errorBuilder: (context, _) =>
+        NotFoundScreen(onGoHome: () => context.go(AppRoutes.discover)),
+    routes: [
+      appShellRoute([
+        firstTabBranch(
+          path: AppRoutes.discover,
+          // O shell mantém a aba viva, então a lista e a rolagem sobrevivem à
+          // troca de aba.
+          root: MultiProvider(
+            providers: [
+              ChangeNotifierProvider(
+                create: (_) => DiscoverNotifier(repository: movieRepository),
+              ),
+              // Preguiçoso, que é o padrão: as séries só são pedidas ao TMDB
+              // quando a pessoa abre Séries.
+              ChangeNotifierProvider(
+                create: (_) =>
+                    SeriesDiscoverNotifier(repository: seriesRepository),
+              ),
+            ],
+            child: const DiscoverScreen(),
+          ),
+          routes: detailsRoutes(),
+        ),
+        tabBranch(
+          path: AppRoutes.search,
+          root: ChangeNotifierProvider(
+            create: (_) => SearchNotifier(
+              movieRepository: movieRepository,
+              seriesRepository: seriesRepository,
             ),
-            // Preguiçoso, que é o padrão: as séries só são pedidas ao TMDB
-            // quando a pessoa abre Séries.
-            ChangeNotifierProvider(
-              create: (_) =>
-                  SeriesDiscoverNotifier(repository: seriesRepository),
+            child: const SearchScreen(),
+          ),
+          routes: detailsRoutes(),
+        ),
+        tabBranch(
+          path: AppRoutes.shelf,
+          // A renovação das cópias vencidas busca no mesmo TMDB dos Detalhes
+          // (decisão 013).
+          root: Provider<ByMediaKind<TitleCopySource>>(
+            create: (_) => _copySources(movieRepository, seriesRepository),
+            child: const ShelfScreen(),
+          ),
+          routes: [
+            ...detailsRoutes(),
+            _movieListRoute(
+              movieRepository,
+              seriesRepository,
+              routes: detailsRoutes(),
             ),
           ],
-          child: const DiscoverScreen(),
         ),
-        routes: [
-          _movieDetailsRoute(movieRepository),
-          _seriesDetailsRoute(seriesRepository),
-        ],
-      ),
-      tabBranch(
-        path: AppRoutes.search,
-        root: ChangeNotifierProvider(
-          create: (_) => SearchNotifier(
-            movieRepository: movieRepository,
-            seriesRepository: seriesRepository,
-          ),
-          child: const SearchScreen(),
+        tabBranch(
+          path: AppRoutes.profile,
+          root: const ProfileScreen(),
+          routes: [_aboutRoute(appVersion)],
         ),
-        routes: [
-          _movieDetailsRoute(movieRepository),
-          _seriesDetailsRoute(seriesRepository),
-        ],
-      ),
-      tabBranch(
-        path: AppRoutes.shelf,
-        // A renovação das cópias vencidas busca no mesmo TMDB dos Detalhes
-        // (decisão 013).
-        root: Provider<ByMediaKind<TitleCopySource>>(
-          create: (_) => _copySources(movieRepository, seriesRepository),
-          child: const ShelfScreen(),
-        ),
-        routes: [
-          _movieDetailsRoute(movieRepository),
-          _seriesDetailsRoute(seriesRepository),
-          _movieListRoute(movieRepository, seriesRepository),
-        ],
-      ),
-      tabBranch(
-        path: AppRoutes.profile,
-        root: const ProfileScreen(),
-        routes: [_aboutRoute(appVersion)],
-      ),
-    ]),
-  ],
-);
+      ]),
+    ],
+  );
+}
 
 /// Sub-rota de uma aba: empilha os detalhes sobre a grade, que fica viva por
 /// baixo com a rolagem.
@@ -110,7 +120,7 @@ GoRoute _movieDetailsRoute(MovieRepository movieRepository) => GoRoute(
   // o do `flutter/material.dart`; sem achá-lo, monta páginas sem transição,
   // e o Hero não voa. A página do Material vem daqui, explícita.
   pageBuilder: (context, state) {
-    final movieId = _titleIdOf(state.pathParameters['id']!);
+    final movieId = _tmdbIdOf(state.pathParameters['id']!);
     return MaterialPage(
       key: state.pageKey,
       child: ChangeNotifierProvider(
@@ -135,6 +145,7 @@ GoRoute _movieDetailsRoute(MovieRepository movieRepository) => GoRoute(
             location: AppRoutes.movieDetails(_originOf(state), movie.id),
             extra: movie,
           ),
+          onCastTap: (member) => _openPerson(context, state, member),
           preview: switch (state.extra) {
             final Movie movie when movie.id == movieId => movie,
             _ => null,
@@ -149,7 +160,7 @@ GoRoute _movieDetailsRoute(MovieRepository movieRepository) => GoRoute(
 GoRoute _seriesDetailsRoute(SeriesRepository seriesRepository) => GoRoute(
   path: 'serie/:id',
   pageBuilder: (context, state) {
-    final seriesId = _titleIdOf(state.pathParameters['id']!);
+    final seriesId = _tmdbIdOf(state.pathParameters['id']!);
     return MaterialPage(
       key: state.pageKey,
       child: ChangeNotifierProvider(
@@ -169,6 +180,7 @@ GoRoute _seriesDetailsRoute(SeriesRepository seriesRepository) => GoRoute(
             location: AppRoutes.seriesDetails(_originOf(state), series.id),
             extra: series,
           ),
+          onCastTap: (member) => _openPerson(context, state, member),
           preview: switch (state.extra) {
             final Series series when series.id == seriesId => series,
             _ => null,
@@ -179,13 +191,54 @@ GoRoute _seriesDetailsRoute(SeriesRepository seriesRepository) => GoRoute(
   },
 );
 
+/// Página de uma pessoa do elenco, com as mesmas regras da rota do filme.
+GoRoute _personRoute(PersonRepository personRepository) => GoRoute(
+  path: 'pessoa/:id',
+  pageBuilder: (context, state) => MaterialPage(
+    key: state.pageKey,
+    child: ChangeNotifierProvider(
+      key: ValueKey(state.pathParameters['id']),
+      create: (_) {
+        final notifier = PersonNotifier(
+          repository: personRepository,
+          personId: _tmdbIdOf(state.pathParameters['id']!),
+        );
+        unawaited(notifier.load());
+        return notifier;
+      },
+      child: PersonScreen(
+        onMovieTap: (movie) => _openOnTop(
+          context,
+          from: state,
+          location: AppRoutes.movieDetails(_originOf(state), movie.id),
+          extra: movie,
+        ),
+        onSeriesTap: (series) => _openOnTop(
+          context,
+          from: state,
+          location: AppRoutes.seriesDetails(_originOf(state), series.id),
+          extra: series,
+        ),
+      ),
+    ),
+  ),
+);
+
+void _openPerson(BuildContext context, GoRouterState from, CastMember member) =>
+    _openOnTop(
+      context,
+      from: from,
+      location: AppRoutes.person(_originOf(from), member.id),
+    );
+
 /// Uma lista personalizada (decisão 019), com os Detalhes empilhados nela.
 /// A renovação das cópias vencidas usa o mesmo TMDB da aba: o provider da
 /// aba não chega às sub-rotas.
 GoRoute _movieListRoute(
   MovieRepository movieRepository,
-  SeriesRepository seriesRepository,
-) => GoRoute(
+  SeriesRepository seriesRepository, {
+  required List<RouteBase> routes,
+}) => GoRoute(
   path: 'listas/:listId',
   pageBuilder: (_, state) => MaterialPage(
     key: state.pageKey,
@@ -202,7 +255,7 @@ GoRoute _movieListRoute(
       ),
     ),
   ),
-  routes: [_movieDetailsRoute(movieRepository)],
+  routes: routes,
 );
 
 ByMediaKind<TitleCopySource> _copySources(
@@ -223,8 +276,8 @@ GoRoute _aboutRoute(String appVersion) => GoRoute(
   ),
 );
 
-/// Empilha os Detalhes de um recomendado sobre os de [from]. O `go` trocaria o
-/// título na mesma tela, e o voltar pularia o anterior.
+/// Empilha um título ou uma pessoa sobre a tela de [from]. O `go` trocaria o
+/// conteúdo na mesma tela, e o voltar pularia o anterior.
 ///
 /// Cada `push` abre mais uma tela, então o segundo toque de um toque duplo é
 /// ignorado: ele vem de uma tela que já não é a de cima.
@@ -232,7 +285,7 @@ void _openOnTop(
   BuildContext context, {
   required GoRouterState from,
   required String location,
-  required Object extra,
+  Object? extra,
 }) {
   final router = GoRouter.of(context);
   if (router.state.pageKey != from.pageKey) return;
@@ -249,7 +302,7 @@ String _originOf(GoRouterState state) {
 /// O id vem da URL e pode ser qualquer texto. Só dígitos em base 10 viram
 /// id: o `int.tryParse` sozinho aceitaria `0x1F`, `+7` e espaços. O resto
 /// vira `null`, e o notifier mostra o "não encontrado" (também para id < 1).
-int? _titleIdOf(String raw) =>
+int? _tmdbIdOf(String raw) =>
     _digitsOnly.hasMatch(raw) ? int.tryParse(raw, radix: 10) : null;
 
 final _digitsOnly = RegExp(r'^\d+$');

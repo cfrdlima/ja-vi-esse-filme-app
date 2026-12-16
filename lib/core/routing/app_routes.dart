@@ -16,8 +16,12 @@ abstract final class AppRoutes {
   static String movieDetails(String originPath, int id) =>
       '$originPath/filme/$id';
 
-  /// Detalhes da série [id] sobre [originPath]: [discover], [search] ou
-  /// [shelf]. As listas são só de filmes (decisão 026).
+  /// Detalhes da série [id] sobre [originPath]: as mesmas origens do
+  /// filme. As listas são só de filmes (decisão 026), mas a página de uma
+  /// pessoa leva de um filme da lista a uma série.
   static String seriesDetails(String originPath, int id) =>
       '$originPath/serie/$id';
+
+  /// Página da pessoa [id] do elenco sobre [originPath], como nos Detalhes.
+  static String person(String originPath, int id) => '$originPath/pessoa/$id';
 }

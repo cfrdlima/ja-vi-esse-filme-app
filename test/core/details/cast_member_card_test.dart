@@ -4,9 +4,65 @@ import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member_card.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_sizes.dart';
 
+import '../../helpers/accessibility.dart';
 import '../../helpers/test_app.dart';
 
 void main() {
+  Future<void> pumpCard(
+    WidgetTester tester, {
+    required VoidCallback onTap,
+    String character = 'Clara',
+  }) => tester.pumpWidget(
+    testApp(
+      home: Scaffold(
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Align(
+            alignment: Alignment.topLeft,
+            child: CastMemberCard(
+              member: CastMember(
+                id: 1,
+                name: 'Sônia Braga',
+                character: character,
+              ),
+              onTap: onTap,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
+  testWidgets('deve abrir a pessoa ao tocar no cartão', (tester) async {
+    var taps = 0;
+    await pumpCard(tester, onTap: () => taps++);
+
+    await tester.tap(find.text('Sônia Braga'));
+
+    expect(taps, 1);
+  });
+
+  testWidgets('deve ser um botão só para o leitor de tela', (tester) async {
+    final semantics = tester.ensureSemantics();
+    var taps = 0;
+    await pumpCard(tester, onTap: () => taps++);
+
+    final card = find.semantics.byLabel('Sônia Braga, Clara');
+    tester.semantics.tap(card);
+
+    expect(card.evaluate().single, isSemantics(isButton: true));
+    expect(taps, 1);
+    semantics.dispose();
+  });
+
+  testWidgets('deve ser acessível com a fonte 2x em 320dp', (tester) async {
+    useNarrowPhone(tester);
+    useLargeFont(tester);
+    await pumpCard(tester, onTap: () {});
+
+    await expectAccessible(tester);
+  });
+
   const member = CastMember(
     id: 1,
     name: 'Fernando Meirelles',
@@ -18,9 +74,9 @@ void main() {
       MediaQuery(
         data: MediaQueryData(textScaler: scaler),
         child: testApp(
-          home: const Align(
+          home: Align(
             alignment: Alignment.topLeft,
-            child: CastMemberCard(member: member),
+            child: CastMemberCard(member: member, onTap: () {}),
           ),
         ),
       ),

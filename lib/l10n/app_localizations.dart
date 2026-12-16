@@ -496,6 +496,54 @@ abstract class AppLocalizations {
   /// **'{name}, {character}'**
   String castMemberSemantics(String name, String character);
 
+  /// Anúncio do leitor de tela enquanto a página de uma pessoa do elenco carrega
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando a página da pessoa'**
+  String get personLoading;
+
+  /// Página de uma pessoa que o TMDB não tem (404) ou endereço com id inválido
+  ///
+  /// In pt, this message translates to:
+  /// **'Pessoa não encontrada.'**
+  String get personNotFound;
+
+  /// No lugar do nome quando o TMDB não manda nenhum
+  ///
+  /// In pt, this message translates to:
+  /// **'Pessoa sem nome'**
+  String get personUnnamed;
+
+  /// Rótulo de acessibilidade da foto na página da pessoa
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto de {name}'**
+  String personPhotoOf(String name);
+
+  /// Título da seção de biografia na página da pessoa
+  ///
+  /// In pt, this message translates to:
+  /// **'Biografia'**
+  String get personBiographyTitle;
+
+  /// Página da pessoa sem nenhum título
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum filme ou série para mostrar.'**
+  String get personNoTitles;
+
+  /// Botão que mostra inteiro um texto recolhido
+  ///
+  /// In pt, this message translates to:
+  /// **'Ler mais'**
+  String get readMore;
+
+  /// Botão que volta a recolher um texto aberto
+  ///
+  /// In pt, this message translates to:
+  /// **'Ler menos'**
+  String get readLess;
+
   /// Título da seção de trailers nos detalhes
   ///
   /// In pt, this message translates to:

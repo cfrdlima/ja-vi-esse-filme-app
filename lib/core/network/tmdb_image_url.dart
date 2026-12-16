@@ -10,6 +10,10 @@ abstract final class TmdbImageUrl {
   /// Foto de pessoa no elenco, com 96dp de largura (override `detalhes.md`).
   static Uri profile(String path) => _build('w185', path);
 
+  /// Foto de pessoa na página dela, com 120dp de largura (override
+  /// `pessoa.md`).
+  static Uri largeProfile(String path) => _build('h632', path);
+
   /// Logo quadrado de serviço de streaming, com 32dp (override `detalhes.md`).
   static Uri providerLogo(String path) => _build('w92', path);
 
