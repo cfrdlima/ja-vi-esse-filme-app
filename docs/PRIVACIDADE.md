@@ -53,7 +53,7 @@ O app usa a API do **The Movie Database (TMDB)**, mas não é endossado, certifi
 Para mostrar as listas do Descobrir e para buscar e abrir filmes e séries, o aparelho se conecta diretamente aos servidores do TMDB (`api.themoviedb.org` e `image.tmdb.org`). Nessas conexões, o TMDB recebe:
 
 - o **endereço IP** e dados técnicos da conexão;
-- os **termos de busca** que você digita (usados para achar filmes, séries e pessoas), as listas que você abre no Descobrir, os **gêneros que você toca na Buscar**, os **filtros de país e de nota** do TMDB que você escolhe neles, o pedido de sugestões que sai ao abrir "O que ver hoje?", com o gênero e a duração que você escolher nele, os **serviços de streaming** que você marcou, se ligar o filtro "Meus streamings", e até onde você rola cada uma dessas listas;
+- os **termos de busca** que você digita (usados para achar filmes, séries e pessoas), as listas que você abre no Descobrir, os **gêneros que você toca na Buscar**, os **filtros** (país, nota, década, duração e classificação) que você escolhe neles, o pedido de sugestões que sai ao abrir "O que ver hoje?", com o gênero e a duração que você escolher nele, os **serviços de streaming** que você marcou, se ligar o filtro "Meus streamings", e até onde você rola cada uma dessas listas;
 - os identificadores dos **filmes e das séries que você abre**, das **pessoas do elenco que você abre**, dos atores e diretores que você abre pela Buscar e das **temporadas das séries que você abre** (só ao tocar na temporada);
 - o pedido da **lista de serviços de streaming** do Brasil, quando você abre "Meus streamings";
 - o identificador da **coleção do filme**: quando você abre um filme que faz parte de uma saga, o app pede sozinho os outros filmes dela;

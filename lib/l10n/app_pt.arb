@@ -630,6 +630,31 @@
   "@tonightLoading": { "description": "Leitor de tela, durante o sorteio" },
   "tonightEmpty": "Nada novo com essas escolhas.",
   "@tonightEmpty": { "description": "Sorteio sem título, ou só com títulos que a pessoa já viu" },
+  "filterMore": "Mais filtros",
+  "@filterMore": { "description": "Chip que mostra os filtros menos usados na grade de um gênero" },
+  "filterDecade": "Década",
+  "@filterDecade": { "description": "Filtro da década de estreia, no chip e no alto da folha" },
+  "filterDecadeAny": "Qualquer década",
+  "@filterDecadeAny": { "description": "Opção que tira o filtro de década" },
+  "filterDecadeOf": "Anos {year}",
+  "@filterDecadeOf": {
+    "description": "Uma década, pelo primeiro ano dela (Anos 1990)",
+    "placeholders": { "year": { "type": "int" } }
+  },
+  "filterDecadeBefore": "Antes de {year}",
+  "@filterDecadeBefore": {
+    "description": "As décadas mais antigas, num só item",
+    "placeholders": { "year": { "type": "int" } }
+  },
+  "filterAge": "Classificação",
+  "@filterAge": { "description": "Filtro da classificação indicativa, no chip e no alto da folha" },
+  "filterAgeAny": "Qualquer classificação",
+  "@filterAgeAny": { "description": "Opção que tira o filtro de classificação" },
+  "filterAgeUpTo": "{years, plural, =0{Livre} other{Até {years} anos}}",
+  "@filterAgeUpTo": {
+    "description": "A classificação mais alta aceita; zero é só a Livre",
+    "placeholders": { "years": { "type": "int" } }
+  },
   "filterClear": "Limpar filtros",
   "@filterClear": { "description": "Botão do vazio de uma grade filtrada" },
   "streamingsTitle": "Meus streamings",

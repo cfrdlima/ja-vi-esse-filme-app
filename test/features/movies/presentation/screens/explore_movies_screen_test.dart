@@ -225,4 +225,10 @@ void main() {
       const TitleFilter(streamings: {8}),
     );
   });
+
+  testWidgets('deve oferecer os filtros que são só dos filmes', (tester) async {
+    await pumpScreen(tester);
+
+    expect(find.text(l10n.filterMore), findsOneWidget);
+  });
 }

@@ -3,7 +3,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
+import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
+import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
 import 'package:ja_vi_esse_filme/core/widgets/title_filters_bar.dart';
+import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
 
 import '../../helpers/accessibility.dart';
 import '../../helpers/test_app.dart';
@@ -16,14 +19,22 @@ void main() {
     await inter.load();
   });
 
-  Future<void> pumpBar(WidgetTester tester, TitleFilter filter) =>
-      tester.pumpWidget(
-        testApp(
-          home: Scaffold(
-            body: TitleFiltersBar(filter: filter, onChanged: (_) {}),
-          ),
+  Future<void> pumpBar(
+    WidgetTester tester,
+    TitleFilter filter, {
+    MediaKind kind = MediaKind.movies,
+    ValueChanged<TitleFilter>? onChanged,
+  }) => tester.pumpWidget(
+    testApp(
+      home: Scaffold(
+        body: TitleFiltersBar(
+          kind: kind,
+          filter: filter,
+          onChanged: onChanged ?? (_) {},
         ),
-      );
+      ),
+    ),
+  );
 
   testWidgets('cada país deve ter o nome dele, o Brasil primeiro e o resto em '
       'ordem alfabética', (tester) async {
@@ -99,5 +110,100 @@ void main() {
     );
 
     await expectAccessible(tester);
+  });
+
+  group('mais filtros', () {
+    final l10n = lookupAppLocalizations(AppLocale.locale);
+
+    testWidgets('os outros filtros só devem aparecer no toque', (tester) async {
+      await pumpBar(tester, const TitleFilter());
+      final before = find.text(l10n.filterDecade).evaluate().length;
+
+      await tester.tap(find.text(l10n.filterMore));
+      await tester.pump();
+
+      expect(
+        [
+          before,
+          for (final text in [
+            l10n.filterDecade,
+            l10n.filterRuntime,
+            l10n.filterAge,
+            l10n.filterMore,
+          ])
+            find.text(text).evaluate().length,
+        ],
+        [0, 1, 1, 1, 0],
+      );
+    });
+
+    testWidgets('com um deles escolhido, já deve abrir à vista', (
+      tester,
+    ) async {
+      await pumpBar(tester, const TitleFilter(decade: Decade.nineties));
+
+      expect(find.text(l10n.filterDecadeOf(1990)), findsOneWidget);
+    });
+
+    testWidgets('nas séries, deve oferecer só a década', (tester) async {
+      await pumpBar(tester, const TitleFilter(), kind: MediaKind.series);
+
+      expect(
+        [
+          find.text(l10n.filterMore).evaluate().length,
+          find.text(l10n.filterDecade).evaluate().length,
+          find.text(l10n.filterRuntime).evaluate().length,
+        ],
+        [0, 1, 0],
+      );
+    });
+
+    testWidgets('com tudo à vista, deve caber na fonte 2x em 320dp', (
+      tester,
+    ) async {
+      useNarrowPhone(tester);
+      useLargeFont(tester);
+      await pumpBar(tester, const TitleFilter(maximumAge: MaximumAge.twelve));
+
+      await expectAccessible(tester);
+    });
+
+    testWidgets('cada escolha deve ir para o filtro dela', (tester) async {
+      final chosen = <TitleFilter>[];
+      await pumpBar(tester, const TitleFilter(), onChanged: chosen.add);
+      await tester.tap(find.text(l10n.filterMore));
+      await tester.pump();
+
+      for (final (chip, option) in [
+        (l10n.filterDecade, l10n.filterDecadeBefore(1980)),
+        (l10n.filterRuntime, l10n.filterRuntimeOver120),
+        (l10n.filterAge, l10n.filterAgeUpTo(0)),
+      ]) {
+        await tester.tap(find.text(chip));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(option));
+        await tester.pumpAndSettle();
+      }
+
+      expect(chosen, const [
+        TitleFilter(decade: Decade.older),
+        TitleFilter(runtime: MovieRuntime.over120),
+        TitleFilter(maximumAge: MaximumAge.everyone),
+      ]);
+    });
+
+    testWidgets('o foco deve passar para o primeiro filtro que apareceu', (
+      tester,
+    ) async {
+      await pumpBar(tester, const TitleFilter());
+
+      await tester.tap(find.text(l10n.filterMore));
+      await tester.pumpAndSettle();
+
+      expect(
+        Focus.of(tester.element(find.text(l10n.filterDecade))).hasFocus,
+        isTrue,
+      );
+    });
   });
 }

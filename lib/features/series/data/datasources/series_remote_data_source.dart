@@ -1,6 +1,7 @@
 import '../../../../core/error/failures.dart';
 import '../../../../core/explore/discover_query.dart';
 import '../../../../core/explore/title_filter.dart';
+import '../../../../core/media/media_kind.dart';
 import '../../../../core/network/tmdb_client.dart';
 import '../../../../core/network/tmdb_page.dart';
 import '../../../../core/paging/paged_result.dart';
@@ -79,7 +80,12 @@ class SeriesRemoteDataSource {
     final genreId = genre == null ? null : _idOf(genre);
     final json = await _client.get(
       'discover/tv',
-      query: discoverQuery(filter, genreId: genreId, page: page),
+      query: discoverQuery(
+        filter,
+        kind: MediaKind.series,
+        genreId: genreId,
+        page: page,
+      ),
     );
     return _parsePage(json);
   }

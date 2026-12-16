@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/error/retry_wait.dart';
-import '../../../../core/explore/title_filter.dart';
 import '../../../../core/l10n/failure_message.dart';
 import '../../../../core/theme/app_sizes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/filter_chip_menu.dart';
 import '../../../../core/widgets/poster_skeleton.dart';
 import '../../../../core/widgets/retry_button.dart';
+import '../../../../core/widgets/runtime_filter_chip.dart';
 import '../../../../core/widgets/skeleton_pulse.dart';
 import '../../../../core/widgets/state_message.dart';
 import '../../../../core/widgets/title_poster.dart';
@@ -88,19 +88,9 @@ class TonightScreen<G extends Object> extends StatelessWidget {
                 onSelected: notifier.selectGenre,
               ),
               if (withRuntime)
-                FilterChipMenu<MovieRuntime>(
-                  title: l10n.filterRuntime,
-                  anyLabel: l10n.filterRuntimeAny,
-                  options: MovieRuntime.values,
-                  selected: notifier.filter.runtime,
-                  labelOf: (runtime) => switch (runtime) {
-                    MovieRuntime.upTo90 => l10n.filterRuntimeUpTo90,
-                    MovieRuntime.upTo120 => l10n.filterRuntimeUpTo120,
-                    MovieRuntime.over120 => l10n.filterRuntimeOver120,
-                  },
-                  onSelected: (runtime) => notifier.applyFilter(
-                    notifier.filter.withRuntime(runtime),
-                  ),
+                RuntimeFilterChip(
+                  filter: notifier.filter,
+                  onChanged: notifier.applyFilter,
                 ),
             ],
           ),

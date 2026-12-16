@@ -1660,6 +1660,54 @@ abstract class AppLocalizations {
   /// **'Nada novo com essas escolhas.'**
   String get tonightEmpty;
 
+  /// Chip que mostra os filtros menos usados na grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais filtros'**
+  String get filterMore;
+
+  /// Filtro da década de estreia, no chip e no alto da folha
+  ///
+  /// In pt, this message translates to:
+  /// **'Década'**
+  String get filterDecade;
+
+  /// Opção que tira o filtro de década
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualquer década'**
+  String get filterDecadeAny;
+
+  /// Uma década, pelo primeiro ano dela (Anos 1990)
+  ///
+  /// In pt, this message translates to:
+  /// **'Anos {year}'**
+  String filterDecadeOf(int year);
+
+  /// As décadas mais antigas, num só item
+  ///
+  /// In pt, this message translates to:
+  /// **'Antes de {year}'**
+  String filterDecadeBefore(int year);
+
+  /// Filtro da classificação indicativa, no chip e no alto da folha
+  ///
+  /// In pt, this message translates to:
+  /// **'Classificação'**
+  String get filterAge;
+
+  /// Opção que tira o filtro de classificação
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualquer classificação'**
+  String get filterAgeAny;
+
+  /// A classificação mais alta aceita; zero é só a Livre
+  ///
+  /// In pt, this message translates to:
+  /// **'{years, plural, =0{Livre} other{Até {years} anos}}'**
+  String filterAgeUpTo(int years);
+
   /// Botão do vazio de uma grade filtrada
   ///
   /// In pt, this message translates to:

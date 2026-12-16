@@ -2,18 +2,23 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../explore/title_filter.dart';
+import '../media/media_kind.dart';
 import '../theme/app_theme_tokens.dart';
 import 'filter_chip_menu.dart';
+import 'runtime_filter_chip.dart';
 
 /// Os filtros no alto da grade de um gênero, que rolam junto com ela.
-class TitleFiltersBar extends StatelessWidget {
+class TitleFiltersBar extends StatefulWidget {
   const TitleFiltersBar({
+    required this.kind,
     required this.filter,
     required this.onChanged,
     this.leading,
     super.key,
   });
 
+  /// Cada tipo tem os filtros que o TMDB aceita nele.
+  final MediaKind kind;
   final TitleFilter filter;
   final ValueChanged<TitleFilter> onChanged;
 
@@ -21,7 +26,43 @@ class TitleFiltersBar extends StatelessWidget {
   final Widget? leading;
 
   @override
+  State<TitleFiltersBar> createState() => _TitleFiltersBarState();
+}
+
+class _TitleFiltersBarState extends State<TitleFiltersBar> {
+  // Seis chips tomariam o lugar dos pôsteres: os menos usados esperam o toque
+  // em "Mais filtros". Abertos, ficam, para não sumirem debaixo do dedo.
+  bool _showsAll = false;
+  final _decadeFocus = FocusNode();
+
+  bool get _hasHiddenChoice =>
+      widget.filter.decade != null ||
+      widget.filter.runtime != null ||
+      widget.filter.maximumAge != null;
+
+  @override
+  void initState() {
+    super.initState();
+    _showsAll = _hasHiddenChoice;
+  }
+
+  @override
+  void dispose() {
+    _decadeFocus.dispose();
+    super.dispose();
+  }
+
+  void _showAll() {
+    setState(() => _showsAll = true);
+    // O chip tocado sai da tela; sem isto, o foco se perderia com ele.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _decadeFocus.requestFocus();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final TitleFiltersBar(:kind, :filter, :onChanged, :leading) = widget;
     final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
     final l10n = AppLocalizations.of(context);
     return Padding(
@@ -49,6 +90,28 @@ class TitleFiltersBar extends StatelessWidget {
               labelOf: (rating) => l10n.filterRatingAtLeast(rating.value),
               onSelected: (rating) => onChanged(filter.withRating(rating)),
             ),
+            ...switch (kind) {
+              // Um chip só não vale um "Mais filtros".
+              MediaKind.series => [
+                _DecadeChip(filter: filter, onChanged: onChanged),
+              ],
+              MediaKind.movies when _showsAll => [
+                _DecadeChip(
+                  filter: filter,
+                  onChanged: onChanged,
+                  focusNode: _decadeFocus,
+                ),
+                RuntimeFilterChip(filter: filter, onChanged: onChanged),
+                _AgeChip(filter: filter, onChanged: onChanged),
+              ],
+              MediaKind.movies => [
+                ActionChip(
+                  avatar: const Icon(Icons.tune),
+                  label: Text(l10n.filterMore),
+                  onPressed: _showAll,
+                ),
+              ],
+            },
           ],
         ),
       ),
@@ -72,4 +135,54 @@ class TitleFiltersBar extends StatelessWidget {
         OriginCountry.unitedKingdom => l10n.countryUnitedKingdom,
         OriginCountry.turkey => l10n.countryTurkey,
       };
+}
+
+class _DecadeChip extends StatelessWidget {
+  const _DecadeChip({
+    required this.filter,
+    required this.onChanged,
+    this.focusNode,
+  });
+
+  final FocusNode? focusNode;
+
+  final TitleFilter filter;
+  final ValueChanged<TitleFilter> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return FilterChipMenu<Decade>(
+      focusNode: focusNode,
+      title: l10n.filterDecade,
+      anyLabel: l10n.filterDecadeAny,
+      options: Decade.values,
+      selected: filter.decade,
+      labelOf: (decade) => switch (decade.firstYear) {
+        final year? => l10n.filterDecadeOf(year),
+        null => l10n.filterDecadeBefore(decade.lastYear + 1),
+      },
+      onSelected: (decade) => onChanged(filter.withDecade(decade)),
+    );
+  }
+}
+
+class _AgeChip extends StatelessWidget {
+  const _AgeChip({required this.filter, required this.onChanged});
+
+  final TitleFilter filter;
+  final ValueChanged<TitleFilter> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return FilterChipMenu<MaximumAge>(
+      title: l10n.filterAge,
+      anyLabel: l10n.filterAgeAny,
+      options: MaximumAge.values,
+      selected: filter.maximumAge,
+      labelOf: (age) => l10n.filterAgeUpTo(age.years),
+      onSelected: (age) => onChanged(filter.withMaximumAge(age)),
+    );
+  }
 }

@@ -20,7 +20,8 @@ void main() {
   // O que o TMDB recebe com os recursos da decisão 027.
   for (final disclosed in [
     'gêneros que você toca na Buscar',
-    'filtros de país e de nota',
+    'filtros** (país, nota, década, duração e classificação)',
+    'pedido de sugestões que sai ao abrir "O que ver hoje?"',
     'serviços de streaming** que você marcou',
     'pessoas do elenco que você abre',
     'temporadas das séries que você abre',
