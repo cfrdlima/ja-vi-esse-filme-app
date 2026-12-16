@@ -145,17 +145,67 @@ void main() {
       expect(find.text(l10n.filterDecadeOf(1990)), findsOneWidget);
     });
 
-    testWidgets('nas séries, deve oferecer só a década', (tester) async {
-      await pumpBar(tester, const TitleFilter(), kind: MediaKind.series);
+    testWidgets('cada tipo deve ter só os filtros que valem para ele', (
+      tester,
+    ) async {
+      final shown = <List<String>>[];
+      for (final kind in MediaKind.values) {
+        await tester.pumpWidget(const SizedBox());
+        await pumpBar(tester, const TitleFilter(), kind: kind);
+        await tester.tap(find.text(l10n.filterMore));
+        await tester.pump();
+        shown.add([
+          for (final text in [
+            l10n.filterDecade,
+            l10n.filterRuntime,
+            l10n.filterAge,
+            l10n.filterTheme,
+            l10n.filterStudio,
+            l10n.filterNetwork,
+          ])
+            if (find.text(text).evaluate().isNotEmpty) text,
+        ]);
+      }
 
-      expect(
+      expect(shown, [
         [
-          find.text(l10n.filterMore).evaluate().length,
-          find.text(l10n.filterDecade).evaluate().length,
-          find.text(l10n.filterRuntime).evaluate().length,
+          l10n.filterDecade,
+          l10n.filterRuntime,
+          l10n.filterAge,
+          l10n.filterTheme,
+          l10n.filterStudio,
         ],
-        [0, 1, 0],
+        [l10n.filterDecade, l10n.filterTheme, l10n.filterNetwork],
+      ]);
+    });
+
+    testWidgets('nas séries, cada escolha deve ir para o filtro dela', (
+      tester,
+    ) async {
+      final chosen = <TitleFilter>[];
+      await pumpBar(
+        tester,
+        const TitleFilter(),
+        kind: MediaKind.series,
+        onChanged: chosen.add,
       );
+      await tester.tap(find.text(l10n.filterMore));
+      await tester.pump();
+
+      for (final (chip, option) in [
+        (l10n.filterTheme, l10n.themeChristmas),
+        (l10n.filterNetwork, 'HBO'),
+      ]) {
+        await tester.tap(find.text(chip));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(option));
+        await tester.pumpAndSettle();
+      }
+
+      expect(chosen, const [
+        TitleFilter(theme: TitleTheme.christmas),
+        TitleFilter(network: Network.hbo),
+      ]);
     });
 
     testWidgets('com tudo à vista, deve caber na fonte 2x em 320dp', (
@@ -178,6 +228,7 @@ void main() {
         (l10n.filterDecade, l10n.filterDecadeBefore(1980)),
         (l10n.filterRuntime, l10n.filterRuntimeOver120),
         (l10n.filterAge, l10n.filterAgeUpTo(0)),
+        (l10n.filterStudio, 'Pixar'),
       ]) {
         await tester.tap(find.text(chip));
         await tester.pumpAndSettle();
@@ -189,6 +240,7 @@ void main() {
         TitleFilter(decade: Decade.older),
         TitleFilter(runtime: MovieRuntime.over120),
         TitleFilter(maximumAge: MaximumAge.everyone),
+        TitleFilter(studio: Studio.pixar),
       ]);
     });
 

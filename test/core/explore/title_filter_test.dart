@@ -110,4 +110,19 @@ void main() {
       [false, false],
     );
   });
+
+  test('trocar tema, estúdio e emissora deve manter o resto', () {
+    expect(
+      const TitleFilter(decade: Decade.eighties)
+          .withTheme(TitleTheme.christmas)
+          .withStudio(Studio.disney)
+          .withNetwork(Network.hbo),
+      const TitleFilter(
+        decade: Decade.eighties,
+        theme: TitleTheme.christmas,
+        studio: Studio.disney,
+        network: Network.hbo,
+      ),
+    );
+  });
 }

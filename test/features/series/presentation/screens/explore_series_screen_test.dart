@@ -226,11 +226,14 @@ void main() {
     );
   });
 
-  testWidgets('não deve oferecer os filtros que são só dos filmes', (
-    tester,
-  ) async {
+  testWidgets('deve oferecer os filtros do tipo dela', (tester) async {
     await pumpScreen(tester);
+    await tester.tap(find.text(l10n.filterMore));
+    await tester.pump();
 
-    expect(find.text(l10n.filterMore), findsNothing);
+    expect(
+      [find.text(l10n.filterNetwork), find.text(l10n.filterStudio)],
+      [findsOneWidget, findsNothing],
+    );
   });
 }

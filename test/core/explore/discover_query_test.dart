@@ -176,4 +176,49 @@ void main() {
       [('BR', 'L'), ('BR', '10'), ('BR', '12'), ('BR', '14'), ('BR', '16')],
     );
   });
+
+  test('tema, estúdio e emissora devem ir com o número do TMDB', () {
+    final query = discoverQuery(
+      const TitleFilter(
+        theme: TitleTheme.christmas,
+        studio: Studio.pixar,
+        network: Network.hbo,
+      ),
+      kind: MediaKind.movies,
+      genreId: null,
+      page: 1,
+    );
+
+    expect(
+      [query['with_keywords'], query['with_companies'], query['with_networks']],
+      ['207317', '3', '49'],
+    );
+  });
+
+  test('cada opção deve ter um número só dela', () {
+    Set<String?> idsOf<T>(List<T> options, TitleFilter Function(T) filterOf) =>
+        {
+          for (final option in options)
+            switch (discoverQuery(
+              filterOf(option),
+              kind: MediaKind.movies,
+              genreId: null,
+              page: 1,
+            )) {
+              final query =>
+                query['with_keywords'] ??
+                    query['with_companies'] ??
+                    query['with_networks'],
+            },
+        };
+
+    expect(
+      [
+        idsOf(TitleTheme.values, (t) => TitleFilter(theme: t)).length,
+        idsOf(Studio.values, (s) => TitleFilter(studio: s)).length,
+        idsOf(Network.values, (n) => TitleFilter(network: n)).length,
+      ],
+      [TitleTheme.values.length, Studio.values.length, Network.values.length],
+    );
+  });
 }
