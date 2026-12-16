@@ -18,6 +18,10 @@ Map<String, String> discoverQuery(
     'vote_average.gte': '${rating.value}',
     'vote_count.gte': '$_minimumVotes',
   },
+  if (filter.runtime case final runtime?) ...{
+    'with_runtime.gte': '${runtime.atLeast}',
+    if (runtime.atMost case final atMost?) 'with_runtime.lte': '$atMost',
+  },
   if (filter.streamings.isNotEmpty) ...{
     // O `|` é "qualquer um destes". Em ordem, para o mesmo filtro dar sempre
     // o mesmo pedido.

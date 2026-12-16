@@ -934,6 +934,42 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get filterGenre => 'Gênero';
+
+  @override
+  String get filterGenreAny => 'Qualquer gênero';
+
+  @override
+  String get filterRuntime => 'Duração';
+
+  @override
+  String get filterRuntimeAny => 'Qualquer duração';
+
+  @override
+  String get filterRuntimeUpTo90 => 'Até 1h30';
+
+  @override
+  String get filterRuntimeUpTo120 => 'Até 2 horas';
+
+  @override
+  String get filterRuntimeOver120 => 'Mais de 2 horas';
+
+  @override
+  String get tonightTitle => 'O que ver hoje?';
+
+  @override
+  String get tonightOpen => 'Ver detalhes';
+
+  @override
+  String get tonightAgain => 'Sortear outro';
+
+  @override
+  String get tonightLoading => 'Sorteando';
+
+  @override
+  String get tonightEmpty => 'Nada novo com essas escolhas.';
+
+  @override
   String get filterClear => 'Limpar filtros';
 
   @override

@@ -66,4 +66,21 @@ void main() {
       ),
     );
   });
+
+  test('trocar a duração deve manter o resto', () {
+    const filter = TitleFilter(rating: MinimumRating.six, streamings: {8});
+
+    expect(
+      filter.withRuntime(MovieRuntime.upTo90),
+      const TitleFilter(
+        rating: MinimumRating.six,
+        streamings: {8},
+        runtime: MovieRuntime.upTo90,
+      ),
+    );
+  });
+
+  test('com uma duração, o filtro não deve estar vazio', () {
+    expect(const TitleFilter(runtime: MovieRuntime.over120).isEmpty, isFalse);
+  });
 }

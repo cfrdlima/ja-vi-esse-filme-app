@@ -821,4 +821,25 @@ void main() {
       );
     }
   });
+
+  testWidgets('o botão flutuante não deve cobrir o "Tentar de novo" do fim', (
+    tester,
+  ) async {
+    useNarrowPhone(tester);
+    await pumpScreen(tester);
+    await loadFirstPage(tester, count: 20);
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -5000));
+    await tester.pump();
+    repository.fail(const NetworkFailure());
+    await tester.pump();
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -5000));
+    await tester.pumpAndSettle();
+
+    expect(
+      tester
+          .getRect(find.text(l10n.retry))
+          .overlaps(tester.getRect(find.byType(FloatingActionButton))),
+      isFalse,
+    );
+  });
 }

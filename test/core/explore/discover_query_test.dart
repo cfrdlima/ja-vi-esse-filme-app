@@ -84,4 +84,27 @@ void main() {
       ('8|119', 'BR', 'flatrate|free|ads'),
     );
   });
+
+  test('a duração deve pedir os minutos, sem curtas nem duração zerada', () {
+    expect(
+      {
+        for (final runtime in MovieRuntime.values)
+          runtime: switch (discoverQuery(
+            TitleFilter(runtime: runtime),
+            genreId: null,
+            page: 1,
+          )) {
+            final query => (
+              query['with_runtime.gte'],
+              query['with_runtime.lte'],
+            ),
+          },
+      },
+      {
+        MovieRuntime.upTo90: ('40', '90'),
+        MovieRuntime.upTo120: ('40', '120'),
+        MovieRuntime.over120: ('121', null),
+      },
+    );
+  });
 }

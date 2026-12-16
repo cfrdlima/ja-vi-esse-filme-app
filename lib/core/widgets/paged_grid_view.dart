@@ -211,7 +211,10 @@ class _NextPageFooter extends StatelessWidget {
     final spacing = theme.extension<AppThemeTokens>()!.spacing;
     final l10n = AppLocalizations.of(context);
     return Padding(
-      padding: EdgeInsets.only(bottom: spacing.lg),
+      // Com um botão flutuante na tela, ela reserva o espaço dele no padding.
+      padding: EdgeInsets.only(
+        bottom: spacing.lg + MediaQuery.paddingOf(context).bottom,
+      ),
       child: switch (status) {
         NextPageIdle() => const SizedBox.shrink(),
         NextPageLoading() => const Center(child: CircularProgressIndicator()),

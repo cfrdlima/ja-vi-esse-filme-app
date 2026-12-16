@@ -33,8 +33,10 @@ import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.da
 import 'package:ja_vi_esse_filme/features/series/presentation/screens/explore_series_screen.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/screens/series_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
+import 'package:ja_vi_esse_filme/features/shelf/data/repositories/unavailable_shelf_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/sources/tmdb_movie_copy_source.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/sources/tmdb_series_copy_source.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/movie_lists_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/title_copy_source.dart';
@@ -69,6 +71,7 @@ Future<GoRouter> pumpAppRouter(
   List<Movie> sagaMovies = const [],
   List<SeasonSummary> seasons = const [],
   String appVersion = '',
+  ByMediaKind<ShelfRepository>? shelves,
 }) async {
   final router = createAppRouter(
     movieRepository: StubMovieRepository(
@@ -101,7 +104,9 @@ Future<GoRouter> pumpAppRouter(
   await tester.pumpWidget(
     MultiProvider(
       providers: [
-        Provider<ByMediaKind<ShelfRepository>>.value(value: onlyMovies(shelf)),
+        Provider<ByMediaKind<ShelfRepository>>.value(
+          value: shelves ?? onlyMovies(shelf),
+        ),
         Provider<MovieListsRepository>.value(value: FakeMovieListsRepository()),
         Provider<AuthRepository>.value(value: account),
         ChangeNotifierProvider(
@@ -1478,5 +1483,95 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(PersonScreen), findsOneWidget);
+  });
+
+  group('o que ver hoje', () {
+    const noShelf = ByMediaKind<ShelfRepository>(
+      movies: UnavailableShelfRepository(),
+      series: UnavailableShelfRepository(),
+    );
+
+    testWidgets('o botão do Descobrir deve sortear um filme', (tester) async {
+      await pumpAppRouter(
+        tester,
+        movies: const [Movie(id: 1, title: 'Filme 1')],
+        shelves: noShelf,
+      );
+
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ver detalhes'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(MovieDetailsScreen), findsOneWidget);
+    });
+
+    testWidgets('com Séries escolhido, deve sortear uma série', (tester) async {
+      await pumpAppRouter(
+        tester,
+        series: const [Series(id: 1, name: 'Série 1')],
+        shelves: noShelf,
+      );
+      await tester.tap(find.text('Séries'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ver detalhes'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SeriesDetailsScreen), findsOneWidget);
+    });
+
+    testWidgets('o sorteio das séries deve consultar a Estante das séries', (
+      tester,
+    ) async {
+      final moviesShelf = FakeShelfRepository();
+      final seriesShelf = FakeShelfRepository();
+      await pumpAppRouter(
+        tester,
+        series: const [Series(id: 1, name: 'Série 1')],
+        shelves: ByMediaKind(movies: moviesShelf, series: seriesShelf),
+      );
+      await tester.tap(find.text('Séries'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pump();
+      await tester.pump();
+      seriesShelf.emit(const NotOnShelf());
+      await tester.pumpAndSettle();
+
+      expect(
+        [moviesShelf.watchedTitleIds, seriesShelf.watchedTitleIds],
+        [
+          isEmpty,
+          [1],
+        ],
+      );
+    });
+
+    testWidgets('"Meus streamings" deve abrir na aba Descobrir e voltar', (
+      tester,
+    ) async {
+      final router = await pumpAppRouter(
+        tester,
+        movies: const [Movie(id: 1, title: 'Filme 1')],
+        shelves: noShelf,
+      );
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Meus streamings'));
+      await tester.pumpAndSettle();
+      final opened = router.state.matchedLocation;
+      router.pop();
+      await tester.pumpAndSettle();
+
+      expect(
+        [opened, router.state.matchedLocation],
+        [AppRoutes.discoverStreamings, AppRoutes.drawMovie],
+      );
+    });
   });
 }
