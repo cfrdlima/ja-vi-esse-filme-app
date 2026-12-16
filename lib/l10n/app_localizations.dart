@@ -1009,7 +1009,7 @@ abstract class AppLocalizations {
   /// Erro ao ler as marcas do filme nos Detalhes, ao lado do Tentar de novo
   ///
   /// In pt, this message translates to:
-  /// **'Não deu para carregar suas marcas.'**
+  /// **'Não deu para carregar o que você marcou.'**
   String get shelfMarksLoadFailed;
 
   /// Rótulo das estrelas da nota pessoal, nos Detalhes do filme assistido
@@ -1099,7 +1099,7 @@ abstract class AppLocalizations {
   /// Texto da folha de login que abre ao marcar um filme sem conta
   ///
   /// In pt, this message translates to:
-  /// **'Com a conta Google, suas marcas ficam salvas e aparecem em qualquer aparelho.'**
+  /// **'Com a conta Google, o que você marcar fica guardado e aparece em qualquer aparelho.'**
   String get signInSheetBody;
 
   /// Botão Sair desabilitado enquanto o app espera as marcas chegarem ao servidor (até 5 s)
@@ -1201,37 +1201,37 @@ abstract class AppLocalizations {
   /// Vazio da aba Já vi, nos filmes
   ///
   /// In pt, this message translates to:
-  /// **'Nenhum filme visto ainda.'**
+  /// **'Nenhum filme visto ainda. Abra um filme e toque em “Já vi”.'**
   String get shelfMoviesEmptyWatched;
 
   /// Vazio da aba Quero ver, nos filmes
   ///
   /// In pt, this message translates to:
-  /// **'Nenhum filme para ver ainda.'**
+  /// **'Nenhum filme para ver ainda. Abra um filme e toque em “Quero ver”.'**
   String get shelfMoviesEmptyWatchlist;
 
   /// Vazio da aba Favoritos, nos filmes
   ///
   /// In pt, this message translates to:
-  /// **'Nenhum filme favorito ainda.'**
+  /// **'Nenhum filme favorito ainda. Abra um filme e toque em “Favorito”.'**
   String get shelfMoviesEmptyFavorite;
 
   /// Vazio da aba Já vi, nas séries
   ///
   /// In pt, this message translates to:
-  /// **'Nenhuma série vista ainda.'**
+  /// **'Nenhuma série vista ainda. Abra uma série e toque em “Já vi”.'**
   String get shelfSeriesEmptyWatched;
 
   /// Vazio da aba Quero ver, nas séries
   ///
   /// In pt, this message translates to:
-  /// **'Nenhuma série para ver ainda.'**
+  /// **'Nenhuma série para ver ainda. Abra uma série e toque em “Quero ver”.'**
   String get shelfSeriesEmptyWatchlist;
 
   /// Vazio da aba Favoritos, nas séries
   ///
   /// In pt, this message translates to:
-  /// **'Nenhuma série favorita ainda.'**
+  /// **'Nenhuma série favorita ainda. Abra uma série e toque em “Favorito”.'**
   String get shelfSeriesEmptyFavorite;
 
   /// Botão do vazio da Estante dos filmes que leva à aba Descobrir
@@ -1411,7 +1411,7 @@ abstract class AppLocalizations {
   /// Texto do diálogo de apagar uma lista
   ///
   /// In pt, this message translates to:
-  /// **'Os filmes saem desta lista, mas continuam nas suas marcas e nas outras listas.'**
+  /// **'Só esta lista é apagada. O que você marcou em Já vi, Quero ver e Favoritos continua guardado, e as outras listas também.'**
   String get listsDeleteBody;
 
   /// Aviso depois de apagar uma lista
@@ -1429,7 +1429,7 @@ abstract class AppLocalizations {
   /// Vazio da tela de uma lista
   ///
   /// In pt, this message translates to:
-  /// **'Nenhum filme nesta lista.'**
+  /// **'Nenhum filme nesta lista. Abra um filme e toque em “Adicionar à lista”.'**
   String get listEmpty;
 
   /// Tela de uma lista apagada em outro aparelho
@@ -1443,6 +1443,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Voltar para as listas'**
   String get listBackToLists;
+
+  /// Dica acima da grade de uma lista: o toque longo não aparece sozinho
+  ///
+  /// In pt, this message translates to:
+  /// **'Para tirar um filme, segure o dedo no pôster.'**
+  String get listRemoveHint;
 
   /// Ação do toque longo num filme da lista e ação do leitor de tela
   ///

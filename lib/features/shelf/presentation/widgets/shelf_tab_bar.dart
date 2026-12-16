@@ -35,18 +35,13 @@ class ShelfTabBar extends StatelessWidget {
         final available =
             constraints.maxWidth / tabs.length - padding.horizontal;
         final labels = [for (final tab in tabs) tab.label];
-        return MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            textScaler: _fittingScaler(context, labels, labelStyle, available),
-          ),
-          child: TabBar(
-            labelPadding: padding,
-            labelStyle: labelStyle,
-            tabs: [
-              for (final tab in tabs)
-                Tab(icon: Icon(tab.icon), text: tab.label),
-            ],
-          ),
+        return TabBar(
+          textScaler: _fittingScaler(context, labels, labelStyle, available),
+          labelPadding: padding,
+          labelStyle: labelStyle,
+          tabs: [
+            for (final tab in tabs) Tab(icon: Icon(tab.icon), text: tab.label),
+          ],
         );
       },
     );

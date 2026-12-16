@@ -14,8 +14,14 @@ Percorrer o app com a fonte grande, pensando em quem tem pouca prática com o ce
 - [x] RED/GREEN: textos sem "servidor", "tab" e "marca" onde dá para dizer mais simples
 - [x] Overrides `detalhes.md`, `estante.md` e `perfil.md`
 - [x] `flutter analyze` e `flutter test`
-- [ ] Emulador
-- [ ] `/revisar`
+- [x] Emulador, sem conta
+- [x] `/revisar`: nenhum bloqueante (a sessão não toca auth, storage nem rede)
+
+### Achados do `/revisar` aceitos
+- [x] RED/GREEN: dica visível de como tirar um filme da lista
+- [x] RED/GREEN: valor da nota escrito ao lado das estrelas
+- [x] RED/GREEN: vazios da Estante e da lista dizem o que fazer
+- [x] "Marcas" fora dos textos visíveis; nome de lista em até duas linhas; `textScaler` do próprio `TabBar`
 
 ## Decisões
 

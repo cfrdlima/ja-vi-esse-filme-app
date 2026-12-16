@@ -186,7 +186,7 @@ class _SheetLists extends StatelessWidget {
             onChanged: (_) => notifier.toggle(item.list),
             title: Text(
               item.list.name.value,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
           ),

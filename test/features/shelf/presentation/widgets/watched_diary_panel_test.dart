@@ -110,6 +110,14 @@ void main() {
       );
     });
 
+    // Tocar de novo na mesma estrela tira meia: sem o valor escrito, a nota
+    // baixaria sem a pessoa perceber (sessão 050).
+    testWidgets('deve escrever o valor da nota', (tester) async {
+      await pumpPanel(tester, initial: watched(rating: Rating(9)));
+
+      expect(find.text('4,5 de 5 estrelas'), findsOneWidget);
+    });
+
     testWidgets('deve dar quatro estrelas ao tocar na quarta', (tester) async {
       await pumpPanel(tester, initial: watched());
 

@@ -35,6 +35,7 @@ class ShelfTitlesView extends StatelessWidget {
     this.withHero,
     this.onLongPress,
     this.longPressLabel,
+    this.hint,
     super.key,
   });
 
@@ -55,6 +56,9 @@ class ShelfTitlesView extends StatelessWidget {
   /// ação [longPressLabel].
   final ValueChanged<ShelfTitle>? onLongPress;
   final String? longPressLabel;
+
+  /// Uma linha acima da grade, que rola com ela.
+  final String? hint;
 
   @override
   Widget build(BuildContext context) {
@@ -153,13 +157,31 @@ class _ShelfGridState extends State<_ShelfGrid> {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = Theme.of(context).extension<AppThemeTokens>()!;
+    final theme = Theme.of(context);
+    final tokens = theme.extension<AppThemeTokens>()!;
     final titles = widget.state.titles;
     final view = widget.view;
     return CustomScrollView(
       key: PageStorageKey(view.scrollKey),
       controller: _controller,
       slivers: [
+        if (view.hint case final hint?)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                tokens.spacing.md,
+                tokens.spacing.md,
+                tokens.spacing.md,
+                0,
+              ),
+              child: Text(
+                hint,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          ),
         SliverPadding(
           padding: PosterGrid.padding(tokens),
           sliver: SliverGrid.builder(

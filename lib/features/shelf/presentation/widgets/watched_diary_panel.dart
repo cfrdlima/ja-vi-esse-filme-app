@@ -96,11 +96,19 @@ class _RatingRow extends StatelessWidget {
                 ),
               ),
             ),
-            if (rating != null)
+            if (rating != null) ...[
+              // O nó das estrelas já leva o valor.
+              ExcludeSemantics(
+                child: Text(
+                  _valueOf(l10n, rating),
+                  style: theme.textTheme.bodyMedium,
+                ),
+              ),
               TextButton(
                 onPressed: notifier.clearRating,
                 child: Text(l10n.diaryClearRating),
               ),
+            ],
           ],
         ),
       ],

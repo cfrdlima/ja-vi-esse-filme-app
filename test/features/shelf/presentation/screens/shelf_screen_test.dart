@@ -312,7 +312,7 @@ void main() {
 
         await emitPage(tester, page([]));
 
-        expect(find.text('Nenhum filme visto ainda.'), findsOneWidget);
+        expect(find.textContaining('toque em “Já vi”'), findsOneWidget);
       });
 
       testWidgets('deve levar ao Descobrir pelo vazio', (tester) async {
@@ -804,7 +804,10 @@ void main() {
 
           await emitSeries(tester, []);
 
-          expect(find.text('Nenhuma série vista ainda.'), findsOneWidget);
+          expect(
+            find.textContaining('Abra uma série e toque em “Já vi”'),
+            findsOneWidget,
+          );
         });
 
         testWidgets('deve levar ao Descobrir pelo vazio', (tester) async {

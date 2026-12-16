@@ -29,7 +29,7 @@
 
 ## Estados (por aba)
 - **Carregando:** skeleton da grade, como no Descobrir.
-- **Vazio:** uma frase da aba ("Nenhum filme visto ainda.", "Nenhuma série para ver ainda.", "Nenhum filme favorito ainda.") e um botão que leva à aba Descobrir: "Descobrir filmes", ou "Ir para o Descobrir" nas séries, porque ele abre nos filmes. Sem ícone: a mensagem segue a mesma do Descobrir e da Buscar (`StateMessage`).
+- **Vazio:** uma frase da aba ("Nenhum filme visto ainda.", "Nenhuma série para ver ainda.", "Nenhum filme favorito ainda.", cada uma com o que fazer: "Abra um filme e toque em “Já vi”.") e um botão que leva à aba Descobrir: "Descobrir filmes", ou "Ir para o Descobrir" nas séries, porque ele abre nos filmes. Sem ícone: a mensagem segue a mesma do Descobrir e da Buscar (`StateMessage`).
 - **Erro:** mensagem por tipo de falha e "Tentar de novo" (alvo ≥ 48dp), que reassina.
 - **Sucesso:** grade.
 
@@ -50,17 +50,18 @@
 ## Aba Listas (sessão 029, decisão 019)
 > Consulta à `ui-ux-pro-max` (stack Flutter) na sessão 029: `ux` "Confirmation Dialogs" (confirmar antes de apagar), "Confirmation Messages" (aviso curto do sucesso), "Empty States" (mensagem e ação), "Input Labels" (rótulo visível, não só o placeholder), "Gesture Conflicts" (nada de deslizar para o lado no conteúdo, que briga com as abas) e stack Flutter "Use ListView.builder" e "Use keys for stateful items". As buscas por folha com caixas de seleção ("bottom sheet checkbox list", "modal sheet") e por limite de caracteres não trouxeram regra específica; a folha e o contador abaixo são padrão geral (fallback).
 
-- **Lista das listas:** `ListView.builder` de `ListTile` com `ValueKey` do id, o ícone `list` e o nome em uma linha, com reticências e o nome inteiro no `Semantics`. Ordem alfabética, sem diferenciar maiúsculas e acentos. Sem contagem de filmes (pediria uma leitura por lista).
+- **Lista das listas:** `ListView.builder` de `ListTile` com `ValueKey` do id, o ícone `list` e o nome em até duas linhas, com reticências e o nome inteiro no `Semantics`. Ordem alfabética, sem diferenciar maiúsculas e acentos. Sem contagem de filmes (pediria uma leitura por lista).
   - Toque abre a tela da lista, empilhada na aba Estante.
   - `IconButton` `more_vert` à direita (alvo de 48dp, tooltip "Opções da lista <nome>") abre o menu com **Renomear** e **Apagar**. Sem deslizar para apagar.
 - **Nova lista:** `FilledButton.tonal.icon` (`add`) "Nova lista" no topo da aba, acima das listas. Com 50 listas, o botão fica desabilitado e o texto "Você chegou ao limite de 50 listas." aparece abaixo dele.
 - **Diálogo do nome** (criar e renomear): `AlertDialog` com o título "Nova lista" ou "Renomear lista", um `TextField` com o rótulo visível "Nome da lista", `autofocus`, a primeira letra maiúscula e o contador do `maxLength` (50) à vista. O erro aparece embaixo do campo ("Dê um nome à lista."), e não no topo. O botão "Criar" ou "Salvar" fica desabilitado com o nome inválido, e o Enter do teclado confirma. "Cancelar" fecha sem gravar.
 - **Criar e renomear são otimistas**, como as marcas: a lista aparece ou muda na hora. Se o servidor recusar, a mudança volta, e um `SnackBar` mostra a falha com "Tentar de novo".
-- **Apagar:** sempre com `AlertDialog` "Apagar a lista <nome>?", o texto "Os filmes saem desta lista, mas continuam nas suas marcas e nas outras listas." e as ações "Cancelar" e "Apagar" (cor `error`). Apagar **não** é otimista, porque precisa do servidor (decisão 019): a linha fica desabilitada, com um indicador pequeno no lugar do menu. Sucesso: a linha some, e o `SnackBar` diz "Lista apagada.". Falha (sem rede): a linha volta, e o `SnackBar` mostra a falha com "Tentar de novo".
+- **Apagar:** sempre com `AlertDialog` "Apagar a lista <nome>?", o texto "Só esta lista é apagada. O que você marcou em Já vi, Quero ver e Favoritos continua guardado, e as outras listas também." e as ações "Cancelar" e "Apagar" (cor `error`). Apagar **não** é otimista, porque precisa do servidor (decisão 019): a linha fica desabilitada, com um indicador pequeno no lugar do menu. Sucesso: a linha some, e o `SnackBar` diz "Lista apagada.". Falha (sem rede): a linha volta, e o `SnackBar` mostra a falha com "Tentar de novo".
 - **Estados:** carregando com o skeleton de linhas; vazio com "Nenhuma lista ainda." e o botão "Criar lista", que abre o diálogo; erro com a mensagem e "Tentar de novo"; sucesso com a lista.
 
 ## Tela da lista
 - `AppBar` com o nome da lista (uma linha, reticências) e o mesmo menu `more_vert` com Renomear e Apagar. Depois de apagar, a tela volta para a aba Listas.
+- **Dica** acima da grade, em `bodyMedium` `onSurfaceVariant`: "Para tirar um filme, segure o dedo no pôster." O toque longo não aparece sozinho (sessão 050).
 - **Grade** igual à das abas: os mais recentes primeiro (`lists.<id>` descendente), o mesmo limite crescente com teto de 200, a mesma cópia vencida com placeholder e renovação, e o Hero só na tela visível.
 - **Tirar o filme:** um toque longo na célula abre uma folha com o título do filme e a ação "Tirar da lista". O leitor de tela recebe a mesma ação como ação própria da célula ("Tirar da lista"). Depois de tirar, o `SnackBar` diz "Filme tirado da lista." com "Desfazer". Desfazer põe o filme de volta, mas no topo, porque a hora em que entrou é a do servidor (decisão 019).
-- **Estados:** carregando com o skeleton da grade; vazio com "Nenhum filme nesta lista." e "Descobrir filmes"; erro com "Tentar de novo"; sucesso com a grade. Se a lista for apagada em outro aparelho com a tela aberta: "Esta lista foi apagada." e o botão "Voltar para as listas".
+- **Estados:** carregando com o skeleton da grade; vazio com "Nenhum filme nesta lista. Abra um filme e toque em “Adicionar à lista”." e "Descobrir filmes"; erro com "Tentar de novo"; sucesso com a grade. Se a lista for apagada em outro aparelho com a tela aberta: "Esta lista foi apagada." e o botão "Voltar para as listas".
