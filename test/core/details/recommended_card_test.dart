@@ -65,15 +65,25 @@ void main() {
   });
 
   testWidgets('deve ser um botão só para o leitor de tela', (tester) async {
-    var taps = 0;
     final semantics = tester.ensureSemantics();
-    await pumpCard(tester, onTap: () => taps++);
+    await pumpCard(tester);
 
     expect(
       tester.getSemantics(find.bySemanticsLabel('Duna')),
       isSemantics(label: 'Duna', isButton: true, hasTapAction: true),
     );
     expect(find.bySemanticsLabel('pôster'), findsNothing);
+    semantics.dispose();
+  });
+
+  testWidgets('deve abrir pelo toque do leitor de tela', (tester) async {
+    var taps = 0;
+    final semantics = tester.ensureSemantics();
+    await pumpCard(tester, onTap: () => taps++);
+
+    tester.semantics.tap(find.semantics.byLabel('Duna'));
+
+    expect(taps, 1);
     semantics.dispose();
   });
 

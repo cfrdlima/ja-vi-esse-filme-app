@@ -1012,7 +1012,10 @@ void main() {
 
         await tapRecommended(tester, 'Filme 2');
 
-        expect(openTitle(tester), 'Filme 2');
+        expect(
+          (openTitle(tester), router.state.matchedLocation),
+          ('Filme 2', AppRoutes.movieDetails(path, 2)),
+        );
       });
 
       testWidgets('o voltar deve devolver o filme anterior $origin', (
@@ -1028,6 +1031,38 @@ void main() {
         expect(openTitle(tester), 'Filme 1');
       });
     }
+
+    testWidgets('deve levar o filme tocado, para o pôster aparecer antes dos '
+        'detalhes', (tester) async {
+      final router = await pumpAppRouter(tester, recommendedMovies: movies);
+      router.go(AppRoutes.movieDetails(AppRoutes.discover, 1));
+      await tester.pumpAndSettle();
+
+      await tapRecommended(tester, 'Filme 2');
+
+      expect(
+        tester
+            .widget<MovieDetailsScreen>(find.byType(MovieDetailsScreen))
+            .preview,
+        movies[1],
+      );
+    });
+
+    testWidgets('deve levar a série tocada, para o pôster aparecer antes dos '
+        'detalhes', (tester) async {
+      final router = await pumpAppRouter(tester, recommendedSeries: series);
+      router.go(AppRoutes.seriesDetails(AppRoutes.discover, 1));
+      await tester.pumpAndSettle();
+
+      await tapRecommended(tester, 'Série 2');
+
+      expect(
+        tester
+            .widget<SeriesDetailsScreen>(find.byType(SeriesDetailsScreen))
+            .preview,
+        series[1],
+      );
+    });
 
     testWidgets('o voltar deve devolver a série anterior', (tester) async {
       final router = await pumpAppRouter(tester, recommendedSeries: series);
