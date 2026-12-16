@@ -44,7 +44,7 @@
   "searchTitle": "Buscar",
   "@searchTitle": { "description": "Título da tela Buscar; separado de tabSearch para que encurtar o rótulo da aba não mude o título" },
   "searchFieldLabel": "Título do filme",
-  "@searchFieldLabel": { "description": "Rótulo visível do campo de busca" },
+  "@searchFieldLabel": { "description": "Rótulo visível do campo de busca com Filmes escolhido" },
   "searchSeriesFieldLabel": "Título da série",
   "@searchSeriesFieldLabel": { "description": "Rótulo visível do campo de busca com Séries escolhido" },
   "searchClear": "Limpar busca",
@@ -62,7 +62,7 @@
     "placeholders": { "query": { "type": "String" } }
   },
   "searchWaiting": "Muitos pedidos em pouco tempo. A busca continua sozinha daqui a pouco.",
-  "@searchWaiting": { "description": "A pessoa trocou entre Filmes e Séries durante a espera de um 429 do TMDB; não há botão, porque a busca abre sozinha no fim" },
+  "@searchWaiting": { "description": "Um termo espera o fim de um 429 do TMDB sem lista para mostrar (troca entre Filmes e Séries, ou termo apagado e redigitado); não há botão, porque a busca abre sozinha no fim" },
   "searchTooLong": "Use até {max} caracteres na busca.",
   "@searchTooLong": {
     "description": "Aviso quando o termo passa do tamanho máximo e não é buscado",

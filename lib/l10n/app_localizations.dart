@@ -214,7 +214,7 @@ abstract class AppLocalizations {
   /// **'Buscar'**
   String get searchTitle;
 
-  /// Rótulo visível do campo de busca
+  /// Rótulo visível do campo de busca com Filmes escolhido
   ///
   /// In pt, this message translates to:
   /// **'Título do filme'**
@@ -250,7 +250,7 @@ abstract class AppLocalizations {
   /// **'Nenhuma série encontrada para “{query}”. Confira a grafia ou tente o título original.'**
   String searchSeriesEmpty(String query);
 
-  /// A pessoa trocou entre Filmes e Séries durante a espera de um 429 do TMDB; não há botão, porque a busca abre sozinha no fim
+  /// Um termo espera o fim de um 429 do TMDB sem lista para mostrar (troca entre Filmes e Séries, ou termo apagado e redigitado); não há botão, porque a busca abre sozinha no fim
   ///
   /// In pt, this message translates to:
   /// **'Muitos pedidos em pouco tempo. A busca continua sozinha daqui a pouco.'**

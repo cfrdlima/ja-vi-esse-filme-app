@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
+import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
 import 'package:ja_vi_esse_filme/core/paging/paged_state.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
-import 'package:ja_vi_esse_filme/core/widgets/media_kind_selector.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_results_notifier.dart';
@@ -260,6 +260,18 @@ void main() {
           SearchQuery('matrix'),
           SearchQuery('matrizes'),
         ]);
+      });
+    });
+
+    test('apagar e redigitar deve dizer que a busca está esperando', () {
+      withNotifier((notifier, async) {
+        rateLimited(notifier, async);
+        notifier
+          ..onQueryChanged('m')
+          ..onQueryChanged('matrix');
+        async.elapse(SearchNotifier.debounce);
+
+        expect(notifier.state, isA<SearchWaiting>());
       });
     });
 

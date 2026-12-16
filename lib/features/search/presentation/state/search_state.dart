@@ -1,4 +1,4 @@
-import '../../../../core/widgets/media_kind_selector.dart';
+import '../../../../core/media/media_kind.dart';
 import 'search_results_notifier.dart';
 
 /// O que a aba Buscar mostra para o termo digitado.
@@ -16,8 +16,9 @@ final class SearchTooLong extends SearchState {
   const SearchTooLong();
 }
 
-/// A pessoa trocou entre filmes e séries durante a espera de um 429. A lista
-/// do outro lado não serve mais, e a busca abre sozinha quando a espera acaba.
+/// Um termo espera o fim de um 429 sem lista para mostrar: a pessoa trocou
+/// entre filmes e séries, ou apagou e digitou de novo. A busca abre sozinha
+/// quando a espera acaba.
 final class SearchWaiting extends SearchState {
   const SearchWaiting();
 }

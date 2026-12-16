@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/media/media_kind.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/search/search_query.dart';
 import '../../../../core/theme/app_sizes.dart';
@@ -28,6 +29,24 @@ class SearchScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final search = context.watch<SearchNotifier>();
     final l10n = AppLocalizations.of(context);
+    // Fora do LayoutBuilder, que roda a cada quadro da animação do teclado.
+    final header = SingleChildScrollView(
+      child: Column(
+        children: [
+          MediaKindSelector(selected: search.kind, onSelected: search.select),
+          _SearchField(
+            label: switch (search.kind) {
+              MediaKind.movies => l10n.searchFieldLabel,
+              MediaKind.series => l10n.searchSeriesFieldLabel,
+            },
+            onChanged: search.onQueryChanged,
+            onSubmitted: search.submit,
+            onCleared: search.clear,
+          ),
+        ],
+      ),
+    );
+    final body = Expanded(child: _SearchBody(state: search.state));
     return Scaffold(
       appBar: AppBar(title: Text(l10n.searchTitle)),
       body: LayoutBuilder(
@@ -37,27 +56,9 @@ class SearchScreen extends StatelessWidget {
               constraints: BoxConstraints(
                 maxHeight: constraints.maxHeight * _maxHeaderFraction,
               ),
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    MediaKindSelector(
-                      selected: search.kind,
-                      onSelected: search.select,
-                    ),
-                    _SearchField(
-                      label: switch (search.kind) {
-                        MediaKind.movies => l10n.searchFieldLabel,
-                        MediaKind.series => l10n.searchSeriesFieldLabel,
-                      },
-                      onChanged: search.onQueryChanged,
-                      onSubmitted: search.submit,
-                      onCleared: search.clear,
-                    ),
-                  ],
-                ),
-              ),
+              child: header,
             ),
-            Expanded(child: _SearchBody(state: search.state)),
+            body,
           ],
         ),
       ),

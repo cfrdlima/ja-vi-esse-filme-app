@@ -4,9 +4,9 @@ import 'package:flutter/foundation.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/error/retry_wait.dart';
+import '../../../../core/media/media_kind.dart';
 import '../../../../core/paging/paged_state.dart';
 import '../../../../core/search/search_query.dart';
-import '../../../../core/widgets/media_kind_selector.dart';
 import '../../../movies/domain/repositories/movie_repository.dart';
 import '../../../series/domain/repositories/series_repository.dart';
 import 'search_results_notifier.dart';
@@ -116,11 +116,10 @@ class SearchNotifier extends ChangeNotifier {
   void _open(SearchQuery query) {
     if (_rateLimitTimer?.isActive ?? false) {
       _waitingQuery = query;
-      // Os filmes não podem ficar na tela com Séries escolhido, nem o
-      // contrário.
-      if (_state case SearchActive(:final kind) when kind != _kind) {
-        _show(const SearchWaiting());
-      }
+      // Só a lista do lado escolhido pode ficar na tela: ela já mostra o erro
+      // com a contagem.
+      if (_state case SearchActive(:final kind) when kind == _kind) return;
+      _show(const SearchWaiting());
       return;
     }
     final active = _createSearch(query);

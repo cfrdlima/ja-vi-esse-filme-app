@@ -6,9 +6,8 @@
 > - `ux` "No Results" e "Empty States": sem resultado não é tela em branco nem "0 resultados"; mostra mensagem com sugestão do que fazer;
 > - `ux` "Autocomplete": resultados aparecem enquanto o usuário digita, com o pedido em debounce, sem exigir "enter";
 > - stack Flutter "Use TextEditingController" e "Dispose controllers": o campo tem um controller, descartado no `dispose`;
-> - stack Flutter "Use SliverList for custom scroll": a grade e o rodapé ficam num `CustomScrollView` só, sem lista aninhada. O campo fica fora da rolagem, sempre visível.
+> - stack Flutter "Use SliverList for custom scroll": a grade e o rodapé ficam num `CustomScrollView` só, sem lista aninhada. O seletor e o campo ficam fora da rolagem da grade.
 > A busca "search field clear button" na stack Flutter não trouxe resultado. O botão de limpar e o teclado abaixo são padrão geral (fallback).
-
 >
 > Consulta na sessão 039 (seletor "Filmes | Séries" com o campo): o `ux` repetiu "No Results" e "Autocomplete", e a stack Flutter não trouxe nada para `SegmentedButton`, foco e teclado (busca sem resultado). O seletor segue o override `descobrir.md`, e o resto abaixo é padrão geral (fallback).
 
@@ -19,7 +18,7 @@
 - O seletor e o campo ocupam no máximo 2/3 da altura. Num celular pequeno com a fonte grande e o teclado aberto, eles rolam nesse espaço, com o campo em foco à vista.
 
 ## Campo de busca
-- No topo da tela, fora da rolagem da grade, com padding `md` nas laterais. É um `TextField` do tema (Material 3), com o rótulo visível "Título do filme" ou "Título da série", conforme o seletor (o título da tela já diz "Buscar") e o ícone de lupa decorativo à esquerda.
+- Logo abaixo do seletor, fora da rolagem da grade, com padding `md` nas laterais. É um `TextField` do tema (Material 3), com o rótulo visível "Título do filme" ou "Título da série", conforme o seletor (o título da tela já diz "Buscar") e o ícone de lupa decorativo à esquerda.
 - O texto tem no máximo 100 code points, sem contador visível. O campo corta na mesma unidade do domínio (`SearchQuery`), com um `TextInputFormatter`, e não com o `maxLength`, que contaria caracteres visíveis. O aviso de "longo demais" fica como defesa do estado.
 - O campo pede ao teclado que não aprenda o termo (`enableIMEPersonalizedLearning: false`). Sugestão e correção continuam ligadas, porque ajudam a digitar títulos.
 - A ação do teclado é "buscar" (`TextInputAction.search`). Ela fecha o teclado e busca na hora, sem esperar o debounce.
@@ -38,9 +37,9 @@
 - **Carregando:** a mesma grade de skeleton da Descobrir, abaixo do campo, que continua editável. Um termo novo abre uma grade nova, que começa do topo (sem `PageStorageKey`).
 - **Vazio:** "Nenhum filme encontrado para “<termo>”. Confira a grafia ou tente o título original." Não tem "Tentar de novo", porque repetir a mesma busca daria o mesmo resultado; a ação é editar o termo.
   - Com Séries escolhido: "Nenhuma série encontrada para “<termo>”…", com a mesma sugestão.
-- **Esperando o limite do TMDB:** se a pessoa troca o seletor durante a espera de um 429, a lista do outro lado sai da tela e aparece "Muitos pedidos em pouco tempo. A busca continua sozinha daqui a pouco." Não tem botão, porque a busca abre sozinha no fim da espera.
+- **Esperando o limite do TMDB:** se, durante a espera de um 429, a pessoa troca o seletor (e a lista do outro lado sai da tela) ou apaga e digita de novo, aparece "Muitos pedidos em pouco tempo. A busca continua sozinha daqui a pouco." Não tem botão, porque a busca abre sozinha no fim da espera.
 - **Longo demais:** "Use até 100 caracteres na busca.", sem pedido ao TMDB. O campo já corta no limite, então o aviso só aparece se o estado receber um termo maior por outro caminho.
 - **Erro:** mensagem por tipo de falha e o `RetryButton` com a espera do 429, como na Descobrir. Tentar de novo repete o termo atual.
-  - Durante a espera de um 429 (teto de 60 s), um termo novo não é pedido: a tela continua no erro com a contagem, e o último termo digitado é buscado quando a espera acaba. Apagar ou limpar o campo descarta esse termo.
+  - Durante a espera de um 429 (teto de 60 s), um termo novo não é pedido: a tela continua no erro com a contagem (ou mostra a espera acima, se o erro já saiu da tela), e o último termo digitado é buscado quando a espera acaba. Apagar ou limpar o campo descarta esse termo.
 - **Anúncio:** a mensagem do vazio, do erro, da espera e do "longo demais" é região viva (`liveRegion`), porque o foco fica no campo e o leitor de tela não leria a mudança sozinho.
 - **Sucesso:** a grade de pôsteres da Descobrir, de filmes ou de séries, com paginação infinita. O toque abre os Detalhes dentro da aba Buscar.

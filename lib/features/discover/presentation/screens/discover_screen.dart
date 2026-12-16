@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/media/media_kind.dart';
 import '../../../../core/widgets/media_kind_selector.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../widgets/discover_movies.dart';
