@@ -19,6 +19,7 @@ void main() {
     'core/details/cast_member.dart',
     'core/details/title_details.dart',
     'core/details/trailer.dart',
+    'core/details/watch_options.dart',
     'core/error/failures.dart',
     'core/paging/paged_result.dart',
     'core/search/search_query.dart',

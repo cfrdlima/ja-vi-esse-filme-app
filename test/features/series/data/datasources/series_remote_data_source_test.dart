@@ -171,18 +171,21 @@ void main() {
       expect(captured.url.path, '/3/tv/1399');
     });
 
-    test('deve pedir elenco, traduções e vídeos no mesmo pedido', () async {
-      final dataSource = dataSourceRespondingWith(
-        readFixture('series_details_full.json'),
-      );
+    test(
+      'deve pedir elenco, traduções, vídeos e onde assistir no mesmo pedido',
+      () async {
+        final dataSource = dataSourceRespondingWith(
+          readFixture('series_details_full.json'),
+        );
 
-      await dataSource.details(1399);
+        await dataSource.details(1399);
 
-      expect(
-        captured.url.queryParameters['append_to_response'],
-        'aggregate_credits,translations,videos',
-      );
-    });
+        expect(
+          captured.url.queryParameters['append_to_response'],
+          'aggregate_credits,translations,videos,watch/providers',
+        );
+      },
+    );
 
     test('deve pedir vídeos em português e em inglês', () async {
       final dataSource = dataSourceRespondingWith(

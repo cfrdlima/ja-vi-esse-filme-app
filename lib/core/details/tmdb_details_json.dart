@@ -1,6 +1,7 @@
 import '../network/tmdb_json.dart';
 import 'cast_member.dart';
 import 'trailer.dart';
+import 'watch_options.dart';
 
 /// Parse defensivo do que `/movie/{id}` e `/tv/{id}` têm em comum, com as
 /// traduções e os vídeos anexados.
@@ -17,6 +18,32 @@ abstract final class TmdbDetailsJson {
     for (final video in objects(field(json['videos'], 'results')))
       ?_trailer(video),
   ];
+
+  /// Os serviços no Brasil. O TMDB os recebe do JustWatch, e a tela precisa
+  /// dar o crédito (decisão 027).
+  static WatchOptions watchOptions(Map<String, Object?> json) {
+    final brazil = field(field(json['watch/providers'], 'results'), 'BR');
+    List<WatchProvider> providers(String offer) => [
+      for (final provider in objects(field(brazil, offer)))
+        ?_watchProvider(provider),
+    ];
+    return WatchOptions(
+      subscription: providers('flatrate'),
+      free: [...providers('free'), ...providers('ads')],
+      rentOrBuy: [...providers('rent'), ...providers('buy')],
+    );
+  }
+
+  static WatchProvider? _watchProvider(Map<String, Object?> json) {
+    final id = json['provider_id'];
+    final name = TmdbJson.nonEmpty(json['provider_name']);
+    if (id is! int || name == null) return null;
+    return WatchProvider(
+      id: id,
+      name: name,
+      logoPath: TmdbJson.imagePath(json['logo_path']),
+    );
+  }
 
   // Sem tradução em pt-BR, o `overview` vem vazio; a do idioma original vem
   // nas traduções anexadas (decisão 008).

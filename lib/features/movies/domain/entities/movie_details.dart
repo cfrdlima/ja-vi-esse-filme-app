@@ -13,6 +13,7 @@ final class MovieDetails extends TitleDetails {
     super.genres,
     super.cast,
     super.trailers,
+    super.watchOptions,
   });
 
   final DateTime? releaseDate;

@@ -91,5 +91,20 @@
         "official": true
       }
     ]
+  },
+  "watch/providers": {
+    "results": {
+      "BR": {
+        "link": "https://www.themoviedb.org/tv/1399/watch?locale=BR",
+        "flatrate": [
+          {
+            "logo_path": "/max.jpg",
+            "provider_id": 1899,
+            "provider_name": "Max",
+            "display_priority": 1899
+          }
+        ]
+      }
+    }
   }
 }

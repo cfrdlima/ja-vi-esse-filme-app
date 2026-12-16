@@ -1,5 +1,6 @@
 import 'cast_member.dart';
 import 'trailer.dart';
+import 'watch_options.dart';
 
 /// O que os detalhes de um filme e os de uma série têm em comum. Cada um
 /// acrescenta o que é só dele.
@@ -13,11 +14,13 @@ abstract base class TitleDetails {
     List<String> genres = const [],
     List<CastMember> cast = const [],
     List<Trailer> trailers = const [],
+    WatchOptions? watchOptions,
   }) : genres = List.unmodifiable(genres),
        cast = List.unmodifiable(cast.take(maxCast)),
        trailers = List.unmodifiable(
          _distinctKeys(_byRelevance(trailers)).take(maxTrailers),
-       );
+       ),
+       watchOptions = watchOptions ?? WatchOptions();
 
   /// Teto do elenco mostrado, na ordem de crédito.
   static const maxCast = 15;
@@ -41,6 +44,9 @@ abstract base class TitleDetails {
   /// Oficiais primeiro, depois os em português, depois os do Brasil, depois
   /// trailer antes de teaser.
   final List<Trailer> trailers;
+
+  /// Vazio quando o título não está em nenhum serviço no Brasil.
+  final WatchOptions watchOptions;
 
   // O TMDB pode cadastrar o mesmo vídeo em dois idiomas. Depois da ordem,
   // fica o primeiro, que é o mais relevante.

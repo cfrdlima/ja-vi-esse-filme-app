@@ -26,8 +26,7 @@ final class WatchOptions {
   final List<WatchProvider> free;
   final List<WatchProvider> rentOrBuy;
 
-  bool get isEmpty =>
-      subscription.isEmpty && free.isEmpty && rentOrBuy.isEmpty;
+  bool get isEmpty => subscription.isEmpty && free.isEmpty && rentOrBuy.isEmpty;
 
   static List<WatchProvider> _distinct(List<WatchProvider> providers) {
     final seen = <int>{};

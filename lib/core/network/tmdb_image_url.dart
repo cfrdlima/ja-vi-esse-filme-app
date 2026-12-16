@@ -10,6 +10,9 @@ abstract final class TmdbImageUrl {
   /// Foto de pessoa no elenco, com 96dp de largura (override `detalhes.md`).
   static Uri profile(String path) => _build('w185', path);
 
+  /// Logo quadrado de serviço de streaming, com 32dp (override `detalhes.md`).
+  static Uri providerLogo(String path) => _build('w92', path);
+
   /// Um caminho do TMDB começa com `/` e não tem segmento vazio, `.` nem
   /// `..` (o que impede `//outro.host` e subida de pasta).
   static bool isValidPath(String path) =>
