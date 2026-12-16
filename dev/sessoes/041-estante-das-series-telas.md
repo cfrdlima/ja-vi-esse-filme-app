@@ -1,6 +1,6 @@
 # Sessão 041 — Fase 5: Estante das séries, telas
 
-**Data**: 2026-12-15 · **Branch**: `feature/041-estante-das-series-telas` · **Status**: aberta
+**Data**: 2026-12-15 · **Branch**: `feature/041-estante-das-series-telas` · **Status**: fechada em 2026-12-16
 
 ## Objetivo
 Marcar séries, com nota e dia, nos Detalhes, e ver as séries marcadas na Estante pelo seletor "Filmes | Séries", com abas de nome curto e ícone. Na mesma entrega, os streams das séries fecham no logout, e a política de privacidade e a página de exclusão citam as séries.
@@ -36,7 +36,7 @@ Marcar séries, com nota e dia, nos Detalhes, e ver as séries marcadas na Estan
 - [x] Emulador: fluxo completo, fonte grande, e um filme e uma série com o mesmo id
 - [x] `/revisar` (toca auth e storage: `security-auditor`)
 - [x] Política e página de exclusão publicadas (decisão 006), com a confirmação do usuário, antes de qualquer APK
-- [ ] Avisar o usuário: atualizar juntos todos os aparelhos da família
+- [x] Avisar o usuário: atualizar juntos todos os aparelhos da família
 
 ### Achados do `/revisar` aceitos
 - [x] RED/GREEN (bloqueante): trocar de aba depois de mudar entre filmes e séries lançava uma exceção por quadro
@@ -47,11 +47,27 @@ Marcar séries, com nota e dia, nos Detalhes, e ver as séries marcadas na Estan
 - [x] Política e página de exclusão: TMDB, prazo da limpeza mensal, pedido por e-mail, resumo da 2.2 e onde o login começa
 
 ## Decisões
+Segue as decisões [006](../decisoes/006-politica-de-privacidade-publica.md), [010](../decisoes/010-conta-propria-com-firebase.md) e [026](../decisoes/026-series-separadas-dos-filmes.md). Nenhuma decisão nova. Escolhas do usuário nesta sessão: tudo numa entrega só, e abas de nome curto com ícone.
 
 ## Commits
+- `14aac83` docs: abre sessão 041
+- `c1c1123` add: Estante das séries montada e fechada no logout
+- `9632c64` add: marcas, nota e dia nos Detalhes da série
+- `0fa9e1c` add: abas da Estante com nomes curtos e ícone, sem rolar
+- `c15e3cd` add: séries na Estante, com o seletor Filmes | Séries
+- `474dc36` add: textos do app citam as séries
+- `e0c7b17` docs: política 2.2 e página de exclusão com as séries
+- `55efc9d` docs: overrides da Estante e dos Detalhes com as séries
+- `e31f55e` fix: troca de aba da Estante depois de mudar entre filmes e séries
+- `039b509` refactor: achados do /revisar da 041 no código e nos textos do app
+- `52b7f54` docs: achados do /revisar da 041 na política e na exclusão
+- `e06c43e` docs: teste da Estante no emulador e vigência da política 2.2
+- `38648c0` docs: publicação da política 2.2 e da página de exclusão
 
 ## Notas
 - **Emulador (16/12, conta real, marcas de teste apagadas no fim):** a série Breaking Bad e o filme O Espelho têm o mesmo id no TMDB (1396). Marcar, dar nota e dia e desmarcar a série não mexeu no filme, e a Estante voltou ao que era antes do teste. Abas, troca entre filmes e séries e Detalhes abertos pela Estante conferidos sem corte, também com a fonte em 2x. O logout não deixou erro de permissão no log.
 - **Não conferido no emulador:** TalkBack no seletor e exclusão da conta com séries marcadas (só nos testes automáticos).
 - A vigência da política 2.2 passou de 15 para 16 de dezembro, o dia em que ela foi publicada.
 - **Publicação (16/12, decisão 006):** política 2.2 e página de exclusão no repositório de suporte, commit `9b1e87f`, sem os comentários internos, gitleaks limpo e as duas páginas conferidas no ar.
+- As correções dos achados do `/revisar` têm testes, mas não passaram por uma segunda revisão.
+- **Fechamento:** format, analyze, 2405 testes do Flutter, 414 das regras e da limpeza no emulador, lockfile, l10n e gitleaks conferidos localmente, porque o GitHub Actions continua travado.
