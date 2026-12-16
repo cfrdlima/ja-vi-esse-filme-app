@@ -1,0 +1,39 @@
+{
+  "page": 1,
+  "results": [
+    {
+      "adult": false,
+      "backdrop_path": "/fundo-bb.jpg",
+      "genre_ids": [18],
+      "id": 1396,
+      "origin_country": ["US"],
+      "original_language": "en",
+      "original_name": "Breaking Bad",
+      "overview": "Um professor de química descobre que tem câncer.",
+      "popularity": 298.884,
+      "poster_path": "/poster-bb.jpg",
+      "first_air_date": "2008-01-20",
+      "name": "Breaking Bad: A Química do Mal",
+      "vote_average": 8.879,
+      "vote_count": 11536
+    },
+    {
+      "adult": false,
+      "backdrop_path": null,
+      "genre_ids": [],
+      "id": 202251,
+      "origin_country": [],
+      "original_language": "pt",
+      "original_name": "Série Sem Pôster",
+      "overview": "",
+      "popularity": 0,
+      "poster_path": null,
+      "first_air_date": "",
+      "name": "Série Sem Pôster",
+      "vote_average": 0,
+      "vote_count": 0
+    }
+  ],
+  "total_pages": 4,
+  "total_results": 62
+}

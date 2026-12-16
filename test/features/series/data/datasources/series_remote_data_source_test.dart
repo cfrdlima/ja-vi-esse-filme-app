@@ -4,6 +4,7 @@ import 'package:http/testing.dart';
 import 'package:ja_vi_esse_filme/core/config/app_config.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/network/tmdb_client.dart';
+import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/series/data/datasources/series_remote_data_source.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_category.dart';
 
@@ -94,6 +95,69 @@ void main() {
       () => dataSource.byCategory(SeriesCategory.trending, page: 1),
       throwsA(isA<RateLimitFailure>()),
     );
+  });
+
+  group('busca', () {
+    test('deve pedir search/tv', () async {
+      final dataSource = dataSourceRespondingWith(
+        readFixture('search_tv_page1.json'),
+      );
+
+      await dataSource.search(SearchQuery('breaking'), page: 1);
+
+      expect(captured.url.path, '/3/search/tv');
+    });
+
+    test('deve mandar o termo e a página só na query', () async {
+      final dataSource = dataSourceRespondingWith(
+        readFixture('search_tv_page1.json'),
+      );
+
+      await dataSource.search(SearchQuery('law & order?'), page: 2);
+
+      final query = captured.url.queryParameters;
+      expect((query['query'], query['page']), ('law & order?', '2'));
+    });
+
+    test('deve pedir sem conteúdo adulto', () async {
+      final dataSource = dataSourceRespondingWith(
+        readFixture('search_tv_page1.json'),
+      );
+
+      await dataSource.search(SearchQuery('breaking'), page: 1);
+
+      expect(captured.url.queryParameters['include_adult'], 'false');
+    });
+
+    test('deve devolver as séries encontradas e o total', () async {
+      final dataSource = dataSourceRespondingWith(
+        readFixture('search_tv_page1.json'),
+      );
+
+      final page = await dataSource.search(SearchQuery('breaking'), page: 1);
+
+      expect(page.totalPages, 4);
+      expect(page.items.map((series) => series.id), [1396, 202251]);
+    });
+
+    test('deve devolver a página vazia sem resultado', () async {
+      final dataSource = dataSourceRespondingWith(
+        readFixture('search_tv_empty.json'),
+      );
+
+      final page = await dataSource.search(SearchQuery('xyzxyz'), page: 1);
+
+      expect(page.items, isEmpty);
+    });
+
+    test('deve repassar a falha tipada do cliente', () async {
+      final dataSource = dataSourceRespondingWith('{}', 429);
+
+      await expectLater(
+        () => dataSource.search(SearchQuery('breaking'), page: 1),
+        throwsA(isA<RateLimitFailure>()),
+      );
+    });
   });
 
   group('detalhes', () {

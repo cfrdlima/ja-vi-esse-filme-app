@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ja_vi_esse_filme/core/paging/paged_result.dart';
+import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_category.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_details.dart';
@@ -12,6 +13,7 @@ import 'package:ja_vi_esse_filme/features/series/domain/repositories/series_repo
 class FakeSeriesRepository implements SeriesRepository {
   final List<int> requestedPages = [];
   final List<SeriesCategory> requestedCategories = [];
+  final List<SearchQuery> requestedQueries = [];
   final List<int> requestedDetails = [];
   final List<Completer<PagedResult<Series>>> _pending = [];
   final List<Completer<SeriesDetails>> _pendingDetails = [];
@@ -23,6 +25,17 @@ class FakeSeriesRepository implements SeriesRepository {
   }) {
     requestedPages.add(page);
     requestedCategories.add(category);
+    return _enqueue();
+  }
+
+  @override
+  Future<PagedResult<Series>> search(SearchQuery query, {required int page}) {
+    requestedPages.add(page);
+    requestedQueries.add(query);
+    return _enqueue();
+  }
+
+  Future<PagedResult<Series>> _enqueue() {
     final completer = Completer<PagedResult<Series>>();
     _pending.add(completer);
     return completer.future;
