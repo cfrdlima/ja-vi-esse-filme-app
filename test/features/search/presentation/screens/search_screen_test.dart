@@ -483,6 +483,23 @@ void main() {
       );
     });
 
+    testWidgets('o rótulo do campo não deve encostar no seletor com a fonte '
+        '2x', (tester) async {
+      useNarrowPhone(tester);
+      useLargeFont(tester);
+      await pumpScreen(tester);
+      // Com texto, o rótulo sobe para a borda do campo.
+      await tester.enterText(find.byType(TextField), 'd');
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(
+        tester.getRect(find.text(l10n.searchFieldLabel)).top,
+        greaterThanOrEqualTo(
+          tester.getRect(find.byType(SegmentedButton<MediaKind>)).bottom,
+        ),
+      );
+    });
+
     testWidgets('deve marcar Séries ao tocar, mesmo sem termo', (tester) async {
       await pumpScreen(tester);
 

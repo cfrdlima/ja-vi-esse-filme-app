@@ -106,7 +106,7 @@ class _SearchFieldState extends State<_SearchField> {
     final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
     final l10n = AppLocalizations.of(context);
     return Padding(
-      padding: EdgeInsets.fromLTRB(spacing.md, spacing.sm, spacing.md, 0),
+      padding: EdgeInsets.fromLTRB(spacing.md, spacing.md, spacing.md, 0),
       child: TextField(
         controller: _controller,
         focusNode: _focusNode,
