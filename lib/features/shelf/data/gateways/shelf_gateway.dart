@@ -92,6 +92,15 @@ abstract interface class ShelfGateway {
     int limit,
   );
 
+  /// Os documentos com o [field] de [minimum] para cima, do maior para o
+  /// menor valor, até o [limit]. O resto é como no [watchShelf].
+  Stream<List<ShelfDocument>> watchAtLeast(
+    String uid,
+    String field,
+    int minimum,
+    int limit,
+  );
+
   /// `set` com `merge`: cria o documento ou mescla os campos.
   Future<void> mergeTitle(
     String uid,

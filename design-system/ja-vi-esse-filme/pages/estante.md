@@ -22,6 +22,13 @@
 - A mais recente primeiro: ordem pela data da marca da aba, descendente. Uma marca feita offline entra no topo com a data estimada.
 - Toque abre os Detalhes do filme ou da série, empilhados na própria aba Estante. Os Detalhes esperam a tag `poster-<id>` (ou `series-poster-<id>`), e o mesmo título pode estar em duas abas vivas: **só a aba visível tem o Hero**, e as outras mostram o pôster sem ele.
 
+## Filtro "Sua nota" (sessão 055)
+- Só na aba **Já vi**, num chip fixo acima da grade, igual aos da Buscar (override `buscar.md`, "Filtros da grade"). Não aparece com a aba vazia nem enquanto ela carrega pela primeira vez.
+- Opções: "Com ou sem nota" (tira o filtro), "5 estrelas", "4 estrelas ou mais", "3 estrelas ou mais" e "Só os que têm nota".
+- Com filtro, a ordem é da maior nota para a menor, e não a da marca mais recente. A consulta é pela nota no Firestore, então o filtro acha também o que passou dos 200 mais recentes.
+- **Vazio:** "Nenhum filme com essa nota." (ou "Nenhuma série…") e o botão "Limpar filtros".
+- A escolha vale enquanto a aba vive, e some ao trocar de conta.
+
 ## Cópia vencida (decisão 013)
 - Uma cópia com mais de 6 meses desde o `cachedAt` não aparece como atual: a célula mostra o placeholder desenhado, e o `Semantics` diz "Atualizando dados do filme" (ou "da série"), sem o título velho.
 - A renovação com o TMDB é pedida ao aparecer a cópia vencida, uma vez por filme enquanto a aba vive. Quando o Firestore devolve a cópia nova, a célula mostra o pôster e o título.

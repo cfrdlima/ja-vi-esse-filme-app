@@ -34,6 +34,10 @@ abstract interface class ShelfRepository {
   /// erro com `NetworkFailure` ou `UnexpectedFailure`.
   Stream<ShelfPage> watchShelf(ShelfMark mark, {required int limit});
 
+  /// Emite os títulos assistidos com a nota pessoal de [minimum] para cima, a
+  /// maior nota primeiro. O resto é como no [watchShelf].
+  Stream<ShelfPage> watchRated(Rating minimum, {required int limit});
+
   /// Põe a [mark] no filme com a hora do servidor e regrava a [copy] do TMDB,
   /// o que renova o prazo dela. Cria o documento se ele não existir.
   ///
@@ -76,7 +80,7 @@ abstract interface class ShelfRepository {
   /// As mesmas falhas do [addMark].
   Future<void> renewCopy(TitleCopy copy);
 
-  /// Encerra os streams do [watchTitle] e do [watchShelf] ainda abertos:
+  /// Encerra os streams do [watchTitle], do [watchShelf] e do [watchRated] ainda abertos:
   /// quem ouve recebe o fim. O logout chama isso antes de limpar o cache
   /// (decisão 010).
   Future<void> closeStreams();

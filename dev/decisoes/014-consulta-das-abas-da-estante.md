@@ -23,3 +23,4 @@ A decisão 013 previu que cada aba da Estante consultaria com `where('<marca>At'
 - Filmes além dos 200 mais recentes de uma marca não aparecem na Estante. Se isso virar problema, a opção 3 entra com cursor só depois do teto. Fica no backlog.
 - Com um total múltiplo exato de 20, o `hasMore` pede mais um passo, que volta igual. Isso custa uma releitura da aba.
 - A decisão 013 aponta para esta decisão no lugar do `where('<marca>At', '!=', null)`.
+- **Emenda (sessão 055):** o filtro "Sua nota" da aba Já vi usa outra consulta: `where('rating', '>=', n).orderBy('rating', descending: true)`, com o mesmo limite crescente e o mesmo teto. A desigualdade e a ordem no mesmo campo usam o índice simples que o Firestore cria sozinho. A nota só existe com o `watchedAt` (decisão 018), então não é preciso filtrar a marca. Empates ficam pela ordem do id do documento.

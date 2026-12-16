@@ -950,4 +950,29 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get countryTurkey => 'Turquia';
+
+  @override
+  String get myRatingFilterOff => 'Com ou sem nota';
+
+  @override
+  String get myRatingFive => '5 estrelas';
+
+  @override
+  String get myRatingAny => 'Só os que têm nota';
+
+  @override
+  String get shelfMoviesEmptyRated => 'Nenhum filme com essa nota.';
+
+  @override
+  String get shelfSeriesEmptyRated => 'Nenhuma série com essa nota.';
+
+  @override
+  String myRatingAtLeast(int stars) {
+    return '$stars estrelas ou mais';
+  }
+
+  @override
+  String shelfRatedCapped(int count) {
+    return 'Mostrando $count, da maior nota para a menor.';
+  }
 }

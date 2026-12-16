@@ -64,20 +64,39 @@ class FirestoreShelfRepository implements ShelfRepository {
   }
 
   @override
-  Stream<ShelfPage> watchShelf(ShelfMark mark, {required int limit}) {
+  Stream<ShelfPage> watchShelf(ShelfMark mark, {required int limit}) =>
+      _watchPage(
+        limit,
+        (uid) => _gateway.watchShelf(uid, ShelfTitleModel.fieldOf(mark), limit),
+      );
+
+  @override
+  Stream<ShelfPage> watchRated(Rating minimum, {required int limit}) =>
+      _watchPage(
+        limit,
+        (uid) => _gateway.watchAtLeast(
+          uid,
+          ShelfTitleModel.ratingField,
+          minimum.halfStars,
+          limit,
+        ),
+      );
+
+  Stream<ShelfPage> _watchPage(
+    int limit,
+    Stream<List<ShelfDocument>> Function(String uid) watch,
+  ) {
     if (limit < 1) throw ArgumentError.value(limit, 'limit', 'menor que 1');
     final uid = _currentUid();
     if (uid == null) return Stream.error(const SignInRequiredFailure());
     return _track(
-      _gateway
-          .watchShelf(uid, ShelfTitleModel.fieldOf(mark), limit)
-          .transform(
-            StreamTransformer<List<ShelfDocument>, ShelfPage>.fromHandlers(
-              handleData: (documents, sink) =>
-                  sink.add(ShelfTitleModel.pageFrom(documents, limit: limit)),
-              handleError: _translateError,
-            ),
-          ),
+      watch(uid).transform(
+        StreamTransformer<List<ShelfDocument>, ShelfPage>.fromHandlers(
+          handleData: (documents, sink) =>
+              sink.add(ShelfTitleModel.pageFrom(documents, limit: limit)),
+          handleError: _translateError,
+        ),
+      ),
     );
   }
 
