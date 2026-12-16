@@ -69,14 +69,14 @@ final class DeleteField extends FieldWrite {
   String toString() => 'DeleteField()';
 }
 
-/// Um documento de `users/{uid}/movies`: o id (o do filme no TMDB, em
+/// Um documento de `users/{uid}/movies` ou `series`: o id (o do TMDB, em
 /// texto) e os campos, já como o [ShelfGateway.watchTitle] os entrega.
 typedef ShelfDocument = ({String id, Map<String, Object?> fields});
 
-/// Fachada fina sobre o `cloud_firestore` em `users/{uid}/movies/{titleId}`,
-/// para o repositório ser testado com fakes (decisão 013). Repassa as
-/// exceções do SDK (`FirebaseException`) sem traduzir: a tradução é do
-/// repositório.
+/// Fachada fina sobre o `cloud_firestore` em `users/{uid}/movies/{titleId}`
+/// ou `series/{titleId}`, uma coleção por instância (decisão 026), para o
+/// repositório ser testado com fakes (decisão 013). Repassa as exceções do
+/// SDK (`FirebaseException`) sem traduzir: a tradução é do repositório.
 abstract interface class ShelfGateway {
   /// Emite os campos do documento ao assinar e a cada mudança, com as datas
   /// já em `DateTime` (UTC). Uma data do servidor ainda pendente (escrita

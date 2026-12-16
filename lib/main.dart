@@ -23,6 +23,7 @@ import 'core/l10n/app_locale.dart';
 import 'core/licenses/font_licenses.dart';
 import 'core/links/external_link_opener.dart';
 import 'core/links/url_launcher_link_opener.dart';
+import 'core/media/media_kind.dart';
 import 'core/network/tmdb_client.dart';
 import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
@@ -228,6 +229,7 @@ ShelfRepository _connectFirestoreShelf(UserDataWriteLock writeLock) =>
       writeLock: writeLock,
       gateway: CloudFirestoreShelfGateway(
         firestore: FirebaseFirestore.instance,
+        kind: MediaKind.movies,
       ),
       currentUid: () => FirebaseAuth.instance.currentUser?.uid,
     );
@@ -238,7 +240,10 @@ MovieListsRepository _connectFirestoreLists(UserDataWriteLock writeLock) =>
       lists: CloudFirestoreMovieListsGateway(
         firestore: FirebaseFirestore.instance,
       ),
-      movies: CloudFirestoreShelfGateway(firestore: FirebaseFirestore.instance),
+      movies: CloudFirestoreShelfGateway(
+        firestore: FirebaseFirestore.instance,
+        kind: MediaKind.movies,
+      ),
       currentUid: () => FirebaseAuth.instance.currentUser?.uid,
       writeLock: writeLock,
     );

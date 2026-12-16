@@ -6,8 +6,9 @@ import '../entities/shelf_title.dart';
 import '../entities/title_copy.dart';
 import '../entities/watched_on.dart';
 
-/// As marcas do usuário logado em `users/{uid}/movies/{titleId}` (decisões
-/// 010 e 013). As falhas são as de `core/error/failures.dart`; a camada
+/// As marcas do usuário logado em `users/{uid}/movies/{titleId}` ou
+/// `series/{titleId}`: cada instância cuida só dos filmes ou só das séries
+/// (decisões 010, 013 e 026). As falhas são as de `core/error/failures.dart`; a camada
 /// `data` traduz os erros do SDK sem repassar a `message` da exceção.
 ///
 /// Sem ninguém logado, tudo falha com `SignInRequiredFailure`.
