@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/details/watch_options.dart';
@@ -11,8 +12,9 @@ import '../../helpers/test_app.dart';
 void main() {
   final l10n = lookupAppLocalizations(AppLocale.locale);
 
-  // Sem logo: com URL, o `cached_network_image` pede o `path_provider`, que
-  // não existe no teste (decisão 020).
+  // Sem logo nos testes com mais de um quadro: com URL, o
+  // `cached_network_image` pede o `path_provider`, que não existe no teste
+  // (decisão 020).
   const netflix = WatchProvider(id: 8, name: 'Netflix');
   const max = WatchProvider(id: 1899, name: 'Max');
   const apple = WatchProvider(id: 2, name: 'Apple TV');
@@ -49,6 +51,72 @@ void main() {
       'Apple TV',
       l10n.watchSource,
     ]);
+  });
+
+  testWidgets('deve pôr o grupo de graça entre a assinatura e o aluguel', (
+    tester,
+  ) async {
+    await pumpSection(
+      tester,
+      WatchOptions(
+        subscription: const [netflix],
+        free: const [max],
+        rentOrBuy: const [apple],
+      ),
+    );
+
+    final labels = [
+      l10n.watchSubscription,
+      l10n.watchFree,
+      l10n.watchRentOrBuy,
+    ];
+    expect(
+      tester
+          .widgetList<Text>(find.byType(Text))
+          .map((text) => text.data)
+          .where(labels.contains),
+      labels,
+    );
+  });
+
+  testWidgets('deve afastar os grupos mais que as linhas de um grupo', (
+    tester,
+  ) async {
+    useNarrowPhone(tester);
+    await pumpSection(
+      tester,
+      WatchOptions(
+        subscription: const [netflix, longName],
+        rentOrBuy: const [apple],
+      ),
+    );
+
+    double gap(Finder above, Finder below) =>
+        tester.getTopLeft(below).dy - tester.getBottomLeft(above).dy;
+    // O nome comprido é mais alto que o logo, e por isso dá a altura da linha.
+    final secondLine = find.text(longName.name);
+    expect(
+      gap(secondLine, find.text(l10n.watchRentOrBuy)),
+      greaterThan(gap(find.byType(ClipRRect).first, secondLine)),
+    );
+  });
+
+  testWidgets('deve pedir o logo do serviço ao TMDB', (tester) async {
+    await pumpSection(
+      tester,
+      WatchOptions(
+        subscription: const [
+          WatchProvider(id: 8, name: 'Netflix', logoPath: '/netflix.jpg'),
+        ],
+      ),
+    );
+
+    expect(
+      tester
+          .widget<CachedNetworkImage>(find.byType(CachedNetworkImage))
+          .imageUrl,
+      'https://image.tmdb.org/t/p/w92/netflix.jpg',
+    );
   });
 
   testWidgets('deve mostrar os serviços de graça', (tester) async {

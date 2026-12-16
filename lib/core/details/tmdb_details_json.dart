@@ -28,10 +28,34 @@ abstract final class TmdbDetailsJson {
         ?_watchProvider(provider),
     ];
     return WatchOptions(
-      subscription: providers('flatrate'),
-      free: [...providers('free'), ...providers('ads')],
-      rentOrBuy: [...providers('rent'), ...providers('buy')],
+      subscription: _withoutAdVariants(providers('flatrate')),
+      free: _withoutAdVariants([...providers('free'), ...providers('ads')]),
+      rentOrBuy: _withoutAdVariants([
+        ...providers('rent'),
+        ...providers('buy'),
+      ]),
     );
+  }
+
+  static const _adVariantSuffix = ' with Ads';
+
+  // O TMDB manda o plano com anúncios como outro serviço, com o nome em
+  // inglês ("Netflix Standard with Ads"). Ao lado do serviço principal, ele
+  // só repete a informação.
+  static List<WatchProvider> _withoutAdVariants(List<WatchProvider> providers) {
+    bool repeatsMainService(WatchProvider variant) {
+      if (!variant.name.endsWith(_adVariantSuffix)) return false;
+      return providers.any(
+        (main) =>
+            !main.name.endsWith(_adVariantSuffix) &&
+            variant.name.startsWith('${main.name} '),
+      );
+    }
+
+    return [
+      for (final provider in providers)
+        if (!repeatsMainService(provider)) provider,
+    ];
   }
 
   static WatchProvider? _watchProvider(Map<String, Object?> json) {

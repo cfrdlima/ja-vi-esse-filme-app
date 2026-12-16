@@ -10,8 +10,9 @@ import 'title_details.dart';
 import 'trailer_list.dart';
 import 'watch_section.dart';
 
-/// Sucesso dos detalhes: cabeçalho, marcas, onde assistir, gêneros,
-/// sinopse, elenco e trailers (override `detalhes.md`). O que o TMDB não mandou some, sem traço.
+/// Sucesso dos detalhes: cabeçalho, marcas, onde assistir, gêneros, sinopse,
+/// elenco e trailers (override `detalhes.md`). O que o TMDB não mandou some,
+/// sem traço.
 class DetailsContent extends StatelessWidget {
   const DetailsContent({
     required this.details,

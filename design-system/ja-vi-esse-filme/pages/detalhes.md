@@ -31,6 +31,8 @@
 - **Onde:** logo abaixo das marcas, antes dos gêneros. No filme e na série, com os mesmos componentes. Sem nenhum serviço no Brasil, a seção some, com o crédito junto.
 - Título de seção "Onde assistir" em `titleMedium`, marcado como cabeçalho.
 - **Três grupos**, nesta ordem: "Na assinatura", "De graça" (com ou sem anúncios) e "Alugar ou comprar". Rótulo em `titleSmall` `onSurfaceVariant`; o grupo vazio some. Um serviço aparece uma vez por grupo.
+- **Entre grupos:** 16dp (duas vezes `sm`), mais que os 8dp entre as linhas de um grupo, para ver onde cada um acaba.
+- **Plano com anúncios:** o TMDB o manda como outro serviço ("Netflix Standard with Ads"). Ele some quando o serviço principal está no mesmo grupo, e fica quando é a única forma de ver ali. Os canais ("HBO Max Amazon Channel") ficam, porque são outra assinatura.
 - **Cada serviço:** o logo quadrado de **32dp** (`AppSizes.providerLogo`, `w92`, raio `sm`) e o nome em `bodyMedium`, sem limite de linhas. Um `Wrap` com espaçamento `md` quebra a linha. Sem logo, um quadro com o ícone `live_tv`.
 - **Só informativo:** nada é tocável. O TMDB não dá o link do serviço, só o de uma página dele.
 - **Leitor de tela:** um nó por grupo, "Na assinatura: Netflix, Max". Logos e textos ficam fora da árvore de semântica.

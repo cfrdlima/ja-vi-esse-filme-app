@@ -33,7 +33,12 @@ class WatchSection extends StatelessWidget {
         SectionTitle(text: l10n.detailsWatchTitle),
         for (final (label, providers) in groups)
           if (providers.isNotEmpty)
-            _ProviderGroup(label: label, providers: providers),
+            Padding(
+              // Com o `spacing` da coluna, separa os grupos mais que as linhas
+              // de serviços dentro de cada um.
+              padding: EdgeInsets.only(bottom: spacing.sm),
+              child: _ProviderGroup(label: label, providers: providers),
+            ),
         Text(
           l10n.watchSource,
           style: theme.textTheme.bodySmall?.copyWith(

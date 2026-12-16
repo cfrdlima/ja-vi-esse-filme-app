@@ -75,6 +75,60 @@ void main() {
     expect(ids(options.subscription), [2]);
   });
 
+  group('variante com anúncios', () {
+    List<String> subscriptionNames(List<String> names) => [
+      for (final provider in parseBrazil({
+        'flatrate': [
+          for (final (index, name) in names.indexed)
+            provider(index, name: name),
+        ],
+      }).subscription)
+        provider.name,
+    ];
+
+    test('deve sumir quando o serviço principal está no grupo', () {
+      expect(
+        subscriptionNames([
+          'Netflix Standard with Ads',
+          'Netflix',
+          'Amazon Prime Video',
+          'Amazon Prime Video with Ads',
+        ]),
+        ['Netflix', 'Amazon Prime Video'],
+      );
+    });
+
+    test('deve ficar quando é a única forma de ver no serviço', () {
+      expect(subscriptionNames(['Max', 'Netflix Standard with Ads']), [
+        'Max',
+        'Netflix Standard with Ads',
+      ]);
+    });
+
+    test('não deve confundir serviços que só começam com as mesmas letras', () {
+      expect(subscriptionNames(['Net', 'Netflix with Ads']), [
+        'Net',
+        'Netflix with Ads',
+      ]);
+    });
+
+    test('deve manter o canal, que é outra assinatura', () {
+      expect(subscriptionNames(['HBO Max', 'HBO Max Amazon Channel']), [
+        'HBO Max',
+        'HBO Max Amazon Channel',
+      ]);
+    });
+
+    test('deve ficar quando o serviço principal está em outro grupo', () {
+      final options = parseBrazil({
+        'flatrate': [provider(1, name: 'Netflix with Ads')],
+        'buy': [provider(2, name: 'Netflix')],
+      });
+
+      expect(ids(options.subscription), [1]);
+    });
+  });
+
   test('deve ficar sem logo quando o caminho é inválido', () {
     final options = parseBrazil({
       'flatrate': [provider(1, logo: '//outro.host/x.jpg')],
