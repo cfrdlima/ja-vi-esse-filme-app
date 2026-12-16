@@ -20,6 +20,7 @@ void main() {
     final repository = FakeMovieRepository();
     final notifier = MovieSearchResultsNotifier(
       repository: repository,
+      searchPeople: (_) async => const [],
       query: SearchQuery('matrix'),
     );
     addTearDown(notifier.dispose);
@@ -35,6 +36,7 @@ void main() {
     final repository = FakeSeriesRepository();
     final notifier = SeriesSearchResultsNotifier(
       repository: repository,
+      searchPeople: (_) async => const [],
       query: SearchQuery('dark'),
     );
     addTearDown(notifier.dispose);
@@ -50,6 +52,7 @@ void main() {
     final repository = FakeMovieRepository();
     final notifier = MovieSearchResultsNotifier(
       repository: repository,
+      searchPeople: (_) async => const [],
       query: SearchQuery('dark'),
     );
     addTearDown(notifier.dispose);
@@ -68,6 +71,7 @@ void main() {
     final repository = FakeSeriesRepository();
     final notifier = SeriesSearchResultsNotifier(
       repository: repository,
+      searchPeople: (_) async => const [],
       query: SearchQuery('dark'),
     );
     addTearDown(notifier.dispose);

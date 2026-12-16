@@ -53,11 +53,7 @@ class SearchScreen extends StatelessWidget {
       ),
     );
     final body = Expanded(
-      child: _SearchBody(
-        kind: search.kind,
-        state: search.state,
-        people: search.people,
-      ),
+      child: _SearchBody(kind: search.kind, state: search.state),
     );
     return Scaffold(
       appBar: AppBar(title: Text(l10n.searchTitle)),
@@ -152,26 +148,14 @@ class _SearchFieldState extends State<_SearchField> {
 }
 
 class _SearchBody extends StatelessWidget {
-  const _SearchBody({
-    required this.kind,
-    required this.state,
-    required this.people,
-  });
+  const _SearchBody({required this.kind, required this.state});
 
   final MediaKind kind;
   final SearchState state;
-  final List<PersonSummary> people;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final peopleStrip = people.isEmpty
-        ? null
-        : PeopleStrip(
-            people: people,
-            onTap: (person) =>
-                context.go(AppRoutes.person(AppRoutes.search, person.id)),
-          );
     return switch (state) {
       SearchIdle() => _IdleView(kind: kind),
       SearchTooLong() => StateMessage(
@@ -183,13 +167,13 @@ class _SearchBody extends StatelessWidget {
         builder: (_, _) => PagedSeriesView(
           key: ObjectKey(results),
           notifier: results,
-          header: peopleStrip,
+          header: _peopleStrip(context, results.people),
           onSeriesTap: (series) => context.go(
             AppRoutes.seriesDetails(AppRoutes.search, series.id),
             extra: series,
           ),
           empty: StateMessage(
-            message: people.isEmpty
+            message: results.people.isEmpty
                 ? l10n.searchSeriesEmpty(results.query.text)
                 : l10n.searchOnlyPeople,
           ),
@@ -201,14 +185,14 @@ class _SearchBody extends StatelessWidget {
           // Um termo novo é uma grade nova, que começa do topo.
           key: ObjectKey(results),
           notifier: results,
-          header: peopleStrip,
+          header: _peopleStrip(context, results.people),
           onMovieTap: (movie) => context.go(
             AppRoutes.movieDetails(AppRoutes.search, movie.id),
             extra: movie,
           ),
           // Repetir a mesma busca daria o mesmo vazio: a ação é mudar o termo.
           empty: StateMessage(
-            message: people.isEmpty
+            message: results.people.isEmpty
                 ? l10n.searchEmpty(results.query.text)
                 : l10n.searchOnlyPeople,
           ),
@@ -217,6 +201,15 @@ class _SearchBody extends StatelessWidget {
     };
   }
 }
+
+Widget? _peopleStrip(BuildContext context, List<PersonSummary> people) =>
+    people.isEmpty
+    ? null
+    : PeopleStrip(
+        people: people,
+        onTap: (person) =>
+            context.go(AppRoutes.person(AppRoutes.search, person.id)),
+      );
 
 /// O convite a buscar e os gêneros do lado escolhido no seletor.
 class _IdleView extends StatelessWidget {

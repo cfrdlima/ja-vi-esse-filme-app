@@ -19,7 +19,7 @@
 ## Filmes e séries
 - O seletor "Filmes | Séries" das outras telas (decisão 026), começando em Filmes. Com só um dos tipos, o seletor some, e um título de seção ("Filmes" ou "Séries") fica no lugar.
 - Grade de pôsteres igual à do Descobrir, com até **30** títulos de cada tipo, os mais conhecidos primeiro (mais votos no TMDB; a popularidade do TMDB premia o que está no ar, e não o que a pessoa lembra).
-- O que a pessoa atuou, **dirigiu ou criou** (sessão 057), tudo junto: quem procura um diretor quer ver os filmes dele. Produção e roteiro ficam de fora. Entrevistas, telejornais, imagens de arquivo e aparições como a própria pessoa ficam de fora, e só aparecem quando ela não tem nenhum papel (apresentadores).
+- O que a pessoa atuou, **dirigiu** (filmes) **ou criou** (séries) (sessão 057), tudo junto: quem procura um diretor quer ver os filmes dele. Produção, roteiro e direção de episódio ficam de fora. Entrevistas, telejornais, imagens de arquivo e aparições como a própria pessoa ficam de fora, e só aparecem quando ela não tem nenhum papel (apresentadores).
 - Sem nenhum título: "Nenhum filme ou série para mostrar."
 
 ## Navegação

@@ -34,7 +34,13 @@ class SeriesDetailsContent extends StatelessWidget {
   final Key? posterKey;
 
   String? _whatIsNext(AppLocalizations l10n) {
-    if (details.nextEpisode case final next?) {
+    final today = DateUtils.dateOnly(DateTime.now());
+    // O TMDB pode demorar a trocar o episódio que já foi ao ar.
+    if (details.nextEpisode case final next?
+        when !next.airDate.isBefore(today)) {
+      if (next.season == SeasonSummary.specialsNumber) {
+        return l10n.seriesNextSpecial(next.airDate);
+      }
       return l10n.seriesNextEpisode(next.airDate, next.season, next.number);
     }
     return switch (details.status) {

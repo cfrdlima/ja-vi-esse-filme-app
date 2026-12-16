@@ -30,7 +30,7 @@
 - Acima dos títulos, e rolando com eles, a seção "Pessoas": uma faixa de `ActionChip` com a foto e o nome, que rola para o lado. O toque abre a página da pessoa. Sem ninguém, a faixa some.
 - Usa o mesmo campo: não há aba nem seletor novo. Trocar entre Filmes e Séries mantém as mesmas pessoas, sem pedir de novo.
 - Só entra quem tem foto e algum trabalho conhecido no TMDB, para o nome de um filme não encher a faixa de homônimos.
-- As pessoas são um extra: enquanto carregam ou se falharem, a faixa não aparece, e o erro dos títulos é o único da tela.
+- As pessoas chegam **junto** dos títulos, que as esperam por até 3 s: uma faixa atrasada empurraria a grade debaixo do dedo. Se falharem, os títulos aparecem sem a faixa; sem títulos também, a tela mostra o erro com "Tentar de novo", e não um vazio falso.
 - Com pessoas e sem títulos: "Nenhum título com esse nome. Toque numa pessoa acima para ver os trabalhos dela."
 
 ## Debounce e validação

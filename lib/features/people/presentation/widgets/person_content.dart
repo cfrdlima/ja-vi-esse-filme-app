@@ -16,7 +16,7 @@ import '../../../series/domain/entities/series.dart';
 import '../../../series/presentation/widgets/series_poster.dart';
 import '../../domain/entities/person.dart';
 
-/// Sucesso da página da pessoa: foto, biografia e os títulos em que atuou
+/// Sucesso da página da pessoa: foto, biografia e os títulos dela
 /// (override `pessoa.md`).
 class PersonContent extends StatefulWidget {
   const PersonContent({

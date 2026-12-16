@@ -70,8 +70,9 @@ final class PersonModel {
       TmdbJson.nonEmpty(TmdbJson.nonEmpty(value)?.trim());
 
   // Do `crew`, só o que faz alguém ser conhecido por um título: dirigir um
-  // filme ou criar uma série. Produzir e roteirizar encheriam a página.
-  static const _authorJobs = {'Director', 'Creator'};
+  // filme ou criar uma série. Produzir,
+  // roteirizar ou dirigir um episódio encheriam a página.
+  static const _authorJobs = {'movie': 'Director', 'tv': 'Creator'};
 
   Iterable<Map<String, Object?>> _combined(String block) =>
       TmdbDetailsJson.objects(
@@ -84,7 +85,9 @@ final class PersonModel {
   ) => parseTmdbItems([
     for (final item in [
       ..._combined('cast'),
-      ..._combined('crew').where((item) => _authorJobs.contains(item['job'])),
+      ..._combined(
+        'crew',
+      ).where((item) => item['job'] == _authorJobs[mediaType]),
     ])
       if (item['media_type'] == mediaType) item,
   ], (item) => _credit(item, parseTitle(item)));
@@ -97,6 +100,7 @@ final class PersonModel {
           _ => 0,
         },
         isAppearance: _isAppearance(item),
+        isAuthorship: _authorJobs.containsValue(item['job']),
       );
 
   static bool _isAppearance(Map<String, Object?> item) {

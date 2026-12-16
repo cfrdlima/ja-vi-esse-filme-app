@@ -256,6 +256,12 @@ abstract class AppLocalizations {
   /// **'Próximo episódio: {date} (temporada {season}, episódio {number})'**
   String seriesNextEpisode(DateTime date, int season, int number);
 
+  /// Como seriesNextEpisode, para um episódio fora das temporadas
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximo episódio: {date} (especial)'**
+  String seriesNextSpecial(DateTime date);
+
   /// Série que continua, sem episódio marcado
   ///
   /// In pt, this message translates to:

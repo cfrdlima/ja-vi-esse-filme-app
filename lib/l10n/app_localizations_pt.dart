@@ -105,6 +105,14 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String seriesNextSpecial(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Próximo episódio: $dateString (especial)';
+  }
+
+  @override
   String get seriesNextUnknown => 'Próximo episódio ainda sem data';
 
   @override

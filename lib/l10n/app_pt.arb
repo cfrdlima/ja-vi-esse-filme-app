@@ -60,6 +60,11 @@
     "description": "Cabeçalho dos detalhes da série com episódio marcado",
     "placeholders": { "date": { "type": "DateTime", "format": "yMd" }, "season": { "type": "int" }, "number": { "type": "int" } }
   },
+  "seriesNextSpecial": "Próximo episódio: {date} (especial)",
+  "@seriesNextSpecial": {
+    "description": "Como seriesNextEpisode, para um episódio fora das temporadas",
+    "placeholders": { "date": { "type": "DateTime", "format": "yMd" } }
+  },
   "seriesNextUnknown": "Próximo episódio ainda sem data",
   "@seriesNextUnknown": { "description": "Série que continua, sem episódio marcado" },
   "seriesEnded": "Série encerrada",

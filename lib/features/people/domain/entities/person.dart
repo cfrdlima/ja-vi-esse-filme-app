@@ -10,6 +10,7 @@ final class PersonCredit<T> {
     required this.title,
     this.voteCount = 0,
     this.isAppearance = false,
+    this.isAuthorship = false,
   });
 
   final T title;
@@ -20,9 +21,12 @@ final class PersonCredit<T> {
   /// Entrevista, telejornal, imagem de arquivo ou a pessoa como ela mesma, e
   /// não um papel.
   final bool isAppearance;
+
+  /// A pessoa dirigiu ou criou o título, e não atuou nele.
+  final bool isAuthorship;
 }
 
-/// Pessoa do elenco, com os filmes e as séries que a página dela mostra.
+/// Pessoa do elenco ou da direção, com os filmes e as séries que a página dela mostra.
 final class Person {
   factory Person({
     required int id,
@@ -37,7 +41,7 @@ final class Person {
     final hasRole = [
       ...movieCredits,
       ...seriesCredits,
-    ].any((credit) => !credit.isAppearance);
+    ].any((credit) => !credit.isAppearance && !credit.isAuthorship);
     return Person._(
       id: id,
       name: name,

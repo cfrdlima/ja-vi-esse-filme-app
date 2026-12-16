@@ -80,6 +80,7 @@ class _UnderHeader extends StatelessWidget {
     if (header == null) return child;
     return LayoutBuilder(
       builder: (_, constraints) => SingleChildScrollView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         child: Column(
           children: [
             header,
