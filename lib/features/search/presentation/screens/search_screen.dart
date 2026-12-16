@@ -120,7 +120,9 @@ class _SearchBody extends StatelessWidget {
       SearchTooLong() => StateMessage(
         message: l10n.searchTooLong(SearchQuery.maxLength),
       ),
-      SearchActive(:final results) => ListenableBuilder(
+      SearchWaiting() => const SizedBox.shrink(),
+      SeriesSearchActive() => const SizedBox.shrink(),
+      MovieSearchActive(:final results) => ListenableBuilder(
         listenable: results,
         builder: (_, _) => PagedMoviesView(
           // Um termo novo é uma grade nova, que começa do topo.

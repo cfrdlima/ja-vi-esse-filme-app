@@ -66,7 +66,10 @@ GoRouter createAppRouter({
       tabBranch(
         path: AppRoutes.search,
         root: ChangeNotifierProvider(
-          create: (_) => SearchNotifier(repository: movieRepository),
+          create: (_) => SearchNotifier(
+            movieRepository: movieRepository,
+            seriesRepository: seriesRepository,
+          ),
           child: const SearchScreen(),
         ),
         routes: [_movieDetailsRoute(movieRepository)],

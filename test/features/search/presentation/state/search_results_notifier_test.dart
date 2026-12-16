@@ -3,30 +3,46 @@ import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_results_notifier.dart';
 
 import '../../../../helpers/fake_movie_repository.dart';
+import '../../../../helpers/fake_series_repository.dart';
 
 void main() {
-  late FakeMovieRepository repository;
-  late SearchResultsNotifier notifier;
-
-  setUp(() {
-    repository = FakeMovieRepository();
-    notifier = SearchResultsNotifier(
-      repository: repository,
+  test('deve expor o termo da busca', () {
+    final notifier = MovieSearchResultsNotifier(
+      repository: FakeMovieRepository(),
       query: SearchQuery('matrix'),
     );
-  });
+    addTearDown(notifier.dispose);
 
-  tearDown(() => notifier.dispose());
-
-  test('deve expor o termo da busca', () {
     expect(notifier.query, SearchQuery('matrix'));
   });
 
-  test('deve pedir a busca do termo recebido', () async {
+  test('deve pedir aos filmes a busca do termo recebido', () async {
+    final repository = FakeMovieRepository();
+    final notifier = MovieSearchResultsNotifier(
+      repository: repository,
+      query: SearchQuery('matrix'),
+    );
+    addTearDown(notifier.dispose);
+
     final future = notifier.load();
     repository.complete(moviePage(page: 1));
     await future;
 
     expect(repository.requestedQueries, [SearchQuery('matrix')]);
+  });
+
+  test('deve pedir às séries a busca do termo recebido', () async {
+    final repository = FakeSeriesRepository();
+    final notifier = SeriesSearchResultsNotifier(
+      repository: repository,
+      query: SearchQuery('dark'),
+    );
+    addTearDown(notifier.dispose);
+
+    final future = notifier.load();
+    repository.complete(seriesPage(page: 1));
+    await future;
+
+    expect(repository.requestedQueries, [SearchQuery('dark')]);
   });
 }

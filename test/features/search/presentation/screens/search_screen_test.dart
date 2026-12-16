@@ -12,19 +12,27 @@ import 'package:provider/provider.dart';
 
 import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/fake_movie_repository.dart';
+import '../../../../helpers/fake_series_repository.dart';
 import '../../../../helpers/test_app.dart';
 
 void main() {
   final l10n = lookupAppLocalizations(AppLocale.locale);
   late FakeMovieRepository repository;
+  late FakeSeriesRepository seriesRepository;
 
-  setUp(() => repository = FakeMovieRepository());
+  setUp(() {
+    repository = FakeMovieRepository();
+    seriesRepository = FakeSeriesRepository();
+  });
 
   // O provider cria e descarta o notifier com a árvore, como no app: o
   // debounce pendente é cancelado antes da checagem de timers do teste.
   Widget screen() => testApp(
     home: ChangeNotifierProvider(
-      create: (_) => SearchNotifier(repository: repository),
+      create: (_) => SearchNotifier(
+        movieRepository: repository,
+        seriesRepository: seriesRepository,
+      ),
       child: const SearchScreen(),
     ),
   );

@@ -5,28 +5,37 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/paging/paged_state.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
+import 'package:ja_vi_esse_filme/core/widgets/media_kind_selector.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_results_notifier.dart';
 
 import '../../../../helpers/fake_movie_repository.dart';
+import '../../../../helpers/fake_series_repository.dart';
 
 void main() {
   late FakeMovieRepository repository;
+  late FakeSeriesRepository seriesRepository;
 
-  setUp(() => repository = FakeMovieRepository());
+  setUp(() {
+    repository = FakeMovieRepository();
+    seriesRepository = FakeSeriesRepository();
+  });
 
   /// Roda [body] com o relógio falso e descarta o notifier no fim.
   void withNotifier(void Function(SearchNotifier, FakeAsync) body) {
     fakeAsync((async) {
-      final notifier = SearchNotifier(repository: repository);
+      final notifier = SearchNotifier(
+        movieRepository: repository,
+        seriesRepository: seriesRepository,
+      );
       body(notifier, async);
       notifier.dispose();
       async.flushMicrotasks();
     });
   }
 
-  SearchResultsNotifier resultsOf(SearchNotifier notifier) =>
+  SearchResultsNotifier<Object> resultsOf(SearchNotifier notifier) =>
       (notifier.state as SearchActive).results;
 
   test('deve esperar 400 ms depois da última tecla', () {
@@ -348,7 +357,10 @@ void main() {
 
     test('dispose deve cancelar a espera', () {
       fakeAsync((async) {
-        final notifier = SearchNotifier(repository: repository);
+        final notifier = SearchNotifier(
+          movieRepository: repository,
+          seriesRepository: seriesRepository,
+        );
         rateLimited(notifier, async);
         notifier.onQueryChanged('matriz');
         async.elapse(SearchNotifier.debounce);
@@ -450,10 +462,239 @@ void main() {
     });
   });
 
+  group('filmes ou séries', () {
+    const wait = Duration(seconds: 10);
+
+    test('deve começar em filmes', () {
+      withNotifier((notifier, _) {
+        expect(notifier.kind, MediaKind.movies);
+      });
+    });
+
+    test('deve buscar na hora nas séries o termo do campo', () {
+      withNotifier((notifier, async) {
+        notifier.onQueryChanged('dark');
+        async.elapse(SearchNotifier.debounce);
+
+        notifier.select(MediaKind.series);
+
+        expect(seriesRepository.requestedQueries, [SearchQuery('dark')]);
+      });
+    });
+
+    test('deve abrir a lista de séries', () {
+      withNotifier((notifier, _) {
+        notifier
+          ..submit('dark')
+          ..select(MediaKind.series);
+
+        expect(notifier.state, isA<SeriesSearchActive>());
+      });
+    });
+
+    test('deve buscar nos filmes ao voltar', () {
+      withNotifier((notifier, _) {
+        notifier
+          ..submit('dark')
+          ..select(MediaKind.series)
+          ..select(MediaKind.movies);
+
+        expect(repository.requestedQueries, [
+          SearchQuery('dark'),
+          SearchQuery('dark'),
+        ]);
+      });
+    });
+
+    test('deve buscar nas séries o termo digitado depois da troca', () {
+      withNotifier((notifier, async) {
+        notifier
+          ..select(MediaKind.series)
+          ..onQueryChanged('dark');
+        async.elapse(SearchNotifier.debounce);
+
+        expect(
+          (
+            seriesRepository.requestedQueries.length,
+            repository.requestedQueries.length,
+          ),
+          (1, 0),
+        );
+      });
+    });
+
+    test('tocar no lado já escolhido não deve pedir de novo', () {
+      withNotifier((notifier, _) {
+        notifier
+          ..submit('dark')
+          ..select(MediaKind.movies);
+
+        expect(repository.requestedQueries, [SearchQuery('dark')]);
+      });
+    });
+
+    test('sem termo não deve pedir nada', () {
+      withNotifier((notifier, async) {
+        notifier.select(MediaKind.series);
+        async.elapse(SearchNotifier.debounce);
+
+        expect(seriesRepository.requestedQueries, isEmpty);
+      });
+    });
+
+    test('sem termo deve notificar a troca', () {
+      withNotifier((notifier, _) {
+        var notified = 0;
+        notifier
+          ..addListener(() => notified++)
+          ..select(MediaKind.series);
+
+        expect((notifier.kind, notified), (MediaKind.series, 1));
+      });
+    });
+
+    test('depois de limpar não deve buscar o termo apagado', () {
+      withNotifier((notifier, _) {
+        notifier
+          ..submit('dark')
+          ..clear()
+          ..select(MediaKind.series);
+
+        expect(seriesRepository.requestedQueries, isEmpty);
+      });
+    });
+
+    test('limpar deve manter o lado escolhido', () {
+      withNotifier((notifier, _) {
+        notifier
+          ..select(MediaKind.series)
+          ..clear();
+
+        expect(notifier.kind, MediaKind.series);
+      });
+    });
+
+    test('durante o debounce deve fazer um pedido só, nas séries', () {
+      withNotifier((notifier, async) {
+        notifier
+          ..onQueryChanged('dark')
+          ..select(MediaKind.series);
+        async.elapse(SearchNotifier.debounce);
+
+        expect(
+          (
+            seriesRepository.requestedQueries.length,
+            repository.requestedQueries.length,
+          ),
+          (1, 0),
+        );
+      });
+    });
+
+    test('deve descartar a resposta atrasada do lado anterior', () {
+      withNotifier((notifier, async) {
+        notifier
+          ..submit('dark')
+          ..select(MediaKind.series);
+
+        repository.complete(moviePage(page: 1));
+        async.flushMicrotasks();
+
+        expect(resultsOf(notifier).state, isA<PagedLoading<Object>>());
+      });
+    });
+
+    test('deve descartar a lista do lado anterior', () {
+      withNotifier((notifier, _) {
+        notifier.submit('dark');
+        final previous = resultsOf(notifier);
+
+        notifier.select(MediaKind.series);
+
+        expect(() => previous.addListener(() {}), throwsFlutterError);
+      });
+    });
+
+    group('na espera do 429', () {
+      void rateLimited(SearchNotifier notifier, FakeAsync async) {
+        notifier.submit('dark');
+        repository.fail(const RateLimitFailure(retryAfter: wait));
+        async.flushMicrotasks();
+      }
+
+      test('não deve pedir as séries', () {
+        withNotifier((notifier, async) {
+          rateLimited(notifier, async);
+
+          notifier.select(MediaKind.series);
+
+          expect(seriesRepository.requestedQueries, isEmpty);
+        });
+      });
+
+      test('deve sair da lista de filmes e dizer que está esperando', () {
+        withNotifier((notifier, async) {
+          rateLimited(notifier, async);
+
+          notifier.select(MediaKind.series);
+
+          expect(notifier.state, isA<SearchWaiting>());
+        });
+      });
+
+      test('deve pedir as séries quando a espera acaba', () {
+        withNotifier((notifier, async) {
+          rateLimited(notifier, async);
+          notifier.select(MediaKind.series);
+
+          async.elapse(wait);
+
+          expect(seriesRepository.requestedQueries, [SearchQuery('dark')]);
+        });
+      });
+
+      test('voltar aos filmes deve pedir uma vez só, no fim da espera', () {
+        withNotifier((notifier, async) {
+          rateLimited(notifier, async);
+          notifier
+            ..select(MediaKind.series)
+            ..select(MediaKind.movies);
+
+          async.elapse(wait);
+
+          expect(
+            (
+              repository.requestedQueries.length,
+              seriesRepository.requestedQueries.length,
+            ),
+            (2, 0),
+          );
+        });
+      });
+
+      test('o 429 das séries deve segurar também os filmes', () {
+        withNotifier((notifier, async) {
+          notifier
+            ..select(MediaKind.series)
+            ..submit('dark');
+          seriesRepository.fail(const RateLimitFailure(retryAfter: wait));
+          async.flushMicrotasks();
+
+          notifier.select(MediaKind.movies);
+
+          expect(repository.requestedQueries, isEmpty);
+        });
+      });
+    });
+  });
+
   group('dispose', () {
     test('deve cancelar a espera pendente', () {
       fakeAsync((async) {
-        SearchNotifier(repository: repository)
+        SearchNotifier(
+            movieRepository: repository,
+            seriesRepository: seriesRepository,
+          )
           ..onQueryChanged('matrix')
           ..dispose();
         async.elapse(SearchNotifier.debounce);
@@ -464,8 +705,10 @@ void main() {
 
     test('deve descartar a lista da busca', () {
       fakeAsync((async) {
-        final notifier = SearchNotifier(repository: repository)
-          ..onQueryChanged('matrix');
+        final notifier = SearchNotifier(
+          movieRepository: repository,
+          seriesRepository: seriesRepository,
+        )..onQueryChanged('matrix');
         async.elapse(SearchNotifier.debounce);
         final results = resultsOf(notifier);
 
