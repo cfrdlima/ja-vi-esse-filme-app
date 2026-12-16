@@ -9,6 +9,7 @@ void main() {
   test('deve expor o termo da busca', () {
     final notifier = MovieSearchResultsNotifier(
       repository: FakeMovieRepository(),
+      searchPeople: (_) async => const [],
       query: SearchQuery('matrix'),
     );
     addTearDown(notifier.dispose);
