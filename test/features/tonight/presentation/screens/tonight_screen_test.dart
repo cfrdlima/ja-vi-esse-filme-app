@@ -175,6 +175,9 @@ void main() {
     await pumpScreen(tester);
     await answer(tester);
 
+    // O "Ver detalhes" acende com animação.
+    await tester.pumpAndSettle();
+
     await expectAccessible(tester);
   });
 

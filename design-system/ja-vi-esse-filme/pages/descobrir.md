@@ -25,6 +25,9 @@
 - Num celular em pé, o seletor e os chips ficam presos no topo. Quando sobrariam menos de cerca de 240dp para a grade (celular deitado, ou celular pequeno com a fonte grande), eles rolam junto com a grade, para os pôsteres não sumirem (`DiscoverLayout`).
 - As séries usam a mesma grade e os mesmos quatro estados dos filmes, com os textos de série.
 
+## Botão "O que ver hoje?" (sessão 058)
+- Botão flutuante com ícone e texto, nos filmes e nas séries. O fim da grade reserva 88dp, para o "Tentar de novo" do rodapé não ficar debaixo dele. A tela está em `sortear.md`.
+
 ## Seletor de categoria
 - Acima da grade: `ChoiceChip` de seleção única (filmes: Em alta, Em cartaz, Em breve e Melhores; séries: Em alta, No ar e Melhores) dentro de um `Wrap`, com espaçamento `sm` e padding `md` nas laterais. Com fonte grande, os chips descem para a linha seguinte.
 - Sem o ícone de check (`chipTheme`): o selecionado se distingue pelo preenchimento e pela semântica `selected`. O rótulo tem respiro `xs` dos lados, e assim os quatro chips cabem numa linha num celular de 412dp com a fonte padrão.

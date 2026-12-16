@@ -33,17 +33,23 @@ final class TitleDraw {
   late List<int> _pagesLeft = _allPages();
   List<Suggestion> _titles = [];
   bool _foundInThisBag = false;
+  int? _lastId;
+  bool _cancelled = false;
 
   List<int> _allPages() => [for (var p = 1; p <= _lastPage; p++) p];
+
+  /// Ninguém mais espera o sorteio em andamento: ele termina sem título, em
+  /// vez de seguir lendo a Estante.
+  void cancel() => _cancelled = true;
 
   /// Nulo quando nada serve: ou não há título, ou a pessoa já viu todos.
   Future<Suggestion?> next() async {
     var skipped = 0;
-    while (true) {
+    while (!_cancelled) {
       if (_titles.isEmpty) {
         if (_pagesLeft.isEmpty) {
           _pagesLeft = _allPages();
-          if (!_foundInThisBag) return null;
+          if (!_foundInThisBag || _pagesLeft.isEmpty) return null;
           _foundInThisBag = false;
         }
         await _openPage();
@@ -53,8 +59,10 @@ final class TitleDraw {
       final skip = await wasSeen(title.id) || !await fits(title.id);
       if (skip && ++skipped < maxSkips) continue;
       _foundInThisBag = true;
+      _lastId = title.id;
       return title;
     }
+    return null;
   }
 
   Future<void> _openPage() async {
@@ -66,5 +74,10 @@ final class TitleDraw {
     _lastPage = min(_lastPage, result.totalPages);
     _pagesLeft.removeWhere((left) => left > _lastPage);
     _titles = [...result.items]..shuffle(random);
+    // O saco recomeçou com o título que acabou de sair: ele vai para o fundo,
+    // senão "Sortear outro" pareceria não funcionar.
+    if (_titles.length > 1 && _titles.last.id == _lastId) {
+      _titles.insert(0, _titles.removeLast());
+    }
   }
 }

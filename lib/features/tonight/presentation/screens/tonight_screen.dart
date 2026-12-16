@@ -56,6 +56,17 @@ class TonightScreen<G extends Object> extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tonightTitle)),
+      // Fora da rolagem: "Sortear outro" fica no mesmo lugar a cada sorteio.
+      bottomNavigationBar: switch (notifier.state) {
+        TonightLoading() || TonightDrawn() => _Actions(
+          onOpen: switch (notifier.state) {
+            TonightDrawn(:final suggestion) => () => onOpen(suggestion),
+            _ => null,
+          },
+          onAgain: () => unawaited(notifier.draw()),
+        ),
+        TonightEmpty() || TonightError() => null,
+      },
       body: ListView(
         padding: EdgeInsets.all(spacing.md),
         children: [
@@ -101,7 +112,6 @@ class TonightScreen<G extends Object> extends StatelessWidget {
               untitledLabel: untitledLabel,
               placeholderIcon: placeholderIcon,
               onOpen: () => onOpen(suggestion),
-              onAgain: () => unawaited(notifier.draw()),
             ),
             TonightEmpty() => StateMessage(
               message: l10n.tonightEmpty,
@@ -151,20 +161,17 @@ class _Drawn extends StatelessWidget {
     required this.untitledLabel,
     required this.placeholderIcon,
     required this.onOpen,
-    required this.onAgain,
   });
 
   final Suggestion suggestion;
   final String untitledLabel;
   final IconData placeholderIcon;
   final VoidCallback onOpen;
-  final VoidCallback onAgain;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final spacing = theme.extension<AppThemeTokens>()!.spacing;
-    final l10n = AppLocalizations.of(context);
     final title = suggestion.title.isEmpty ? untitledLabel : suggestion.title;
     return Column(
       children: [
@@ -205,21 +212,37 @@ class _Drawn extends StatelessWidget {
             TmdbRating(voteAverage: suggestion.voteAverage),
           ],
         ),
-        SizedBox(height: spacing.md),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: spacing.sm,
-          runSpacing: spacing.sm,
-          children: [
-            FilledButton(onPressed: onOpen, child: Text(l10n.tonightOpen)),
-            OutlinedButton.icon(
-              onPressed: onAgain,
-              icon: const Icon(Icons.casino_outlined),
-              label: Text(l10n.tonightAgain),
-            ),
-          ],
-        ),
       ],
+    );
+  }
+}
+
+class _Actions extends StatelessWidget {
+  const _Actions({required this.onOpen, required this.onAgain});
+
+  /// Nulo enquanto não há título sorteado.
+  final VoidCallback? onOpen;
+  final VoidCallback onAgain;
+
+  @override
+  Widget build(BuildContext context) {
+    final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
+    final l10n = AppLocalizations.of(context);
+    return Padding(
+      padding: EdgeInsets.all(spacing.md),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: spacing.sm,
+        runSpacing: spacing.sm,
+        children: [
+          FilledButton(onPressed: onOpen, child: Text(l10n.tonightOpen)),
+          OutlinedButton.icon(
+            onPressed: onAgain,
+            icon: const Icon(Icons.casino_outlined),
+            label: Text(l10n.tonightAgain),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -1565,7 +1565,7 @@ void main() {
       await tester.tap(find.text('Meus streamings'));
       await tester.pumpAndSettle();
       final opened = router.state.matchedLocation;
-      await tester.pageBack();
+      router.pop();
       await tester.pumpAndSettle();
 
       expect(

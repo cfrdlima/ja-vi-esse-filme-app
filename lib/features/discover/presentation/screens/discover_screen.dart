@@ -34,7 +34,6 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
       onSelected: (kind) => setState(() => _kind = kind),
     );
     final l10n = AppLocalizations.of(context);
-    final media = MediaQuery.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.discoverTitle)),
       floatingActionButton: FloatingActionButton.extended(
@@ -46,13 +45,20 @@ class _DiscoverScreenState extends State<DiscoverScreen> {
         label: Text(l10n.tonightTitle),
       ),
       // O fim da grade ("Tentar de novo") não pode ficar debaixo do botão.
-      body: MediaQuery(
-        data: media.copyWith(
-          padding: media.padding.copyWith(bottom: AppSizes.floatingButtonSpace),
-        ),
-        child: switch (_kind) {
-          MediaKind.movies => DiscoverMovies(selector: selector),
-          MediaKind.series => DiscoverSeries(selector: selector),
+      body: Builder(
+        builder: (context) {
+          final media = MediaQuery.of(context);
+          return MediaQuery(
+            data: media.copyWith(
+              padding: media.padding.copyWith(
+                bottom: AppSizes.floatingButtonSpace,
+              ),
+            ),
+            child: switch (_kind) {
+              MediaKind.movies => DiscoverMovies(selector: selector),
+              MediaKind.series => DiscoverSeries(selector: selector),
+            },
+          );
         },
       ),
     );

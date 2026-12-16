@@ -86,6 +86,7 @@ class TonightNotifier<G extends Object> extends ChangeNotifier {
     if (genre == _genre && filter == _filter) return;
     _genre = genre;
     _filter = filter;
+    _bag.cancel();
     _bag = _newBag();
     _drawing = false;
     unawaited(draw());
@@ -110,6 +111,7 @@ class TonightNotifier<G extends Object> extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _bag.cancel();
     super.dispose();
   }
 }

@@ -50,7 +50,9 @@ import '../../features/tonight/presentation/screens/tonight_screen.dart';
 import '../../features/tonight/presentation/state/tonight_notifier.dart';
 import '../../l10n/app_localizations.dart';
 import '../details/cast_member.dart';
+import '../explore/title_filter.dart';
 import '../media/by_media_kind.dart';
+import '../media/media_kind.dart';
 import '../paging/paged_result.dart';
 import 'app_routes.dart';
 import 'app_shell.dart';
@@ -381,52 +383,30 @@ GoRoute _seriesGenreRoute(SeriesRepository seriesRepository) => GoRoute(
 SeriesGenre? _seriesGenreOf(GoRouterState state) =>
     SeriesGenre.values.asNameMap()[state.pathParameters['genre']];
 
-/// "O que ver hoje?" dos filmes. Pula o que tem a marca Já vi na Estante.
-GoRoute _drawMovieRoute(MovieRepository movieRepository) => GoRoute(
-  path: 'sortear/filmes',
-  pageBuilder: (context, state) => MaterialPage(
-    key: state.pageKey,
-    child: ChangeNotifierProvider(
-      create: (context) {
-        final notifier = TonightNotifier<MovieGenre>(
-          explore: (genre, filter, {required page}) async {
-            final movies = await movieRepository.explore(
-              genre,
-              filter,
-              page: page,
-            );
-            return PagedResult(
-              items: [
-                for (final movie in movies.items) _movieSuggestion(movie),
-              ],
-              page: movies.page,
-              totalPages: movies.totalPages,
-            );
-          },
-          wasSeen: WasWatched(
-            context.read<ByMediaKind<ShelfRepository>>().movies,
-          ).call,
-          fits: (id, filter) =>
-              FitsRuntime(movieRepository)(id, filter.runtime),
-          random: Random(),
-        );
-        unawaited(notifier.draw());
-        return notifier;
-      },
-      child: Builder(
-        builder: (context) {
-          final l10n = AppLocalizations.of(context);
-          return TonightScreen<MovieGenre>(
+/// "O que ver hoje?" dos filmes.
+GoRoute _drawMovieRoute(MovieRepository movies) =>
+    _drawRoute<Movie, MovieGenre>(
+      kind: MediaKind.movies,
+      path: 'sortear/filmes',
+      explore: movies.explore,
+      suggestionOf: (movie) => Suggestion(
+        id: movie.id,
+        title: movie.title,
+        posterPath: movie.posterPath,
+        date: movie.releaseDate,
+        voteAverage: movie.voteAverage,
+      ),
+      fits: (id, filter) => FitsRuntime(movies)(id, filter.runtime),
+      screen: (l10n, {required onOpen, required onChooseStreamings}) =>
+          TonightScreen<MovieGenre>(
             genres: MovieGenre.values,
             genreLabelOf: (genre) => movieGenreLabel(l10n, genre),
             withRuntime: true,
             untitledLabel: l10n.movieUntitled,
             placeholderIcon: Icons.movie_outlined,
-            onOpen: (drawn) => _openOnTop(
-              context,
-              from: state,
-              location: AppRoutes.movieDetails(AppRoutes.discover, drawn.id),
-              extra: Movie(
+            onOpen: (drawn) => onOpen(
+              AppRoutes.movieDetails(AppRoutes.discover, drawn.id),
+              Movie(
                 id: drawn.id,
                 title: drawn.title,
                 posterPath: drawn.posterPath,
@@ -434,66 +414,34 @@ GoRoute _drawMovieRoute(MovieRepository movieRepository) => GoRoute(
                 voteAverage: drawn.voteAverage,
               ),
             ),
-            onChooseStreamings: () =>
-                _chooseStreamings(context, state, AppRoutes.discoverStreamings),
-          );
-        },
+            onChooseStreamings: onChooseStreamings,
+          ),
+    );
+
+/// "O que ver hoje?" das séries.
+GoRoute _drawSeriesRoute(SeriesRepository series) =>
+    _drawRoute<Series, SeriesGenre>(
+      kind: MediaKind.series,
+      path: 'sortear/series',
+      explore: series.explore,
+      suggestionOf: (one) => Suggestion(
+        id: one.id,
+        title: one.name,
+        posterPath: one.posterPath,
+        date: one.firstAirDate,
+        voteAverage: one.voteAverage,
       ),
-    ),
-  ),
-);
-
-Suggestion _movieSuggestion(Movie movie) => Suggestion(
-  id: movie.id,
-  title: movie.title,
-  posterPath: movie.posterPath,
-  date: movie.releaseDate,
-  voteAverage: movie.voteAverage,
-);
-
-/// "O que ver hoje?" das séries, como o dos filmes.
-GoRoute _drawSeriesRoute(SeriesRepository seriesRepository) => GoRoute(
-  path: 'sortear/series',
-  pageBuilder: (context, state) => MaterialPage(
-    key: state.pageKey,
-    child: ChangeNotifierProvider(
-      create: (context) {
-        final notifier = TonightNotifier<SeriesGenre>(
-          explore: (genre, filter, {required page}) async {
-            final series = await seriesRepository.explore(
-              genre,
-              filter,
-              page: page,
-            );
-            return PagedResult(
-              items: [for (final one in series.items) _seriesSuggestion(one)],
-              page: series.page,
-              totalPages: series.totalPages,
-            );
-          },
-          wasSeen: WasWatched(
-            context.read<ByMediaKind<ShelfRepository>>().series,
-          ).call,
-          fits: (_, _) async => true,
-          random: Random(),
-        );
-        unawaited(notifier.draw());
-        return notifier;
-      },
-      child: Builder(
-        builder: (context) {
-          final l10n = AppLocalizations.of(context);
-          return TonightScreen<SeriesGenre>(
+      fits: (_, _) async => true,
+      screen: (l10n, {required onOpen, required onChooseStreamings}) =>
+          TonightScreen<SeriesGenre>(
             genres: SeriesGenre.values,
             genreLabelOf: (genre) => seriesGenreLabel(l10n, genre),
             withRuntime: false,
             untitledLabel: l10n.seriesUntitled,
             placeholderIcon: Icons.tv_outlined,
-            onOpen: (drawn) => _openOnTop(
-              context,
-              from: state,
-              location: AppRoutes.seriesDetails(AppRoutes.discover, drawn.id),
-              extra: Series(
+            onOpen: (drawn) => onOpen(
+              AppRoutes.seriesDetails(AppRoutes.discover, drawn.id),
+              Series(
                 id: drawn.id,
                 name: drawn.title,
                 posterPath: drawn.posterPath,
@@ -501,21 +449,68 @@ GoRoute _drawSeriesRoute(SeriesRepository seriesRepository) => GoRoute(
                 voteAverage: drawn.voteAverage,
               ),
             ),
-            onChooseStreamings: () =>
-                _chooseStreamings(context, state, AppRoutes.discoverStreamings),
-          );
-        },
+            onChooseStreamings: onChooseStreamings,
+          ),
+    );
+
+/// O sorteio de um dos dois tipos. Pula o que tem a marca Já vi na Estante
+/// daquele [kind].
+GoRoute _drawRoute<T, G extends Object>({
+  required MediaKind kind,
+  required String path,
+  required Future<PagedResult<T>> Function(
+    G? genre,
+    TitleFilter filter, {
+    required int page,
+  })
+  explore,
+  required Suggestion Function(T title) suggestionOf,
+  required Future<bool> Function(int id, TitleFilter filter) fits,
+  required Widget Function(
+    AppLocalizations l10n, {
+    required void Function(String location, Object preview) onOpen,
+    required Future<void> Function() onChooseStreamings,
+  })
+  screen,
+}) => GoRoute(
+  path: path,
+  pageBuilder: (context, state) => MaterialPage(
+    key: state.pageKey,
+    child: ChangeNotifierProvider(
+      create: (context) {
+        final notifier = TonightNotifier<G>(
+          explore: (genre, filter, {required page}) async {
+            final titles = await explore(genre, filter, page: page);
+            return PagedResult(
+              items: titles.items.map(suggestionOf).toList(),
+              page: titles.page,
+              totalPages: titles.totalPages,
+            );
+          },
+          wasSeen: WasWatched(
+            context.read<ByMediaKind<ShelfRepository>>().of(kind),
+          ).call,
+          fits: fits,
+          random: Random(),
+        );
+        unawaited(notifier.draw());
+        return notifier;
+      },
+      child: Builder(
+        builder: (context) => screen(
+          AppLocalizations.of(context),
+          onOpen: (location, preview) => _openOnTop(
+            context,
+            from: state,
+            location: location,
+            extra: preview,
+          ),
+          onChooseStreamings: () =>
+              _chooseStreamings(context, state, AppRoutes.discoverStreamings),
+        ),
       ),
     ),
   ),
-);
-
-Suggestion _seriesSuggestion(Series series) => Suggestion(
-  id: series.id,
-  title: series.name,
-  posterPath: series.posterPath,
-  date: series.firstAirDate,
-  voteAverage: series.voteAverage,
 );
 
 /// Uma lista personalizada (decisão 019), com os Detalhes empilhados nela.
