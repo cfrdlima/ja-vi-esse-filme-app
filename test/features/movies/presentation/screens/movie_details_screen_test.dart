@@ -6,6 +6,8 @@ import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member_card.dart';
 import 'package:ja_vi_esse_filme/core/details/trailer.dart';
 import 'package:ja_vi_esse_filme/core/details/trailer_list.dart';
+import 'package:ja_vi_esse_filme/core/details/watch_options.dart';
+import 'package:ja_vi_esse_filme/core/details/watch_section.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/links/external_link_opener.dart';
@@ -152,6 +154,22 @@ void main() {
       ),
     );
   }
+
+  testWidgets('deve mostrar onde assistir ao filme no Brasil', (tester) async {
+    await pumpWith(
+      tester,
+      MovieDetails(
+        id: 7,
+        title: 'Duna',
+        overview: '',
+        watchOptions: WatchOptions(
+          rentOrBuy: const [WatchProvider(id: 2, name: 'Apple TV')],
+        ),
+      ),
+    );
+
+    expect(find.byType(WatchSection), findsOneWidget);
+  });
 
   group('carregando', () {
     testWidgets('deve mostrar o skeleton, sem spinner', (tester) async {

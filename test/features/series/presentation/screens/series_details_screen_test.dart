@@ -6,6 +6,8 @@ import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member_card.dart';
 import 'package:ja_vi_esse_filme/core/details/trailer.dart';
 import 'package:ja_vi_esse_filme/core/details/trailer_list.dart';
+import 'package:ja_vi_esse_filme/core/details/watch_options.dart';
+import 'package:ja_vi_esse_filme/core/details/watch_section.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/links/external_link_opener.dart';
@@ -136,6 +138,40 @@ void main() {
 
   Object heroTag(WidgetTester tester) =>
       tester.widget<Hero>(find.byType(Hero)).tag;
+
+  testWidgets('deve mostrar onde assistir entre as marcas e os gêneros', (
+    tester,
+  ) async {
+    await pumpWith(
+      tester,
+      SeriesDetails(
+        id: 7,
+        title: 'Dark',
+        overview: '',
+        genres: ['Drama'],
+        watchOptions: WatchOptions(
+          subscription: const [WatchProvider(id: 8, name: 'Netflix')],
+        ),
+      ),
+    );
+
+    final section = tester.getTopLeft(find.byType(WatchSection)).dy;
+    expect(
+      section,
+      inExclusiveRange(
+        tester.getTopLeft(find.byType(ShelfMarksBar)).dy,
+        tester.getTopLeft(find.text('Drama')).dy,
+      ),
+    );
+  });
+
+  testWidgets('não deve mostrar onde assistir sem serviço no Brasil', (
+    tester,
+  ) async {
+    await pumpWith(tester, complete);
+
+    expect(find.byType(WatchSection), findsNothing);
+  });
 
   testWidgets('deve anunciar que carrega a série', (tester) async {
     await tester.pumpWidget(screen());

@@ -55,6 +55,14 @@ void main() {
     });
   });
 
+  testWidgets('deve dar o crédito de onde assistir ao JustWatch', (
+    tester,
+  ) async {
+    await pumpAbout(tester);
+
+    expect(find.text(l10n.aboutJustWatchNotice), findsOneWidget);
+  });
+
   group('atribuição ao TMDB', () {
     testWidgets('deve marcar a seção do TMDB como cabeçalho', (tester) async {
       final semantics = tester.ensureSemantics();
