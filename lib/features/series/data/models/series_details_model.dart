@@ -3,8 +3,8 @@ import '../../../../core/network/tmdb_json.dart';
 import '../../domain/entities/series_details.dart';
 
 /// Resposta de `/tv/{id}` com o `append_to_response`
-/// `aggregate_credits,translations,videos,watch/providers`, com parse
-/// defensivo ([TmdbJson]).
+/// `aggregate_credits,translations,videos,watch/providers,content_ratings`,
+/// com parse defensivo ([TmdbJson]).
 final class SeriesDetailsModel {
   const SeriesDetailsModel._(this._json, this._id);
 
@@ -55,6 +55,7 @@ final class SeriesDetailsModel {
     ),
     trailers: TmdbDetailsJson.trailers(_json),
     watchOptions: TmdbDetailsJson.watchOptions(_json),
+    ageRating: TmdbDetailsJson.seriesAgeRating(_json),
   );
 
   // O `aggregate_credits` junta os papéis da pessoa na série toda; a tela

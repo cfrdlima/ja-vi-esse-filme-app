@@ -172,7 +172,7 @@ void main() {
     });
 
     test(
-      'deve pedir elenco, traduções, vídeos e onde assistir no mesmo pedido',
+      'deve pedir elenco, traduções, vídeos, onde assistir e classificação no mesmo pedido',
       () async {
         final dataSource = dataSourceRespondingWith(
           readFixture('series_details_full.json'),
@@ -182,7 +182,7 @@ void main() {
 
         expect(
           captured.url.queryParameters['append_to_response'],
-          'aggregate_credits,translations,videos,watch/providers',
+          'aggregate_credits,translations,videos,watch/providers,content_ratings',
         );
       },
     );

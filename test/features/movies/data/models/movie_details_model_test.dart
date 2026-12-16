@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/details/age_rating.dart';
 import 'package:ja_vi_esse_filme/core/details/trailer.dart';
 import 'package:ja_vi_esse_filme/features/movies/data/models/movie_details_model.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_details.dart';
@@ -281,5 +282,14 @@ void main() {
     ).toEntity();
 
     expect(details.watchOptions.subscription.single.name, 'Max');
+  });
+
+  test('deve ler a classificação indicativa do filme no Brasil', () {
+    final details = MovieDetailsModel.fromJson(
+      jsonDecode(readFixture('movie_details_full.json'))
+          as Map<String, Object?>,
+    ).toEntity();
+
+    expect(details.ageRating, AgeRating.from14);
   });
 }

@@ -21,9 +21,18 @@
   - título em `headlineSmall`, sem limite de linhas;
   - data de lançamento no formato curto do pt-BR ("25/05/1977");
   - duração em horas e minutos ("2 h 1 min", ou "45 min" abaixo de uma hora);
+  - classificação indicativa do Brasil por extenso ("Livre para todos", "A partir de 12 anos"), com rótulo de leitor de tela "Classificação indicativa: a partir de 12 anos" (sessão 043; ver abaixo);
   - nota com uma casa decimal e vírgula ("8,2"), com ícone de estrela decorativo e rótulo de leitor de tela "Nota 8,2 de 10".
 - O que o TMDB não mandar (sem data, duração nula ou 0, nota 0) some, sem traço nem "desconhecido".
 - O pôster aqui é imagem com conteúdo: o `Semantics` diz "Pôster de <título>". Sem `poster_path`, mostra o placeholder desenhado.
+
+### Classificação indicativa (sessão 043, decisão 027)
+> Consulta à `ui-ux-pro-max` na sessão 043: `ux` "Color Only" (o sentido não depende de cor) e stack Flutter "Use Semantics widget". As buscas não trouxeram regra para selo de idade; a linha de texto é padrão geral (fallback).
+
+- **Onde:** no cabeçalho, depois da data e da duração (ou das temporadas) e antes da nota, no mesmo estilo delas. No filme e na série.
+- **Texto, e não o selo colorido oficial:** a frase se entende sem conhecer o código, e o tema não ganha sete cores.
+- **Qual vale no filme:** a do cinema. Sem ela, a mais restritiva dos outros lançamentos. A autoclassificação ("A12") aparece como a oficial.
+- **Sem classificação do Brasil:** a linha some. A de outro país nunca aparece, porque as faixas são diferentes.
 
 ## Onde assistir (sessão 042, decisão 027)
 > Consulta à `ui-ux-pro-max` (stack Flutter) na sessão 042: `ux` "Alt Text" (o nome do serviço acompanha o logo, em texto), `ux` "Compact Label Overflow" (o nome não é cortado), stack Flutter "Use Semantics widget" e "Support large fonts". As buscas não trouxeram regra para uma lista de serviços de streaming; o layout abaixo é padrão geral (fallback).

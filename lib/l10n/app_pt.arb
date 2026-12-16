@@ -144,6 +144,16 @@
     "description": "Data de lançamento no formato curto do idioma (dd/MM/aaaa no pt-BR)",
     "placeholders": { "date": { "type": "DateTime", "format": "yMd" } }
   },
+  "ageRating": "{age, plural, =0{Livre para todos} other{A partir de {age} anos}}",
+  "@ageRating": {
+    "description": "Classificação indicativa do Brasil, no cabeçalho dos detalhes; 0 é o Livre",
+    "placeholders": { "age": { "type": "int" } }
+  },
+  "ageRatingSemantics": "Classificação indicativa: {age, plural, =0{livre para todos} other{a partir de {age} anos}}",
+  "@ageRatingSemantics": {
+    "description": "Rótulo do leitor de tela da classificação indicativa, nos detalhes",
+    "placeholders": { "age": { "type": "int" } }
+  },
   "movieDetailsLoading": "Carregando o filme",
   "@movieDetailsLoading": { "description": "Anúncio do leitor de tela enquanto os detalhes do filme carregam" },
   "movieNotFound": "Filme não encontrado.",

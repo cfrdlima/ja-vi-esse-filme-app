@@ -47,7 +47,8 @@ class SeriesRemoteDataSource {
       'tv/$id',
       query: {
         'append_to_response':
-            'aggregate_credits,translations,videos,watch/providers',
+            'aggregate_credits,translations,videos,watch/providers,'
+            'content_ratings',
         // O mesmo filtro dos filmes: só o `language=pt-BR` deixaria a maioria
         // das séries sem trailer.
         'include_video_language': 'pt-BR,pt,en',

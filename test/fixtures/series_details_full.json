@@ -92,6 +92,11 @@
       }
     ]
   },
+  "content_ratings": {
+    "results": [
+      { "descriptors": [], "iso_3166_1": "BR", "rating": "18" }
+    ]
+  },
   "watch/providers": {
     "results": {
       "BR": {
