@@ -83,4 +83,31 @@ void main() {
   test('com uma duração, o filtro não deve estar vazio', () {
     expect(const TitleFilter(runtime: MovieRuntime.over120).isEmpty, isFalse);
   });
+
+  test('trocar a década e a classificação deve manter o resto', () {
+    const filter = TitleFilter(rating: MinimumRating.six);
+
+    expect(
+      filter
+          .withDecade(Decade.eighties)
+          .withMaximumAge(MaximumAge.twelve)
+          .withRuntime(MovieRuntime.upTo90),
+      const TitleFilter(
+        rating: MinimumRating.six,
+        runtime: MovieRuntime.upTo90,
+        decade: Decade.eighties,
+        maximumAge: MaximumAge.twelve,
+      ),
+    );
+  });
+
+  test('só com a década ou a classificação, não deve estar vazio', () {
+    expect(
+      [
+        const TitleFilter(decade: Decade.older).isEmpty,
+        const TitleFilter(maximumAge: MaximumAge.everyone).isEmpty,
+      ],
+      [false, false],
+    );
+  });
 }
