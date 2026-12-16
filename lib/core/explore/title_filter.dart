@@ -87,7 +87,6 @@ enum MaximumAge {
 /// Do que o título fala. Na ordem alfabética dos nomes em português.
 enum TitleTheme {
   anime,
-  trueStory,
   book,
   biography,
   wedding,
@@ -95,6 +94,7 @@ enum TitleTheme {
   highSchool,
   space,
   sports,
+  trueStory,
   dystopia,
   magic,
   musical,

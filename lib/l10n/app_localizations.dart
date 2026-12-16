@@ -1753,7 +1753,7 @@ abstract class AppLocalizations {
   /// Opção do filtro de tema
   ///
   /// In pt, this message translates to:
-  /// **'Baseado em fatos reais'**
+  /// **'Fatos reais'**
   String get themeTrueStory;
 
   /// Opção do filtro de tema

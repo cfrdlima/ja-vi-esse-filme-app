@@ -1027,7 +1027,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get themeAnime => 'Anime';
 
   @override
-  String get themeTrueStory => 'Baseado em fatos reais';
+  String get themeTrueStory => 'Fatos reais';
 
   @override
   String get themeBook => 'Baseado em livro';

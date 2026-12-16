@@ -3,7 +3,6 @@ import '../explore/title_filter.dart';
 
 String themeLabel(AppLocalizations l10n, TitleTheme theme) => switch (theme) {
   TitleTheme.anime => l10n.themeAnime,
-  TitleTheme.trueStory => l10n.themeTrueStory,
   TitleTheme.book => l10n.themeBook,
   TitleTheme.biography => l10n.themeBiography,
   TitleTheme.wedding => l10n.themeWedding,
@@ -11,6 +10,7 @@ String themeLabel(AppLocalizations l10n, TitleTheme theme) => switch (theme) {
   TitleTheme.highSchool => l10n.themeHighSchool,
   TitleTheme.space => l10n.themeSpace,
   TitleTheme.sports => l10n.themeSports,
+  TitleTheme.trueStory => l10n.themeTrueStory,
   TitleTheme.dystopia => l10n.themeDystopia,
   TitleTheme.magic => l10n.themeMagic,
   TitleTheme.musical => l10n.themeMusical,
@@ -52,5 +52,5 @@ String networkName(Network network) => switch (network) {
   Network.nbc => 'NBC',
   Network.netflix => 'Netflix',
   Network.primeVideo => 'Prime Video',
-  Network.tvn => 'tvN (Coreia do Sul)',
+  Network.tvn => 'tvN (Coreia)',
 };

@@ -669,7 +669,7 @@
   "@filterNetworkAny": { "description": "Opção que tira o filtro de emissora" },
   "themeAnime": "Anime",
   "@themeAnime": { "description": "Opção do filtro de tema" },
-  "themeTrueStory": "Baseado em fatos reais",
+  "themeTrueStory": "Fatos reais",
   "@themeTrueStory": { "description": "Opção do filtro de tema" },
   "themeBook": "Baseado em livro",
   "@themeBook": { "description": "Opção do filtro de tema" },

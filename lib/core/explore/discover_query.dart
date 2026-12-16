@@ -81,7 +81,6 @@ String _codeOf(OriginCountry country) => switch (country) {
 /// A palavra-chave do TMDB.
 int _keywordOf(TitleTheme value) => switch (value) {
   TitleTheme.anime => 210024,
-  TitleTheme.trueStory => 9672,
   TitleTheme.book => 818,
   TitleTheme.biography => 5565,
   TitleTheme.wedding => 13027,
@@ -89,6 +88,7 @@ int _keywordOf(TitleTheme value) => switch (value) {
   TitleTheme.highSchool => 6270,
   TitleTheme.space => 9882,
   TitleTheme.sports => 6075,
+  TitleTheme.trueStory => 9672,
   TitleTheme.dystopia => 4565,
   TitleTheme.magic => 2343,
   TitleTheme.musical => 4344,
