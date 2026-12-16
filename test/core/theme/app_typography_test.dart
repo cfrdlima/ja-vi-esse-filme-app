@@ -15,34 +15,33 @@ void main() {
 
   // Tabela e regras da seção 3 do MASTER.md: tamanho / altura de linha em dp;
   // letterSpacing 0, exceto nos estilos label (0,1).
-  const playfair = AppTypography.headingFamily;
   const inter = AppTypography.bodyFamily;
   final expected = <String, (TextStyle? Function(TextTheme), _Spec)>{
     'displayLarge': (
       (t) => t.displayLarge,
-      (playfair, FontWeight.w700, 57, 64, 0),
+      (inter, FontWeight.w700, 57, 64, 0),
     ),
     'displayMedium': (
       (t) => t.displayMedium,
-      (playfair, FontWeight.w700, 45, 52, 0),
+      (inter, FontWeight.w700, 45, 52, 0),
     ),
     'displaySmall': (
       (t) => t.displaySmall,
-      (playfair, FontWeight.w700, 36, 44, 0),
+      (inter, FontWeight.w700, 36, 44, 0),
     ),
     'headlineLarge': (
       (t) => t.headlineLarge,
-      (playfair, FontWeight.w700, 32, 40, 0),
+      (inter, FontWeight.w700, 32, 40, 0),
     ),
     'headlineMedium': (
       (t) => t.headlineMedium,
-      (playfair, FontWeight.w700, 28, 36, 0),
+      (inter, FontWeight.w700, 28, 36, 0),
     ),
     'headlineSmall': (
       (t) => t.headlineSmall,
-      (playfair, FontWeight.w600, 24, 32, 0),
+      (inter, FontWeight.w700, 24, 32, 0),
     ),
-    'titleLarge': ((t) => t.titleLarge, (playfair, FontWeight.w600, 22, 28, 0)),
+    'titleLarge': ((t) => t.titleLarge, (inter, FontWeight.w700, 22, 28, 0)),
     'titleMedium': ((t) => t.titleMedium, (inter, FontWeight.w600, 16, 24, 0)),
     'titleSmall': ((t) => t.titleSmall, (inter, FontWeight.w600, 14, 20, 0)),
     'bodyLarge': ((t) => t.bodyLarge, (inter, FontWeight.w400, 16, 24, 0)),
@@ -56,8 +55,8 @@ void main() {
     'labelSmall': ((t) => t.labelSmall, (inter, FontWeight.w500, 11, 16, 0.1)),
   };
 
-  test('as famílias devem ser as declaradas no pubspec.yaml', () {
-    expect((playfair, inter), ('PlayfairDisplay', 'Inter'));
+  test('a família deve ser a declarada no pubspec.yaml', () {
+    expect(inter, 'Inter');
   });
 
   expected.forEach((name, entry) {
