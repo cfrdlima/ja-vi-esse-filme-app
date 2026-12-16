@@ -16,7 +16,7 @@ A frase da limpeza mensal só vai para a cópia publicada junto com a política
 
 Esta página explica como excluir a sua conta do app **Já vi este filme ?** e os dados ligados a ela, o que é apagado, o que fica guardado por um tempo e em quanto tempo o pedido é atendido.
 
-A conta é opcional. Ela existe só se você entrou com o Google no Perfil do app. Sem conta, o app não guarda dados seus fora do aparelho. Para apagar o que fica no aparelho, desinstale o app.
+A conta é opcional. Ela existe só se você entrou com o Google no app (no Perfil, na Estante ou ao marcar um filme ou uma série). Sem conta, o app não guarda dados seus fora do aparelho. Para apagar o que fica no aparelho, desinstale o app.
 
 ## Pelo app (na hora)
 
@@ -52,7 +52,7 @@ No pedido por e-mail, o acesso do app à sua conta Google continua lá até voc�
 
 Pelo app, ele também tenta revogar o acesso do app à sua conta Google e apaga a cópia local desses dados no aparelho. Se a revogação não acontecer, você pode removê-la em <https://myaccount.google.com/permissions>.
 
-O app não envia dados da sua conta ao TMDB, então não há nada para apagar lá.
+O app não envia ao TMDB o seu nome, o seu e-mail nem o identificador da conta. O que o TMDB recebe quando você usa o app (veja a [política de privacidade](../)) fica pelo prazo dele, e não conseguimos apagar por lá.
 
 ## O que fica guardado por um tempo
 

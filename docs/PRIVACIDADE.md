@@ -60,7 +60,7 @@ Para a navegação ser mais rápida e gastar menos dados, o app guarda temporari
 
 ### 3.2 Conta, filmes e séries marcados (opcional)
 
-Para entrar, você toca em "Entrar com o Google" no Perfil, ou ao marcar um filme ou uma série sem conta, e escolhe uma conta no seletor do Google. O app não recebe a sua senha. A conta no app nasce no **Firebase Authentication** na primeira vez que você escolhe a conta no seletor, e guarda:
+Para entrar, você toca em "Entrar com o Google" no Perfil ou na Estante, ou ao marcar um filme ou uma série sem conta, e escolhe uma conta no seletor do Google. O app não recebe a sua senha. A conta no app nasce no **Firebase Authentication** na primeira vez que você escolhe a conta no seletor, e guarda:
 
 - o **nome**, o **e-mail**, se o e-mail foi verificado, e o **endereço da foto** da sua conta Google;
 - o **identificador da sua conta Google** e um **identificador** da conta no app, criado pelo Firebase;
@@ -105,7 +105,7 @@ O Android e o Google Play podem coletar relatórios de falha por conta própria,
 
 ### 3.4 Pedidos por e-mail
 
-Quando você escreve para o e-mail da seção 10 (por exemplo, para pedir a exclusão da conta ou o acesso aos seus dados), recebemos o seu endereço de e-mail e o que você escrever. O e-mail de contato é uma conta do Gmail, do Google. Para atender um pedido sobre a conta, o responsável pelo app vê no console do Firebase o e-mail, o identificador da conta e os filmes e as séries marcados.
+Quando você escreve para o e-mail da seção 10 (por exemplo, para pedir a exclusão da conta ou o acesso aos seus dados), recebemos o seu endereço de e-mail e o que você escrever. O e-mail de contato é uma conta do Gmail, do Google. Para atender um pedido sobre a conta, o responsável pelo app vê no console do Firebase o e-mail, o identificador da conta e os filmes e as séries marcados, com as notas e os dias, e as listas, com os nomes.
 
 ### 3.5 Verificação do app (App Check)
 
@@ -156,7 +156,7 @@ Os filmes e as séries marcados ficam no Cloud Firestore em São Paulo. O Fireba
 ## 7. Por quanto tempo os dados ficam guardados
 
 - **Cache de imagens:** as imagens sem uso há mais de 30 dias saem na próxima vez que o app é aberto, e o cache fica em torno de 200 imagens (seção 3.1).
-- **Conta, filmes e séries marcados:** enquanto a conta existir. Cada filme fica até você desmarcar a última marca dele e tirá-lo da última lista, e cada série, até você desmarcar a última marca dela, ou até a limpeza mensal saber pelo TMDB que o título não existe mais. A cópia do título e do pôster vence com 6 meses, e a limpeza mensal garante que nenhuma cópia vencida fique guardada por mais de cerca de 7 meses desde que foi escrita.
+- **Conta, filmes e séries marcados:** enquanto a conta existir. Cada filme fica até você desmarcar a última marca dele e tirá-lo da última lista, e cada série, até você desmarcar a última marca dela, ou até a limpeza mensal saber pelo TMDB que o título não existe mais. A cópia do título e do pôster vence com 6 meses, e a limpeza mensal renova as cópias vencidas, em geral em até cerca de 7 meses desde que foram escritas. Se o TMDB não responder ou responder sem o título, a cópia fica até uma próxima limpeza, e o app não a mostra como atual.
 - **No aparelho, com a conta:** a cópia local e a sessão ficam até você sair da conta. Ao sair, o app remove a cópia local do Firestore. Isso não é um apagamento seguro: os arquivos não são sobrescritos. As marcas, as notas e os dias feitos sem internet que ainda não chegaram ao servidor são apagados ao sair, e o app avisa antes. Se a limpeza falhar, a cópia fica até a próxima vez que você abrir o app sem conta, quando ele tenta de novo, ou até você usar "Limpar armazenamento" nas configurações do Android.
 - **Depois da exclusão da conta:** o Google remove os dados dos sistemas ativos e dos backups em até cerca de **180 dias**, e guarda os IPs dos acessos ao login por algumas semanas.
 - **Outros aparelhos:** se a conta estiver aberta em outro aparelho, ele guarda a cópia local das marcas até você sair da conta nele, ou até você abrir o app de novo depois que a conta deixou de existir. Saia da conta nos outros aparelhos antes de excluir. Uma marca feita em outro aparelho logo depois da exclusão pode ficar guardada sem conta ligada a ela, e uma versão do app anterior às séries não apaga as séries marcadas ao excluir a conta. A limpeza mensal apaga esses dados, e você também pode pedir por e-mail (veja a página [Excluir a conta](https://cfrdlima.github.io/ja-vi-esse-filme-suporte/excluir-conta/)).
@@ -210,4 +210,4 @@ O app é destinado a pessoas a partir de **13 anos** e não é direcionado a cri
 
 Quando o app passar a tratar dados novos, esta política é atualizada antes da versão do app que traz a mudança, com nova versão e data de vigência. A versão em vigor fica em <https://cfrdlima.github.io/ja-vi-esse-filme-suporte/>.
 
-A versão 2.0 substitui a 1.0, de 24 de outubro de 2026, e acrescenta a conta Google, os filmes marcados, a nota e o dia em que você assistiu, as listas personalizadas, a exclusão da conta e os relatórios de erro, enviados só se você ligar. A 2.1, de 11 de dezembro de 2026, acrescenta a verificação do app (seção 3.5). A 2.2 acrescenta as séries que você busca, abre e marca, com a nota e o dia em que assistiu.
+A versão 2.0 substitui a 1.0, de 24 de outubro de 2026, e acrescenta a conta Google, os filmes marcados, a nota e o dia em que você assistiu, as listas personalizadas, a exclusão da conta e os relatórios de erro, enviados só se você ligar. A 2.1, de 11 de dezembro de 2026, acrescenta a verificação do app (seção 3.5). A 2.2 acrescenta as séries que você busca, abre e marca, com a nota e o dia em que assistiu, e passa a citar as listas de filmes e séries que você abre no Descobrir.

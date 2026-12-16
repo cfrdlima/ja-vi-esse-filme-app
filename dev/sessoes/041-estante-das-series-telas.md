@@ -34,9 +34,17 @@ Marcar séries, com nota e dia, nos Detalhes, e ver as séries marcadas na Estan
 ### Fechamento
 - [x] `flutter analyze` e `flutter test`
 - [ ] Emulador: fluxo completo, fonte grande, e um filme e uma série com o mesmo id
-- [ ] `/revisar` (toca auth e storage: `security-auditor`)
+- [x] `/revisar` (toca auth e storage: `security-auditor`)
 - [ ] Política e página de exclusão publicadas (decisão 006), com a confirmação do usuário, antes de qualquer APK
 - [ ] Avisar o usuário: atualizar juntos todos os aparelhos da família
+
+### Achados do `/revisar` aceitos
+- [x] RED/GREEN (bloqueante): trocar de aba depois de mudar entre filmes e séries lançava uma exceção por quadro
+- [x] Abas medidas com a Inter real em 320, 360 e 412 dp
+- [x] RED/GREEN: a medição das abas conta o "texto em negrito" do Android
+- [x] RED/GREEN: o switch dos relatórios de erro cita as séries
+- [x] RED/GREEN: a tela da lista lê a fonte das cópias pelo `ByMediaKind`
+- [x] Política e página de exclusão: TMDB, prazo da limpeza mensal, pedido por e-mail, resumo da 2.2 e onde o login começa
 
 ## Decisões
 
