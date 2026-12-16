@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**038 — Fase 5: app na vertical e Detalhes da série** (fechada em 2026-12-15) · [log](sessoes/038-detalhes-da-serie.md)
-App travado na vertical. O toque numa série do Descobrir abre os Detalhes, com sinopse, gêneros em português, temporadas, nota, elenco e trailers. O que é comum aos detalhes de filmes e séries ficou em `core/details/`.
-**Próximo passo:** sessão 039: séries na Buscar, com o mesmo seletor (Fase 5).
+**039 — Fase 5: séries na Buscar** (fechada em 2026-12-15) · [log](sessoes/039-series-na-buscar.md)
+A Buscar ganhou o seletor "Filmes | Séries", com um campo só: trocar busca o mesmo termo do outro lado, e o toque na série abre os Detalhes dentro da aba. A busca virou a feature `search`, e o `SearchQuery` e o `MediaKind` ficaram em `core/`.
+**Próximo passo:** sessão 040: Estante das séries, dados (coleção `users/{uid}/series`, regras, domínio, exclusão da conta e limpeza mensal) (Fase 5).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -89,7 +89,7 @@ Filmes e séries separados por um seletor "Filmes | Séries" no topo das telas. 
 - [x] Séries no Descobrir (sessão 037): o seletor, e Em alta, No ar e Mais bem avaliadas, com a paginação infinita dos filmes. Nos filmes, "Em alta" no lugar de "Populares" e "Em breve" (decisão 027)
 - [x] App só na vertical: não deixar a tela virar na horizontal (pedido do usuário, sessão 038)
 - [x] Detalhes da série (sessão 038): sinopse, gêneros, número de temporadas, nota, elenco (`aggregate_credits`) e trailers
-- [ ] Séries na Buscar, com o mesmo seletor (`/search/tv`, `include_adult=false`)
+- [x] Séries na Buscar (sessão 039), com o mesmo seletor (`/search/tv`, `include_adult=false`). Um campo só: trocar o seletor busca o mesmo termo do outro lado
 - [ ] Estante das séries, dados: coleção `users/{uid}/series`, com as regras e os testes no emulador, o domínio, a camada `data`, a exclusão da conta e a limpeza mensal
 - [ ] Estante das séries, telas: marcar, nota e dia nos Detalhes, e o seletor na Estante, com as abas revistas para ficarem simples. Política de privacidade e página de exclusão novas antes de o APK sair
 

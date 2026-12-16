@@ -1,6 +1,6 @@
 # Sessão 039 — Fase 5: séries na Buscar
 
-**Data**: 2026-12-15 · **Branch**: `feature/039-series-na-buscar` · **Status**: aberta
+**Data**: 2026-12-15 · **Branch**: `feature/039-series-na-buscar` · **Status**: fechada
 
 ## Objetivo
 Buscar séries na aba Buscar, com o mesmo seletor "Filmes | Séries" do Descobrir. O campo é um só: trocar o seletor busca o termo digitado do outro lado. O toque no resultado abre os Detalhes da série dentro da aba.
@@ -49,6 +49,7 @@ Segue as decisões [026](../decisoes/026-series-separadas-dos-filmes.md) e [020]
 - `031fce6` add: séries na tela Buscar com o seletor Filmes e Séries
 - `61b5e0d` fix: rótulo do campo de busca não encosta no seletor com a fonte 2x
 - `743d67d` fix: busca na espera do limite do TMDB avisa na tela, e achados do /revisar
+- `586e5e0` docs: log da sessão 039 e achados do /revisar
 
 ## Notas
 - Verificado no emulador (`Pixel_9_Pro`, debug, TMDB real): busca, troca do seletor com termo, detalhes e volta, vazio, erro sem rede, e fonte 2x em 320dp. Foi ali que apareceu o rótulo do campo encostado no seletor, corrigido com teste.
