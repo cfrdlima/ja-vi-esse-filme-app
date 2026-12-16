@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**052 — Fase 7: APK release 0.2.0** (fechada em 2026-12-16) · [log](sessoes/052-apk-0-2-0.md)
-APK release 0.2.0 gerado e conferido no emulador, inclusive atualizando por cima da 0.1.0. O registro do pacote foi enviado ao Google e está em análise.
-**Próximo passo:** do usuário (Fase 7): instalar a 0.2.0 no aparelho da família e conferir o login e a Estante; avisar quando o registro do pacote virar "Registrado".
+**053 — Títulos em Inter negrito** (fechada em 2026-12-16) · [log](sessoes/053-fonte-dos-titulos.md)
+Os títulos do app passaram da Playfair Display para a Inter em negrito. A Fase 8 foi aberta com os pedidos do usuário.
+**Próximo passo:** filtros por país e por nota do TMDB na Buscar (Fase 8).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -116,4 +116,11 @@ Vale para filmes e séries, com os endpoints da decisão 027. Referência só de
 - [x] (política 2.2, publicada em 2026-12-16, sessão 041) Política de privacidade com as séries buscadas na Buscar, as listas abertas no Descobrir e as séries abertas nos Detalhes, também pela Buscar (seções 2, 3.1 e 4), publicada **antes de qualquer APK com séries** chegar à família (`security-auditor` da 037); se a Fase 5 já tiver publicado o texto, só conferir
 - [x] Texto da política 2.3 (sessão 049): gêneros, pessoas, coleções, temporadas, logos dos serviços de streaming e as imagens baixadas ao abrir os Detalhes (`docs/PRIVACIDADE.md`)
 - [x] Política 2.3 publicada no repositório de suporte (sessão 051, 2026-12-16)
-- [ ] APK release 0.2.0 (gerado na sessão 052) instalado e conferido num aparelho da família: login, Descobrir, Buscar, Estante, listas e atualização por cima da versão anterior. Atualizar juntos todos os aparelhos da família: um APK anterior às séries não as apaga ao excluir a conta (sessão 041)
+- [ ] APK release 0.2.0 (gerado na sessão 052) instalado e conferido num aparelho da família: login, Descobrir, Buscar, Estante, listas e atualização por cima da versão anterior. Atualizar juntos todos os aparelhos da família: um APK anterior às séries não as apaga ao excluir a conta (sessão 041) Instalado pelo usuário em 2026-12-16, em teste
+
+## Fase 8 — Pedidos do usuário depois da 0.2.0
+Filmes e séries seguem separados (decisão 026). Cada item é uma sessão.
+- [x] Títulos em Inter negrito no lugar da Playfair Display (sessão 053)
+- [ ] Filtros por país e por nota do TMDB na Buscar, junto do gênero e com "Todos os gêneros" (`/discover`: `with_origin_country`, `vote_average.gte` e `vote_count.gte`). A busca por nome (`/search`) não aceita esses filtros
+- [ ] Filtro pela nota do próprio usuário na Estante, na aba Assistidos
+- [ ] APK release com os itens da fase
