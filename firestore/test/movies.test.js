@@ -49,15 +49,15 @@ describeShelf('acesso do dono', (shelf) => {
     return doc(db, 'users', OWNER_UID, shelf, MOVIE_ID);
   }
 
-  test('deve deixar o dono gravar o próprio filme', async () => {
+  test('deve deixar o dono gravar o próprio título', async () => {
     await assertSucceeds(setDoc(ownerMovie(ownerDb()), validMovie()));
   });
 
-  test('deve deixar o dono ler o próprio filme', async () => {
+  test('deve deixar o dono ler o próprio título', async () => {
     await assertSucceeds(getDoc(ownerMovie(ownerDb())));
   });
 
-  test('deve deixar o dono apagar o próprio filme', async () => {
+  test('deve deixar o dono apagar o próprio título', async () => {
     const db = ownerDb();
     await setDoc(ownerMovie(db), validMovie());
 
@@ -76,13 +76,13 @@ describeShelf('acesso do dono', (shelf) => {
     await assertFails(setDoc(ownerMovie(db), validMovie()));
   });
 
-  test('deve negar a leitura do filme de outro usuário', async () => {
+  test('deve negar a leitura do documento de outro usuário', async () => {
     const db = googleContext(testEnv, OTHER_UID).firestore();
 
     await assertFails(getDoc(ownerMovie(db)));
   });
 
-  test('deve negar a escrita no filme de outro usuário', async () => {
+  test('deve negar a escrita no título de outro usuário', async () => {
     const db = googleContext(testEnv, OTHER_UID).firestore();
 
     await assertFails(setDoc(ownerMovie(db), validMovie()));
@@ -102,7 +102,7 @@ describeShelf('acesso do dono', (shelf) => {
     return collection(db, 'users', OWNER_UID, shelf);
   }
 
-  test('deve deixar o dono listar os próprios filmes', async () => {
+  test('deve deixar o dono listar os próprios títulos', async () => {
     await assertSucceeds(getDocs(ownerMovies(ownerDb())));
   });
 
@@ -121,7 +121,7 @@ describeShelf('acesso do dono', (shelf) => {
     await assertFails(getDocs(shelfTab(db)));
   });
 
-  test('deve deixar fora da aba o filme sem a marca da aba', async () => {
+  test('deve deixar fora da aba o título sem a marca da aba', async () => {
     const db = ownerDb();
     await setDoc(doc(ownerMovies(db), '13'), validMovie());
     const favoriteOnly = { ...validMovie(), favoriteAt: serverTimestamp() };
@@ -133,7 +133,7 @@ describeShelf('acesso do dono', (shelf) => {
     assert.deepEqual(result.docs.map((d) => d.id), ['13']);
   });
 
-  test('deve negar a listagem dos filmes de outro usuário', async () => {
+  test('deve negar a listagem dos títulos de outro usuário', async () => {
     const db = googleContext(testEnv, OTHER_UID).firestore();
 
     await assertFails(getDocs(ownerMovies(db)));
@@ -145,14 +145,14 @@ describeShelf('acesso do dono', (shelf) => {
     await assertFails(getDocs(ownerMovies(db)));
   });
 
-  test('deve negar a consulta filtrada nos filmes de outro usuário', async () => {
+  test('deve negar a consulta filtrada nos títulos de outro usuário', async () => {
     const db = googleContext(testEnv, OTHER_UID).firestore();
     const favorites = query(ownerMovies(db), where('favoriteAt', '!=', null));
 
     await assertFails(getDocs(favorites));
   });
 
-  test('deve negar a exclusão do filme de outro usuário', async () => {
+  test('deve negar a exclusão do documento de outro usuário', async () => {
     await seedOwnerMovie();
     const db = googleContext(testEnv, OTHER_UID).firestore();
 
@@ -166,7 +166,7 @@ describeShelf('acesso do dono', (shelf) => {
     await assertFails(deleteDoc(ownerMovie(db)));
   });
 
-  test('deve negar a atualização do filme de outro usuário', async () => {
+  test('deve negar a atualização do documento de outro usuário', async () => {
     await seedOwnerMovie();
     const db = googleContext(testEnv, OTHER_UID).firestore();
 

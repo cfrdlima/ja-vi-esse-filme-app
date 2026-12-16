@@ -9,8 +9,8 @@ import 'watched_on.dart';
 /// 018). Só o filme pode estar em listas personalizadas, com ou sem marca
 /// (decisões 019 e 026).
 final class ShelfTitle {
-  /// Recusa com [ArgumentError] um filme sem marca e fora de qualquer lista
-  /// (sem motivo, o documento é apagado, e o filme sai da Estante) e a
+  /// Recusa com [ArgumentError] um título sem marca e fora de qualquer lista
+  /// (sem motivo, o documento é apagado, e o título sai da Estante) e a
   /// [rating] ou o [watchedOn] sem a marca Assistido.
   ShelfTitle({
     required this.copy,
@@ -25,7 +25,7 @@ final class ShelfTitle {
       throw ArgumentError('precisa de uma marca ou de uma lista', 'marks');
     }
     if (_hasPersonalData && !isMarked(ShelfMark.watched)) {
-      throw ArgumentError('nota e dia só no filme assistido');
+      throw ArgumentError('nota e dia só no título assistido');
     }
   }
 
@@ -53,10 +53,10 @@ final class ShelfTitle {
 
   bool isMarked(ShelfMark mark) => _marks.containsKey(mark);
 
-  /// Nulo quando o filme não tem a [mark].
+  /// Nulo quando o título não tem a [mark].
   DateTime? markedAt(ShelfMark mark) => _marks[mark];
 
-  /// Vazio quando a [mark] é a única: o filme sai da Estante.
+  /// Vazio quando a [mark] é a única: o título sai da Estante.
   Set<ShelfMark> marksWithout(ShelfMark mark) =>
       _marks.keys.where((m) => m != mark).toSet();
 

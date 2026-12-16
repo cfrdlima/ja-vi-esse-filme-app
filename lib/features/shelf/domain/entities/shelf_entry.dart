@@ -1,12 +1,12 @@
 import 'shelf_title.dart';
 
-/// Se um filme está na Estante. É estado explícito, e não `ShelfTitle?`,
+/// Se um filme ou uma série está na Estante. É estado explícito, e não `ShelfTitle?`,
 /// para a UI tratar os dois casos com `switch` exaustivo (CLAUDE.md).
 sealed class ShelfEntry {
   const ShelfEntry();
 }
 
-/// O filme não tem nenhuma marca: não há documento.
+/// Sem nenhuma marca nem lista: não há documento.
 final class NotOnShelf extends ShelfEntry {
   const NotOnShelf();
 

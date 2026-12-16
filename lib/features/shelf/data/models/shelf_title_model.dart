@@ -29,7 +29,7 @@ abstract final class ShelfTitleModel {
   /// nenhuma marca nem lista é [NotOnShelf]. A nota ou o dia ilegível, ou
   /// sem a marca Assistido, é ignorado, e também a lista com a chave fora do
   /// formato ou o valor que não é data. Lança [FormatException] sem `title`
-  /// legível, porque sem ele o filme não aparece na Estante.
+  /// legível, porque sem ele o título não aparece na Estante.
   static ShelfEntry fromDocument(int titleId, Map<String, Object?> data) {
     final marks = {
       for (final mark in ShelfMark.values)
@@ -126,7 +126,7 @@ abstract final class ShelfTitleModel {
   }
 
   /// A página de uma aba a partir da consulta com [limit]. Um documento
-  /// ilegível é pulado, para um filme estragado não derrubar a aba, mas
+  /// ilegível é pulado, para um documento estragado não derrubar a aba, mas
   /// conta para saber se há mais.
   static ShelfPage pageFrom(
     List<ShelfDocument> documents, {
@@ -212,7 +212,7 @@ abstract final class ShelfTitleModel {
     final title = data['title'];
     if (title is! String || title.trim().isEmpty) {
       // Sem o valor na mensagem: ela pode ir para o log.
-      throw const FormatException('documento do filme sem title');
+      throw const FormatException('documento da Estante sem title');
     }
     return TitleCopy(
       titleId: titleId,

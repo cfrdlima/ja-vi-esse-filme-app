@@ -20,7 +20,7 @@ import {
 
 // As datas são sempre do servidor (decisão 013): uma marca ou o cachedAt
 // entram com request.time, ou ficam iguais ao que já estava salvo.
-describeShelf('datas do documento do filme', (shelf) => {
+describeShelf('datas do documento da Estante', (shelf) => {
   let testEnv;
 
   before(async () => {
@@ -117,11 +117,11 @@ describeShelf('datas do documento do filme', (shelf) => {
     };
   }
 
-  test('deve aceitar o merge do app que cria o filme sem pôster', async () => {
+  test('deve aceitar o merge do app que cria o título sem pôster', async () => {
     await assertSucceeds(setDoc(movieRef(), markWrite(), { merge: true }));
   });
 
-  test('deve aceitar o merge do app que cria o filme com pôster', async () => {
+  test('deve aceitar o merge do app que cria o título com pôster', async () => {
     await assertSucceeds(
       setDoc(movieRef(), markWrite(POSTER_PATH), { merge: true }),
     );

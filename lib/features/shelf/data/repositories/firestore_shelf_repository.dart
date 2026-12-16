@@ -53,7 +53,7 @@ class FirestoreShelfRepository implements ShelfRepository {
                   sink.add(ShelfTitleModel.fromDocument(titleId, data));
                 } on FormatException {
                   sink.addError(
-                    const UnexpectedFailure('documento do filme ilegível'),
+                    const UnexpectedFailure('documento da Estante ilegível'),
                   );
                 }
               },
@@ -150,7 +150,7 @@ class FirestoreShelfRepository implements ShelfRepository {
 
   @override
   Future<void> renewCopy(TitleCopy copy) => _write(
-    // O filme saiu da Estante enquanto a cópia nova vinha do TMDB.
+    // O título saiu da Estante enquanto a cópia nova vinha do TMDB.
     (uid) =>
         _updateIfPresent(uid, copy.titleId, ShelfTitleModel.copyFields(copy)),
   );
@@ -172,13 +172,13 @@ class FirestoreShelfRepository implements ShelfRepository {
       _writePersonal(title, ShelfTitleModel.noWatchedOnFields());
 
   /// A nota e o dia só existem com o Assistido (decisão 018). O `update`
-  /// não recria o documento de um filme que saiu da Estante.
+  /// não recria o documento de um título que saiu da Estante.
   Future<void> _writePersonal(
     ShelfTitle title,
     Map<String, FieldWrite> fields,
   ) {
     if (!title.isMarked(ShelfMark.watched)) {
-      throw ArgumentError('nota e dia só no filme assistido', 'title');
+      throw ArgumentError('nota e dia só no título assistido', 'title');
     }
     return _write((uid) => _updateIfPresent(uid, title.copy.titleId, fields));
   }
