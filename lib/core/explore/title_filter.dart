@@ -39,10 +39,19 @@ final class TitleFilter {
   bool get isEmpty => country == null && rating == null;
 
   TitleFilter withCountry(OriginCountry? country) =>
-      TitleFilter(country: country, rating: rating);
+      _copyWith(country: (country,));
 
-  TitleFilter withRating(MinimumRating? rating) =>
-      TitleFilter(country: country, rating: rating);
+  TitleFilter withRating(MinimumRating? rating) => _copyWith(rating: (rating,));
+
+  // Um ponto só de cópia, para um filtro novo não sumir numa das trocas. O
+  // registro separa "não mexer" (`null`) de "limpar" (`(null,)`).
+  TitleFilter _copyWith({
+    (OriginCountry?,)? country,
+    (MinimumRating?,)? rating,
+  }) => TitleFilter(
+    country: country == null ? this.country : country.$1,
+    rating: rating == null ? this.rating : rating.$1,
+  );
 
   @override
   bool operator ==(Object other) =>

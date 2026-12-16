@@ -37,7 +37,14 @@ class FilterChipMenu<T extends Object> extends StatelessWidget {
       label: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Flexible(child: Text(selected == null ? title : labelOf(selected))),
+          Flexible(
+            child: selected == null
+                ? Text(title)
+                : Text(
+                    labelOf(selected),
+                    semanticsLabel: '$title: ${labelOf(selected)}',
+                  ),
+          ),
           const Icon(Icons.arrow_drop_down),
         ],
       ),

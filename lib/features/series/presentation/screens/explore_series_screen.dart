@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/explore/title_filter.dart';
-import '../../../../core/widgets/retry_button.dart';
-import '../../../../core/widgets/state_message.dart';
+import '../../../../core/widgets/explore_empty_view.dart';
 import '../../../../core/widgets/title_filters_bar.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/series.dart';
@@ -31,22 +29,17 @@ class ExploreSeriesScreen extends StatelessWidget {
         notifier: notifier,
         onSeriesTap: onSeriesTap,
         header: TitleFiltersBar(
+          // A barra muda de lugar na árvore entre um estado e outro; a chave
+          // global a mantém, com o foco no filtro recém-escolhido.
+          key: GlobalObjectKey(notifier),
           filter: notifier.filter,
           onChanged: notifier.applyFilter,
         ),
-        empty: notifier.filter.isEmpty
-            ? StateMessage(
-                message: l10n.discoverSeriesEmpty,
-                action: RetryButton.filled(onPressed: notifier.load),
-              )
-            // Pedir de novo daria o mesmo vazio: a saída é afrouxar o filtro.
-            : StateMessage(
-                message: l10n.exploreSeriesEmpty,
-                action: FilledButton(
-                  onPressed: () => notifier.applyFilter(const TitleFilter()),
-                  child: Text(l10n.filterClear),
-                ),
-              ),
+        empty: ExploreEmptyView(
+          notifier: notifier,
+          message: l10n.discoverSeriesEmpty,
+          filteredMessage: l10n.exploreSeriesEmpty,
+        ),
       ),
     );
   }
