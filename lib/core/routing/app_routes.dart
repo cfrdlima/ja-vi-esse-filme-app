@@ -28,4 +28,11 @@ abstract final class AppRoutes {
   /// Os episódios da temporada [number] da série [seriesId].
   static String season(String originPath, int seriesId, int number) =>
       '${seriesDetails(originPath, seriesId)}/temporada/$number';
+
+  /// A grade de um gênero, empilhada na Buscar. O [genre] é o nome do
+  /// `MovieGenre`, para este arquivo não depender das features.
+  static String movieGenre(String genre) => '$search/genero/filmes/$genre';
+
+  /// Como [movieGenre], com o nome do `SeriesGenre`.
+  static String seriesGenre(String genre) => '$search/genero/series/$genre';
 }

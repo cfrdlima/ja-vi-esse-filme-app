@@ -6,9 +6,11 @@ import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/core/widgets/media_kind_selector.dart';
 import 'package:ja_vi_esse_filme/core/widgets/poster_skeleton.dart';
+import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/screens/search_screen.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
+import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
 import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
@@ -17,6 +19,25 @@ import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/fake_movie_repository.dart';
 import '../../../../helpers/fake_series_repository.dart';
 import '../../../../helpers/test_app.dart';
+
+/// Só os acentos que os nomes dos gêneros usam.
+String removeDiacritics(String text) {
+  const accents = {
+    'á': 'a',
+    'ã': 'a',
+    'ç': 'c',
+    'é': 'e',
+    'ê': 'e',
+    'í': 'i',
+    'ó': 'o',
+    'õ': 'o',
+    'ú': 'u',
+  };
+  return accents.entries.fold(
+    text.toLowerCase(),
+    (result, accent) => result.replaceAll(accent.key, accent.value),
+  );
+}
 
 void main() {
   final l10n = lookupAppLocalizations(AppLocale.locale);
@@ -214,6 +235,50 @@ void main() {
       await pumpScreen(tester);
 
       expect(find.text(l10n.searchIdle), findsOneWidget);
+    });
+
+    testWidgets('deve oferecer os gêneros dos filmes', (tester) async {
+      await pumpScreen(tester);
+
+      expect(
+        [find.byType(ActionChip), find.text(l10n.genreRomance)],
+        [findsNWidgets(MovieGenre.values.length), findsOneWidget],
+      );
+    });
+
+    testWidgets('deve trocar para os gêneros das séries', (tester) async {
+      await pumpScreen(tester);
+
+      await tester.tap(find.text(l10n.mediaKindSeries));
+      await tester.pump();
+
+      expect(
+        [find.byType(ActionChip), find.text(l10n.genreSoap)],
+        [findsNWidgets(SeriesGenre.values.length), findsOneWidget],
+      );
+    });
+
+    testWidgets('deve mostrar os gêneros em ordem alfabética', (tester) async {
+      await pumpScreen(tester);
+      List<String> labels() => [
+        for (final chip in tester.widgetList<ActionChip>(
+          find.byType(ActionChip),
+        ))
+          removeDiacritics((chip.label as Text).data!),
+      ];
+      final movies = labels();
+
+      await tester.tap(find.text(l10n.mediaKindSeries));
+      await tester.pump();
+      final series = labels();
+
+      expect(
+        [movies, series],
+        [
+          [...movies]..sort(),
+          [...series]..sort(),
+        ],
+      );
     });
 
     testWidgets('deve continuar no inicial com um termo curto', (tester) async {

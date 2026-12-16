@@ -33,7 +33,7 @@
 - A resposta de um termo antigo que chega depois da do termo novo é descartada.
 
 ## Estados
-- **Inicial (sem termo ou termo curto):** ícone de lupa grande em `onSurfaceVariant` e um texto curto convidando a buscar ("Busque pelo título, em português ou no original"). Não é erro nem vazio.
+- **Inicial (sem termo ou termo curto):** o texto curto convidando a buscar ("Busque pelo título, em português ou no original") e, abaixo, os gêneros (ver "Gêneros"). Não é erro nem vazio.
 - **Carregando:** a mesma grade de skeleton da Descobrir, abaixo do campo, que continua editável. Um termo novo abre uma grade nova, que começa do topo (sem `PageStorageKey`).
 - **Vazio:** "Nenhum filme encontrado para “<termo>”. Confira a grafia ou tente o título original." Não tem "Tentar de novo", porque repetir a mesma busca daria o mesmo resultado; a ação é editar o termo.
   - Com Séries escolhido: "Nenhuma série encontrada para “<termo>”…", com a mesma sugestão.
@@ -43,3 +43,11 @@
   - Durante a espera de um 429 (teto de 60 s), um termo novo não é pedido: a tela continua no erro com a contagem (ou mostra a espera acima, se o erro já saiu da tela), e o último termo digitado é buscado quando a espera acaba. Apagar ou limpar o campo descarta esse termo.
 - **Anúncio:** a mensagem do vazio, do erro, da espera e do "longo demais" é região viva (`liveRegion`), porque o foco fica no campo e o leitor de tela não leria a mudança sozinho.
 - **Sucesso:** a grade de pôsteres da Descobrir, de filmes ou de séries, com paginação infinita. O toque abre os Detalhes dentro da aba Buscar.
+
+## Gêneros (sessão 048, decisão 027)
+> Consulta à `ui-ux-pro-max` na sessão 048: `ux` "Touch Target Size" (48dp). A stack Flutter não trouxe nada para chips; vale o "Chip Collection Reflow" do override `descobrir.md`.
+
+- **Onde:** no inicial da Buscar, no lugar da lupa grande, e não no Descobrir, que já tem o seletor e os quatro chips. Quem não sabe o que digitar encontra o que tocar.
+- Título de seção "Ou escolha um gênero" e um `Wrap` de `ActionChip`, com alvo de 48dp, em ordem alfabética. Os gêneros são os do seletor "Filmes | Séries".
+- **Lista fixa no app:** os gêneros do TMDB quase não mudam, e em séries vários vêm em inglês. Assim não há carregamento nem erro nessa tela.
+- **A grade do gênero** é uma tela empilhada na aba, com o nome do gênero na `AppBar` e a grade, a paginação e os quatro estados do Descobrir. Sem ordenação na tela: os mais populares primeiro.

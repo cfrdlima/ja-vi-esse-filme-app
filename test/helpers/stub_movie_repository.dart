@@ -3,6 +3,7 @@ import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_category.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_details.dart';
+import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_page.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_saga.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/repositories/movie_repository.dart';
@@ -52,6 +53,10 @@ class StubMovieRepository implements MovieRepository {
   @override
   Future<MovieSaga> saga(int collectionId) async =>
       MovieSaga(movies: sagaMovies);
+
+  @override
+  Future<MoviePage> byGenre(MovieGenre genre, {required int page}) async =>
+      _page;
 
   MoviePage get _page => MoviePage(items: movies, page: 1, totalPages: 1);
 }

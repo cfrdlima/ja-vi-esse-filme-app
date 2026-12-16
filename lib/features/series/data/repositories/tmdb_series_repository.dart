@@ -4,6 +4,7 @@ import '../../domain/entities/season.dart';
 import '../../domain/entities/series.dart';
 import '../../domain/entities/series_category.dart';
 import '../../domain/entities/series_details.dart';
+import '../../domain/entities/series_genre.dart';
 import '../../domain/repositories/series_repository.dart';
 import '../datasources/series_remote_data_source.dart';
 
@@ -39,6 +40,12 @@ class TmdbSeriesRepository implements SeriesRepository {
     if (seriesId < 1) throw RangeError.range(seriesId, 1, null, 'seriesId');
     if (number < 0) throw RangeError.range(number, 0, null, 'number');
     return _remote.season(seriesId, number);
+  }
+
+  @override
+  Future<PagedResult<Series>> byGenre(SeriesGenre genre, {required int page}) {
+    _checkPage(page);
+    return _remote.byGenre(genre, page: page);
   }
 
   // O TMDB responderia 400 a uma página inválida; pedir isso é bug do app.

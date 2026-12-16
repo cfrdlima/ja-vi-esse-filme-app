@@ -1,6 +1,7 @@
 import '../../../../core/search/search_query.dart';
 import '../../domain/entities/movie_category.dart';
 import '../../domain/entities/movie_details.dart';
+import '../../domain/entities/movie_genre.dart';
 import '../../domain/entities/movie_page.dart';
 import '../../domain/entities/movie_saga.dart';
 import '../../domain/repositories/movie_repository.dart';
@@ -36,6 +37,12 @@ class TmdbMovieRepository implements MovieRepository {
       throw RangeError.range(collectionId, 1, null, 'collectionId');
     }
     return _remote.saga(collectionId);
+  }
+
+  @override
+  Future<MoviePage> byGenre(MovieGenre genre, {required int page}) {
+    _checkPage(page);
+    return _remote.byGenre(genre, page: page);
   }
 
   // O TMDB responderia 400 a uma página inválida; pedir isso é bug do app.

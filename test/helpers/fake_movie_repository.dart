@@ -4,6 +4,7 @@ import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_category.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_details.dart';
+import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_page.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_saga.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/repositories/movie_repository.dart';
@@ -55,6 +56,15 @@ class FakeMovieRepository implements MovieRepository {
   void completeSaga(MovieSaga saga) => _pendingSagas.removeAt(0).complete(saga);
 
   void failSaga(Object error) => _pendingSagas.removeAt(0).completeError(error);
+
+  final List<MovieGenre> requestedGenres = [];
+
+  @override
+  Future<MoviePage> byGenre(MovieGenre genre, {required int page}) {
+    requestedPages.add(page);
+    requestedGenres.add(genre);
+    return _enqueue();
+  }
 
   Future<MoviePage> _enqueue() {
     final completer = Completer<MoviePage>();

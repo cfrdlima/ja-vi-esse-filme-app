@@ -5,6 +5,7 @@ import 'package:ja_vi_esse_filme/features/series/domain/entities/season.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_category.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_details.dart';
+import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/repositories/series_repository.dart';
 
 /// Responde na hora com uma página única de [series], como o
@@ -53,6 +54,12 @@ class StubSeriesRepository implements SeriesRepository {
   @override
   Future<Season> season(int seriesId, int number) async =>
       Season(number: number, name: 'Temporada $number', episodes: const []);
+
+  @override
+  Future<PagedResult<Series>> byGenre(
+    SeriesGenre genre, {
+    required int page,
+  }) async => _page;
 
   PagedResult<Series> get _page =>
       PagedResult(items: series, page: 1, totalPages: 1);

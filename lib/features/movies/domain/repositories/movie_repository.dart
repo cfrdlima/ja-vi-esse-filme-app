@@ -1,6 +1,7 @@
 import '../../../../core/search/search_query.dart';
 import '../entities/movie_category.dart';
 import '../entities/movie_details.dart';
+import '../entities/movie_genre.dart';
 import '../entities/movie_page.dart';
 import '../entities/movie_saga.dart';
 
@@ -12,6 +13,10 @@ abstract interface class MovieRepository {
   /// Filmes cujo título (traduzido, original ou alternativo) bate com
   /// [query], sem filmes adultos. [page] começa em 1.
   Future<MoviePage> search(SearchQuery query, {required int page});
+
+  /// Os títulos de um gênero, do mais popular ao menos, sem conteúdo adulto.
+  /// [page] começa em 1.
+  Future<MoviePage> byGenre(MovieGenre genre, {required int page});
 
   /// Detalhes do filme [id] (a partir de 1). Filme inexistente é
   /// `NotFoundFailure`.

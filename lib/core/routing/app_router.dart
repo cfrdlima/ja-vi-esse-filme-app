@@ -7,9 +7,12 @@ import 'package:provider/provider.dart';
 import '../../features/about/presentation/screens/about_screen.dart';
 import '../../features/discover/presentation/screens/discover_screen.dart';
 import '../../features/movies/domain/entities/movie.dart';
+import '../../features/movies/domain/entities/movie_genre.dart';
 import '../../features/movies/domain/repositories/movie_repository.dart';
 import '../../features/movies/presentation/screens/movie_details_screen.dart';
+import '../../features/movies/presentation/screens/movie_genre_screen.dart';
 import '../../features/movies/presentation/state/discover_notifier.dart';
+import '../../features/movies/presentation/state/genre_movies_notifier.dart';
 import '../../features/movies/presentation/state/movie_details_notifier.dart';
 import '../../features/people/domain/repositories/person_repository.dart';
 import '../../features/people/presentation/screens/person_screen.dart';
@@ -18,9 +21,12 @@ import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/search/presentation/screens/search_screen.dart';
 import '../../features/search/presentation/state/search_notifier.dart';
 import '../../features/series/domain/entities/series.dart';
+import '../../features/series/domain/entities/series_genre.dart';
 import '../../features/series/domain/repositories/series_repository.dart';
 import '../../features/series/presentation/screens/season_screen.dart';
 import '../../features/series/presentation/screens/series_details_screen.dart';
+import '../../features/series/presentation/screens/series_genre_screen.dart';
+import '../../features/series/presentation/state/genre_series_notifier.dart';
 import '../../features/series/presentation/state/season_notifier.dart';
 import '../../features/series/presentation/state/series_details_notifier.dart';
 import '../../features/series/presentation/state/series_discover_notifier.dart';
@@ -86,7 +92,11 @@ GoRouter createAppRouter({
             ),
             child: const SearchScreen(),
           ),
-          routes: detailsRoutes(),
+          routes: [
+            ...detailsRoutes(),
+            _movieGenreRoute(movieRepository),
+            _seriesGenreRoute(seriesRepository),
+          ],
         ),
         tabBranch(
           path: AppRoutes.shelf,
@@ -274,6 +284,70 @@ void _openPerson(BuildContext context, GoRouterState from, CastMember member) =>
       from: from,
       location: AppRoutes.person(_originOf(from), member.id),
     );
+
+/// A grade de um gênero. Um nome que não é de gênero nenhum volta à Buscar.
+GoRoute _movieGenreRoute(MovieRepository movieRepository) => GoRoute(
+  path: 'genero/filmes/:genre',
+  redirect: (_, state) =>
+      _movieGenreOf(state) == null ? AppRoutes.search : null,
+  pageBuilder: (context, state) => MaterialPage(
+    key: state.pageKey,
+    child: ChangeNotifierProvider(
+      key: ValueKey(state.pathParameters['genre']),
+      create: (_) {
+        final notifier = GenreMoviesNotifier(
+          repository: movieRepository,
+          genre: _movieGenreOf(state)!,
+        );
+        unawaited(notifier.load());
+        return notifier;
+      },
+      child: MovieGenreScreen(
+        onMovieTap: (movie) => _openOnTop(
+          context,
+          from: state,
+          location: AppRoutes.movieDetails(AppRoutes.search, movie.id),
+          extra: movie,
+        ),
+      ),
+    ),
+  ),
+);
+
+MovieGenre? _movieGenreOf(GoRouterState state) =>
+    MovieGenre.values.asNameMap()[state.pathParameters['genre']];
+
+/// A grade de um gênero de séries. Um nome que não é de gênero nenhum volta à Buscar.
+GoRoute _seriesGenreRoute(SeriesRepository seriesRepository) => GoRoute(
+  path: 'genero/series/:genre',
+  redirect: (_, state) =>
+      _seriesGenreOf(state) == null ? AppRoutes.search : null,
+  pageBuilder: (context, state) => MaterialPage(
+    key: state.pageKey,
+    child: ChangeNotifierProvider(
+      key: ValueKey(state.pathParameters['genre']),
+      create: (_) {
+        final notifier = GenreSeriesNotifier(
+          repository: seriesRepository,
+          genre: _seriesGenreOf(state)!,
+        );
+        unawaited(notifier.load());
+        return notifier;
+      },
+      child: SeriesGenreScreen(
+        onSeriesTap: (series) => _openOnTop(
+          context,
+          from: state,
+          location: AppRoutes.seriesDetails(AppRoutes.search, series.id),
+          extra: series,
+        ),
+      ),
+    ),
+  ),
+);
+
+SeriesGenre? _seriesGenreOf(GoRouterState state) =>
+    SeriesGenre.values.asNameMap()[state.pathParameters['genre']];
 
 /// Uma lista personalizada (decisão 019), com os Detalhes empilhados nela.
 /// A renovação das cópias vencidas usa o mesmo TMDB da aba: o provider da

@@ -4,6 +4,7 @@ import '../entities/season.dart';
 import '../entities/series.dart';
 import '../entities/series_category.dart';
 import '../entities/series_details.dart';
+import '../entities/series_genre.dart';
 
 /// Séries: listas paginadas e detalhes. As falhas são as de
 /// `core/error/failures.dart`.
@@ -17,6 +18,10 @@ abstract interface class SeriesRepository {
   /// Séries cujo nome (traduzido, original ou alternativo) bate com [query],
   /// sem séries adultas. [page] começa em 1.
   Future<PagedResult<Series>> search(SearchQuery query, {required int page});
+
+  /// Os títulos de um gênero, do mais popular ao menos, sem conteúdo adulto.
+  /// [page] começa em 1.
+  Future<PagedResult<Series>> byGenre(SeriesGenre genre, {required int page});
 
   /// Detalhes da série [id], que é positivo. Série que o TMDB não tem é
   /// `NotFoundFailure`.

@@ -7,6 +7,7 @@ import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/movies/data/datasources/movie_remote_data_source.dart';
 import 'package:ja_vi_esse_filme/features/movies/data/repositories/tmdb_movie_repository.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_category.dart';
+import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/repositories/movie_repository.dart';
 
 void main() {
@@ -121,5 +122,25 @@ void main() {
       );
       expect(requests, 0);
     });
+  });
+
+  test('deve devolver a página pedida do gênero', () async {
+    final repository = repositoryWith(
+      '{"page":2,"total_pages":5,"results":[{"id":1,"title":"A"}]}',
+    );
+
+    final page = await repository.byGenre(MovieGenre.comedy, page: 2);
+
+    expect((page.page, page.hasMore), (2, true));
+  });
+
+  test('deve recusar página de gênero menor que 1 sem chamar o TMDB', () async {
+    final repository = repositoryWith('{}');
+
+    await expectLater(
+      () => repository.byGenre(MovieGenre.comedy, page: 0),
+      throwsA(isA<RangeError>()),
+    );
+    expect(requests, 0);
   });
 }

@@ -610,6 +610,168 @@ abstract class AppLocalizations {
   /// **'Episódio {number}'**
   String episodeUnnamed(int number);
 
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Ação'**
+  String get genreAction;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Animação'**
+  String get genreAnimation;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Aventura'**
+  String get genreAdventure;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Comédia'**
+  String get genreComedy;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Crime'**
+  String get genreCrime;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Documentário'**
+  String get genreDocumentary;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Drama'**
+  String get genreDrama;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Família'**
+  String get genreFamily;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Fantasia'**
+  String get genreFantasy;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Faroeste'**
+  String get genreWestern;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Ficção científica'**
+  String get genreScienceFiction;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Guerra'**
+  String get genreWar;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'História'**
+  String get genreHistory;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Mistério'**
+  String get genreMystery;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Música'**
+  String get genreMusic;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Romance'**
+  String get genreRomance;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Suspense'**
+  String get genreThriller;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Terror'**
+  String get genreHorror;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Ação e aventura'**
+  String get genreActionAdventure;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Ficção científica e fantasia'**
+  String get genreSciFiFantasy;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Guerra e política'**
+  String get genreWarPolitics;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Infantil'**
+  String get genreKids;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Notícias'**
+  String get genreNews;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Novela'**
+  String get genreSoap;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Programa de entrevistas'**
+  String get genreTalk;
+
+  /// Gênero, na lista da Buscar e no título da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Reality show'**
+  String get genreReality;
+
+  /// Título da lista de gêneros, abaixo do convite a buscar
+  ///
+  /// In pt, this message translates to:
+  /// **'Ou escolha um gênero'**
+  String get genresTitle;
+
   /// Título da seção com todos os filmes da coleção, nos detalhes do filme
   ///
   /// In pt, this message translates to:

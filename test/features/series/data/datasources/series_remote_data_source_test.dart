@@ -7,6 +7,7 @@ import 'package:ja_vi_esse_filme/core/network/tmdb_client.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/series/data/datasources/series_remote_data_source.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_category.dart';
+import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.dart';
 
 import '../../../../helpers/fixtures.dart';
 
@@ -280,5 +281,22 @@ void main() {
       expect((season.number, season.name), (4, ''));
       expect(season.episodes, isEmpty);
     });
+  });
+
+  test('deve pedir o gênero por popularidade, sem conteúdo adulto', () async {
+    await dataSourceRespondingWith(
+      '{"page":2,"total_pages":3,"results":[]}',
+    ).byGenre(SeriesGenre.comedy, page: 2);
+
+    expect(captured.url.path, '/3/discover/tv');
+    expect(
+      captured.url.queryParameters,
+      allOf(
+        containsPair('with_genres', '35'),
+        containsPair('include_adult', 'false'),
+        containsPair('sort_by', 'popularity.desc'),
+        containsPair('page', '2'),
+      ),
+    );
   });
 }

@@ -7,6 +7,7 @@ import 'package:ja_vi_esse_filme/core/network/tmdb_client.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/movies/data/datasources/movie_remote_data_source.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_category.dart';
+import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
 
 import '../../../../helpers/fixtures.dart';
 
@@ -377,5 +378,22 @@ void main() {
     await dataSourceRespondingWith('{"id":10}').saga(10);
 
     expect(captured.url.path, '/3/collection/10');
+  });
+
+  test('deve pedir o gênero por popularidade, sem conteúdo adulto', () async {
+    await dataSourceRespondingWith(
+      '{"page":2,"total_pages":3,"results":[]}',
+    ).byGenre(MovieGenre.comedy, page: 2);
+
+    expect(captured.url.path, '/3/discover/movie');
+    expect(
+      captured.url.queryParameters,
+      allOf(
+        containsPair('with_genres', '35'),
+        containsPair('include_adult', 'false'),
+        containsPair('sort_by', 'popularity.desc'),
+        containsPair('page', '2'),
+      ),
+    );
   });
 }
