@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**041 — Fase 5: Estante das séries, telas** (fechada em 2026-12-16) · [log](sessoes/041-estante-das-series-telas.md)
-As séries ganham marcas, nota e dia nos Detalhes e aparecem na Estante pelo seletor "Filmes | Séries", com abas de nome curto e ícone. A política 2.2 e a página de exclusão com as séries estão publicadas. A Fase 5 está completa.
-**Próximo passo:** sessão 042: Onde assistir no Brasil, nos Detalhes (Fase 6).
+**042 — Fase 6: Onde assistir no Brasil** (fechada em 2026-12-16) · [log](sessoes/042-onde-assistir.md)
+Os Detalhes do filme e da série mostram os serviços do Brasil em "Na assinatura", "De graça" e "Alugar ou comprar", com o crédito ao JustWatch, também na tela Sobre. A seção some sem serviço, e os planos com anúncios repetidos não aparecem.
+**Próximo passo:** sessão 043: Classificação indicativa do Brasil nos Detalhes (Fase 6).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -101,7 +101,7 @@ Filmes e séries separados por um seletor "Filmes | Séries" no topo das telas. 
 
 ## Fase 6 — Mais para descobrir (decisão 027)
 Vale para filmes e séries, com os endpoints da decisão 027. Referência só de produto: o projeto web (`cfrdlima/Ja-vi-esse-filme`), sem portar código. Cada item é uma sessão.
-- [ ] Onde assistir no Brasil, no alto dos Detalhes, com a atribuição ao JustWatch e o host dos logos validado
+- [x] Onde assistir no Brasil (sessão 042), no alto dos Detalhes, com a atribuição ao JustWatch e o host dos logos validado
 - [ ] Classificação indicativa do Brasil nos Detalhes
 - [ ] Recomendados nos Detalhes, com os Semelhantes de reserva
 - [ ] Página do ator: foto, biografia e os filmes e séries em que atuou, aberta pelo elenco

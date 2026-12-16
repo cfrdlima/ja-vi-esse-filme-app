@@ -1,6 +1,6 @@
 # Sessão 042 — Fase 6: Onde assistir no Brasil
 
-**Data**: 2026-12-16 · **Branch**: `feature/042-onde-assistir` · **Status**: aberta
+**Data**: 2026-12-16 · **Branch**: `feature/042-onde-assistir` · **Status**: fechada em 2026-12-16
 
 ## Objetivo
 Mostrar nos Detalhes do filme e da série, logo depois das marcas, onde o título está disponível no Brasil, com a atribuição ao JustWatch. Sem dado do Brasil, a seção some.
@@ -33,7 +33,7 @@ Mostrar nos Detalhes do filme e da série, logo depois das marcas, onde o títul
 - [x] Logos na política de privacidade: anotado no plano, para antes do próximo APK
 
 ## Decisões
-Segue as decisões [001](../decisoes/001-chave-tmdb-e-sessao.md), [009](../decisoes/009-url-launcher-e-links-externos.md), [026](../decisoes/026-series-separadas-dos-filmes.md) e [027](../decisoes/027-recursos-do-tmdb.md). Escolhas do usuário nesta sessão: três grupos, e provedores só informativos, sem toque.
+Segue as decisões [001](../decisoes/001-chave-tmdb-e-sessao.md), [009](../decisoes/009-url-launcher-e-links-externos.md), [026](../decisoes/026-series-separadas-dos-filmes.md) e [027](../decisoes/027-recursos-do-tmdb.md). Escolhas do usuário nesta sessão: três grupos, e provedores só informativos, sem toque, e esconder o plano com anúncios quando o serviço principal está no mesmo grupo. Nenhuma decisão nova.
 
 ## Commits
 - `05f95b0` docs: abre sessão 042
@@ -44,9 +44,12 @@ Segue as decisões [001](../decisoes/001-chave-tmdb-e-sessao.md), [009](../decis
 - `c903d89` docs: teste de Onde assistir no emulador
 - `b7915a8` docs: logos dos serviços na próxima versão da política
 - `5799b99` fix: planos com anúncios repetidos e separação dos grupos em Onde assistir
+- `7b2afd6` docs: achados do /revisar da 042 tratados
 
 ## Notas
 - **Emulador (16/12, sem conta, API real):** o `append_to_response=watch/providers` funciona no filme e na série. Homem-Aranha e Batman (assinatura e aluguel), O Espetáculo Vai Começar e Signal (assinatura) mostram a seção; Vingadores: Doutor Destino e Eşref Tek, sem serviço no Brasil, não mostram. Fonte em 2x sem corte em Signal.
 - **Não conferido no emulador:** TalkBack e o grupo "De graça", que nenhum título aberto tinha (só nos testes automáticos).
 - O TMDB separa as variantes do mesmo serviço, com o nome em inglês ("Netflix Standard with Ads", "HBO Max Amazon Channel").
 - **Depois das correções:** Signal mostra só Netflix, Amazon Prime Video e Tencent Video, e o crédito ao JustWatch foi conferido na tela Sobre. As correções não passaram por uma segunda revisão.
+- **Pendente:** a política de privacidade com os logos, antes do próximo APK (no plano).
+- **Fechamento:** format, analyze, 2442 testes do Flutter, 414 das regras e da limpeza no emulador, lockfile, l10n e gitleaks (8.30.0) conferidos localmente, porque o GitHub Actions continua travado.
