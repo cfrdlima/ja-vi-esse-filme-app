@@ -92,7 +92,6 @@ Filmes e séries separados por um seletor "Filmes | Séries" no topo das telas. 
 - [x] Séries na Buscar (sessão 039), com o mesmo seletor (`/search/tv`, `include_adult=false`). Um campo só: trocar o seletor busca o mesmo termo do outro lado
 - [ ] Estante das séries, dados: coleção `users/{uid}/series`, com as regras e os testes no emulador, o domínio, a camada `data`, a exclusão da conta e a limpeza mensal
 - [ ] Estante das séries, telas: marcar, nota e dia nos Detalhes, e o seletor na Estante, com as abas revistas para ficarem simples. Na mesma entrega (`/revisar` da 040):
-  - as regras com `series` publicadas **antes** de qualquer `flutter run` contra o projeto real ou APK com o código da 040 em diante: com as regras antigas, a exclusão da conta apaga os filmes, é negada em `series` e não termina;
   - montar o `ShelfRepository` e o `TmdbSeriesCopySource` das séries, e fechar os streams delas no logout (`closeUserDataStreams`), com teste;
   - conferir no emulador um filme e uma série com o mesmo id;
   - o `profileDeleteAccountHint` ("Apaga a conta e todos os filmes marcados.") citando as séries;

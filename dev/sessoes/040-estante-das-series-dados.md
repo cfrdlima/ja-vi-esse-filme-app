@@ -27,7 +27,7 @@ Guardar as marcas, a nota e o dia das séries em `users/{uid}/series/{seriesId}`
 ### Fechamento
 - [x] `flutter analyze`, `flutter test` e testes das regras no emulador
 - [x] `/revisar` (toca storage e regras: `security-auditor`)
-- [ ] Deploy das regras, só com confirmação do usuário, **antes** de qualquer app desta branch usar o projeto real
+- [x] Deploy das regras em 2026-12-15, com confirmação do usuário, **antes** de qualquer app desta branch usar o projeto real
 
 ### Achados do `/revisar` aceitos (sem bloqueantes)
 - [x] RED/GREEN: 404 seguidos contados por coleção na limpeza mensal
@@ -47,3 +47,4 @@ Segue as decisões [013](../decisoes/013-documento-do-filme-no-firestore.md), [0
 - A limpeza mensal recusa uma coleção sem endereço no TMDB, para nunca buscar um filme com o id de uma série.
 - O emulador pede o JDK 21, e o `java` padrão da máquina é o 17: `JAVA_HOME=/usr/lib/jvm/java-21-openjdk` no comando.
 - Para a próxima sessão: montar o `ShelfRepository` e o `TmdbSeriesCopySource` das séries, e fechar os streams das séries no logout (`closeUserDataStreams`).
+- Regras publicadas com `firebase deploy --only firestore:rules --project ja-vi-esse-filme --account` da conta dona: a conta padrão da CLI dá 403, como na 017 e na 029.
