@@ -12,12 +12,22 @@ import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.da
 import 'package:ja_vi_esse_filme/features/series/presentation/screens/explore_series_screen.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/state/explore_series_notifier.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
+import 'package:ja_vi_esse_filme/features/streamings/presentation/state/my_streamings_notifier.dart';
 import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../helpers/accessibility.dart';
+import '../../../../helpers/fake_my_streamings_repository.dart';
 import '../../../../helpers/fake_series_repository.dart';
 import '../../../../helpers/test_app.dart';
+
+MyStreamingsNotifier _myStreamings() {
+  final notifier = MyStreamingsNotifier(
+    repository: FakeMyStreamingsRepository({8}),
+  );
+  unawaited(notifier.load());
+  return notifier;
+}
 
 void main() {
   final l10n = lookupAppLocalizations(AppLocale.locale);
@@ -34,16 +44,24 @@ void main() {
     SeriesGenre? genre = SeriesGenre.comedy,
   }) => tester.pumpWidget(
     testApp(
-      home: ChangeNotifierProvider(
-        create: (_) {
-          final notifier = ExploreSeriesNotifier(
-            repository: repository,
-            genre: genre,
-          );
-          unawaited(notifier.load());
-          return notifier;
-        },
-        child: ExploreSeriesScreen(onSeriesTap: tapped.add),
+      home: MultiProvider(
+        providers: [
+          ChangeNotifierProvider(create: (_) => _myStreamings()),
+          ChangeNotifierProvider(
+            create: (_) {
+              final notifier = ExploreSeriesNotifier(
+                repository: repository,
+                genre: genre,
+              );
+              unawaited(notifier.load());
+              return notifier;
+            },
+          ),
+        ],
+        child: ExploreSeriesScreen(
+          onSeriesTap: tapped.add,
+          onChooseStreamings: () async {},
+        ),
       ),
     ),
   );
@@ -191,6 +209,20 @@ void main() {
     expect(
       (message, repository.requestedFilters.last),
       (1, const TitleFilter()),
+    );
+  });
+
+  testWidgets('o chip dos streamings deve pedir a lista com eles', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+    await tester.pump();
+
+    await tester.tap(find.widgetWithText(FilterChip, l10n.streamingsTitle));
+
+    expect(
+      repository.requestedFilters.last,
+      const TitleFilter(streamings: {8}),
     );
   });
 }

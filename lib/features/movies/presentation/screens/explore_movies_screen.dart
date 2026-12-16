@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/widgets/explore_empty_view.dart';
 import '../../../../core/widgets/title_filters_bar.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../streamings/presentation/widgets/my_streamings_chip.dart';
 import '../../domain/entities/movie.dart';
 import '../formatting/movie_genre_label.dart';
 import '../state/explore_movies_notifier.dart';
@@ -11,9 +12,16 @@ import '../widgets/paged_movies_view.dart';
 
 /// A grade de um gênero de filmes, aberta pela Buscar (override `buscar.md`).
 class ExploreMoviesScreen extends StatelessWidget {
-  const ExploreMoviesScreen({required this.onMovieTap, super.key});
+  const ExploreMoviesScreen({
+    required this.onMovieTap,
+    required this.onChooseStreamings,
+    super.key,
+  });
 
   final ValueChanged<Movie> onMovieTap;
+
+  /// Abre a escolha dos serviços de streaming.
+  final Future<void> Function() onChooseStreamings;
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +42,11 @@ class ExploreMoviesScreen extends StatelessWidget {
           key: GlobalObjectKey(notifier),
           filter: notifier.filter,
           onChanged: notifier.applyFilter,
+          leading: MyStreamingsChip(
+            filter: notifier.filter,
+            onChanged: notifier.applyFilter,
+            onChoose: onChooseStreamings,
+          ),
         ),
         empty: ExploreEmptyView(
           notifier: notifier,

@@ -10,11 +10,15 @@ class TitleFiltersBar extends StatelessWidget {
   const TitleFiltersBar({
     required this.filter,
     required this.onChanged,
+    this.leading,
     super.key,
   });
 
   final TitleFilter filter;
   final ValueChanged<TitleFilter> onChanged;
+
+  /// Um filtro que depende de uma feature, e por isso vem da tela.
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +32,7 @@ class TitleFiltersBar extends StatelessWidget {
           spacing: spacing.sm,
           runSpacing: spacing.sm,
           children: [
+            ?leading,
             FilterChipMenu<OriginCountry>(
               title: l10n.filterCountry,
               anyLabel: l10n.filterCountryAny,

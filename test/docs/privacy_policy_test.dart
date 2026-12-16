@@ -21,6 +21,7 @@ void main() {
   for (final disclosed in [
     'gêneros que você toca na Buscar',
     'filtros de país e de nota',
+    'serviços de streaming** que você marcou',
     'pessoas do elenco que você abre',
     'temporadas das séries que você abre',
     'coleção do filme',

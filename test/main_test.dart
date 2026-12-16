@@ -21,10 +21,12 @@ import 'helpers/fake_auth_repository.dart';
 import 'helpers/fake_crash_reporting_repository.dart';
 import 'helpers/fake_link_opener.dart';
 import 'helpers/fake_movie_lists_repository.dart';
+import 'helpers/fake_my_streamings_repository.dart';
 import 'helpers/fake_shelf_repository.dart';
 import 'helpers/stub_movie_repository.dart';
 import 'helpers/stub_person_repository.dart';
 import 'helpers/stub_series_repository.dart';
+import 'helpers/stub_streaming_services_repository.dart';
 
 void main() {
   late FakeAuthRepository authRepository;
@@ -60,6 +62,8 @@ void main() {
         appVersion: appVersion,
         evictPhoto: evictedPhotos.add,
         crashReportingRepository: FakeCrashReportingRepository(),
+        streamingServicesRepository: StubStreamingServicesRepository(),
+        myStreamingsRepository: FakeMyStreamingsRepository(),
       );
 
   testWidgets('o app deve oferecer o switch de relatórios de erro', (

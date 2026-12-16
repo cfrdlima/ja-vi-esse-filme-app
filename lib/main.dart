@@ -61,6 +61,11 @@ import 'features/shelf/data/repositories/unavailable_movie_lists_repository.dart
 import 'features/shelf/data/repositories/unavailable_shelf_repository.dart';
 import 'features/shelf/domain/repositories/movie_lists_repository.dart';
 import 'features/shelf/domain/repositories/shelf_repository.dart';
+import 'features/streamings/data/repositories/local_my_streamings_repository.dart';
+import 'features/streamings/data/repositories/tmdb_streaming_services_repository.dart';
+import 'features/streamings/domain/repositories/my_streamings_repository.dart';
+import 'features/streamings/domain/repositories/streaming_services_repository.dart';
+import 'features/streamings/presentation/state/my_streamings_notifier.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
 
@@ -123,6 +128,10 @@ Future<void> main() async {
           appVersion: AppConfig.appVersion,
           evictPhoto: _evictCachedImage,
           crashReportingRepository: crashReporting,
+          streamingServicesRepository: TmdbStreamingServicesRepository(
+            client: tmdb,
+          ),
+          myStreamingsRepository: const LocalMyStreamingsRepository(),
         ),
       );
     },
@@ -276,6 +285,8 @@ class MainApp extends StatefulWidget {
     required this.appVersion,
     required this.evictPhoto,
     required this.crashReportingRepository,
+    required this.streamingServicesRepository,
+    required this.myStreamingsRepository,
     super.key,
   });
 
@@ -291,6 +302,8 @@ class MainApp extends StatefulWidget {
   /// Tira uma imagem do cache. Serve para apagar a foto da conta no logout.
   final void Function(String url) evictPhoto;
   final CrashReportingRepository crashReportingRepository;
+  final StreamingServicesRepository streamingServicesRepository;
+  final MyStreamingsRepository myStreamingsRepository;
 
   @override
   State<MainApp> createState() => _MainAppState();
@@ -303,6 +316,7 @@ class _MainAppState extends State<MainApp> {
     movieRepository: widget.movieRepository,
     seriesRepository: widget.seriesRepository,
     personRepository: widget.personRepository,
+    streamingServicesRepository: widget.streamingServicesRepository,
     appVersion: widget.appVersion,
   );
 
@@ -338,6 +352,18 @@ class _MainAppState extends State<MainApp> {
           create: (_) => CrashReportingConsentNotifier(
             repository: widget.crashReportingRepository,
           ),
+        ),
+        // Não preguiçoso: o primeiro toque no filtro já precisa saber se há
+        // serviços escolhidos.
+        ChangeNotifierProvider(
+          create: (_) {
+            final mine = MyStreamingsNotifier(
+              repository: widget.myStreamingsRepository,
+            );
+            unawaited(mine.load());
+            return mine;
+          },
+          lazy: false,
         ),
       ],
       child: MaterialApp.router(

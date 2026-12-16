@@ -38,6 +38,12 @@ abstract final class TmdbDetailsJson {
     );
   }
 
+  /// Os serviços da lista [json], na ordem dela, sem os planos com anúncios
+  /// que repetem o serviço principal.
+  static List<WatchProvider> watchProviders(Object? json) => _withoutAdVariants(
+    [for (final provider in objects(json)) ?_watchProvider(provider)],
+  );
+
   static const _theatricalRelease = 3;
 
   /// A classificação indicativa do filme no Brasil, ou `null` sem ela.

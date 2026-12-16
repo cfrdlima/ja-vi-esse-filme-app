@@ -13,7 +13,7 @@
 
 ## Estrutura
 - `Scaffold` com `AppBar` "Perfil". O corpo é uma `ListView` com padding `md` e largura limitada a `AppSizes.readableWidth`.
-- Ordem: o bloco da conta (que muda com o estado), um divisor, a entrada "Sobre o app" e o switch dos relatórios de erro. A entrada aparece em **todos** os estados, igual ao `sobre.md`.
+- Ordem: o bloco da conta (que muda com o estado), um divisor, a entrada "Meus streamings" (sessão 056, `streamings.md`), a entrada "Sobre o app" e o switch dos relatórios de erro. A entrada aparece em **todos** os estados, igual ao `sobre.md`.
 
 ## Estados do bloco da conta
 O bloco segue o `SessionState`, com um `switch` exaustivo.
@@ -52,7 +52,7 @@ Não há estado "vazio": sem conta, o deslogado é o vazio, e ele já chama para
   - ações, à direita: `TextButton` "Cancelar" (fecha sem fazer nada, e o voltar do Android faz o mesmo) e `FilledButton` "Excluir conta" com fundo `error` e texto `onError`. A ação segura vem primeiro na ordem de foco;
   - com fonte grande, o texto rola dentro do diálogo e as ações quebram em coluna (o `OverflowBar` do Material), sem overflow.
 - Fechar o seletor do Google na reautenticação volta ao logado, sem mensagem: é cancelamento, não erro (decisão 015).
-- **Sucesso:** a sessão vai para o deslogado (`SessionAccountDeleted`), com o aviso "Sua conta foi excluída." em `bodyMedium` acima do título do deslogado, em região viva (`success-feedback`). O aviso fica até o próximo estado. Ele fica no painel, e não num `SnackBar`, porque o estado já diz que a conta acabou de sair, e o aviso não some antes de o leitor de tela anunciá-lo.
+- **Sucesso:** a sessão vai para o deslogado (`SessionAccountDeleted`), com o aviso "Sua conta foi excluída." em `bodyMedium` acima do título do deslogado, em região viva (`success-feedback`). O aviso fica até o próximo estado, e a tela volta ao alto para ele aparecer. Ele fica no painel, e não num `SnackBar`, porque o estado já diz que a conta acabou de sair, e o aviso não some antes de o leitor de tela anunciá-lo.
 - A foto sai do cache em memória, como no logout.
 
 ## Botão "Entrar com o Google"

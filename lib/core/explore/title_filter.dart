@@ -31,34 +31,45 @@ enum MinimumRating {
 /// O que a pessoa escolheu para estreitar a grade de um gênero. `null` é
 /// "qualquer um".
 final class TitleFilter {
-  const TitleFilter({this.country, this.rating});
+  const TitleFilter({this.country, this.rating, this.streamings = const {}});
 
   final OriginCountry? country;
   final MinimumRating? rating;
 
-  bool get isEmpty => country == null && rating == null;
+  /// Os ids dos serviços de streaming; vazio é "em qualquer lugar".
+  final Set<int> streamings;
+
+  bool get isEmpty => country == null && rating == null && streamings.isEmpty;
 
   TitleFilter withCountry(OriginCountry? country) =>
       _copyWith(country: (country,));
 
   TitleFilter withRating(MinimumRating? rating) => _copyWith(rating: (rating,));
 
+  TitleFilter withStreamings(Set<int> streamings) =>
+      _copyWith(streamings: streamings);
+
   // Um ponto só de cópia, para um filtro novo não sumir numa das trocas. O
   // registro separa "não mexer" (`null`) de "limpar" (`(null,)`).
   TitleFilter _copyWith({
     (OriginCountry?,)? country,
     (MinimumRating?,)? rating,
+    Set<int>? streamings,
   }) => TitleFilter(
     country: country == null ? this.country : country.$1,
     rating: rating == null ? this.rating : rating.$1,
+    streamings: streamings ?? this.streamings,
   );
 
   @override
   bool operator ==(Object other) =>
       other is TitleFilter &&
       other.country == country &&
-      other.rating == rating;
+      other.rating == rating &&
+      other.streamings.length == streamings.length &&
+      other.streamings.containsAll(streamings);
 
   @override
-  int get hashCode => Object.hash(country, rating);
+  int get hashCode =>
+      Object.hash(country, rating, Object.hashAllUnordered(streamings));
 }

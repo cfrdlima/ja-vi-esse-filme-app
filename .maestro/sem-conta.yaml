@@ -3,8 +3,13 @@
 appId: io.github.cfrdlima.ja_vi_esse_filme
 name: Sem conta
 ---
+# Fechado antes: limpar os dados com o app aberto faz o Android matar também a
+# abertura seguinte, e a tela fica preta.
+- stopApp
 - launchApp:
     stopApp: true
+    # A escolha dos streamings fica no aparelho: cada volta começa do zero.
+    clearState: true
 - extendedWaitUntil:
     visible: "Em cartaz"
     timeout: 60000
@@ -35,9 +40,22 @@ name: Sem conta
 - tapOn: "Brasil"
 - tapOn: "Nota"
 - tapOn: "Nota 7 ou mais"
-- assertVisible: "Brasil"
+- assertVisible: "País: Brasil"
 - assertNotVisible: "Nenhuma série com esses filtros."
 - takeScreenshot: filtros
+# Meus streamings: a primeira vez abre a escolha
+- tapOn: "Meus streamings"
+- extendedWaitUntil:
+    visible: "Netflix"
+    timeout: 20000
+- tapOn: "Netflix"
+- takeScreenshot: streamings
+- tapOn: "Pronto"
+- assertVisible: "Todos os gêneros"
+- assertVisible:
+    text: "Meus streamings"
+    selected: true
+- takeScreenshot: filtro-streamings
 - tapOn: "Voltar"
 - assertVisible: "Ou escolha um gênero"
 

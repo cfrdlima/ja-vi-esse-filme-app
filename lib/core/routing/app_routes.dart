@@ -7,6 +7,11 @@ abstract final class AppRoutes {
   static const profile = '/perfil';
   static const about = '$profile/sobre';
 
+  /// A escolha dos serviços de streaming, pelo Perfil ou pelo filtro da
+  /// Buscar.
+  static const profileStreamings = '$profile/streamings';
+  static const searchStreamings = '$search/streamings';
+
   /// A lista personalizada [listId], empilhada na aba Estante (decisão 019).
   static String shelfList(String listId) => '$shelf/listas/$listId';
 

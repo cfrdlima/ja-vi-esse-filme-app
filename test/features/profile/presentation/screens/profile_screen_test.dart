@@ -665,6 +665,18 @@ void main() {
         expect(find.text(l10n.profileAccountDeleted), findsOneWidget);
       });
 
+      testWidgets('deve voltar ao alto, onde está o aviso', (tester) async {
+        await pumpDeleted(tester);
+
+        expect(
+          tester
+              .state<ScrollableState>(find.byType(Scrollable).first)
+              .position
+              .pixels,
+          0,
+        );
+      });
+
       testWidgets('deve anunciar o aviso ao leitor de tela', (tester) async {
         final semantics = tester.ensureSemantics();
         await pumpDeleted(tester);

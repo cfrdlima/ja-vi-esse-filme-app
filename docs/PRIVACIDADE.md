@@ -53,13 +53,16 @@ O app usa a API do **The Movie Database (TMDB)**, mas não é endossado, certifi
 Para mostrar as listas do Descobrir e para buscar e abrir filmes e séries, o aparelho se conecta diretamente aos servidores do TMDB (`api.themoviedb.org` e `image.tmdb.org`). Nessas conexões, o TMDB recebe:
 
 - o **endereço IP** e dados técnicos da conexão;
-- os **termos de busca** que você digita, as listas que você abre no Descobrir, os **gêneros que você toca na Buscar**, os **filtros de país e de nota** do TMDB que você escolhe neles e até onde você rola cada uma dessas listas;
+- os **termos de busca** que você digita, as listas que você abre no Descobrir, os **gêneros que você toca na Buscar**, os **filtros de país e de nota** do TMDB que você escolhe neles, os **serviços de streaming** que você marcou, se ligar o filtro "Meus streamings", e até onde você rola cada uma dessas listas;
 - os identificadores dos **filmes e das séries que você abre**, das **pessoas do elenco que você abre** e das **temporadas das séries que você abre** (só ao tocar na temporada);
+- o pedido da **lista de serviços de streaming** do Brasil, quando você abre "Meus streamings";
 - o identificador da **coleção do filme**: quando você abre um filme que faz parte de uma saga, o app pede sozinho os outros filmes dela;
 - os pedidos das **imagens** das telas que você abre e que ainda não estão guardadas no aparelho: pôsteres, inclusive os da sua Estante, fotos de pessoas e logos dos serviços de streaming. Ao abrir um filme ou uma série, o app baixa de uma vez as imagens dos Detalhes (logos de onde assistir, elenco, saga, temporadas e recomendados), mesmo as que ainda não rolaram para a vista;
 - se você tem conta, os identificadores dos filmes e das séries marcados com a cópia vencida: quando você abre a Estante, o app pede ao TMDB os dados deles, mesmo sem você abri-los (seção 3.2).
 
 As requisições se identificam com uma credencial do próprio app, e não com uma credencial sua. O app não manda ao TMDB nenhum dado da sua conta e não guarda o seu histórico de busca.
+
+Os **serviços que você marca em "Meus streamings"** ficam guardados só no aparelho, com ou sem conta, e não vão para o Firebase. O TMDB os recebe apenas com o filtro ligado.
 
 Para a navegação ser mais rápida e gastar menos dados, o app guarda temporariamente no aparelho as **imagens das telas que você abre** (pôsteres, fotos de pessoas e logos dos serviços de streaming) e um índice com o endereço de cada imagem. Esse cache fica só no aparelho e não vai para ninguém. A limpeza acontece enquanto o app está em uso: as imagens sem uso há mais de 30 dias saem na próxima vez que você abre o app, e o cache fica em torno de 200 imagens, podendo passar disso por até um dia. O Android também pode apagá-lo quando precisar de espaço. Para apagar o cache na hora, veja a seção 8.
 
@@ -132,7 +135,7 @@ Se a verificação falhar (por exemplo, num aparelho modificado), o Google pode 
 
 | Dado | Finalidade | Base legal (LGPD, art. 7º) |
 |---|---|---|
-| IP, termos de busca, listas do Descobrir, gêneros, filtros, filmes, séries, temporadas e pessoas que você abre, coleção do filme aberto e imagens dessas telas, recebidos pelo TMDB | Buscar e exibir as informações de filmes e séries que você pede | Execução de contrato ou de procedimentos ligados a ele, a seu pedido (inciso V): o app só envia ao TMDB o necessário para entregar o conteúdo que você pede |
+| IP, termos de busca, listas do Descobrir, gêneros, filtros, serviços de streaming do filtro "Meus streamings", filmes, séries, temporadas e pessoas que você abre, coleção do filme aberto e imagens dessas telas, recebidos pelo TMDB | Buscar e exibir as informações de filmes e séries que você pede | Execução de contrato ou de procedimentos ligados a ele, a seu pedido (inciso V): o app só envia ao TMDB o necessário para entregar o conteúdo que você pede |
 | IP e identificadores dos filmes e das séries marcados com a cópia vencida, recebidos pelo TMDB ao abrir a Estante | Manter atualizados o título e o pôster dos filmes e das séries da sua Estante | Execução de contrato (inciso V): é parte do serviço da Estante que você usa com a conta |
 | Nome, e-mail, endereço da foto, identificadores e datas da conta | Entrar com o Google, mostrar a conta no Perfil e ligar as marcas a ela | Execução de contrato (inciso V) |
 | Filmes e séries marcados, datas das marcas, nota e dia em que assistiu, e cópias do título e do pôster | Guardar e mostrar a sua Estante em qualquer aparelho em que você entrar | Execução de contrato (inciso V) |
@@ -141,6 +144,7 @@ Se a verificação falhar (por exemplo, num aparelho modificado), o Google pode 
 | Mensagens dos pedidos por e-mail | Atender o pedido e guardar o registro de que ele foi atendido | Atender um pedido sobre os seus dados: cumprimento de obrigação legal (inciso II). Guardar o registro: exercício regular de direitos (inciso VI) |
 | Relatórios de erro enviados ao Firebase Crashlytics (mensagem e caminho do erro, dados técnicos do aparelho e identificadores aleatórios da instalação) | Encontrar e corrigir falhas do app | Consentimento (inciso I): só com o switch ligado, e você revoga desligando-o |
 | Atestado do Play Integrity (pacote, versão e certificado do app, licença, atestado do aparelho e IP) e comprovante do App Check, recebidos pelo Google | Garantir que só o app original, num aparelho íntegro, acesse a conta e os filmes e as séries marcados, e que o serviço não seja esgotado por abuso | Execução de contrato (inciso V): só acontece quando você usa a conta, e protege o serviço da Estante que você usa com ela |
+| Serviços marcados em "Meus streamings", guardados só no aparelho | Lembrar os serviços que você assina, para o filtro da Buscar | Execução de contrato ou de procedimentos ligados a ele, a seu pedido (inciso V) |
 | Cache local de pôsteres, fotos de pessoas, logos dos serviços de streaming e índice com o endereço das imagens | Deixar a navegação mais rápida e gastar menos dados | Legítimo interesse (inciso IX); fica só no aparelho |
 
 Este app não usa seus dados para publicidade, perfil de consumo nem treinamento de modelos de IA.
@@ -163,6 +167,7 @@ Os filmes e as séries marcados ficam no Cloud Firestore em São Paulo. O Fireba
 ## 7. Por quanto tempo os dados ficam guardados
 
 - **Cache de imagens:** as imagens sem uso há mais de 30 dias saem na próxima vez que o app é aberto, e o cache fica em torno de 200 imagens (seção 3.1).
+- **Meus streamings:** no aparelho, até você desmarcar os serviços, limpar o armazenamento do app ou desinstalá-lo. Sair da conta ou excluí-la não apaga essa escolha.
 - **Conta, filmes e séries marcados:** enquanto a conta existir. Cada filme fica até você desmarcar a última marca dele e tirá-lo da última lista, e cada série, até você desmarcar a última marca dela, ou até a limpeza mensal saber pelo TMDB que o título não existe mais. A cópia do título e do pôster vence com 6 meses, e a limpeza mensal renova as cópias vencidas, em geral em até cerca de 7 meses desde que foram escritas. Se o TMDB não responder ou responder sem o título, a cópia fica até uma próxima limpeza, e o app não a mostra como atual.
 - **No aparelho, com a conta:** a cópia local e a sessão ficam até você sair da conta. Ao sair, o app remove a cópia local do Firestore. Isso não é um apagamento seguro: os arquivos não são sobrescritos. As marcas, as notas e os dias feitos sem internet que ainda não chegaram ao servidor são apagados ao sair, e o app avisa antes. Se a limpeza falhar, a cópia fica até a próxima vez que você abrir o app sem conta, quando ele tenta de novo, ou até você usar "Limpar armazenamento" nas configurações do Android.
 - **Depois da exclusão da conta:** o Google remove os dados dos sistemas ativos e dos backups em até cerca de **180 dias**, e guarda os IPs dos acessos ao login por algumas semanas.
