@@ -904,6 +904,25 @@ class AppLocalizationsPt extends AppLocalizations {
   String get filterClear => 'Limpar filtros';
 
   @override
+  String get streamingsTitle => 'Meus streamings';
+
+  @override
+  String get streamingsIntro =>
+      'Marque os serviços que você assina. Na Buscar, o filtro “Meus streamings” mostra só o que eles têm por assinatura ou de graça.';
+
+  @override
+  String get streamingsLoading => 'Carregando os serviços';
+
+  @override
+  String get streamingsEmpty => 'Nenhum serviço por aqui agora.';
+
+  @override
+  String get streamingsSaveFailed => 'Não foi possível salvar a sua escolha.';
+
+  @override
+  String get streamingsDone => 'Pronto';
+
+  @override
   String get exploreMoviesEmpty => 'Nenhum filme com esses filtros.';
 
   @override

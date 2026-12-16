@@ -18,6 +18,14 @@ Map<String, String> discoverQuery(
     'vote_average.gte': '${rating.value}',
     'vote_count.gte': '$_minimumVotes',
   },
+  if (filter.streamings.isNotEmpty) ...{
+    // O `|` é "qualquer um destes". Em ordem, para o mesmo filtro dar sempre
+    // o mesmo pedido.
+    'with_watch_providers': (filter.streamings.toList()..sort()).join('|'),
+    'watch_region': 'BR',
+    // Quem assina não quer ver o que só dá para alugar ou comprar.
+    'with_watch_monetization_types': 'flatrate|free|ads',
+  },
   'sort_by': 'popularity.desc',
   'page': '$page',
   // Explícito, como na busca: o app é para 13+.

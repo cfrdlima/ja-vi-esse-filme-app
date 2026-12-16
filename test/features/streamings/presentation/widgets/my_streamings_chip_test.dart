@@ -20,6 +20,7 @@ void main() {
     WidgetTester tester, {
     Set<int> chosen = const {},
     TitleFilter filter = const TitleFilter(),
+    ValueNotifier<bool>? visible,
   }) async {
     mine = MyStreamingsNotifier(repository: FakeMyStreamingsRepository(chosen));
     addTearDown(mine.dispose);
@@ -34,16 +35,21 @@ void main() {
         child: testApp(
           home: Scaffold(
             body: StatefulBuilder(
-              builder: (_, setState) => MyStreamingsChip(
-                filter: current,
-                onChanged: (filter) {
-                  changes.add(filter);
-                  setState(() => current = filter);
-                },
-                onChoose: () {
-                  pickerOpened++;
-                  return picker.future;
-                },
+              builder: (_, setState) => ValueListenableBuilder(
+                valueListenable: visible ?? ValueNotifier(true),
+                builder: (_, enabled, child) =>
+                    TickerMode(enabled: enabled, child: child!),
+                child: MyStreamingsChip(
+                  filter: current,
+                  onChanged: (filter) {
+                    changes.add(filter);
+                    setState(() => current = filter);
+                  },
+                  onChoose: () {
+                    pickerOpened++;
+                    return picker.future;
+                  },
+                ),
               ),
             ),
           ),
@@ -129,5 +135,37 @@ void main() {
     expect(changes, const [
       TitleFilter(streamings: {8, 119}),
     ]);
+  });
+
+  testWidgets('com a aba escondida, várias marcas devem atualizar a grade uma '
+      'vez só, na volta', (tester) async {
+    final visible = ValueNotifier(false);
+    addTearDown(visible.dispose);
+    await pumpChip(
+      tester,
+      chosen: {8},
+      filter: const TitleFilter(streamings: {8}),
+      visible: visible,
+    );
+    for (final id in [119, 337]) {
+      await mine.toggle(id);
+      await tester.pump();
+      await tester.pump();
+    }
+    final whileHidden = changes.length;
+
+    visible.value = true;
+    await tester.pump();
+    await tester.pump();
+
+    expect(
+      [whileHidden, changes],
+      [
+        0,
+        const [
+          TitleFilter(streamings: {8, 119, 337}),
+        ],
+      ],
+    );
   });
 }

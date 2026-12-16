@@ -59,4 +59,5 @@
 - Cada filtro é um `FilterChip` com a seta de lista. Sem escolha, mostra o nome ("País", "Nota"); com escolha, mostra o valor ("Brasil", "Nota 7 ou mais") e fica marcado.
 - O toque abre uma folha com as opções em `ListTile`, a primeira sendo "Qualquer país" ou "Qualquer nota". Tocar já aplica e fecha: não há botão "Aplicar". Fechar sem escolher não muda nada.
 - **País:** lista curta e fixa, o Brasil primeiro e o resto em ordem alfabética. **Nota:** 6, 7 ou 8 para cima, com pelo menos 50 votos no TMDB, para um voto sozinho não passar.
+- **Meus streamings (sessão 056):** o primeiro chip, sem a seta, porque liga e desliga no toque. Na primeira vez, sem serviço escolhido, abre a escolha (`streamings.md`) e volta com o filtro ligado.
 - **Vazio com filtro:** "Nenhum filme com esses filtros." e o botão "Limpar filtros", no lugar do "Tentar de novo".

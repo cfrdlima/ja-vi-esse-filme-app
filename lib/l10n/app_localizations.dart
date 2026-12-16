@@ -1552,6 +1552,42 @@ abstract class AppLocalizations {
   /// **'Limpar filtros'**
   String get filterClear;
 
+  /// Título da escolha dos serviços, entrada do Perfil e filtro da grade
+  ///
+  /// In pt, this message translates to:
+  /// **'Meus streamings'**
+  String get streamingsTitle;
+
+  /// Explicação no alto da escolha dos serviços
+  ///
+  /// In pt, this message translates to:
+  /// **'Marque os serviços que você assina. Na Buscar, o filtro “Meus streamings” mostra só o que eles têm por assinatura ou de graça.'**
+  String get streamingsIntro;
+
+  /// Anúncio do leitor de tela durante o carregamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando os serviços'**
+  String get streamingsLoading;
+
+  /// Vazio da escolha dos serviços
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum serviço por aqui agora.'**
+  String get streamingsEmpty;
+
+  /// Aviso quando o aparelho não guardou a marca
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível salvar a sua escolha.'**
+  String get streamingsSaveFailed;
+
+  /// Botão que fecha a escolha dos serviços
+  ///
+  /// In pt, this message translates to:
+  /// **'Pronto'**
+  String get streamingsDone;
+
   /// Vazio da grade filtrada
   ///
   /// In pt, this message translates to:

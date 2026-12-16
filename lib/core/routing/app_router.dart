@@ -36,6 +36,9 @@ import '../../features/shelf/domain/entities/movie_list.dart';
 import '../../features/shelf/domain/repositories/title_copy_source.dart';
 import '../../features/shelf/presentation/screens/movie_list_screen.dart';
 import '../../features/shelf/presentation/screens/shelf_screen.dart';
+import '../../features/streamings/domain/repositories/streaming_services_repository.dart';
+import '../../features/streamings/presentation/screens/streamings_screen.dart';
+import '../../features/streamings/presentation/state/streaming_services_notifier.dart';
 import '../details/cast_member.dart';
 import '../media/by_media_kind.dart';
 import 'app_routes.dart';
@@ -48,6 +51,7 @@ GoRouter createAppRouter({
   required MovieRepository movieRepository,
   required SeriesRepository seriesRepository,
   required PersonRepository personRepository,
+  required StreamingServicesRepository streamingServicesRepository,
   required String appVersion,
 }) {
   // Cada origem tem as suas: o voltar devolve a tela de onde a pessoa saiu.
@@ -96,6 +100,7 @@ GoRouter createAppRouter({
             ...detailsRoutes(),
             _movieGenreRoute(movieRepository),
             _seriesGenreRoute(seriesRepository),
+            _streamingsRoute(streamingServicesRepository),
           ],
         ),
         tabBranch(
@@ -118,7 +123,10 @@ GoRouter createAppRouter({
         tabBranch(
           path: AppRoutes.profile,
           root: const ProfileScreen(),
-          routes: [_aboutRoute(appVersion)],
+          routes: [
+            _aboutRoute(appVersion),
+            _streamingsRoute(streamingServicesRepository),
+          ],
         ),
       ]),
     ],
@@ -306,6 +314,7 @@ GoRoute _movieGenreRoute(MovieRepository movieRepository) => GoRoute(
         return notifier;
       },
       child: ExploreMoviesScreen(
+        onChooseStreamings: () => _chooseStreamings(context, state),
         onMovieTap: (movie) => _openOnTop(
           context,
           from: state,
@@ -338,6 +347,7 @@ GoRoute _seriesGenreRoute(SeriesRepository seriesRepository) => GoRoute(
         return notifier;
       },
       child: ExploreSeriesScreen(
+        onChooseStreamings: () => _chooseStreamings(context, state),
         onSeriesTap: (series) => _openOnTop(
           context,
           from: state,
@@ -396,6 +406,30 @@ GoRoute _aboutRoute(String appVersion) => GoRoute(
     child: AboutScreen(appVersion: appVersion),
   ),
 );
+
+/// A escolha dos serviços de streaming, no Perfil e na Buscar.
+GoRoute _streamingsRoute(StreamingServicesRepository repository) => GoRoute(
+  path: 'streamings',
+  pageBuilder: (_, state) => MaterialPage(
+    key: state.pageKey,
+    child: ChangeNotifierProvider(
+      create: (_) {
+        final notifier = StreamingServicesNotifier(repository: repository);
+        unawaited(notifier.load());
+        return notifier;
+      },
+      child: const StreamingsScreen(),
+    ),
+  ),
+);
+
+/// Abre a escolha dos serviços sobre a grade e termina na volta. O toque
+/// repetido é ignorado, como no [_openOnTop].
+Future<void> _chooseStreamings(BuildContext context, GoRouterState from) async {
+  final router = GoRouter.of(context);
+  if (router.state.pageKey != from.pageKey) return;
+  await router.push<void>(AppRoutes.searchStreamings);
+}
 
 /// Empilha um título ou uma pessoa sobre a tela de [from]. O `go` trocaria o
 /// conteúdo na mesma tela, e o voltar pularia o anterior.

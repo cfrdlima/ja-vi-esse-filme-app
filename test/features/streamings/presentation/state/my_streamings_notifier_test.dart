@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/features/streamings/presentation/state/my_streamings_notifier.dart';
 
@@ -55,5 +57,56 @@ void main() {
     final saved = await notifier.toggle(119);
 
     expect((saved, notifier.chosen.contains(119)), (false, false));
+  });
+
+  test('a falha de uma gravação não deve perder o toque seguinte', () async {
+    await start();
+    repository.holdSaves = true;
+    unawaited(notifier.toggle(8));
+    unawaited(notifier.toggle(119));
+    await pumpEventQueue();
+
+    repository.failSave();
+    await pumpEventQueue();
+    repository.completeSave();
+    await pumpEventQueue();
+
+    expect(
+      [notifier.chosen, repository.saved],
+      [
+        {119},
+        {119},
+      ],
+    );
+  });
+
+  test(
+    'desmarcar durante uma gravação que falha deve ficar desmarcado',
+    () async {
+      await start();
+      repository.holdSaves = true;
+      unawaited(notifier.toggle(8));
+      await pumpEventQueue();
+      unawaited(notifier.toggle(8));
+      await pumpEventQueue();
+
+      repository.failSave();
+      await pumpEventQueue();
+
+      expect([notifier.chosen, repository.saved], [isEmpty, isEmpty]);
+    },
+  );
+
+  test('o toque antes da leitura terminar deve somar ao guardado', () async {
+    repository = FakeMyStreamingsRepository({8})..holdLoad = Completer<void>();
+    notifier = MyStreamingsNotifier(repository: repository);
+    addTearDown(notifier.dispose);
+    unawaited(notifier.load());
+    final toggled = notifier.toggle(119);
+
+    repository.holdLoad!.complete();
+    await toggled;
+
+    expect(repository.saved, {8, 119});
   });
 }
