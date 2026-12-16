@@ -1,0 +1,45 @@
+# Sessão 041 — Fase 5: Estante das séries, telas
+
+**Data**: 2026-12-15 · **Branch**: `feature/041-estante-das-series-telas` · **Status**: aberta
+
+## Objetivo
+Marcar séries, com nota e dia, nos Detalhes, e ver as séries marcadas na Estante pelo seletor "Filmes | Séries", com abas de nome curto e ícone. Na mesma entrega, os streams das séries fecham no logout, e a política de privacidade e a página de exclusão citam as séries.
+
+## Checklist
+
+### Montagem e logout
+- [ ] RED/GREEN: `ShelfRepository` das séries montado no `main.dart` e entregue às telas sem se confundir com o dos filmes (sem Firebase, o indisponível)
+- [ ] RED/GREEN: `closeUserDataStreams` fecha também as séries, e a falha de um não deixa os outros ouvindo
+
+### Detalhes da série
+- [ ] Override `detalhes.md` atualizado (consulta à `ui-ux-pro-max`)
+- [ ] RED/GREEN: marcar, desmarcar, nota e dia na série gravam na Estante das séries, e nunca na dos filmes
+- [ ] RED/GREEN: a série não mostra "Adicionar à lista" (decisão 026)
+- [ ] RED/GREEN: título vazio ou id inválido não mostra as marcas
+
+### Estante
+- [ ] Override `estante.md` atualizado (consulta à `ui-ux-pro-max`)
+- [ ] RED/GREEN: abas "Já vi", "Quero ver", "Favoritos" e "Listas" com ícone, sem rolar na fonte normal e rolando com a fonte grande; os mesmos nomes nos botões dos Detalhes
+- [ ] RED/GREEN: seletor "Filmes | Séries" no topo, que começa em Filmes; Séries sem a aba Listas
+- [ ] RED/GREEN: grade das séries com os 4 estados e textos próprios (vazio, cópia vencida, teto)
+- [ ] RED/GREEN: o toque abre os Detalhes da série na pilha da Estante, com o Hero das séries
+- [ ] RED/GREEN: a cópia vencida da série é renovada pelo `TmdbSeriesCopySource`
+- [ ] REFACTOR: nomes neutros no que a grade usa igual para filmes e séries
+
+### Textos
+- [ ] RED/GREEN: `profileDeleteAccountHint`, convites para entrar, `failureSignInRequired` e resumo da tela Sobre citam as séries
+- [ ] `docs/PRIVACIDADE.md`: seções 2, 3.1 a 3.5, 4, 6, 7, 8, 9 e 12 (versão e vigência)
+- [ ] `docs/EXCLUSAO-DA-CONTA.md` com as marcas, a nota, o dia e a cópia das séries
+
+### Fechamento
+- [ ] `flutter analyze` e `flutter test`
+- [ ] Emulador: fluxo completo, fonte grande, e um filme e uma série com o mesmo id
+- [ ] `/revisar` (toca auth e storage: `security-auditor`)
+- [ ] Política e página de exclusão publicadas (decisão 006), com a confirmação do usuário, antes de qualquer APK
+- [ ] Avisar o usuário: atualizar juntos todos os aparelhos da família
+
+## Decisões
+
+## Commits
+
+## Notas
