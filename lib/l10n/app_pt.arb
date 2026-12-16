@@ -191,6 +191,8 @@
   },
   "detailsTrailersTitle": "Trailers",
   "@detailsTrailersTitle": { "description": "Título da seção de trailers nos detalhes" },
+  "detailsRecommendedTitle": "Recomendados",
+  "@detailsRecommendedTitle": { "description": "Título da seção de filmes ou séries recomendados nos detalhes" },
   "trailerKindTrailer": "Trailer",
   "@trailerKindTrailer": { "description": "Tipo de vídeo: trailer completo" },
   "trailerKindTeaser": "Teaser",

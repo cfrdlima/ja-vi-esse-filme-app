@@ -502,6 +502,12 @@ abstract class AppLocalizations {
   /// **'Trailers'**
   String get detailsTrailersTitle;
 
+  /// Título da seção de filmes ou séries recomendados nos detalhes
+  ///
+  /// In pt, this message translates to:
+  /// **'Recomendados'**
+  String get detailsRecommendedTitle;
+
   /// Tipo de vídeo: trailer completo
   ///
   /// In pt, this message translates to:

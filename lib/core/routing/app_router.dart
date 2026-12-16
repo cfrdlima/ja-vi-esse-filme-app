@@ -109,7 +109,7 @@ GoRoute _movieDetailsRoute(MovieRepository movieRepository) => GoRoute(
   // O go_router 18.1.0 procura o `MaterialApp` do pacote `material_ui`, e não
   // o do `flutter/material.dart`; sem achá-lo, monta páginas sem transição,
   // e o Hero não voa. A página do Material vem daqui, explícita.
-  pageBuilder: (_, state) {
+  pageBuilder: (context, state) {
     final movieId = _titleIdOf(state.pathParameters['id']!);
     return MaterialPage(
       key: state.pageKey,
@@ -129,6 +129,12 @@ GoRoute _movieDetailsRoute(MovieRepository movieRepository) => GoRoute(
         // lugar quando o Hero voa. A URL direta chega sem ele, e um filme de
         // outro id não serve: o pôster seria o errado.
         child: MovieDetailsScreen(
+          onRecommendedTap: (movie) => _openOnTop(
+            context,
+            from: state,
+            location: AppRoutes.movieDetails(_originOf(state), movie.id),
+            extra: movie,
+          ),
           preview: switch (state.extra) {
             final Movie movie when movie.id == movieId => movie,
             _ => null,
@@ -142,7 +148,7 @@ GoRoute _movieDetailsRoute(MovieRepository movieRepository) => GoRoute(
 /// Detalhes da série, com as mesmas regras da rota do filme.
 GoRoute _seriesDetailsRoute(SeriesRepository seriesRepository) => GoRoute(
   path: 'serie/:id',
-  pageBuilder: (_, state) {
+  pageBuilder: (context, state) {
     final seriesId = _titleIdOf(state.pathParameters['id']!);
     return MaterialPage(
       key: state.pageKey,
@@ -157,6 +163,12 @@ GoRoute _seriesDetailsRoute(SeriesRepository seriesRepository) => GoRoute(
           return notifier;
         },
         child: SeriesDetailsScreen(
+          onRecommendedTap: (series) => _openOnTop(
+            context,
+            from: state,
+            location: AppRoutes.seriesDetails(_originOf(state), series.id),
+            extra: series,
+          ),
           preview: switch (state.extra) {
             final Series series when series.id == seriesId => series,
             _ => null,
@@ -210,6 +222,29 @@ GoRoute _aboutRoute(String appVersion) => GoRoute(
     child: AboutScreen(appVersion: appVersion),
   ),
 );
+
+/// Empilha os Detalhes de um recomendado sobre os de [from]. O `go` trocaria o
+/// título na mesma tela, e o voltar pularia o anterior.
+///
+/// Cada `push` abre mais uma tela, então o segundo toque de um toque duplo é
+/// ignorado: ele vem de uma tela que já não é a de cima.
+void _openOnTop(
+  BuildContext context, {
+  required GoRouterState from,
+  required String location,
+  required Object extra,
+}) {
+  final router = GoRouter.of(context);
+  if (router.state.pageKey != from.pageKey) return;
+  unawaited(router.push(location, extra: extra));
+}
+
+/// O caminho sobre o qual os Detalhes foram abertos, uma aba ou uma lista:
+/// `/descobrir/filme/7` vem de `/descobrir`.
+String _originOf(GoRouterState state) {
+  final segments = state.matchedLocation.split('/');
+  return segments.take(segments.length - 2).join('/');
+}
 
 /// O id vem da URL e pode ser qualquer texto. Só dígitos em base 10 viram
 /// id: o `int.tryParse` sozinho aceitaria `0x1F`, `+7` e espaços. O resto

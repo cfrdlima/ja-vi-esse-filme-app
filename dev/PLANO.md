@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**043 — Fase 6: Classificação indicativa do Brasil** (fechada em 2026-12-16) · [log](sessoes/043-classificacao-indicativa.md)
-O cabeçalho dos Detalhes do filme e da série mostra "Livre para todos" ou "A partir de 14 anos". No filme vale a classificação do cinema e, sem ela, a mais restritiva; sem dado do Brasil, a linha some.
-**Próximo passo:** sessão 044: Recomendados nos Detalhes, com os Semelhantes de reserva (Fase 6).
+**044 — Fase 6: Recomendados nos Detalhes** (fechada em 2026-12-16) · [log](sessoes/044-recomendados.md)
+Os Detalhes do filme e da série terminam com uma fileira de até 15 recomendados, com os Semelhantes do TMDB de reserva. Tocar empilha os Detalhes do título, e o voltar devolve os anteriores um a um.
+**Próximo passo:** sessão 045: Página do ator, com foto, biografia e os filmes e séries em que atuou, aberta pelo elenco (Fase 6).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -103,7 +103,7 @@ Filmes e séries separados por um seletor "Filmes | Séries" no topo das telas. 
 Vale para filmes e séries, com os endpoints da decisão 027. Referência só de produto: o projeto web (`cfrdlima/Ja-vi-esse-filme`), sem portar código. Cada item é uma sessão.
 - [x] Onde assistir no Brasil (sessão 042), no alto dos Detalhes, com a atribuição ao JustWatch e o host dos logos validado
 - [x] Classificação indicativa do Brasil nos Detalhes (sessão 043), por extenso no cabeçalho
-- [ ] Recomendados nos Detalhes, com os Semelhantes de reserva
+- [x] Recomendados nos Detalhes (sessão 044), com os Semelhantes de reserva e os Detalhes empilhados
 - [ ] Página do ator: foto, biografia e os filmes e séries em que atuou, aberta pelo elenco
 - [ ] A saga completa: os filmes da coleção, nos Detalhes do filme
 - [ ] Temporadas e episódios da série, só leitura
@@ -114,5 +114,5 @@ Vale para filmes e séries, com os endpoints da decisão 027. Referência só de
 - [ ] Cópia do keystore e da senha fora da máquina (usuário; quanto antes, melhor)
 - [ ] Conta de distribuição limitada do Android e registro do pacote com o certificado de release (usuário)
 - [x] (política 2.2, publicada em 2026-12-16, sessão 041) Política de privacidade com as séries buscadas na Buscar, as listas abertas no Descobrir e as séries abertas nos Detalhes, também pela Buscar (seções 2, 3.1 e 4), publicada **antes de qualquer APK com séries** chegar à família (`security-auditor` da 037); se a Fase 5 já tiver publicado o texto, só conferir
-- [ ] Política de privacidade: citar os logos dos serviços de streaming nas imagens pedidas ao TMDB e no cache (`docs/PRIVACIDADE.md`, seções 3.1 e 4), junto com os atores, as coleções e os gêneros (decisão 027), publicada antes do próximo APK (`security-auditor` da 042)
+- [ ] Política de privacidade: citar os logos dos serviços de streaming nas imagens pedidas ao TMDB e no cache (`docs/PRIVACIDADE.md`, seções 3.1 e 4), junto com os atores, as coleções e os gêneros (decisão 027), publicada antes do próximo APK (`security-auditor` da 042). Trocar também o "que aparecem na tela": os Detalhes baixam ao abrir as fotos do elenco e os pôsteres dos recomendados, inclusive os que ainda não rolaram para a vista, e o cache fica em cerca de 200 imagens além das usadas no último dia (`security-auditor` da 044)
 - [ ] APK release instalado e conferido num aparelho da família: login, Descobrir, Buscar, Estante, listas e atualização por cima da versão anterior. Atualizar juntos todos os aparelhos da família: um APK anterior às séries não as apaga ao excluir a conta (sessão 041)

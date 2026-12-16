@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/details/details_content.dart';
+import '../../../../core/details/recommended_card.dart';
 import '../../../../core/media/media_kind.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../shelf/domain/entities/title_copy.dart';
 import '../../../shelf/presentation/widgets/shelf_marks_section.dart';
+import '../../domain/entities/movie.dart';
 import '../../domain/entities/movie_details.dart';
 import '../formatting/movie_format.dart';
 import 'movie_poster.dart';
@@ -12,9 +14,15 @@ import 'poster_hero.dart';
 
 /// Sucesso dos detalhes do filme, com as marcas da Estante.
 class MovieDetailsContent extends StatelessWidget {
-  const MovieDetailsContent({required this.details, this.posterKey, super.key});
+  const MovieDetailsContent({
+    required this.details,
+    required this.onRecommendedTap,
+    this.posterKey,
+    super.key,
+  });
 
   final MovieDetails details;
+  final ValueChanged<Movie> onRecommendedTap;
 
   /// Ver `DetailsScaffold`: é a mesma chave do skeleton.
   final Key? posterKey;
@@ -46,6 +54,15 @@ class MovieDetailsContent extends StatelessWidget {
               posterPath: details.posterPath,
             )
           : null,
+      recommended: [
+        for (final movie in details.recommended)
+          RecommendedCard(
+            key: ValueKey(movie.id),
+            title: movie.title.isEmpty ? l10n.movieUntitled : movie.title,
+            poster: MoviePoster(movie: movie),
+            onTap: () => onRecommendedTap(movie),
+          ),
+      ],
     );
   }
 }

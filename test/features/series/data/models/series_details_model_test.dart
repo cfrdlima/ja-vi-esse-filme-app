@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/details/age_rating.dart';
 import 'package:ja_vi_esse_filme/features/series/data/models/series_details_model.dart';
+import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_details.dart';
 
 import '../../../../helpers/fixtures.dart';
@@ -203,5 +204,42 @@ void main() {
     ).toEntity();
 
     expect(details.ageRating, AgeRating.from18);
+  });
+
+  group('recomendados', () {
+    test(
+      'deve converter as recomendadas, sem a adulta e sem o item sem id',
+      () {
+        expect(parseFixture('series_details_full.json').recommended, [
+          Series(
+            id: 94997,
+            name: 'A Casa do Dragão',
+            posterPath: '/dragao.jpg',
+            firstAirDate: DateTime(2022, 8, 21),
+            voteAverage: 8.4,
+          ),
+          const Series(id: 44217, name: 'Vikings'),
+        ]);
+      },
+    );
+
+    test('deve usar as semelhantes quando as recomendadas vêm vazias', () {
+      final details = parse({
+        'id': 7,
+        'recommendations': {'page': 1, 'results': <Object?>[]},
+        'similar': {
+          'page': 1,
+          'results': [
+            {'id': 1438, 'name': 'The Wire'},
+          ],
+        },
+      });
+
+      expect(details.recommended, [const Series(id: 1438, name: 'The Wire')]);
+    });
+
+    test('deve ficar sem recomendadas quando os blocos não vêm', () {
+      expect(parse({'id': 7}).recommended, isEmpty);
+    });
   });
 }

@@ -11,7 +11,14 @@ import '../widgets/series_details_skeleton.dart';
 
 /// Detalhes de uma série, numa rota dentro da aba que a abriu.
 class SeriesDetailsScreen extends StatelessWidget {
-  const SeriesDetailsScreen({this.preview, super.key});
+  const SeriesDetailsScreen({
+    required this.onRecommendedTap,
+    this.preview,
+    super.key,
+  });
+
+  /// A série tocada em "Recomendados".
+  final ValueChanged<Series> onRecommendedTap;
 
   /// A série tocada na grade, para o pôster aparecer antes dos detalhes.
   final Series? preview;
@@ -27,8 +34,11 @@ class SeriesDetailsScreen extends StatelessWidget {
       onRetry: notifier.load,
       skeletonBuilder: (posterKey) =>
           SeriesDetailsSkeleton(preview: preview, posterKey: posterKey),
-      contentBuilder: (details, posterKey) =>
-          SeriesDetailsContent(details: details, posterKey: posterKey),
+      contentBuilder: (details, posterKey) => SeriesDetailsContent(
+        details: details,
+        posterKey: posterKey,
+        onRecommendedTap: onRecommendedTap,
+      ),
     );
   }
 }

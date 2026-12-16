@@ -7,6 +7,7 @@ import '../theme/app_motion.dart';
 import '../theme/app_sizes.dart';
 import '../theme/app_theme_tokens.dart';
 import 'cast_member.dart';
+import 'text_scaled_width.dart';
 
 /// Uma pessoa do elenco: foto 2:3, nome e personagem. O leitor de tela lê
 /// tudo num nó só, e a foto é decorativa dentro dele.
@@ -20,14 +21,7 @@ class CastMemberCard extends StatelessWidget {
     final theme = Theme.of(context);
     final tokens = theme.extension<AppThemeTokens>()!;
     final character = member.character;
-    // Cresce na escala do texto do nome: com a largura fixa, o nome quebrava
-    // no meio da palavra na fonte grande. A escala do Android é não linear,
-    // por isso o fator vem do tamanho da fonte do nome, e não de 96.
-    final nameSize = theme.textTheme.bodyMedium!.fontSize!;
-    final width =
-        AppSizes.castPhotoWidth *
-        MediaQuery.textScalerOf(context).scale(nameSize) /
-        nameSize;
+    final width = textScaledWidth(context, AppSizes.castPhotoWidth);
     return Semantics(
       label: character.isEmpty
           ? member.name

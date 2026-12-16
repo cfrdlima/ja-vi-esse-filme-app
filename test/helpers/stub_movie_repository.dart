@@ -9,9 +9,12 @@ import 'package:ja_vi_esse_filme/features/movies/domain/repositories/movie_repos
 /// (router, `MainApp`) não dependerem de rede nem ficarem com o skeleton
 /// animando no `pumpAndSettle`.
 class StubMovieRepository implements MovieRepository {
-  StubMovieRepository({this.movies = const []});
+  StubMovieRepository({this.movies = const [], this.recommended = const []});
 
   final List<Movie> movies;
+
+  /// Os recomendados de todo filme.
+  final List<Movie> recommended;
 
   @override
   Future<MoviePage> byCategory(
@@ -24,8 +27,12 @@ class StubMovieRepository implements MovieRepository {
       _page;
 
   @override
-  Future<MovieDetails> details(int id) async =>
-      MovieDetails(id: id, title: 'Filme $id', overview: '');
+  Future<MovieDetails> details(int id) async => MovieDetails(
+    id: id,
+    title: 'Filme $id',
+    overview: '',
+    recommendations: recommended,
+  );
 
   MoviePage get _page => MoviePage(items: movies, page: 1, totalPages: 1);
 }

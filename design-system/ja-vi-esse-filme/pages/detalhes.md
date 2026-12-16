@@ -14,7 +14,7 @@
 ## Estrutura
 - `Scaffold` com `AppBar` de voltar (seta padrão, com tooltip do Material) e o título do filme numa linha, com reticências. A barra inferior das abas continua visível, porque a tela é uma rota dentro da aba.
 - O conteúdo rola inteiro na vertical, com padding `md`, e a largura do texto fica limitada a **640dp** (`AppSizes.readableWidth`), centralizada no tablet.
-- Ordem de leitura: cabeçalho, marcas, onde assistir, gêneros, sinopse, elenco, trailers.
+- Ordem de leitura: cabeçalho, marcas, onde assistir, gêneros, sinopse, elenco, trailers, recomendados.
 
 ## Cabeçalho
 - Linha com o pôster à esquerda (**120dp** de largura, 2:3, `w342`, raio `md`) e, à direita, numa coluna que quebra linha:
@@ -70,6 +70,20 @@
 - **Sem miniatura:** a imagem viria do `img.youtube.com`, um host a mais para validar e declarar na política. Fica para depois, se fizer falta.
 - Tocar abre o YouTube fora do app (decisão 009). Se nenhum app abrir o link, aparece um `SnackBar` com "Não foi possível abrir o trailer.".
 - Sem trailer, a seção some.
+
+## Recomendados (sessão 044, decisão 027)
+> Consulta à `ui-ux-pro-max` na sessão 044: `ux` "Touch Target Size" (≥ 48dp), `ux` "Truncation" (reticências no texto longo) e stack Flutter "Use Semantics widget" e "Use keys for stateful items". As buscas por fileira horizontal só trouxeram regras de web; o layout abaixo repete o do elenco.
+
+- **Onde:** a última seção, depois dos trailers, porque responde "o que vejo depois?". No filme, só filmes; na série, só séries.
+- Título de seção "Recomendados", também quando a lista é a reserva (os Semelhantes do TMDB): para quem usa, é a mesma coisa.
+- **Fileira horizontal** com até **15** títulos, na ordem do TMDB, sem o título aberto e sem repetidos. É uma `Row` como a do elenco, pelo mesmo motivo.
+- **Cada título:** pôster 2:3 com **132dp** de largura na fonte padrão (`AppSizes.recommendedPosterWidth`, `w342`; com 120dp cabiam três exatos em 411dp, e nada mostrava que a fileira rola), crescendo com a fonte do sistema como a foto do elenco, e o nome abaixo em `bodyMedium`, com até 2 linhas e reticências. O nome aparece porque nem todo mundo reconhece o filme pela capa.
+- **Toque:** o cartão inteiro, pôster e nome, é um botão só, com o ripple por cima. O leitor de tela lê o nome completo uma vez.
+- Sem recomendados nem semelhantes, a seção some.
+
+### Navegação
+- Tocar empilha os Detalhes do título na mesma aba. O voltar devolve o título anterior, na mesma rolagem, até chegar à tela de onde a pessoa saiu. Tocar na aba já aberta volta direto para a raiz dela.
+- **Sem voo do pôster:** a transição é só a da rota. Duas telas de Detalhes podem ter vários títulos em comum nas fileiras, e todos voariam ao mesmo tempo no voltar (`ux` "Excessive Motion": um único elemento animado). O pôster ainda aparece no primeiro quadro, pelo `extra`.
 
 ## Estados
 - **Carregando:** skeleton com o bloco do pôster, três linhas de texto do cabeçalho e um bloco de parágrafo, no pulso da Descobrir (parado com "reduzir movimento"). `Semantics` de "carregando". O título da `AppBar` fica vazio até o filme chegar.

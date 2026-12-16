@@ -2,10 +2,7 @@ import '../error/failures.dart';
 import '../paging/paged_result.dart';
 
 /// Lê uma lista paginada do TMDB (`page`, `total_pages` e `results`).
-///
-/// [parseItem] lança [FormatException] no item que não serve. Um item
-/// quebrado não derruba a página inteira: ele só some da lista. O item adulto
-/// também some.
+/// Os itens seguem as regras do [parseTmdbItems].
 PagedResult<T> parseTmdbPage<T>(
   Map<String, Object?> json,
   T Function(Map<String, Object?> item) parseItem,
@@ -15,16 +12,25 @@ PagedResult<T> parseTmdbPage<T>(
   if (page is! int || totalPages is! int) {
     throw const UnexpectedFailure('página do TMDB sem page/total_pages');
   }
-  final results = json['results'];
   return PagedResult(
-    items: [
-      if (results is List<Object?>)
-        for (final item in results) ...?_tryParse(item, parseItem),
-    ],
+    items: parseTmdbItems(json['results'], parseItem),
     page: page,
     totalPages: totalPages,
   );
 }
+
+/// Lê os itens de um `results` do TMDB.
+///
+/// [parseItem] lança [FormatException] no item que não serve. Um item
+/// quebrado não derruba a lista inteira: ele só some dela. O item adulto
+/// também some.
+List<T> parseTmdbItems<T>(
+  Object? results,
+  T Function(Map<String, Object?> item) parseItem,
+) => [
+  if (results is List<Object?>)
+    for (final item in results) ...?_tryParse(item, parseItem),
+];
 
 List<T>? _tryParse<T>(
   Object? item,

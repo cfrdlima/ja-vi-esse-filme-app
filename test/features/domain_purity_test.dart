@@ -18,6 +18,7 @@ void main() {
   const allowedCoreFiles = {
     'core/details/age_rating.dart',
     'core/details/cast_member.dart',
+    'core/details/recommended_titles.dart',
     'core/details/title_details.dart',
     'core/details/trailer.dart',
     'core/details/watch_options.dart',

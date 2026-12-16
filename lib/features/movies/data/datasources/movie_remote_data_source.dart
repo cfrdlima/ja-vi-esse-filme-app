@@ -47,14 +47,16 @@ class MovieRemoteDataSource {
     return _parsePage(json);
   }
 
-  /// Detalhes com o elenco, as traduções (decisão 008) e os vídeos no mesmo
-  /// pedido.
+  /// Detalhes com tudo o que a tela mostra no mesmo pedido: elenco, traduções
+  /// (decisão 008), vídeos, onde assistir, classificação e recomendados. Os
+  /// semelhantes vêm sempre, para a reserva não custar um segundo pedido.
   Future<MovieDetails> details(int id) async {
     final json = await _client.get(
       'movie/$id',
       query: {
         'append_to_response':
-            'credits,translations,videos,watch/providers,release_dates',
+            'credits,translations,videos,watch/providers,release_dates,'
+            'recommendations,similar',
         // Sem este filtro, o `language=pt-BR` deixa só os vídeos em
         // português, e a maioria dos filmes ficaria sem trailer. O `pt`
         // sozinho só traz os de Portugal: os do Brasil pedem o `pt-BR`

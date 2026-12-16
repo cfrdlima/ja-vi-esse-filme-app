@@ -8,9 +8,12 @@ import 'package:ja_vi_esse_filme/features/series/domain/repositories/series_repo
 /// Responde na hora com uma página única de [series], como o
 /// `StubMovieRepository`.
 class StubSeriesRepository implements SeriesRepository {
-  StubSeriesRepository({this.series = const []});
+  StubSeriesRepository({this.series = const [], this.recommended = const []});
 
   final List<Series> series;
+
+  /// As recomendadas de toda série.
+  final List<Series> recommended;
 
   @override
   Future<PagedResult<Series>> byCategory(
@@ -25,8 +28,12 @@ class StubSeriesRepository implements SeriesRepository {
   }) async => _page;
 
   @override
-  Future<SeriesDetails> details(int id) async =>
-      SeriesDetails(id: id, title: 'Série $id', overview: '');
+  Future<SeriesDetails> details(int id) async => SeriesDetails(
+    id: id,
+    title: 'Série $id',
+    overview: '',
+    recommendations: recommended,
+  );
 
   PagedResult<Series> get _page =>
       PagedResult(items: series, page: 1, totalPages: 1);

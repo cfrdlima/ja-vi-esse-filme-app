@@ -111,5 +111,24 @@
         ]
       }
     }
+  },
+  "recommendations": {
+    "page": 1,
+    "results": [
+      { "adult": false, "id": 94997, "name": "A Casa do Dragão", "original_name": "House of the Dragon", "poster_path": "/dragao.jpg", "first_air_date": "2022-08-21", "vote_average": 8.4, "media_type": "tv" },
+      { "adult": true, "id": 900002, "name": "Série adulta", "poster_path": null },
+      { "adult": false, "name": "Série sem id" },
+      { "adult": false, "id": 44217, "name": "", "original_name": "Vikings", "poster_path": null, "first_air_date": "", "vote_average": 0 }
+    ],
+    "total_pages": 2,
+    "total_results": 40
+  },
+  "similar": {
+    "page": 1,
+    "results": [
+      { "adult": false, "id": 1438, "name": "The Wire", "poster_path": "/wire.jpg" }
+    ],
+    "total_pages": 1,
+    "total_results": 1
   }
 }
