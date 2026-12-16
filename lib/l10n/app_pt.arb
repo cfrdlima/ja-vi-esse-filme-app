@@ -210,6 +210,38 @@
   "@readLess": { "description": "Botão que volta a recolher um texto aberto" },
   "detailsTrailersTitle": "Trailers",
   "@detailsTrailersTitle": { "description": "Título da seção de trailers nos detalhes" },
+  "detailsSeasonsTitle": "Temporadas",
+  "@detailsSeasonsTitle": { "description": "Título da seção com as temporadas, nos detalhes da série" },
+  "seasonName": "Temporada {number}",
+  "@seasonName": {
+    "description": "Nome da temporada quando o TMDB não manda nenhum",
+    "placeholders": { "number": { "type": "int" } }
+  },
+  "seasonSpecials": "Especiais",
+  "@seasonSpecials": { "description": "Nome da temporada 0 do TMDB quando ele não manda nenhum" },
+  "episodeCount": "{count, plural, =1{1 episódio} other{{count} episódios}}",
+  "@episodeCount": {
+    "description": "Número de episódios, abaixo do nome da temporada",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "seasonSemantics": "{name}, {episodes}",
+  "@seasonSemantics": {
+    "description": "O leitor de tela lê a temporada e o número de episódios num nó só",
+    "placeholders": { "name": { "type": "String" }, "episodes": { "type": "String" } }
+  },
+  "seasonLoading": "Carregando os episódios",
+  "@seasonLoading": { "description": "Anúncio do leitor de tela enquanto a temporada carrega" },
+  "seasonNotFound": "Temporada não encontrada.",
+  "@seasonNotFound": { "description": "Temporada que o TMDB não tem (404) ou endereço inválido" },
+  "seasonNoEpisodes": "Nenhum episódio para mostrar.",
+  "@seasonNoEpisodes": { "description": "Temporada sem episódios no TMDB" },
+  "episodeTitle": "{number}. {name}",
+  "@episodeTitle": {
+    "description": "Número e nome do episódio, na lista da temporada",
+    "placeholders": { "number": { "type": "int" }, "name": { "type": "String" } }
+  },
+  "episodeUnnamed": "Episódio sem nome",
+  "@episodeUnnamed": { "description": "No lugar do nome do episódio quando o TMDB não manda nenhum" },
   "detailsSagaTitle": "A saga completa",
   "@detailsSagaTitle": { "description": "Título da seção com todos os filmes da coleção, nos detalhes do filme" },
   "sagaLoading": "Carregando a saga",

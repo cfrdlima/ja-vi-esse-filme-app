@@ -7,8 +7,10 @@ import '../../../../core/media/media_kind.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../shelf/domain/entities/title_copy.dart';
 import '../../../shelf/presentation/widgets/shelf_marks_section.dart';
+import '../../domain/entities/season.dart';
 import '../../domain/entities/series.dart';
 import '../../domain/entities/series_details.dart';
+import 'seasons_section.dart';
 import 'series_poster.dart';
 import 'series_poster_hero.dart';
 
@@ -18,6 +20,7 @@ class SeriesDetailsContent extends StatelessWidget {
     required this.details,
     required this.onRecommendedTap,
     required this.onCastTap,
+    required this.onSeasonTap,
     this.posterKey,
     super.key,
   });
@@ -25,6 +28,7 @@ class SeriesDetailsContent extends StatelessWidget {
   final SeriesDetails details;
   final ValueChanged<Series> onRecommendedTap;
   final ValueChanged<CastMember> onCastTap;
+  final ValueChanged<SeasonSummary> onSeasonTap;
 
   /// Ver `DetailsScaffold`: é a mesma chave do skeleton.
   final Key? posterKey;
@@ -57,6 +61,9 @@ class SeriesDetailsContent extends StatelessWidget {
               posterPath: details.posterPath,
             )
           : null,
+      parts: details.seasons.isEmpty
+          ? null
+          : SeasonsSection(seasons: details.seasons, onSeasonTap: onSeasonTap),
       recommended: [
         for (final series in details.recommended)
           RecommendedCard(

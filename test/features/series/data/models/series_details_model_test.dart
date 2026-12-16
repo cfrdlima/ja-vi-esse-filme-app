@@ -242,4 +242,35 @@ void main() {
       expect(parse({'id': 7}).recommended, isEmpty);
     });
   });
+
+  test('deve ler as temporadas, sem as estragadas', () {
+    final details = parse({
+      'id': 1,
+      'seasons': [
+        {
+          'id': 3624,
+          'season_number': 1,
+          'name': 'Temporada 1',
+          'episode_count': 10,
+          'poster_path': '/s1.jpg',
+        },
+        {'season_number': 2, 'name': null, 'episode_count': 8},
+        {'name': 'Sem número', 'episode_count': 8},
+        {'season_number': 3, 'episode_count': null},
+        'lixo',
+      ],
+    });
+
+    expect(
+      [
+        for (final season in details.seasons)
+          (season.number, season.name, season.episodeCount, season.posterPath),
+      ],
+      [(1, 'Temporada 1', 10, '/s1.jpg'), (2, '', 8, null)],
+    );
+  });
+
+  test('deve ficar sem temporadas quando o bloco não vem', () {
+    expect(parse({'id': 1}).seasons, isEmpty);
+  });
 }

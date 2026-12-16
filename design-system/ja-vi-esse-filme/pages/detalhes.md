@@ -14,7 +14,7 @@
 ## Estrutura
 - `Scaffold` com `AppBar` de voltar (seta padrão, com tooltip do Material) e o título do filme numa linha, com reticências. A barra inferior das abas continua visível, porque a tela é uma rota dentro da aba.
 - O conteúdo rola inteiro na vertical, com padding `md`, e a largura do texto fica limitada a **640dp** (`AppSizes.readableWidth`), centralizada no tablet.
-- Ordem de leitura: cabeçalho, marcas, onde assistir, gêneros, sinopse, elenco, trailers, a saga completa (só no filme), recomendados.
+- Ordem de leitura: cabeçalho, marcas, onde assistir, gêneros, sinopse, elenco, trailers, a saga completa (filme) ou as temporadas (série), recomendados.
 
 ## Cabeçalho
 - Linha com o pôster à esquerda (**120dp** de largura, 2:3, `w342`, raio `md`) e, à direita, numa coluna que quebra linha:
@@ -79,6 +79,11 @@
 - **Cada filme:** o cartão dos recomendados (132dp, nome em até 2 linhas), com o ano em `bodySmall` `onSurfaceVariant`. Sem data, "Sem data".
 - **O filme aberto** aparece na ordem, com "Este filme" no lugar do ano, e não é tocável. A fileira já começa no filme anterior a ele, para ele aparecer sem rolar numa saga longa.
 - Vem num pedido à parte (`/collection/{id}`), para uma falha nele não derrubar os Detalhes. **Carregando:** três blocos de pôster no pulso. **Erro:** mensagem curta e "Tentar de novo" na própria seção. **Coleção que o TMDB não tem mais:** a seção some.
+
+## Temporadas (sessão 047, decisão 027)
+- **Onde:** só na série, no lugar em que o filme tem a saga, com a mesma fileira e o mesmo cartão. Sem temporada com episódios, a seção some.
+- **Cada temporada:** o pôster dela, o nome ("Temporada 1") e o número de episódios. Na ordem em que se assiste, com os Especiais (temporada 0 do TMDB) no fim.
+- Tocar abre a lista de episódios (override `temporada.md`).
 
 ## Recomendados (sessão 044, decisão 027)
 > Consulta à `ui-ux-pro-max` na sessão 044: `ux` "Touch Target Size" (≥ 48dp), `ux` "Truncation" (reticências no texto longo) e stack Flutter "Use Semantics widget" e "Use keys for stateful items". As buscas por fileira horizontal só trouxeram regras de web; o layout abaixo repete o do elenco.

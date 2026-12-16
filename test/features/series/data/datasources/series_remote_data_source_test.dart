@@ -235,4 +235,50 @@ void main() {
       );
     });
   });
+
+  group('temporada', () {
+    test('deve pedir a temporada da série', () async {
+      await dataSourceRespondingWith(
+        readFixture('tv_season.json'),
+      ).season(1399, 1);
+
+      expect(captured.url.path, '/3/tv/1399/season/1');
+    });
+
+    test('deve ler os episódios, sem os estragados', () async {
+      final season = await dataSourceRespondingWith(
+        readFixture('tv_season.json'),
+      ).season(1399, 1);
+
+      expect(
+        [
+          for (final episode in season.episodes)
+            (
+              episode.number,
+              episode.name,
+              episode.overview,
+              episode.airDate,
+              episode.runtime,
+            ),
+        ],
+        [
+          (
+            1,
+            'O Inverno Está Chegando',
+            'Ned Stark recebe uma visita.',
+            DateTime(2011, 4, 17),
+            const Duration(minutes: 62),
+          ),
+          (2, '', '', null, null),
+        ],
+      );
+    });
+
+    test('deve aceitar a temporada sem nome nem episódios', () async {
+      final season = await dataSourceRespondingWith('{}').season(1399, 4);
+
+      expect((season.number, season.name), (4, ''));
+      expect(season.episodes, isEmpty);
+    });
+  });
 }

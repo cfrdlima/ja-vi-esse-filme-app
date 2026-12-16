@@ -1,5 +1,6 @@
 import '../../../../core/paging/paged_result.dart';
 import '../../../../core/search/search_query.dart';
+import '../../domain/entities/season.dart';
 import '../../domain/entities/series.dart';
 import '../../domain/entities/series_category.dart';
 import '../../domain/entities/series_details.dart';
@@ -31,6 +32,13 @@ class TmdbSeriesRepository implements SeriesRepository {
     // Todo id do TMDB é positivo; pedir outro é bug do app.
     if (id < 1) throw RangeError.range(id, 1, null, 'id');
     return _remote.details(id);
+  }
+
+  @override
+  Future<Season> season(int seriesId, int number) {
+    if (seriesId < 1) throw RangeError.range(seriesId, 1, null, 'seriesId');
+    if (number < 0) throw RangeError.range(number, 0, null, 'number');
+    return _remote.season(seriesId, number);
   }
 
   // O TMDB responderia 400 a uma página inválida; pedir isso é bug do app.

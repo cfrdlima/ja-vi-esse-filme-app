@@ -1,0 +1,16 @@
+{
+  "_id": "5256c89f19c2956ff6046d47",
+  "id": 3624,
+  "air_date": "2011-04-17",
+  "name": "Temporada 1",
+  "overview": "",
+  "poster_path": "/s1.jpg",
+  "season_number": 1,
+  "vote_average": 8.4,
+  "episodes": [
+    { "id": 63056, "episode_number": 1, "season_number": 1, "show_id": 1399, "episode_type": "standard", "name": "O Inverno Está Chegando", "overview": "Ned Stark recebe uma visita.", "air_date": "2011-04-17", "runtime": 62, "still_path": "/e1.jpg", "vote_average": 8.1, "vote_count": 396, "crew": [], "guest_stars": [] },
+    { "id": 63057, "episode_number": 2, "season_number": 1, "show_id": 1399, "name": null, "overview": null, "air_date": "", "runtime": null, "still_path": null },
+    { "id": 63058, "name": "Sem número" },
+    "lixo"
+  ]
+}

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/details/cast_member.dart';
 import '../../../../core/details/details_scaffold.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/season.dart';
 import '../../domain/entities/series.dart';
 import '../../domain/entities/series_details.dart';
 import '../state/series_details_notifier.dart';
@@ -15,6 +16,7 @@ class SeriesDetailsScreen extends StatelessWidget {
   const SeriesDetailsScreen({
     required this.onRecommendedTap,
     required this.onCastTap,
+    required this.onSeasonTap,
     this.preview,
     super.key,
   });
@@ -24,6 +26,7 @@ class SeriesDetailsScreen extends StatelessWidget {
 
   /// A pessoa tocada no elenco.
   final ValueChanged<CastMember> onCastTap;
+  final ValueChanged<SeasonSummary> onSeasonTap;
 
   /// A série tocada na grade, para o pôster aparecer antes dos detalhes.
   final Series? preview;
@@ -45,6 +48,7 @@ class SeriesDetailsScreen extends StatelessWidget {
         posterKey: posterKey,
         onRecommendedTap: onRecommendedTap,
         onCastTap: onCastTap,
+        onSeasonTap: onSeasonTap,
       ),
     );
   }

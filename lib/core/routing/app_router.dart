@@ -19,7 +19,9 @@ import '../../features/search/presentation/screens/search_screen.dart';
 import '../../features/search/presentation/state/search_notifier.dart';
 import '../../features/series/domain/entities/series.dart';
 import '../../features/series/domain/repositories/series_repository.dart';
+import '../../features/series/presentation/screens/season_screen.dart';
 import '../../features/series/presentation/screens/series_details_screen.dart';
+import '../../features/series/presentation/state/season_notifier.dart';
 import '../../features/series/presentation/state/series_details_notifier.dart';
 import '../../features/series/presentation/state/series_discover_notifier.dart';
 import '../../features/shelf/data/sources/tmdb_movie_copy_source.dart';
@@ -46,6 +48,7 @@ GoRouter createAppRouter({
   List<RouteBase> detailsRoutes() => [
     _movieDetailsRoute(movieRepository),
     _seriesDetailsRoute(seriesRepository),
+    _seasonRoute(seriesRepository),
     _personRoute(personRepository),
   ];
   return GoRouter(
@@ -187,11 +190,46 @@ GoRoute _seriesDetailsRoute(SeriesRepository seriesRepository) => GoRoute(
             extra: series,
           ),
           onCastTap: (member) => _openPerson(context, state, member),
+          onSeasonTap: (season) => _openOnTop(
+            context,
+            from: state,
+            location: AppRoutes.season(
+              _originOf(state),
+              seriesId!,
+              season.number,
+            ),
+          ),
           preview: switch (state.extra) {
             final Series series when series.id == seriesId => series,
             _ => null,
           },
         ),
+      ),
+    );
+  },
+);
+
+/// Os episódios de uma temporada. É irmã da rota da série, e não filha: a
+/// série já está na pilha de quem tocou na temporada.
+GoRoute _seasonRoute(SeriesRepository seriesRepository) => GoRoute(
+  path: 'serie/:id/temporada/:season',
+  pageBuilder: (_, state) {
+    final id = state.pathParameters['id']!;
+    final season = state.pathParameters['season']!;
+    return MaterialPage(
+      key: state.pageKey,
+      child: ChangeNotifierProvider(
+        key: ValueKey((id, season)),
+        create: (_) {
+          final notifier = SeasonNotifier(
+            repository: seriesRepository,
+            seriesId: _tmdbIdOf(id),
+            seasonNumber: _tmdbIdOf(season),
+          );
+          unawaited(notifier.load());
+          return notifier;
+        },
+        child: const SeasonScreen(),
       ),
     );
   },
