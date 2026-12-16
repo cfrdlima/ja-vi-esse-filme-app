@@ -53,7 +53,7 @@ Para mostrar as listas do Descobrir e para buscar e abrir filmes e séries, o ap
 - os **termos de busca** que você digita, as listas que você abre no Descobrir, os **gêneros que você toca na Buscar** e até onde você rola cada uma dessas listas;
 - os identificadores dos **filmes e das séries que você abre**, das **pessoas do elenco que você abre** e das **temporadas das séries que você abre** (só ao tocar na temporada);
 - o identificador da **coleção do filme**: quando você abre um filme que faz parte de uma saga, o app pede sozinho os outros filmes dela;
-- os pedidos das **imagens** das telas que você abre e que ainda não estão guardadas no aparelho: pôsteres, inclusive os da sua Estante, fotos de pessoas e logos dos serviços de streaming. Ao abrir um filme, uma série ou uma pessoa, o app baixa de uma vez as imagens das fileiras dela (elenco, saga, temporadas, recomendados e trabalhos da pessoa), mesmo as que ainda não rolaram para a vista;
+- os pedidos das **imagens** das telas que você abre e que ainda não estão guardadas no aparelho: pôsteres, inclusive os da sua Estante, fotos de pessoas e logos dos serviços de streaming. Ao abrir um filme ou uma série, o app baixa de uma vez as imagens das fileiras dos Detalhes (elenco, saga, temporadas e recomendados), mesmo as que ainda não rolaram para a vista;
 - se você tem conta, os identificadores dos filmes e das séries marcados com a cópia vencida: quando você abre a Estante, o app pede ao TMDB os dados deles, mesmo sem você abri-los (seção 3.2).
 
 As requisições se identificam com uma credencial do próprio app, e não com uma credencial sua. O app não manda ao TMDB nenhum dado da sua conta e não guarda o seu histórico de busca.
