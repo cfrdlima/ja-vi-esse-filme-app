@@ -21,9 +21,9 @@
   "discoverEmpty": "Nenhum filme por aqui agora.",
   "@discoverEmpty": { "description": "Estado vazio da categoria escolhida, que vem do TMDB e não do usuário" },
   "mediaKindMovies": "Filmes",
-  "@mediaKindMovies": { "description": "Opção do seletor no topo do Descobrir (decisão 026)" },
+  "@mediaKindMovies": { "description": "Opção do seletor no topo do Descobrir e da Buscar (decisão 026)" },
   "mediaKindSeries": "Séries",
-  "@mediaKindSeries": { "description": "Opção do seletor no topo do Descobrir (decisão 026)" },
+  "@mediaKindSeries": { "description": "Opção do seletor no topo do Descobrir e da Buscar (decisão 026)" },
   "seriesLoading": "Carregando séries",
   "@seriesLoading": { "description": "Anúncio do leitor de tela enquanto uma grade de séries carrega" },
   "seriesDetailsLoading": "Carregando a série",
@@ -45,6 +45,8 @@
   "@searchTitle": { "description": "Título da tela Buscar; separado de tabSearch para que encurtar o rótulo da aba não mude o título" },
   "searchFieldLabel": "Título do filme",
   "@searchFieldLabel": { "description": "Rótulo visível do campo de busca" },
+  "searchSeriesFieldLabel": "Título da série",
+  "@searchSeriesFieldLabel": { "description": "Rótulo visível do campo de busca com Séries escolhido" },
   "searchClear": "Limpar busca",
   "@searchClear": { "description": "Tooltip e rótulo do leitor de tela do botão que apaga o termo digitado" },
   "searchIdle": "Busque pelo título, em português ou no original.",
@@ -54,6 +56,13 @@
     "description": "Estado vazio da Buscar, com o termo digitado e uma sugestão",
     "placeholders": { "query": { "type": "String" } }
   },
+  "searchSeriesEmpty": "Nenhuma série encontrada para “{query}”. Confira a grafia ou tente o título original.",
+  "@searchSeriesEmpty": {
+    "description": "Estado vazio da Buscar com Séries escolhido, com o termo digitado e uma sugestão",
+    "placeholders": { "query": { "type": "String" } }
+  },
+  "searchWaiting": "Muitos pedidos em pouco tempo. A busca continua sozinha daqui a pouco.",
+  "@searchWaiting": { "description": "A pessoa trocou entre Filmes e Séries durante a espera de um 429 do TMDB; não há botão, porque a busca abre sozinha no fim" },
   "searchTooLong": "Use até {max} caracteres na busca.",
   "@searchTooLong": {
     "description": "Aviso quando o termo passa do tamanho máximo e não é buscado",

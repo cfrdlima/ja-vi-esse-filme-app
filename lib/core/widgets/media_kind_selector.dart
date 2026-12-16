@@ -6,7 +6,7 @@ import '../theme/app_theme_tokens.dart';
 /// O que uma tela mostra: filmes e séries nunca se misturam (decisão 026).
 enum MediaKind { movies, series }
 
-/// "Filmes | Séries" na largura da tela, no topo do Descobrir (override
+/// "Filmes | Séries" na largura da tela, no topo do Descobrir e da Buscar (override
 /// `descobrir.md`).
 class MediaKindSelector extends StatelessWidget {
   const MediaKindSelector({

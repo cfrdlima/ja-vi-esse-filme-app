@@ -72,7 +72,10 @@ GoRouter createAppRouter({
           ),
           child: const SearchScreen(),
         ),
-        routes: [_movieDetailsRoute(movieRepository)],
+        routes: [
+          _movieDetailsRoute(movieRepository),
+          _seriesDetailsRoute(seriesRepository),
+        ],
       ),
       tabBranch(
         path: AppRoutes.shelf,

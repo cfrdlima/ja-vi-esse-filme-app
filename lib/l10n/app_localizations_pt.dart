@@ -80,6 +80,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get searchFieldLabel => 'Título do filme';
 
   @override
+  String get searchSeriesFieldLabel => 'Título da série';
+
+  @override
   String get searchClear => 'Limpar busca';
 
   @override
@@ -89,6 +92,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String searchEmpty(String query) {
     return 'Nenhum filme encontrado para “$query”. Confira a grafia ou tente o título original.';
   }
+
+  @override
+  String searchSeriesEmpty(String query) {
+    return 'Nenhuma série encontrada para “$query”. Confira a grafia ou tente o título original.';
+  }
+
+  @override
+  String get searchWaiting =>
+      'Muitos pedidos em pouco tempo. A busca continua sozinha daqui a pouco.';
 
   @override
   String searchTooLong(int max) {

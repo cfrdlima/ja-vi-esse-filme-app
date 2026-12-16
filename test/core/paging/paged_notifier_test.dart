@@ -7,13 +7,12 @@ import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_category.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_page.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/state/category_movies_notifier.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/state/paged_movies_notifier.dart';
 
 import '../../helpers/fake_movie_repository.dart';
 
 void main() {
   late FakeMovieRepository repository;
-  late PagedMoviesNotifier notifier;
+  late CategoryMoviesNotifier notifier;
 
   setUp(() {
     repository = FakeMovieRepository();

@@ -623,6 +623,54 @@ void main() {
       expect(previewOf(tester), series[1]);
     });
 
+    group('na Buscar', () {
+      Future<GoRouter> searchSeries(WidgetTester tester) async {
+        final router = await pumpAppRouter(tester, series: series);
+        await tapDestination(tester, 'Buscar');
+        await tester.enterText(find.byType(TextField), 'série');
+        await tester.tap(find.text(l10n.mediaKindSeries));
+        await tester.pumpAndSettle();
+        return router;
+      }
+
+      testWidgets('deve abrir a série tocada dentro da aba', (tester) async {
+        final router = await searchSeries(tester);
+
+        await tester.tap(find.byType(SeriesPoster).at(1));
+        await tester.pumpAndSettle();
+
+        expect(
+          (router.state.matchedLocation, previewOf(tester)),
+          (AppRoutes.seriesDetails(AppRoutes.search, 2), series[1]),
+        );
+      });
+
+      testWidgets('deve voltar aos resultados na mesma rolagem', (
+        tester,
+      ) async {
+        final router = await searchSeries(tester);
+        double offset() => tester
+            .state<ScrollableState>(
+              find.descendant(
+                of: find.byType(CustomScrollView),
+                matching: find.byType(Scrollable),
+              ),
+            )
+            .position
+            .pixels;
+        await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
+        await tester.pumpAndSettle();
+        final before = offset();
+
+        await tester.tap(find.byType(SeriesPoster).first);
+        await tester.pumpAndSettle();
+        await router.routerDelegate.popRoute();
+        await tester.pumpAndSettle();
+
+        expect((before > 0, offset()), (true, before));
+      });
+    });
+
     testWidgets('deve ignorar uma série de outro id no extra', (tester) async {
       final router = await pumpAppRouter(tester);
 

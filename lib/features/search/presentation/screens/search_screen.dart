@@ -7,30 +7,59 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../core/search/search_query.dart';
 import '../../../../core/theme/app_sizes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
+import '../../../../core/widgets/media_kind_selector.dart';
 import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../movies/presentation/widgets/paged_movies_view.dart';
+import '../../../series/presentation/widgets/paged_series_view.dart';
 import '../state/search_notifier.dart';
 
-/// Aba Buscar: campo de busca e a grade do termo digitado, com paginação
-/// infinita.
+/// Aba Buscar: o seletor "Filmes | Séries", o campo de busca e a grade do
+/// termo digitado, com paginação infinita.
 class SearchScreen extends StatelessWidget {
   const SearchScreen({super.key});
+
+  /// O máximo da altura para o seletor e o campo. Só pesa num celular pequeno
+  /// com fonte grande e teclado aberto: aí eles rolam em vez de vazar, e o
+  /// campo com foco fica à vista.
+  static const _maxHeaderFraction = 2 / 3;
 
   @override
   Widget build(BuildContext context) {
     final search = context.watch<SearchNotifier>();
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context).searchTitle)),
-      body: Column(
-        children: [
-          _SearchField(
-            onChanged: search.onQueryChanged,
-            onSubmitted: search.submit,
-            onCleared: search.clear,
-          ),
-          Expanded(child: _SearchBody(state: search.state)),
-        ],
+      appBar: AppBar(title: Text(l10n.searchTitle)),
+      body: LayoutBuilder(
+        builder: (_, constraints) => Column(
+          children: [
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: constraints.maxHeight * _maxHeaderFraction,
+              ),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    MediaKindSelector(
+                      selected: search.kind,
+                      onSelected: search.select,
+                    ),
+                    _SearchField(
+                      label: switch (search.kind) {
+                        MediaKind.movies => l10n.searchFieldLabel,
+                        MediaKind.series => l10n.searchSeriesFieldLabel,
+                      },
+                      onChanged: search.onQueryChanged,
+                      onSubmitted: search.submit,
+                      onCleared: search.clear,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            Expanded(child: _SearchBody(state: search.state)),
+          ],
+        ),
       ),
     );
   }
@@ -40,11 +69,13 @@ class SearchScreen extends StatelessWidget {
 /// limpar quando há texto.
 class _SearchField extends StatefulWidget {
   const _SearchField({
+    required this.label,
     required this.onChanged,
     required this.onSubmitted,
     required this.onCleared,
   });
 
+  final String label;
   final ValueChanged<String> onChanged;
   final ValueChanged<String> onSubmitted;
   final VoidCallback onCleared;
@@ -89,7 +120,7 @@ class _SearchFieldState extends State<_SearchField> {
         onChanged: widget.onChanged,
         onSubmitted: widget.onSubmitted,
         decoration: InputDecoration(
-          labelText: l10n.searchFieldLabel,
+          labelText: widget.label,
           prefixIcon: const Icon(Icons.search),
           suffixIcon: ListenableBuilder(
             listenable: _controller,
@@ -120,8 +151,21 @@ class _SearchBody extends StatelessWidget {
       SearchTooLong() => StateMessage(
         message: l10n.searchTooLong(SearchQuery.maxLength),
       ),
-      SearchWaiting() => const SizedBox.shrink(),
-      SeriesSearchActive() => const SizedBox.shrink(),
+      SearchWaiting() => StateMessage(message: l10n.searchWaiting),
+      SeriesSearchActive(:final results) => ListenableBuilder(
+        listenable: results,
+        builder: (_, _) => PagedSeriesView(
+          key: ObjectKey(results),
+          notifier: results,
+          onSeriesTap: (series) => context.go(
+            AppRoutes.seriesDetails(AppRoutes.search, series.id),
+            extra: series,
+          ),
+          empty: StateMessage(
+            message: l10n.searchSeriesEmpty(results.query.text),
+          ),
+        ),
+      ),
       MovieSearchActive(:final results) => ListenableBuilder(
         listenable: results,
         builder: (_, _) => PagedMoviesView(
