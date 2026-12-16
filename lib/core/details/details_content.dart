@@ -4,6 +4,7 @@ import '../../l10n/app_localizations.dart';
 import '../theme/app_sizes.dart';
 import '../theme/app_theme_tokens.dart';
 import '../widgets/section_title.dart';
+import 'age_rating.dart';
 import 'cast_member.dart';
 import 'cast_member_card.dart';
 import 'title_details.dart';
@@ -52,6 +53,7 @@ class DetailsContent extends StatelessWidget {
                 title: title,
                 poster: poster,
                 facts: facts,
+                ageRating: details.ageRating,
                 voteAverage: details.voteAverage,
               ),
               if (marks case final marks?) ...[
@@ -95,12 +97,14 @@ class _Header extends StatelessWidget {
     required this.title,
     required this.poster,
     required this.facts,
+    required this.ageRating,
     required this.voteAverage,
   });
 
   final String title;
   final Widget poster;
   final List<String> facts;
+  final AgeRating? ageRating;
   final double voteAverage;
 
   @override
@@ -119,6 +123,7 @@ class _Header extends StatelessWidget {
             children: [
               Text(title, style: theme.textTheme.headlineSmall),
               for (final fact in facts) _Meta(text: fact),
+              if (ageRating case final rating?) _AgeRating(rating: rating),
               if (voteAverage > 0) _Rating(voteAverage: voteAverage),
             ],
           ),
@@ -141,6 +146,24 @@ class _Meta extends StatelessWidget {
       style: theme.textTheme.bodyMedium?.copyWith(
         color: theme.colorScheme.onSurfaceVariant,
       ),
+    );
+  }
+}
+
+/// A frase inteira, e não o selo oficial ("12"), para ser entendida por quem
+/// não conhece o código (override `detalhes.md`).
+class _AgeRating extends StatelessWidget {
+  const _AgeRating({required this.rating});
+
+  final AgeRating rating;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Semantics(
+      label: l10n.ageRatingSemantics(rating.minimumAge),
+      excludeSemantics: true,
+      child: _Meta(text: l10n.ageRating(rating.minimumAge)),
     );
   }
 }

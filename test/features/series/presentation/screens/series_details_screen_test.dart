@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/details/age_rating.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member_card.dart';
 import 'package:ja_vi_esse_filme/core/details/trailer.dart';
@@ -86,6 +87,7 @@ void main() {
     firstAirDate: DateTime(2011, 4, 17),
     seasonCount: 8,
     voteAverage: 8.46,
+    ageRating: AgeRating.from14,
     genres: ['Drama'],
     cast: [
       for (var i = 0; i < 15; i++)
@@ -225,18 +227,20 @@ void main() {
       expect(find.text('A Guerra dos Tronos'), findsNWidgets(2));
     });
 
-    testWidgets('deve mostrar estreia, temporadas e nota no cabeçalho', (
-      tester,
-    ) async {
-      await pumpWith(tester, complete);
+    testWidgets(
+      'deve mostrar estreia, temporadas, classificação e nota no cabeçalho',
+      (tester) async {
+        await pumpWith(tester, complete);
 
-      expect(textsOf(tester).take(4), [
-        'A Guerra dos Tronos',
-        '17/04/2011',
-        '8 temporadas',
-        '8,5',
-      ]);
-    });
+        expect(textsOf(tester).take(5), [
+          'A Guerra dos Tronos',
+          '17/04/2011',
+          '8 temporadas',
+          'A partir de 14 anos',
+          '8,5',
+        ]);
+      },
+    );
 
     testWidgets('deve usar o singular com uma temporada', (tester) async {
       await pumpWith(

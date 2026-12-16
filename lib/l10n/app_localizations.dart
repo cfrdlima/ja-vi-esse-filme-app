@@ -406,6 +406,18 @@ abstract class AppLocalizations {
   /// **'{date}'**
   String releaseDate(DateTime date);
 
+  /// Classificação indicativa do Brasil, no cabeçalho dos detalhes; 0 é o Livre
+  ///
+  /// In pt, this message translates to:
+  /// **'{age, plural, =0{Livre para todos} other{A partir de {age} anos}}'**
+  String ageRating(int age);
+
+  /// Rótulo do leitor de tela da classificação indicativa, nos detalhes
+  ///
+  /// In pt, this message translates to:
+  /// **'Classificação indicativa: {age, plural, =0{livre para todos} other{a partir de {age} anos}}'**
+  String ageRatingSemantics(int age);
+
   /// Anúncio do leitor de tela enquanto os detalhes do filme carregam
   ///
   /// In pt, this message translates to:

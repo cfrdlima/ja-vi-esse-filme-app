@@ -224,6 +224,28 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String ageRating(int age) {
+    String _temp0 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: 'A partir de $age anos',
+      zero: 'Livre para todos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ageRatingSemantics(int age) {
+    String _temp0 = intl.Intl.pluralLogic(
+      age,
+      locale: localeName,
+      other: 'a partir de $age anos',
+      zero: 'livre para todos',
+    );
+    return 'Classificação indicativa: $_temp0';
+  }
+
+  @override
   String get movieDetailsLoading => 'Carregando o filme';
 
   @override

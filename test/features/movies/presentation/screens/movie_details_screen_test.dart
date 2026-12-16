@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/details/age_rating.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member_card.dart';
 import 'package:ja_vi_esse_filme/core/details/trailer.dart';
@@ -64,6 +65,7 @@ void main() {
     releaseDate: DateTime(2024, 2, 27),
     runtime: const Duration(minutes: 166),
     voteAverage: 8.14,
+    ageRating: AgeRating.from14,
     genres: ['Ficção científica', 'Aventura'],
     cast: [
       for (var i = 0; i < 15; i++)
