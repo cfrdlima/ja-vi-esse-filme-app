@@ -49,5 +49,6 @@
 
 - **Onde:** no inicial da Buscar, no lugar da lupa grande, e não no Descobrir, que já tem o seletor e os quatro chips. Quem não sabe o que digitar encontra o que tocar.
 - Título de seção "Ou escolha um gênero" e um `Wrap` de `ActionChip`, com alvo de 48dp, em ordem alfabética. Os gêneros são os do seletor "Filmes | Séries".
+- Nomes curtos ("Ficção e fantasia", "Entrevistas"), os mesmos dos Detalhes da série: o chip corta o rótulo que não cabe, e todos cabem em 320dp com a fonte 2x.
 - **Lista fixa no app:** os gêneros do TMDB quase não mudam, e em séries vários vêm em inglês. Assim não há carregamento nem erro nessa tela.
 - **A grade do gênero** é uma tela empilhada na aba, com o nome do gênero na `AppBar` e a grade, a paginação e os quatro estados do Descobrir. Sem ordenação na tela: os mais populares primeiro.

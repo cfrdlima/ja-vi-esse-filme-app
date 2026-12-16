@@ -423,7 +423,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get genreActionAdventure => 'Ação e aventura';
 
   @override
-  String get genreSciFiFantasy => 'Ficção científica e fantasia';
+  String get genreSciFiFantasy => 'Ficção e fantasia';
 
   @override
   String get genreWarPolitics => 'Guerra e política';
@@ -438,7 +438,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get genreSoap => 'Novela';
 
   @override
-  String get genreTalk => 'Programa de entrevistas';
+  String get genreTalk => 'Entrevistas';
 
   @override
   String get genreReality => 'Reality show';

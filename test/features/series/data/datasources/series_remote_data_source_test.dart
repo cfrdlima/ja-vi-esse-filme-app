@@ -299,4 +299,34 @@ void main() {
       ),
     );
   });
+
+  test('cada gênero deve pedir o id dele no TMDB', () async {
+    final ids = <SeriesGenre, String?>{};
+
+    for (final genre in SeriesGenre.values) {
+      await dataSourceRespondingWith(
+        '{"page":1,"total_pages":1,"results":[]}',
+      ).byGenre(genre, page: 1);
+      ids[genre] = captured.url.queryParameters['with_genres'];
+    }
+
+    expect(ids, {
+      SeriesGenre.actionAdventure: '10759',
+      SeriesGenre.animation: '16',
+      SeriesGenre.comedy: '35',
+      SeriesGenre.crime: '80',
+      SeriesGenre.documentary: '99',
+      SeriesGenre.drama: '18',
+      SeriesGenre.talk: '10767',
+      SeriesGenre.family: '10751',
+      SeriesGenre.western: '37',
+      SeriesGenre.sciFiFantasy: '10765',
+      SeriesGenre.warPolitics: '10768',
+      SeriesGenre.kids: '10762',
+      SeriesGenre.mystery: '9648',
+      SeriesGenre.news: '10763',
+      SeriesGenre.soap: '10766',
+      SeriesGenre.reality: '10764',
+    });
+  });
 }

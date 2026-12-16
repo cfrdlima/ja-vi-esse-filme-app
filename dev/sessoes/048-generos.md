@@ -20,8 +20,15 @@ Na Buscar, antes de digitar, mostrar os gêneros de filmes ou de séries, confor
 
 ### Fechamento
 - [x] `flutter analyze` e `flutter test`
-- [ ] Emulador, com a API real
-- [ ] `/revisar` (toca rede: `security-auditor`)
+- [x] Emulador, com a API real
+- [x] `/revisar` (toca rede: `security-auditor`): nenhum bloqueante
+
+### Achados do `/revisar` aceitos
+- [x] Teste com os ids de todos os gêneros
+- [x] RED/GREEN: nomes curtos, que cabem no chip em 320dp com a fonte 2x
+- [x] Teste de fechar o teclado ao arrastar os gêneros
+- [x] "Cinema TV" fora da lista, registrado na decisão 027
+- [x] Política de privacidade: os gêneros, no item do `PLANO.md`
 
 ## Decisões
 

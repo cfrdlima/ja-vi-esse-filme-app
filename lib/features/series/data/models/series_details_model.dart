@@ -26,9 +26,9 @@ final class SeriesDetailsModel {
     'Kids': 'Infantil',
     'News': 'Notícias',
     'Reality': 'Reality show',
-    'Sci-Fi & Fantasy': 'Ficção científica e fantasia',
+    'Sci-Fi & Fantasy': 'Ficção e fantasia',
     'Soap': 'Novela',
-    'Talk': 'Programa de entrevistas',
+    'Talk': 'Entrevistas',
     'War & Politics': 'Guerra e política',
   };
 

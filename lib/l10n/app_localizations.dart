@@ -727,7 +727,7 @@ abstract class AppLocalizations {
   /// Gênero, na lista da Buscar e no título da grade
   ///
   /// In pt, this message translates to:
-  /// **'Ficção científica e fantasia'**
+  /// **'Ficção e fantasia'**
   String get genreSciFiFantasy;
 
   /// Gênero, na lista da Buscar e no título da grade
@@ -757,7 +757,7 @@ abstract class AppLocalizations {
   /// Gênero, na lista da Buscar e no título da grade
   ///
   /// In pt, this message translates to:
-  /// **'Programa de entrevistas'**
+  /// **'Entrevistas'**
   String get genreTalk;
 
   /// Gênero, na lista da Buscar e no título da grade

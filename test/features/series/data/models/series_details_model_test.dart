@@ -52,7 +52,7 @@ void main() {
     });
 
     test('deve converter os gêneros na ordem do TMDB', () {
-      expect(details.genres, ['Ficção científica e fantasia', 'Drama']);
+      expect(details.genres, ['Ficção e fantasia', 'Drama']);
     });
 
     test('deve usar a sinopse em pt-BR', () {
@@ -84,9 +84,9 @@ void main() {
       'Kids': 'Infantil',
       'News': 'Notícias',
       'Reality': 'Reality show',
-      'Sci-Fi & Fantasy': 'Ficção científica e fantasia',
+      'Sci-Fi & Fantasy': 'Ficção e fantasia',
       'Soap': 'Novela',
-      'Talk': 'Programa de entrevistas',
+      'Talk': 'Entrevistas',
       'War & Politics': 'Guerra e política',
     };
     for (final MapEntry(key: english, value: portuguese)

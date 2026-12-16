@@ -9,6 +9,7 @@ import 'package:ja_vi_esse_filme/core/widgets/poster_skeleton.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/screens/search_screen.dart';
+import 'package:ja_vi_esse_filme/features/search/presentation/widgets/genre_chips.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
@@ -287,6 +288,23 @@ void main() {
       await typeAndWait(tester, 'm');
 
       expect(find.text(l10n.searchIdle), findsOneWidget);
+    });
+
+    testWidgets('arrastar os gêneros deve fechar o teclado', (tester) async {
+      tester.view
+        ..physicalSize = const Size(320, 568)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await pumpScreen(tester);
+      await tester.showKeyboard(find.byType(TextField));
+
+      await tester.drag(
+        find.byType(GenreChips<MovieGenre>),
+        const Offset(0, -100),
+      );
+      await tester.pump();
+
+      expect(tester.testTextInput.isVisible, isFalse);
     });
 
     testWidgets('não deve pedir nada antes do fim da espera', (tester) async {

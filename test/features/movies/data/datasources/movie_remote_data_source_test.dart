@@ -396,4 +396,36 @@ void main() {
       ),
     );
   });
+
+  test('cada gênero deve pedir o id dele no TMDB', () async {
+    final ids = <MovieGenre, String?>{};
+
+    for (final genre in MovieGenre.values) {
+      await dataSourceRespondingWith(
+        '{"page":1,"total_pages":1,"results":[]}',
+      ).byGenre(genre, page: 1);
+      ids[genre] = captured.url.queryParameters['with_genres'];
+    }
+
+    expect(ids, {
+      MovieGenre.action: '28',
+      MovieGenre.animation: '16',
+      MovieGenre.adventure: '12',
+      MovieGenre.comedy: '35',
+      MovieGenre.crime: '80',
+      MovieGenre.documentary: '99',
+      MovieGenre.drama: '18',
+      MovieGenre.family: '10751',
+      MovieGenre.fantasy: '14',
+      MovieGenre.western: '37',
+      MovieGenre.scienceFiction: '878',
+      MovieGenre.war: '10752',
+      MovieGenre.history: '36',
+      MovieGenre.mystery: '9648',
+      MovieGenre.music: '10402',
+      MovieGenre.romance: '10749',
+      MovieGenre.thriller: '53',
+      MovieGenre.horror: '27',
+    });
+  });
 }

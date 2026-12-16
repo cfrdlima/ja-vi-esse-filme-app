@@ -7,6 +7,7 @@ enum SeriesGenre {
   crime,
   documentary,
   drama,
+  talk,
   family,
   western,
   sciFiFantasy,
@@ -15,6 +16,5 @@ enum SeriesGenre {
   mystery,
   news,
   soap,
-  talk,
   reality,
 }
