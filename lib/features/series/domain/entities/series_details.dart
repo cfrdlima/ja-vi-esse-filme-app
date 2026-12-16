@@ -10,6 +10,7 @@ final class SeriesDetails extends TitleDetails {
     this.firstAirDate,
     this.seasonCount,
     super.voteAverage,
+    super.ageRating,
     super.genres,
     super.cast,
     super.trailers,

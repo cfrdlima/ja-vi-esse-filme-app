@@ -53,7 +53,8 @@ class MovieRemoteDataSource {
     final json = await _client.get(
       'movie/$id',
       query: {
-        'append_to_response': 'credits,translations,videos,watch/providers',
+        'append_to_response':
+            'credits,translations,videos,watch/providers,release_dates',
         // Sem este filtro, o `language=pt-BR` deixa só os vídeos em
         // português, e a maioria dos filmes ficaria sem trailer. O `pt`
         // sozinho só traz os de Portugal: os do Brasil pedem o `pt-BR`

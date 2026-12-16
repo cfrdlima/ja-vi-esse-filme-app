@@ -1,4 +1,5 @@
 import '../network/tmdb_json.dart';
+import 'age_rating.dart';
 import 'cast_member.dart';
 import 'trailer.dart';
 import 'watch_options.dart';
@@ -36,6 +37,56 @@ abstract final class TmdbDetailsJson {
       ]),
     );
   }
+
+  static const _theatricalRelease = 3;
+
+  /// A classificação indicativa do filme no Brasil, ou `null` sem ela.
+  ///
+  /// Cada lançamento tem a sua. Vale a do cinema; sem ela, a mais restritiva
+  /// dos outros, para não indicar uma idade menor que a devida.
+  static AgeRating? movieAgeRating(Map<String, Object?> json) {
+    final releases = [
+      for (final result in _brazilResults(json['release_dates']))
+        ...objects(result['release_dates']),
+    ];
+    List<AgeRating> ratings(Iterable<Map<String, Object?>> releases) => [
+      for (final release in releases) ?_ageRating(release['certification']),
+    ];
+    return _strictest(
+          ratings(
+            releases.where((release) => release['type'] == _theatricalRelease),
+          ),
+        ) ??
+        _strictest(ratings(releases));
+  }
+
+  /// A classificação indicativa da série no Brasil, ou `null` sem ela.
+  static AgeRating? seriesAgeRating(Map<String, Object?> json) => _strictest([
+    for (final result in _brazilResults(json['content_ratings']))
+      ?_ageRating(result['rating']),
+  ]);
+
+  static Iterable<Map<String, Object?>> _brazilResults(Object? json) => objects(
+    field(json, 'results'),
+  ).where((result) => result['iso_3166_1'] == 'BR');
+
+  static AgeRating? _strictest(Iterable<AgeRating> ratings) => ratings.isEmpty
+      ? null
+      : ratings.reduce((a, b) => a.minimumAge >= b.minimumAge ? a : b);
+
+  // O "A" na frente é a autoclassificação da distribuidora ("A12"). Para
+  // quem vai assistir, a idade é a mesma.
+  static AgeRating? _ageRating(Object? value) =>
+      switch (TmdbJson.nonEmpty(value)?.trim()) {
+        'L' || 'AL' => AgeRating.everyone,
+        '6' || 'A6' => AgeRating.from6,
+        '10' || 'A10' => AgeRating.from10,
+        '12' || 'A12' => AgeRating.from12,
+        '14' || 'A14' => AgeRating.from14,
+        '16' || 'A16' => AgeRating.from16,
+        '18' || 'A18' => AgeRating.from18,
+        _ => null,
+      };
 
   static const _adVariantSuffix = ' with Ads';
 

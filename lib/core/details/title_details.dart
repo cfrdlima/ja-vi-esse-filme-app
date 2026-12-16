@@ -1,3 +1,4 @@
+import 'age_rating.dart';
 import 'cast_member.dart';
 import 'trailer.dart';
 import 'watch_options.dart';
@@ -11,6 +12,7 @@ abstract base class TitleDetails {
     required this.overview,
     this.posterPath,
     this.voteAverage = 0,
+    this.ageRating,
     List<String> genres = const [],
     List<CastMember> cast = const [],
     List<Trailer> trailers = const [],
@@ -38,6 +40,9 @@ abstract base class TitleDetails {
   final String overview;
   final String? posterPath;
   final double voteAverage;
+
+  /// `null` quando o TMDB não tem a classificação do Brasil.
+  final AgeRating? ageRating;
   final List<String> genres;
   final List<CastMember> cast;
 

@@ -10,6 +10,7 @@ final class MovieDetails extends TitleDetails {
     this.releaseDate,
     this.runtime,
     super.voteAverage,
+    super.ageRating,
     super.genres,
     super.cast,
     super.trailers,
