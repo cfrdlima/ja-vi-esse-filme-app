@@ -616,7 +616,7 @@ class AppLocalizationsPt extends AppLocalizations {
     final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return '$dateString (dia da marca)';
+    return '$dateString (dia em que marcou)';
   }
 
   @override
@@ -676,7 +676,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get profileUnsyncedWarning =>
-      'Algumas marcas, notas ou dias ainda não chegaram ao servidor. Se sair agora, eles serão apagados deste aparelho e não vão para a sua conta.';
+      'Parte do que você marcou ainda não foi guardada na sua conta. Se sair agora, essa parte se perde.';
 
   @override
   String get profileSignOutAnyway => 'Sair mesmo assim';
@@ -801,7 +801,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get listsNameControl => 'Tire a quebra de linha ou o tab do nome.';
+  String get listsNameControl => 'Escreva o nome numa linha só.';
 
   @override
   String get listsCreate => 'Criar';

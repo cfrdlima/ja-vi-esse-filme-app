@@ -1051,7 +1051,7 @@ abstract class AppLocalizations {
   /// Sugestão do dia em que assistiu quando a pessoa não escolheu: o dia em que marcou como assistido
   ///
   /// In pt, this message translates to:
-  /// **'{date} (dia da marca)'**
+  /// **'{date} (dia em que marcou)'**
   String diarySuggestedDay(DateTime date);
 
   /// Dica do leitor de tela e tooltip do botão que abre o seletor do dia em que assistiu
@@ -1159,7 +1159,7 @@ abstract class AppLocalizations {
   /// Aviso no Perfil quando o logout acharia marcas, notas ou dias feitos offline e ainda não sincronizados
   ///
   /// In pt, this message translates to:
-  /// **'Algumas marcas, notas ou dias ainda não chegaram ao servidor. Se sair agora, eles serão apagados deste aparelho e não vão para a sua conta.'**
+  /// **'Parte do que você marcou ainda não foi guardada na sua conta. Se sair agora, essa parte se perde.'**
   String get profileUnsyncedWarning;
 
   /// Confirma o logout apesar das marcas não sincronizadas
@@ -1381,7 +1381,7 @@ abstract class AppLocalizations {
   /// Erro do campo do nome com caractere de controle
   ///
   /// In pt, this message translates to:
-  /// **'Tire a quebra de linha ou o tab do nome.'**
+  /// **'Escreva o nome numa linha só.'**
   String get listsNameControl;
 
   /// Ação do diálogo de criar lista

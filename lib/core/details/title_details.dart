@@ -28,7 +28,7 @@ abstract base class TitleDetails {
   static const maxCast = 15;
 
   /// Teto dos trailers mostrados, já na ordem de relevância.
-  static const maxTrailers = 5;
+  static const maxTrailers = 3;
 
   static const _preferredLanguage = 'pt';
   static const _preferredCountry = 'BR';

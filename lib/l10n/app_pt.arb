@@ -414,7 +414,7 @@
     "description": "Dia escolhido em que a pessoa assistiu, no formato curto (dd/MM/aaaa no pt-BR)",
     "placeholders": { "date": { "type": "DateTime", "format": "yMd" } }
   },
-  "diarySuggestedDay": "{date} (dia da marca)",
+  "diarySuggestedDay": "{date} (dia em que marcou)",
   "@diarySuggestedDay": {
     "description": "Sugestão do dia em que assistiu quando a pessoa não escolheu: o dia em que marcou como assistido",
     "placeholders": { "date": { "type": "DateTime", "format": "yMd" } }
@@ -453,7 +453,7 @@
   "@deleteAccountDialogCancel": { "description": "Fecha o diálogo da exclusão sem fazer nada" },
   "profileDeletingAccount": "Excluindo a conta",
   "@profileDeletingAccount": { "description": "Botão Excluir conta desabilitado e skeleton da Estante enquanto a conta é excluída (decisão 015)" },
-  "profileUnsyncedWarning": "Algumas marcas, notas ou dias ainda não chegaram ao servidor. Se sair agora, eles serão apagados deste aparelho e não vão para a sua conta.",
+  "profileUnsyncedWarning": "Parte do que você marcou ainda não foi guardada na sua conta. Se sair agora, essa parte se perde.",
   "@profileUnsyncedWarning": { "description": "Aviso no Perfil quando o logout acharia marcas, notas ou dias feitos offline e ainda não sincronizados" },
   "profileSignOutAnyway": "Sair mesmo assim",
   "@profileSignOutAnyway": { "description": "Confirma o logout apesar das marcas não sincronizadas" },
@@ -527,7 +527,7 @@
   "@listsNameEmpty": {"description": "Erro do campo do nome vazio"},
   "listsNameTooLong": "Use até {max} caracteres. Emojis contam 2.",
   "@listsNameTooLong": {"description": "Erro do campo do nome longo demais", "placeholders": {"max": {"type": "int"}}},
-  "listsNameControl": "Tire a quebra de linha ou o tab do nome.",
+  "listsNameControl": "Escreva o nome numa linha só.",
   "@listsNameControl": {"description": "Erro do campo do nome com caractere de controle"},
   "listsCreate": "Criar",
   "@listsCreate": {"description": "Ação do diálogo de criar lista"},

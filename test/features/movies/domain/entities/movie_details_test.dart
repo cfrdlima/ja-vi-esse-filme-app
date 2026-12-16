@@ -163,12 +163,12 @@ void main() {
       expect(details.trailers, trailers.take(TitleDetails.maxTrailers));
     });
 
-    test('deve cortar os trailers em 5', () {
+    test('deve cortar os trailers em 3', () {
       final trailers = [for (var i = 0; i < 8; i++) trailer()];
 
       final details = detailsWithTrailers(trailers);
 
-      expect(details.trailers, hasLength(TitleDetails.maxTrailers));
+      expect(details.trailers, hasLength(3));
     });
 
     test('deve ordenar antes de cortar', () {
@@ -204,7 +204,7 @@ void main() {
     });
 
     test('deve tirar as keys repetidas antes de cortar', () {
-      final repeated = [for (var i = 0; i < 4; i++) trailer()];
+      final repeated = [for (var i = 0; i < 2; i++) trailer()];
       final duplicates = [
         for (final original in repeated)
           Trailer(

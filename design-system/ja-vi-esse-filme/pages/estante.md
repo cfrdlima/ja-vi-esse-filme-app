@@ -13,7 +13,7 @@
 - `Scaffold` com `AppBar` "Minha estante" e, no corpo, de cima para baixo: o seletor **Filmes | Séries** (o mesmo do Descobrir e da Buscar), a fileira de abas e a grade.
 - **Seletor** (sessão 041, decisão 026): começa em Filmes e guarda a escolha enquanto a pessoa está na conta. A troca mantém a aba (Quero ver dos filmes vira Quero ver das séries); das Listas, que são só de filmes, volta para Já vi. Só um tipo fica vivo por vez.
 - **Abas**, com ícone em cima e nome curto embaixo: **Já vi** (`check_circle_outline`), **Quero ver** (`bookmark_border`), **Favoritos** (`favorite_border`) e, só nos filmes, **Listas** (`list`). Os nomes e os ícones são os dos botões dos Detalhes. Começa em Já vi.
-- **Sem rolagem na fonte normal:** as abas dividem a largura, para nenhuma ficar escondida de quem tem pouca prática (decisão 025). Quando a fonte do aparelho é grande demais para os nomes caberem inteiros, a fileira passa a rolar em vez de cortar.
+- **Nunca rolam:** as abas dividem a largura, para nenhuma ficar escondida de quem tem pouca prática (decisão 025). O nome cresce com a fonte do aparelho só até onde cabe inteiro na aba (sessão 050; antes, com a fonte grande, a fileira rolava e escondia as Listas).
 - `TabBarView` com uma grade por aba. Cada aba carrega na primeira vez que é aberta e depois fica viva: voltar a ela mostra os pôsteres e a rolagem em que estava.
 - Sem conta, não há `TabBar`, só o convite (ver "Sem conta").
 
