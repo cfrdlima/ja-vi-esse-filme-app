@@ -1,26 +1,47 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../../../core/firestore/user_collections.dart';
 import '../../../../core/media/media_kind.dart';
-
 import 'firestore_fields.dart';
 import 'shelf_gateway.dart';
+
+/// Abre a subcoleção `collection` de `users/{uid}`.
+typedef OpenUserCollection =
+    CollectionReference<Map<String, dynamic>> Function(
+      String uid,
+      String collection,
+    );
 
 /// O [ShelfGateway] sobre o `cloud_firestore`. Fino de propósito: a regra
 /// fica no model e no repositório, que são testados com fakes (decisão 013).
 /// Cada instância mexe só na coleção do [MediaKind] dela (decisão 026).
 class CloudFirestoreShelfGateway implements ShelfGateway {
-  CloudFirestoreShelfGateway({required this._firestore, required this._kind});
-
-  final FirebaseFirestore _firestore;
-  final MediaKind _kind;
-
   // Pelo `doc(uid)`, e não por um caminho montado em texto: o `AppUser` já
   // recusa `uid` com barra (sessão 019).
-  CollectionReference<Map<String, dynamic>> _titles(String uid) => _firestore
-      .collection(UserCollections.users)
-      .doc(uid)
-      .collection(UserCollections.titles(_kind));
+  CloudFirestoreShelfGateway({
+    required FirebaseFirestore firestore,
+    required MediaKind kind,
+  }) : this.withCollections(
+         kind: kind,
+         open: (uid, collection) => firestore
+             .collection(UserCollections.users)
+             .doc(uid)
+             .collection(collection),
+       );
+
+  /// Para conferir no teste, sem o plugin, qual coleção cada chamada abre.
+  @visibleForTesting
+  CloudFirestoreShelfGateway.withCollections({
+    required this._kind,
+    required this._open,
+  });
+
+  final MediaKind _kind;
+  final OpenUserCollection _open;
+
+  CollectionReference<Map<String, dynamic>> _titles(String uid) =>
+      _open(uid, UserCollections.titles(_kind));
 
   DocumentReference<Map<String, dynamic>> _title(String uid, int titleId) =>
       _titles(uid).doc('$titleId');
