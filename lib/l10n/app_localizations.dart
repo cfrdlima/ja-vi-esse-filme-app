@@ -625,13 +625,13 @@ abstract class AppLocalizations {
   /// Marca de filme já assistido, nos Detalhes
   ///
   /// In pt, this message translates to:
-  /// **'Assistido'**
+  /// **'Já vi'**
   String get shelfMarkWatched;
 
   /// Marca de filme que a pessoa quer assistir, nos Detalhes
   ///
   /// In pt, this message translates to:
-  /// **'Quero assistir'**
+  /// **'Quero ver'**
   String get shelfMarkWatchlist;
 
   /// Marca de filme favorito, nos Detalhes
@@ -709,7 +709,7 @@ abstract class AppLocalizations {
   /// Título da confirmação antes de desmarcar Assistido num filme com nota ou dia
   ///
   /// In pt, this message translates to:
-  /// **'Tirar dos assistidos?'**
+  /// **'Tirar de “Já vi”?'**
   String get unwatchDialogTitle;
 
   /// Texto da confirmação antes de desmarcar Assistido
@@ -781,7 +781,7 @@ abstract class AppLocalizations {
   /// Texto do diálogo: o que é apagado, que não tem volta e que o seletor do Google abre
   ///
   /// In pt, this message translates to:
-  /// **'Vamos apagar seus assistidos, quero assistir e favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.'**
+  /// **'Vamos apagar tudo o que você marcou em Já vi, Quero ver e Favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.'**
   String get deleteAccountDialogBody;
 
   /// Fecha o diálogo da exclusão sem fazer nada
@@ -817,13 +817,13 @@ abstract class AppLocalizations {
   /// Aba da Estante com os filmes assistidos
   ///
   /// In pt, this message translates to:
-  /// **'Assistidos'**
+  /// **'Já vi'**
   String get shelfTabWatched;
 
   /// Aba da Estante com os filmes que a pessoa quer assistir
   ///
   /// In pt, this message translates to:
-  /// **'Quero assistir'**
+  /// **'Quero ver'**
   String get shelfTabWatchlist;
 
   /// Aba da Estante com os filmes favoritos
@@ -838,13 +838,13 @@ abstract class AppLocalizations {
   /// **'Carregando sua Estante'**
   String get shelfLoading;
 
-  /// Vazio da aba Assistidos
+  /// Vazio da aba Já vi
   ///
   /// In pt, this message translates to:
   /// **'Nenhum filme assistido ainda.'**
   String get shelfEmptyWatched;
 
-  /// Vazio da aba Quero assistir
+  /// Vazio da aba Quero ver
   ///
   /// In pt, this message translates to:
   /// **'Nada na lista de quero assistir.'**

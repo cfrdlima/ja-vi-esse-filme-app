@@ -215,36 +215,50 @@ void main() {
         expect(tabs.animationDuration, Duration.zero);
       });
 
-      testWidgets('deve mostrar as três abas', (tester) async {
-        await pumpSignedIn(tester);
+      List<String?> tabLabels(WidgetTester tester) => [
+        for (final tab in tester.widgetList<Tab>(find.byType(Tab))) tab.text,
+      ];
 
-        expect(
-          [
-            find.text('Assistidos'),
-            find.text('Quero assistir'),
-            find.text('Favoritos'),
-          ].every((f) => f.evaluate().length == 1),
-          isTrue,
-        );
-      });
+      bool tabsScroll(WidgetTester tester) =>
+          tester.widget<TabBar>(find.byType(TabBar)).isScrollable;
 
-      testWidgets('deve mostrar a aba Listas por último', (tester) async {
-        await pumpSignedIn(tester);
-
-        final labels = [
-          for (final tab in tester.widgetList<Tab>(find.byType(Tab))) tab.text,
-        ];
-        expect(labels.last, 'Listas');
-      });
-
-      // Com quatro abas, "Quero assistir" saía cortado num Pixel 9 Pro com a
-      // fonte normal (verificação no emulador da sessão 029).
-      testWidgets('deve rolar as abas mesmo com a fonte normal', (
+      testWidgets('deve mostrar as abas dos filmes com as listas por último', (
         tester,
       ) async {
         await pumpSignedIn(tester);
 
-        expect(tester.widget<TabBar>(find.byType(TabBar)).isScrollable, isTrue);
+        expect(tabLabels(tester), [
+          'Já vi',
+          'Quero ver',
+          'Favoritos',
+          'Listas',
+        ]);
+      });
+
+      testWidgets('deve mostrar um ícone em cada aba', (tester) async {
+        await pumpSignedIn(tester);
+
+        expect(
+          tester
+              .widgetList<Tab>(find.byType(Tab))
+              .every((tab) => tab.icon != null),
+          isTrue,
+        );
+      });
+
+      // Uma aba escondida pela rolagem passa despercebida (decisão 025).
+      testWidgets('deve caber sem rolar as abas na fonte normal', (
+        tester,
+      ) async {
+        await pumpSignedIn(tester);
+
+        expect(tabsScroll(tester), isFalse);
+      });
+
+      testWidgets('deve rolar as abas em vez de cortar o nome', (tester) async {
+        await pumpSignedIn(tester, textScaler: largeFont);
+
+        expect(tabsScroll(tester), isTrue);
       });
 
       testWidgets('deve abrir a lista tocada na aba Listas', (tester) async {
@@ -372,7 +386,7 @@ void main() {
         await tester.tap(find.text('Favoritos'));
         await settleTabs(tester);
         await emitPage(tester, page([movie(7)]));
-        await tester.tap(find.text('Assistidos'));
+        await tester.tap(find.text('Já vi'));
         await settleTabs(tester);
 
         await tester.tap(find.bySemanticsLabel('Filme 7'));

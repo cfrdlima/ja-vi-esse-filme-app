@@ -88,7 +88,7 @@ void main() {
   }
 
   Future<void> tapWatched(WidgetTester tester) async {
-    await tester.tap(find.widgetWithText(FilterChip, 'Assistido'));
+    await tester.tap(find.widgetWithText(FilterChip, 'Já vi'));
     await tester.pumpAndSettle();
   }
 
@@ -114,7 +114,7 @@ void main() {
 
       await tapWatched(tester);
 
-      expect(find.text('Tirar dos assistidos?'), findsOneWidget);
+      expect(find.text('Tirar de “Já vi”?'), findsOneWidget);
     });
 
     testWidgets('não deve tirar o Assistido ao cancelar', (tester) async {
@@ -147,7 +147,7 @@ void main() {
 
       await tapWatched(tester);
 
-      expect(find.text('Tirar dos assistidos?'), findsNothing);
+      expect(find.text('Tirar de “Já vi”?'), findsNothing);
     });
 
     testWidgets('deve tirar na hora o Assistido sem nota nem dia', (
@@ -200,7 +200,7 @@ void main() {
 
       expect(
         (
-          find.text('Tirar dos assistidos?').evaluate().length,
+          find.text('Tirar de “Já vi”?').evaluate().length,
           tester.takeException(),
         ),
         (1, null),
@@ -219,7 +219,7 @@ void main() {
       await tester.tap(find.widgetWithText(FilterChip, 'Favorito'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Tirar dos assistidos?'), findsNothing);
+      expect(find.text('Tirar de “Já vi”?'), findsNothing);
     });
   });
 
@@ -244,7 +244,7 @@ void main() {
       },
       'no aviso da marca recusada': (tester) async {
         await pumpSection(tester, marks: {ShelfMark.favorite});
-        await tester.tap(find.widgetWithText(FilterChip, 'Assistido'));
+        await tester.tap(find.widgetWithText(FilterChip, 'Já vi'));
         await tester.pump();
         shelf.writes.single.fail(const NetworkFailure());
         await tester.pumpAndSettle();

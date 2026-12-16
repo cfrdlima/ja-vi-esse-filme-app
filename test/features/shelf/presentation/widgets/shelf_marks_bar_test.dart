@@ -111,7 +111,7 @@ void main() {
       final labels = tester
           .widgetList<FilterChip>(find.byType(FilterChip))
           .map((chip) => (chip.label as Text).data);
-      expect(labels, ['Assistido', 'Quero assistir', 'Favorito']);
+      expect(labels, ['Já vi', 'Quero ver', 'Favorito']);
     });
 
     testWidgets('deve mostrar ligada a marca que o filme tem', (tester) async {
@@ -125,7 +125,7 @@ void main() {
     ) async {
       await readyWith(tester, {ShelfMark.favorite});
 
-      expect(isSelected(tester, 'Assistido'), isFalse);
+      expect(isSelected(tester, 'Já vi'), isFalse);
     });
 
     testWidgets('deve trocar o ícone para o cheio na marca ligada', (
@@ -139,10 +139,10 @@ void main() {
     testWidgets('deve ligar a marca na hora ao tocar', (tester) async {
       await readyWith(tester, {});
 
-      await tester.tap(find.text('Quero assistir'));
+      await tester.tap(find.text('Quero ver'));
       await tester.pump();
 
-      expect(isSelected(tester, 'Quero assistir'), isTrue);
+      expect(isSelected(tester, 'Quero ver'), isTrue);
     });
 
     testWidgets('deve ter alvo de toque de pelo menos 48dp', (tester) async {
@@ -261,7 +261,7 @@ void main() {
     testWidgets('deve mostrar as marcas desligadas', (tester) async {
       await signedOut(tester);
 
-      expect(isSelected(tester, 'Assistido'), isFalse);
+      expect(isSelected(tester, 'Já vi'), isFalse);
     });
 
     testWidgets('deve abrir a folha de login ao tocar numa marca', (
@@ -269,7 +269,7 @@ void main() {
     ) async {
       await signedOut(tester);
 
-      await tester.tap(find.text('Assistido'));
+      await tester.tap(find.text('Já vi'));
       await tester.pumpAndSettle();
 
       expect(find.byType(SignInSheet), findsOneWidget);

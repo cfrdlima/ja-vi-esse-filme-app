@@ -349,10 +349,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aboutLicensesEntry => 'Licenças de código aberto';
 
   @override
-  String get shelfMarkWatched => 'Assistido';
+  String get shelfMarkWatched => 'Já vi';
 
   @override
-  String get shelfMarkWatchlist => 'Quero assistir';
+  String get shelfMarkWatchlist => 'Quero ver';
 
   @override
   String get shelfMarkFavorite => 'Favorito';
@@ -407,7 +407,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get diaryClearDay => 'Tirar dia';
 
   @override
-  String get unwatchDialogTitle => 'Tirar dos assistidos?';
+  String get unwatchDialogTitle => 'Tirar de “Já vi”?';
 
   @override
   String get unwatchDialogBody =>
@@ -447,7 +447,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deleteAccountDialogBody =>
-      'Vamos apagar seus assistidos, quero assistir e favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.';
+      'Vamos apagar tudo o que você marcou em Já vi, Quero ver e Favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.';
 
   @override
   String get deleteAccountDialogCancel => 'Cancelar';
@@ -466,10 +466,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get profileStaySignedIn => 'Ficar na conta';
 
   @override
-  String get shelfTabWatched => 'Assistidos';
+  String get shelfTabWatched => 'Já vi';
 
   @override
-  String get shelfTabWatchlist => 'Quero assistir';
+  String get shelfTabWatchlist => 'Quero ver';
 
   @override
   String get shelfTabFavorite => 'Favoritos';

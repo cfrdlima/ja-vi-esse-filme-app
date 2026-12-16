@@ -16,10 +16,10 @@ import '../../../auth/presentation/widgets/google_sign_in_button.dart';
 import '../../domain/entities/shelf_mark.dart';
 import '../widgets/movie_lists_tab.dart';
 import '../widgets/shelf_tab.dart';
+import '../widgets/shelf_tab_bar.dart';
 
 /// A aba Estante (override `estante.md`): sem conta, o convite para entrar;
-/// com conta, as abas Assistidos, Quero assistir, Favoritos e Listas
-/// (decisão 019). Lê do contexto o `SessionNotifier`, o `ShelfRepository`,
+/// com conta, as abas Já vi, Quero ver, Favoritos e Listas (decisão 019). Lê do contexto o `SessionNotifier`, o `ShelfRepository`,
 /// o `MovieListsRepository`, o `AuthRepository` e o `TitleCopySource`.
 class ShelfScreen extends StatelessWidget {
   const ShelfScreen({super.key});
@@ -65,7 +65,6 @@ class _ShelfTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     return DefaultTabController(
       length: ShelfMark.values.length + 1,
       // Com o "Remover animações", a aba troca de uma vez; `null` é a
@@ -74,39 +73,25 @@ class _ShelfTabs extends StatelessWidget {
           ? Duration.zero
           : null,
       child: Scaffold(
-        appBar: AppBar(
-          title: title,
-          bottom: TabBar(
-            // Com quatro abas, "Quero assistir" não cabe num celular nem com
-            // a fonte normal: rola em vez de cortar o rótulo (verificação no
-            // emulador da sessão 029).
-            isScrollable: true,
-            tabAlignment: TabAlignment.start,
-            tabs: [
-              for (final mark in ShelfMark.values)
-                Tab(text: shelfTabLabel(l10n, mark)),
-              Tab(text: l10n.shelfTabLists),
-            ],
-          ),
-        ),
-        body: TabBarView(
+        appBar: AppBar(title: title),
+        body: Column(
           children: [
-            for (final (index, mark) in ShelfMark.values.indexed)
-              ShelfTab(mark: mark, index: index),
-            const MovieListsTab(),
+            const ShelfTabBar(),
+            Expanded(
+              child: TabBarView(
+                children: [
+                  for (final (index, mark) in ShelfMark.values.indexed)
+                    ShelfTab(mark: mark, index: index),
+                  const MovieListsTab(),
+                ],
+              ),
+            ),
           ],
         ),
       ),
     );
   }
 }
-
-/// O rótulo de cada aba, na ordem da fileira de marcas dos Detalhes.
-String shelfTabLabel(AppLocalizations l10n, ShelfMark mark) => switch (mark) {
-  ShelfMark.watched => l10n.shelfTabWatched,
-  ShelfMark.watchlist => l10n.shelfTabWatchlist,
-  ShelfMark.favorite => l10n.shelfTabFavorite,
-};
 
 class _SignInInvite extends StatelessWidget {
   const _SignInInvite();
