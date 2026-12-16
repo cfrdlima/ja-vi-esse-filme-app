@@ -1,7 +1,7 @@
-import '../../domain/entities/movie_page.dart';
-import '../../domain/entities/search_query.dart';
-import '../../domain/repositories/movie_repository.dart';
-import 'paged_movies_notifier.dart';
+import '../../../../core/search/search_query.dart';
+import '../../../movies/domain/entities/movie_page.dart';
+import '../../../movies/domain/repositories/movie_repository.dart';
+import '../../../movies/presentation/state/paged_movies_notifier.dart';
 
 /// Os resultados paginados de um termo de busca.
 class SearchResultsNotifier extends PagedMoviesNotifier {

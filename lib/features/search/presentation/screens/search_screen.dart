@@ -4,13 +4,13 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/routing/app_routes.dart';
+import '../../../../core/search/search_query.dart';
 import '../../../../core/theme/app_sizes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../domain/entities/search_query.dart';
+import '../../../movies/presentation/widgets/paged_movies_view.dart';
 import '../state/search_notifier.dart';
-import '../widgets/paged_movies_view.dart';
 
 /// Aba Buscar: campo de busca e a grade do termo digitado, com paginação
 /// infinita.

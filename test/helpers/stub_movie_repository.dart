@@ -1,8 +1,8 @@
+import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_category.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_details.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_page.dart';
-import 'package:ja_vi_esse_filme/features/movies/domain/entities/search_query.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/repositories/movie_repository.dart';
 
 /// Responde na hora com uma página única de [movies] (vazia por padrão), para os testes do app inteiro

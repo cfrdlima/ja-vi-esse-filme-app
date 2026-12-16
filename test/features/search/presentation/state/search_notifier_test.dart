@@ -4,10 +4,10 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/paging/paged_state.dart';
+import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
-import 'package:ja_vi_esse_filme/features/movies/domain/entities/search_query.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/state/search_notifier.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/state/search_results_notifier.dart';
+import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
+import 'package:ja_vi_esse_filme/features/search/presentation/state/search_results_notifier.dart';
 
 import '../../../../helpers/fake_movie_repository.dart';
 

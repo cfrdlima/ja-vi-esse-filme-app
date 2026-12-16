@@ -15,9 +15,9 @@ import 'package:ja_vi_esse_filme/features/diagnostics/presentation/state/crash_r
 import 'package:ja_vi_esse_filme/features/discover/presentation/screens/discover_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/movie_details_screen.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/screens/search_screen.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
+import 'package:ja_vi_esse_filme/features/search/presentation/screens/search_screen.dart';
+import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/screens/series_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';

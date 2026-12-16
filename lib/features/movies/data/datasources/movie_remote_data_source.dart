@@ -1,10 +1,10 @@
 import '../../../../core/error/failures.dart';
 import '../../../../core/network/tmdb_client.dart';
 import '../../../../core/network/tmdb_page.dart';
+import '../../../../core/search/search_query.dart';
 import '../../domain/entities/movie_category.dart';
 import '../../domain/entities/movie_details.dart';
 import '../../domain/entities/movie_page.dart';
-import '../../domain/entities/search_query.dart';
 import '../models/movie_details_model.dart';
 import '../models/movie_model.dart';
 

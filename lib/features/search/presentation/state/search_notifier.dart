@@ -5,9 +5,9 @@ import 'package:flutter/foundation.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/error/retry_wait.dart';
 import '../../../../core/paging/paged_state.dart';
-import '../../domain/entities/movie.dart';
-import '../../domain/entities/search_query.dart';
-import '../../domain/repositories/movie_repository.dart';
+import '../../../../core/search/search_query.dart';
+import '../../../movies/domain/entities/movie.dart';
+import '../../../movies/domain/repositories/movie_repository.dart';
 import 'search_results_notifier.dart';
 import 'search_state.dart';
 

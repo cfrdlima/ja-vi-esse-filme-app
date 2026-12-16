@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ja_vi_esse_filme/features/movies/domain/entities/search_query.dart';
+import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 
 void main() {
   group('termo', () {
