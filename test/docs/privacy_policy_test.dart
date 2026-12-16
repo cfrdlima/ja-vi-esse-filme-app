@@ -17,6 +17,19 @@ void main() {
     expect(policy, isNot(contains('A REVISAR')));
   });
 
+  // O que o TMDB recebe com os recursos da decisão 027.
+  for (final disclosed in [
+    'gêneros que você toca na Buscar',
+    'pessoas do elenco que você abre',
+    'temporadas das séries que você abre',
+    'coleção do filme',
+    'logos dos serviços de streaming',
+  ]) {
+    test('deve declarar ao TMDB: $disclosed', () {
+      expect(policy, contains(disclosed));
+    });
+  }
+
   test('deve declarar que as séries marcadas viram registro', () {
     expect(policy, contains('cada filme e cada série que você marca'));
   });
