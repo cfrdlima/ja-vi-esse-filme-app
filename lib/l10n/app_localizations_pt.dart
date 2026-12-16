@@ -366,6 +366,87 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get genreAction => 'Ação';
+
+  @override
+  String get genreAnimation => 'Animação';
+
+  @override
+  String get genreAdventure => 'Aventura';
+
+  @override
+  String get genreComedy => 'Comédia';
+
+  @override
+  String get genreCrime => 'Crime';
+
+  @override
+  String get genreDocumentary => 'Documentário';
+
+  @override
+  String get genreDrama => 'Drama';
+
+  @override
+  String get genreFamily => 'Família';
+
+  @override
+  String get genreFantasy => 'Fantasia';
+
+  @override
+  String get genreWestern => 'Faroeste';
+
+  @override
+  String get genreScienceFiction => 'Ficção científica';
+
+  @override
+  String get genreWar => 'Guerra';
+
+  @override
+  String get genreHistory => 'História';
+
+  @override
+  String get genreMystery => 'Mistério';
+
+  @override
+  String get genreMusic => 'Música';
+
+  @override
+  String get genreRomance => 'Romance';
+
+  @override
+  String get genreThriller => 'Suspense';
+
+  @override
+  String get genreHorror => 'Terror';
+
+  @override
+  String get genreActionAdventure => 'Ação e aventura';
+
+  @override
+  String get genreSciFiFantasy => 'Ficção e fantasia';
+
+  @override
+  String get genreWarPolitics => 'Guerra e política';
+
+  @override
+  String get genreKids => 'Infantil';
+
+  @override
+  String get genreNews => 'Notícias';
+
+  @override
+  String get genreSoap => 'Novela';
+
+  @override
+  String get genreTalk => 'Entrevistas';
+
+  @override
+  String get genreReality => 'Reality show';
+
+  @override
+  String get genresTitle => 'Ou escolha um gênero';
+
+  @override
   String get detailsSagaTitle => 'A saga completa';
 
   @override

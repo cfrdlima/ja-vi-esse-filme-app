@@ -7,6 +7,7 @@ import 'package:ja_vi_esse_filme/core/network/tmdb_client.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/series/data/datasources/series_remote_data_source.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_category.dart';
+import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.dart';
 
 import '../../../../helpers/fixtures.dart';
 
@@ -279,6 +280,53 @@ void main() {
 
       expect((season.number, season.name), (4, ''));
       expect(season.episodes, isEmpty);
+    });
+  });
+
+  test('deve pedir o gênero por popularidade, sem conteúdo adulto', () async {
+    await dataSourceRespondingWith(
+      '{"page":2,"total_pages":3,"results":[]}',
+    ).byGenre(SeriesGenre.comedy, page: 2);
+
+    expect(captured.url.path, '/3/discover/tv');
+    expect(
+      captured.url.queryParameters,
+      allOf(
+        containsPair('with_genres', '35'),
+        containsPair('include_adult', 'false'),
+        containsPair('sort_by', 'popularity.desc'),
+        containsPair('page', '2'),
+      ),
+    );
+  });
+
+  test('cada gênero deve pedir o id dele no TMDB', () async {
+    final ids = <SeriesGenre, String?>{};
+
+    for (final genre in SeriesGenre.values) {
+      await dataSourceRespondingWith(
+        '{"page":1,"total_pages":1,"results":[]}',
+      ).byGenre(genre, page: 1);
+      ids[genre] = captured.url.queryParameters['with_genres'];
+    }
+
+    expect(ids, {
+      SeriesGenre.actionAdventure: '10759',
+      SeriesGenre.animation: '16',
+      SeriesGenre.comedy: '35',
+      SeriesGenre.crime: '80',
+      SeriesGenre.documentary: '99',
+      SeriesGenre.drama: '18',
+      SeriesGenre.talk: '10767',
+      SeriesGenre.family: '10751',
+      SeriesGenre.western: '37',
+      SeriesGenre.sciFiFantasy: '10765',
+      SeriesGenre.warPolitics: '10768',
+      SeriesGenre.kids: '10762',
+      SeriesGenre.mystery: '9648',
+      SeriesGenre.news: '10763',
+      SeriesGenre.soap: '10766',
+      SeriesGenre.reality: '10764',
     });
   });
 }

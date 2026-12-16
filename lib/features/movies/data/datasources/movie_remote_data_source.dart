@@ -5,6 +5,7 @@ import '../../../../core/network/tmdb_page.dart';
 import '../../../../core/search/search_query.dart';
 import '../../domain/entities/movie_category.dart';
 import '../../domain/entities/movie_details.dart';
+import '../../domain/entities/movie_genre.dart';
 import '../../domain/entities/movie_page.dart';
 import '../../domain/entities/movie_saga.dart';
 import '../models/movie_details_model.dart';
@@ -87,6 +88,42 @@ class MovieRemoteDataSource {
       ),
     );
   }
+
+  /// Os mais populares do gênero primeiro.
+  Future<MoviePage> byGenre(MovieGenre genre, {required int page}) async {
+    final json = await _client.get(
+      'discover/movie',
+      query: {
+        'with_genres': '${_idOf(genre)}',
+        'sort_by': 'popularity.desc',
+        'page': '$page',
+        // Explícito, como na busca: o app é para 13+.
+        'include_adult': 'false',
+      },
+    );
+    return _parsePage(json);
+  }
+
+  static int _idOf(MovieGenre genre) => switch (genre) {
+    MovieGenre.action => 28,
+    MovieGenre.animation => 16,
+    MovieGenre.adventure => 12,
+    MovieGenre.comedy => 35,
+    MovieGenre.crime => 80,
+    MovieGenre.documentary => 99,
+    MovieGenre.drama => 18,
+    MovieGenre.family => 10751,
+    MovieGenre.fantasy => 14,
+    MovieGenre.western => 37,
+    MovieGenre.scienceFiction => 878,
+    MovieGenre.war => 10752,
+    MovieGenre.history => 36,
+    MovieGenre.mystery => 9648,
+    MovieGenre.music => 10402,
+    MovieGenre.romance => 10749,
+    MovieGenre.thriller => 53,
+    MovieGenre.horror => 27,
+  };
 
   bool _dependsOnRegion(MovieCategory category) => switch (category) {
     MovieCategory.nowPlaying || MovieCategory.upcoming => true,

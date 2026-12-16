@@ -18,6 +18,7 @@ import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_notifi
 import 'package:ja_vi_esse_filme/features/diagnostics/presentation/state/crash_reporting_consent_notifier.dart';
 import 'package:ja_vi_esse_filme/features/discover/presentation/screens/discover_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
+import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/movie_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
 import 'package:ja_vi_esse_filme/features/people/presentation/screens/person_screen.dart';
@@ -25,6 +26,7 @@ import 'package:ja_vi_esse_filme/features/search/presentation/screens/search_scr
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/season.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
+import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/screens/series_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/sources/tmdb_movie_copy_source.dart';
@@ -1314,5 +1316,71 @@ void main() {
 
       expect(find.text('Temporada não encontrada.'), findsOneWidget);
     });
+  });
+
+  group('gêneros', () {
+    testWidgets('deve ir do gênero ao filme e voltar passo a passo', (
+      tester,
+    ) async {
+      final router = await pumpAppRouter(
+        tester,
+        movies: const [Movie(id: 2, title: 'Filme 2')],
+      );
+      await tapDestination(tester, 'Buscar');
+      await tester.ensureVisible(find.text('Aventura'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Aventura'));
+      await tester.pumpAndSettle();
+      final locations = [router.state.matchedLocation];
+      await tester.tap(find.byType(MoviePoster));
+      await tester.pumpAndSettle();
+      locations.add(router.state.matchedLocation);
+      for (var i = 0; i < 2; i++) {
+        await tester.tap(find.byType(BackButton));
+        await tester.pumpAndSettle();
+        locations.add(router.state.matchedLocation);
+      }
+
+      final genre = AppRoutes.movieGenre(MovieGenre.adventure.name);
+      expect(locations, [
+        genre,
+        AppRoutes.movieDetails(AppRoutes.search, 2),
+        genre,
+        AppRoutes.search,
+      ]);
+    });
+
+    testWidgets('deve abrir a série tocada no gênero', (tester) async {
+      final router = await pumpAppRouter(
+        tester,
+        series: const [Series(id: 3, name: 'Série 3')],
+      );
+      router.go(AppRoutes.seriesGenre(SeriesGenre.soap.name));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(SeriesPoster));
+      await tester.pumpAndSettle();
+
+      expect(
+        router.state.matchedLocation,
+        AppRoutes.seriesDetails(AppRoutes.search, 3),
+      );
+    });
+
+    for (final path in [
+      AppRoutes.movieGenre('nenhum'),
+      AppRoutes.seriesGenre('nenhum'),
+    ]) {
+      testWidgets('deve ir para a Buscar com o gênero desconhecido em $path', (
+        tester,
+      ) async {
+        final router = await pumpAppRouter(tester);
+        router.go(path);
+        await tester.pumpAndSettle();
+
+        expect(router.state.matchedLocation, AppRoutes.search);
+      });
+    }
   });
 }

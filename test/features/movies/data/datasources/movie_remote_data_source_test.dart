@@ -7,6 +7,7 @@ import 'package:ja_vi_esse_filme/core/network/tmdb_client.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/movies/data/datasources/movie_remote_data_source.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_category.dart';
+import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
 
 import '../../../../helpers/fixtures.dart';
 
@@ -377,5 +378,54 @@ void main() {
     await dataSourceRespondingWith('{"id":10}').saga(10);
 
     expect(captured.url.path, '/3/collection/10');
+  });
+
+  test('deve pedir o gênero por popularidade, sem conteúdo adulto', () async {
+    await dataSourceRespondingWith(
+      '{"page":2,"total_pages":3,"results":[]}',
+    ).byGenre(MovieGenre.comedy, page: 2);
+
+    expect(captured.url.path, '/3/discover/movie');
+    expect(
+      captured.url.queryParameters,
+      allOf(
+        containsPair('with_genres', '35'),
+        containsPair('include_adult', 'false'),
+        containsPair('sort_by', 'popularity.desc'),
+        containsPair('page', '2'),
+      ),
+    );
+  });
+
+  test('cada gênero deve pedir o id dele no TMDB', () async {
+    final ids = <MovieGenre, String?>{};
+
+    for (final genre in MovieGenre.values) {
+      await dataSourceRespondingWith(
+        '{"page":1,"total_pages":1,"results":[]}',
+      ).byGenre(genre, page: 1);
+      ids[genre] = captured.url.queryParameters['with_genres'];
+    }
+
+    expect(ids, {
+      MovieGenre.action: '28',
+      MovieGenre.animation: '16',
+      MovieGenre.adventure: '12',
+      MovieGenre.comedy: '35',
+      MovieGenre.crime: '80',
+      MovieGenre.documentary: '99',
+      MovieGenre.drama: '18',
+      MovieGenre.family: '10751',
+      MovieGenre.fantasy: '14',
+      MovieGenre.western: '37',
+      MovieGenre.scienceFiction: '878',
+      MovieGenre.war: '10752',
+      MovieGenre.history: '36',
+      MovieGenre.mystery: '9648',
+      MovieGenre.music: '10402',
+      MovieGenre.romance: '10749',
+      MovieGenre.thriller: '53',
+      MovieGenre.horror: '27',
+    });
   });
 }

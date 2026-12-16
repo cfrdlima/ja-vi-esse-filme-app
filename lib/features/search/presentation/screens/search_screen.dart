@@ -6,14 +6,18 @@ import 'package:provider/provider.dart';
 import '../../../../core/media/media_kind.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/search/search_query.dart';
-import '../../../../core/theme/app_sizes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/media_kind_selector.dart';
 import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../movies/domain/entities/movie_genre.dart';
+import '../../../movies/presentation/formatting/movie_genre_label.dart';
 import '../../../movies/presentation/widgets/paged_movies_view.dart';
+import '../../../series/domain/entities/series_genre.dart';
+import '../../../series/presentation/formatting/series_genre_label.dart';
 import '../../../series/presentation/widgets/paged_series_view.dart';
 import '../state/search_notifier.dart';
+import '../widgets/genre_chips.dart';
 
 /// Aba Buscar: o seletor "Filmes | Séries", o campo de busca e a grade do
 /// termo digitado, com paginação infinita.
@@ -46,7 +50,9 @@ class SearchScreen extends StatelessWidget {
         ],
       ),
     );
-    final body = Expanded(child: _SearchBody(state: search.state));
+    final body = Expanded(
+      child: _SearchBody(kind: search.kind, state: search.state),
+    );
     return Scaffold(
       appBar: AppBar(title: Text(l10n.searchTitle)),
       body: LayoutBuilder(
@@ -140,15 +146,16 @@ class _SearchFieldState extends State<_SearchField> {
 }
 
 class _SearchBody extends StatelessWidget {
-  const _SearchBody({required this.state});
+  const _SearchBody({required this.kind, required this.state});
 
+  final MediaKind kind;
   final SearchState state;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return switch (state) {
-      SearchIdle() => const _IdleView(),
+      SearchIdle() => _IdleView(kind: kind),
       SearchTooLong() => StateMessage(
         message: l10n.searchTooLong(SearchQuery.maxLength),
       ),
@@ -185,35 +192,45 @@ class _SearchBody extends StatelessWidget {
   }
 }
 
+/// O convite a buscar e os gêneros do lado escolhido no seletor.
 class _IdleView extends StatelessWidget {
-  const _IdleView();
+  const _IdleView({required this.kind});
+
+  final MediaKind kind;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final spacing = theme.extension<AppThemeTokens>()!.spacing;
-    // Rolável para a fonte grande não vazar com o teclado aberto.
-    return Center(
-      child: SingleChildScrollView(
-        padding: EdgeInsets.all(spacing.md),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.search,
-              size: AppSizes.stateIcon,
+    final l10n = AppLocalizations.of(context);
+    return SingleChildScrollView(
+      padding: EdgeInsets.all(spacing.md),
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.searchIdle,
+            style: theme.textTheme.bodyLarge?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
-            SizedBox(height: spacing.md),
-            Text(
-              AppLocalizations.of(context).searchIdle,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+          ),
+          SizedBox(height: spacing.lg),
+          switch (kind) {
+            MediaKind.movies => GenreChips(
+              genres: MovieGenre.values,
+              labelOf: (genre) => movieGenreLabel(l10n, genre),
+              onSelected: (genre) =>
+                  context.go(AppRoutes.movieGenre(genre.name)),
             ),
-          ],
-        ),
+            MediaKind.series => GenreChips(
+              genres: SeriesGenre.values,
+              labelOf: (genre) => seriesGenreLabel(l10n, genre),
+              onSelected: (genre) =>
+                  context.go(AppRoutes.seriesGenre(genre.name)),
+            ),
+          },
+        ],
       ),
     );
   }

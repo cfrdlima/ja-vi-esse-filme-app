@@ -7,6 +7,7 @@ import '../../domain/entities/season.dart';
 import '../../domain/entities/series.dart';
 import '../../domain/entities/series_category.dart';
 import '../../domain/entities/series_details.dart';
+import '../../domain/entities/series_genre.dart';
 import '../models/season_model.dart';
 import '../models/series_details_model.dart';
 import '../models/series_model.dart';
@@ -66,6 +67,43 @@ class SeriesRemoteDataSource {
     await _client.get('tv/$seriesId/season/$number'),
     number: number,
   );
+
+  /// Os mais populares do gênero primeiro.
+  Future<PagedResult<Series>> byGenre(
+    SeriesGenre genre, {
+    required int page,
+  }) async {
+    final json = await _client.get(
+      'discover/tv',
+      query: {
+        'with_genres': '${_idOf(genre)}',
+        'sort_by': 'popularity.desc',
+        'page': '$page',
+        // Explícito, como na busca: o app é para 13+.
+        'include_adult': 'false',
+      },
+    );
+    return _parsePage(json);
+  }
+
+  static int _idOf(SeriesGenre genre) => switch (genre) {
+    SeriesGenre.actionAdventure => 10759,
+    SeriesGenre.animation => 16,
+    SeriesGenre.comedy => 35,
+    SeriesGenre.crime => 80,
+    SeriesGenre.documentary => 99,
+    SeriesGenre.drama => 18,
+    SeriesGenre.family => 10751,
+    SeriesGenre.western => 37,
+    SeriesGenre.sciFiFantasy => 10765,
+    SeriesGenre.warPolitics => 10768,
+    SeriesGenre.kids => 10762,
+    SeriesGenre.mystery => 9648,
+    SeriesGenre.news => 10763,
+    SeriesGenre.soap => 10766,
+    SeriesGenre.talk => 10767,
+    SeriesGenre.reality => 10764,
+  };
 
   String _pathOf(SeriesCategory category) => switch (category) {
     SeriesCategory.trending => 'trending/tv/week',

@@ -6,6 +6,7 @@ import 'package:ja_vi_esse_filme/features/series/domain/entities/season.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_category.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_details.dart';
+import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/repositories/series_repository.dart';
 
 /// Repositório controlado pelo teste, como o `FakeMovieRepository`: cada
@@ -33,6 +34,15 @@ class FakeSeriesRepository implements SeriesRepository {
   Future<PagedResult<Series>> search(SearchQuery query, {required int page}) {
     requestedPages.add(page);
     requestedQueries.add(query);
+    return _enqueue();
+  }
+
+  final List<SeriesGenre> requestedGenres = [];
+
+  @override
+  Future<PagedResult<Series>> byGenre(SeriesGenre genre, {required int page}) {
+    requestedPages.add(page);
+    requestedGenres.add(genre);
     return _enqueue();
   }
 

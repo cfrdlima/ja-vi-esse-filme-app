@@ -7,6 +7,7 @@ import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/series/data/datasources/series_remote_data_source.dart';
 import 'package:ja_vi_esse_filme/features/series/data/repositories/tmdb_series_repository.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_category.dart';
+import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/repositories/series_repository.dart';
 
 void main() {
@@ -101,5 +102,25 @@ void main() {
     final season = await repositoryWith('{"name":"Especiais"}').season(1399, 0);
 
     expect((season.number, season.name, requests), (0, 'Especiais', 1));
+  });
+
+  test('deve devolver a página pedida do gênero', () async {
+    final repository = repositoryWith(
+      '{"page":2,"total_pages":5,"results":[{"id":1,"name":"A"}]}',
+    );
+
+    final page = await repository.byGenre(SeriesGenre.comedy, page: 2);
+
+    expect((page.page, page.hasMore), (2, true));
+  });
+
+  test('deve recusar página de gênero menor que 1 sem chamar o TMDB', () async {
+    final repository = repositoryWith('{}');
+
+    await expectLater(
+      () => repository.byGenre(SeriesGenre.comedy, page: 0),
+      throwsA(isA<RangeError>()),
+    );
+    expect(requests, 0);
   });
 }
