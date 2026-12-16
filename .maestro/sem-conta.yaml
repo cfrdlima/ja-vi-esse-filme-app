@@ -92,8 +92,21 @@ name: Sem conta
 - tapOn: "Voltar"
 - assertVisible: "Ou escolha um gênero"
 
-# Filme com saga
+# Mais filtros, só nos filmes
 - tapOn: "Filmes"
+- tapOn: "Todos os gêneros"
+- tapOn: "Mais filtros"
+- tapOn: "Década"
+- tapOn: "Anos 1990"
+- tapOn: "Classificação"
+- tapOn: "Até 12 anos"
+- assertVisible: "Década: Anos 1990"
+- assertVisible: "Classificação: Até 12 anos"
+- assertNotVisible: "Nenhum filme com esses filtros."
+- takeScreenshot: mais-filtros
+- tapOn: "Voltar"
+
+# Filme com saga
 - tapOn: "Filme, ator ou diretor"
 - inputText: "Matrix Reloaded"
 - pressKey: Enter

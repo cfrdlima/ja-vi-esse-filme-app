@@ -67,4 +67,7 @@
 - O toque abre uma folha com as opções em `ListTile`, a primeira sendo "Qualquer país" ou "Qualquer nota". Tocar já aplica e fecha: não há botão "Aplicar". Fechar sem escolher não muda nada.
 - **País:** lista curta e fixa, o Brasil primeiro e o resto em ordem alfabética. **Nota:** 6, 7 ou 8 para cima, com pelo menos 50 votos no TMDB, para um voto sozinho não passar.
 - **Meus streamings (sessão 056):** o primeiro chip, sem a seta, porque liga e desliga no toque. Na primeira vez, sem serviço escolhido, abre a escolha (`streamings.md`) e volta com o filtro ligado.
+- **Mais filtros (sessão 059):** nos filmes, década, duração e classificação indicativa ficam atrás do chip "Mais filtros", porque seis chips tomariam o lugar dos pôsteres. O toque troca esse chip pelos três, que continuam à vista até sair da grade. Nas séries só há a década, que aparece direto: o TMDB não filtra séries por classificação, e a duração delas é a do episódio.
+- **Classificação:** "Livre" ou "Até N anos", pela classificação do Brasil. Filme sem classificação no TMDB fica de fora.
+- **Duração na grade:** vale o filtro do TMDB, que deixa passar alguns filmes pouco acima do limite. Só o sorteio confere título por título.
 - **Vazio com filtro:** "Nenhum filme com esses filtros." e o botão "Limpar filtros", no lugar do "Tentar de novo".

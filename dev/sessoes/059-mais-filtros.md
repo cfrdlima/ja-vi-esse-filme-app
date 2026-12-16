@@ -6,9 +6,9 @@
 A grade de um gênero ganha década e, só nos filmes, duração e classificação indicativa, atrás de um "Mais filtros" para a barra continuar curta.
 
 ## Checklist
-- [ ] Década e classificação no `TitleFilter` e no `discoverQuery`: RED / GREEN
-- [ ] "Mais filtros" na barra, com os filtros de cada tipo: RED / GREEN
-- [ ] Overrides, política 2.4 e Maestro
+- [x] Década e classificação no `TitleFilter` e no `discoverQuery`: RED / GREEN
+- [x] "Mais filtros" na barra, com os filtros de cada tipo: RED / GREEN
+- [x] Overrides, política 2.4 e Maestro
 
 ## Decisões
 

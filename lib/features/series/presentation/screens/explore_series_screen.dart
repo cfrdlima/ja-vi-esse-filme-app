@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/media/media_kind.dart';
 import '../../../../core/widgets/explore_empty_view.dart';
 import '../../../../core/widgets/title_filters_bar.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -40,6 +41,7 @@ class ExploreSeriesScreen extends StatelessWidget {
           // A barra muda de lugar na árvore entre um estado e outro; a chave
           // global a mantém, com o foco no filtro recém-escolhido.
           key: GlobalObjectKey(notifier),
+          kind: MediaKind.series,
           filter: notifier.filter,
           onChanged: notifier.applyFilter,
           leading: MyStreamingsChip(

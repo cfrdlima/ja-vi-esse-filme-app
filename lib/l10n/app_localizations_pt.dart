@@ -970,6 +970,42 @@ class AppLocalizationsPt extends AppLocalizations {
   String get tonightEmpty => 'Nada novo com essas escolhas.';
 
   @override
+  String get filterMore => 'Mais filtros';
+
+  @override
+  String get filterDecade => 'Década';
+
+  @override
+  String get filterDecadeAny => 'Qualquer década';
+
+  @override
+  String filterDecadeOf(int year) {
+    return 'Anos $year';
+  }
+
+  @override
+  String filterDecadeBefore(int year) {
+    return 'Antes de $year';
+  }
+
+  @override
+  String get filterAge => 'Classificação';
+
+  @override
+  String get filterAgeAny => 'Qualquer classificação';
+
+  @override
+  String filterAgeUpTo(int years) {
+    String _temp0 = intl.Intl.pluralLogic(
+      years,
+      locale: localeName,
+      other: 'Até $years anos',
+      zero: 'Livre',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get filterClear => 'Limpar filtros';
 
   @override
