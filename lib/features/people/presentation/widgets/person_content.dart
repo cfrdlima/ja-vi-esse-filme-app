@@ -5,6 +5,7 @@ import '../../../../core/media/media_kind.dart';
 import '../../../../core/network/tmdb_image_url.dart';
 import '../../../../core/theme/app_sizes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
+import '../../../../core/widgets/expandable_text.dart';
 import '../../../../core/widgets/media_kind_selector.dart';
 import '../../../../core/widgets/poster_grid.dart';
 import '../../../../core/widgets/section_title.dart';
@@ -14,7 +15,6 @@ import '../../../movies/presentation/widgets/movie_poster.dart';
 import '../../../series/domain/entities/series.dart';
 import '../../../series/presentation/widgets/series_poster.dart';
 import '../../domain/entities/person.dart';
-import 'expandable_text.dart';
 
 /// Sucesso da página da pessoa: foto, biografia e os títulos em que atuou
 /// (override `pessoa.md`).

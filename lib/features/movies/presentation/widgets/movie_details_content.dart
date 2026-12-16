@@ -3,13 +3,13 @@ import 'package:flutter/material.dart';
 import '../../../../core/details/cast_member.dart';
 import '../../../../core/details/details_content.dart';
 import '../../../../core/details/recommended_card.dart';
+import '../../../../core/l10n/runtime_format.dart';
 import '../../../../core/media/media_kind.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../shelf/domain/entities/title_copy.dart';
 import '../../../shelf/presentation/widgets/shelf_marks_section.dart';
 import '../../domain/entities/movie.dart';
 import '../../domain/entities/movie_details.dart';
-import '../formatting/movie_format.dart';
 import 'movie_poster.dart';
 import 'poster_hero.dart';
 import 'saga_section.dart';
@@ -59,7 +59,7 @@ class MovieDetailsContent extends StatelessWidget {
               posterPath: details.posterPath,
             )
           : null,
-      saga: switch (details.collectionId) {
+      parts: switch (details.collectionId) {
         final collectionId? => SagaSection(
           collectionId: collectionId,
           movieId: details.id,

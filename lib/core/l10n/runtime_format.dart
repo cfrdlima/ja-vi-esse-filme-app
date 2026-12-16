@@ -1,6 +1,6 @@
-import '../../../../l10n/app_localizations.dart';
+import '../../l10n/app_localizations.dart';
 
-/// Duração do filme em horas e minutos ("2 h 15 min"), sem a parte que der
+/// Duração de um filme ou de um episódio em horas e minutos ("2 h 15 min"), sem a parte que der
 /// zero. A nota e a data saem direto do ARB, que já formata pelo `intl`.
 String formatRuntime(AppLocalizations l10n, Duration runtime) {
   final hours = runtime.inHours;

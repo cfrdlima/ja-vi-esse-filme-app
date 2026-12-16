@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../l10n/app_localizations.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Texto longo recolhido, com "Ler mais" e "Ler menos". O texto que cabe
 /// recolhido aparece sem botão.
@@ -23,7 +23,7 @@ class _ExpandableTextState extends State<ExpandableText> {
       text: TextSpan(
         text: widget.text,
         // O `Text` engrossa a letra sozinho com o "texto em negrito" do
-        // Android; medida sem isso, a biografia seria cortada sem botão.
+        // Android; medida sem isso, o texto seria cortada sem botão.
         style: MediaQuery.boldTextOf(context)
             ? (style ?? const TextStyle()).copyWith(fontWeight: FontWeight.bold)
             : style,

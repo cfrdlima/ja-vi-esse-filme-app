@@ -14,7 +14,7 @@ import 'trailer_list.dart';
 import 'watch_section.dart';
 
 /// Sucesso dos detalhes: cabeçalho, marcas, onde assistir, gêneros, sinopse,
-/// elenco, trailers, saga e recomendados (override `detalhes.md`). O que o TMDB não
+/// elenco, trailers, saga ou temporadas e recomendados (override `detalhes.md`). O que o TMDB não
 /// mandou some, sem traço.
 class DetailsContent extends StatelessWidget {
   const DetailsContent({
@@ -24,7 +24,7 @@ class DetailsContent extends StatelessWidget {
     required this.facts,
     required this.onCastTap,
     this.marks,
-    this.saga,
+    this.parts,
     this.recommended = const [],
     super.key,
   });
@@ -44,8 +44,9 @@ class DetailsContent extends StatelessWidget {
   /// As marcas da Estante, logo abaixo do cabeçalho.
   final Widget? marks;
 
-  /// A seção da saga, com o próprio respiro em cima: ela pode sumir sozinha.
-  final Widget? saga;
+  /// A saga do filme ou as temporadas da série, com o próprio respiro em cima: ela pode sumir
+  /// sozinha.
+  final Widget? parts;
 
   /// Os títulos de "Recomendados"; vazia, a seção some.
   final List<RecommendedCard> recommended;
@@ -106,7 +107,7 @@ class DetailsContent extends StatelessWidget {
                 SizedBox(height: spacing.sm),
                 TrailerList(trailers: details.trailers),
               ],
-              ?saga,
+              ?parts,
               if (recommended.isNotEmpty) ...[
                 SizedBox(height: spacing.lg),
                 SectionTitle(text: l10n.detailsRecommendedTitle),
