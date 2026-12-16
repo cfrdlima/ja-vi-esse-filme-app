@@ -1479,4 +1479,36 @@ void main() {
 
     expect(find.byType(PersonScreen), findsOneWidget);
   });
+
+  group('o que ver hoje', () {
+    testWidgets('o botão do Descobrir deve sortear um filme', (tester) async {
+      await pumpAppRouter(
+        tester,
+        movies: const [Movie(id: 1, title: 'Filme 1')],
+      );
+
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ver detalhes'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(MovieDetailsScreen), findsOneWidget);
+    });
+
+    testWidgets('com Séries escolhido, deve sortear uma série', (tester) async {
+      await pumpAppRouter(
+        tester,
+        series: const [Series(id: 1, name: 'Série 1')],
+      );
+      await tester.tap(find.text('Séries'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Ver detalhes'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SeriesDetailsScreen), findsOneWidget);
+    });
+  });
 }
