@@ -21,7 +21,7 @@ O bloco segue o `SessionState`, com um `switch` exaustivo.
 | Estado | Conteúdo |
 |---|---|
 | `SessionLoading` | Skeleton: círculo do avatar e duas barras (nome e linha de apoio) com o `SkeletonPulse`. Sem spinner solto. O leitor de tela lê "Carregando a conta". |
-| `SessionSignedOut` | Ícone `account_circle_outlined` decorativo em `AppSizes.stateIcon`, o título "Entre para guardar seus filmes" em `titleMedium`, o texto de apoio em `bodyMedium` `onSurfaceVariant` (o que a conta guarda: assistidos, quero ver e favoritos, sincronizados entre aparelhos; Descobrir e Buscar continuam sem conta) e o botão do Google. |
+| `SessionSignedOut` | Ícone `account_circle_outlined` decorativo em `AppSizes.stateIcon`, o título "Entre para guardar seus filmes e séries" em `titleMedium`, o texto de apoio em `bodyMedium` `onSurfaceVariant` (o que a conta guarda: assistidos, quero ver e favoritos, sincronizados entre aparelhos; Descobrir e Buscar continuam sem conta) e o botão do Google. |
 | `SessionSigningIn` | Mesmo layout do deslogado. O botão fica desabilitado, e o "G" dá lugar a um `CircularProgressIndicator` de 20dp. O texto não muda, para o botão não mudar de largura. O `Semantics` do botão diz "Entrando com o Google". |
 | `SessionSignedIn` | Avatar de **72dp** (`AppSizes.profileAvatar`), o nome em `titleLarge` (sem nome, "Sua conta") e o e-mail em `bodyMedium` `onSurfaceVariant`. Abaixo, `OutlinedButton` "Sair" com o ícone `logout`. |
 | `SessionSigningOut` | O layout do logado, com o "Sair" desabilitado, o texto "Saindo" e um `CircularProgressIndicator` de 18dp no lugar do ícone. Dura até 5 s, enquanto o app espera as marcas do aparelho chegarem ao servidor (sessão 022). |
@@ -48,7 +48,7 @@ Não há estado "vazio": sem conta, o deslogado é o vazio, e ele já chama para
 - `TextButton.icon` com o ícone `delete_forever_outlined` e o texto "Excluir conta" na cor `error` do tema, alvo ≥ 48dp, alinhado à esquerda. Abaixo, em `bodySmall` `onSurfaceVariant`: "Apaga a conta e todos os filmes marcados."
 - O toque abre o diálogo de confirmação (`AlertDialog` do Material 3):
   - título "Excluir a conta?" em `headlineSmall`;
-  - texto em `bodyMedium`: "Vamos apagar seus assistidos, quero assistir e favoritos e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.";
+  - texto em `bodyMedium`: "Vamos apagar os filmes e as séries que você marcou em Já vi, Quero ver e Favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.";
   - ações, à direita: `TextButton` "Cancelar" (fecha sem fazer nada, e o voltar do Android faz o mesmo) e `FilledButton` "Excluir conta" com fundo `error` e texto `onError`. A ação segura vem primeiro na ordem de foco;
   - com fonte grande, o texto rola dentro do diálogo e as ações quebram em coluna (o `OverflowBar` do Material), sem overflow.
 - Fechar o seletor do Google na reautenticação volta ao logado, sem mensagem: é cancelamento, não erro (decisão 015).

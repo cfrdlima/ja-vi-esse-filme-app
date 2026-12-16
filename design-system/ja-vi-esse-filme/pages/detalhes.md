@@ -70,7 +70,7 @@
 > Consulta à `ui-ux-pro-max` (stack Flutter) na sessão 022: `ux` "Color Only" (o estado não é só cor), `state-clarity` e "Contextual Semantics" (o controle anuncia se está selecionado), `touch-target-size` (≥ 48dp), `ux` "Content Jumping" (os estados assíncronos ocupam um espaço estável), `modal-escape` e `modal-motion` (a folha fecha com o gesto e com um botão, e sobe da borda de baixo). As buscas por "bottom sheet" e "modal sheet" na stack Flutter não trouxeram resultado; a folha abaixo segue o `MASTER.md` (diálogo / bottom sheet) e é padrão geral (fallback).
 
 - **Onde:** logo abaixo do cabeçalho, antes dos gêneros. Só aparece com o filme carregado e com título: sem título, não há cópia válida para a Estante (decisão 013), e a fileira some.
-- **Três marcas**, nesta ordem: **Assistido** (`check_circle_outline` → `check_circle`), **Quero assistir** (`bookmark_border` → `bookmark`) e **Favorito** (`favorite_border` → `favorite`). Cada uma é um `FilterChip` com ícone e texto, sem o "check" do chip: o ícone troca de contorno para cheio, e o fundo usa o `secondaryContainer` do chip selecionado. O estado nunca é só a cor.
+- **Três marcas**, nesta ordem: **Já vi** (`check_circle_outline` → `check_circle`), **Quero ver** (`bookmark_border` → `bookmark`) e **Favorito** (`favorite_border` → `favorite`). Cada uma é um `FilterChip` com ícone e texto, sem o "check" do chip: o ícone troca de contorno para cheio, e o fundo usa o `secondaryContainer` do chip selecionado. O estado nunca é só a cor.
 - **Layout:** `Wrap` com espaçamento `sm`, que quebra linha com fonte grande. Alvo de toque ≥ 48dp (`MaterialTapTargetSize.padded`).
 - **Leitor de tela:** cada chip é um botão de alternar com o nome da marca e "selecionado" quando ligado (o `FilterChip` já expõe o `selected`). O ícone é decorativo.
 - **Toque:** liga ou desliga na hora (otimista). Não há indicador de "salvando": offline, a confirmação pode levar horas, e a marca já vale no aparelho.
@@ -97,7 +97,7 @@
   - **Sem dia escolhido:** a sugestão "10/11/2026 (dia da marca)" em `onSurfaceVariant`, que não é gravada (decisão 018).
   - **Seletor:** `showDatePicker` do Material com o dia escolhido ou o sugerido aberto, de 1º/1/1888 até hoje (relógio do aparelho na hora de abrir). Cancelar não grava nada. O botão tem a dica "Escolher quando assistiu" para o leitor de tela.
 - **Otimista**, como as marcas: a nota e o dia aparecem na hora e ficam na tela até a escrita terminar; só a recusa do servidor volta o valor, com a mensagem da falha e o `RetryButton.text` abaixo do bloco, como região viva.
-- **Desmarcar o Assistido com nota ou dia:** antes, um `AlertDialog` "Tirar dos assistidos?" com "Sua nota e o dia em que assistiu também serão apagados." e as ações "Cancelar" e "Tirar". Sem nota nem dia, desmarca na hora, como antes. Se outro aparelho tirar o Assistido com o diálogo aberto, o "Tirar" não faz nada.
+- **Desmarcar o Assistido com nota ou dia:** antes, um `AlertDialog` "Tirar de “Já vi”?" com "Sua nota e o dia em que assistiu também serão apagados." e as ações "Cancelar" e "Tirar". Sem nota nem dia, desmarca na hora, como antes. Se outro aparelho tirar o Assistido com o diálogo aberto, o "Tirar" não faz nada.
 
 ### Adicionar à lista (sessão 029, decisão 019)
 > Consulta à `ui-ux-pro-max` na sessão 029: ver a seção "Aba Listas" do `estante.md`. A folha com caixas de seleção é padrão geral (fallback).
@@ -114,7 +114,7 @@
 
 ### Folha de login
 - `showModalBottomSheet` com fundo `surfaceContainerHigh`, raio `lg` só nos cantos de cima, scrim a 50% e alça de arrastar. Fecha com o gesto para baixo, com o toque fora e com o `CloseButton` no canto (tooltip do Material).
-- Conteúdo, com padding `lg`: título "Entre para guardar seus filmes" em `titleLarge`; texto "Com a conta Google, suas marcas ficam salvas e aparecem em qualquer aparelho." em `bodyMedium` `onSurfaceVariant`; e o botão "Entrar com o Google" do Perfil (override `perfil.md`), com o mesmo estado de "entrando".
+- Conteúdo, com padding `lg`: título "Entre para guardar seus filmes e séries" em `titleLarge`; texto "Com a conta Google, suas marcas ficam salvas e aparecem em qualquer aparelho." em `bodyMedium` `onSurfaceVariant`; e o botão "Entrar com o Google" do Perfil (override `perfil.md`), com o mesmo estado de "entrando".
 - **Falha no login:** a mensagem da falha acima do botão, como região viva, e o botão volta a ser "tentar de novo".
 - **Sucesso:** a folha fecha sozinha e a marca entra. **Cancelar o seletor do Google** deixa a folha aberta, sem erro.
 
@@ -125,7 +125,7 @@ A tela da série é a mesma do filme, com os mesmos componentes (`core/details/`
 
 - **Cabeçalho:** nome, data de estreia no formato curto, número de temporadas ("1 temporada", "8 temporadas") no lugar da duração, e a nota. Temporadas nulas ou 0 somem.
 - **Elenco:** cada pessoa aparece uma vez. Quem fez mais de um papel mostra o personagem com mais episódios. O TMDB não conta a temporada mais nova nesse elenco; se a lista vier vazia, a seção some.
-- **Marcas:** não há, até a Estante das séries (decisão 026).
+- **Marcas, nota e dia:** iguais aos do filme, para a série inteira, gravados na Estante das séries (sessão 041). Não há "Adicionar à lista": as listas são só de filmes (decisão 026).
 - **Placeholder do pôster:** o ícone de TV da grade.
 - **Não encontrada:** "Série não encontrada."
 - **Navegação:** `/descobrir/serie/:id`. O pôster voa com `Hero(tag: 'series-poster-<id>')`, porque um filme e uma série podem ter o mesmo id.
