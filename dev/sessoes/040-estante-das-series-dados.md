@@ -22,12 +22,19 @@ Guardar as marcas, a nota e o dia das séries em `users/{uid}/series/{seriesId}`
 ### Limpeza mensal
 - [x] RED/GREEN: cópia da série por `/tv/{id}` (`name`, com `original_name` de reserva)
 - [x] RED/GREEN: série vencida renovada sem perder marcas, nota e dia; a que sumiu do TMDB é apagada
-- [x] RED/GREEN: travas e teto de escritas somam filmes e séries; relatório e `dev/LIMPEZA-MENSAL.md` atualizados
+- [x] RED/GREEN: teto de escritas soma filmes e séries; relatório e `dev/LIMPEZA-MENSAL.md` atualizados
 
 ### Fechamento
 - [x] `flutter analyze`, `flutter test` e testes das regras no emulador
-- [ ] `/revisar` (toca storage e regras: `security-auditor`)
-- [ ] Deploy das regras, só com confirmação do usuário
+- [x] `/revisar` (toca storage e regras: `security-auditor`)
+- [ ] Deploy das regras, só com confirmação do usuário, **antes** de qualquer app desta branch usar o projeto real
+
+### Achados do `/revisar` aceitos (sem bloqueantes)
+- [x] RED/GREEN: 404 seguidos contados por coleção na limpeza mensal
+- [x] RED/GREEN: cada chamada do gateway abre a coleção do `MediaKind` dele (antes, só o mapeamento do nome tinha teste)
+- [x] Textos neutros nos erros, nos comentários e nos nomes dos testes das regras
+- [x] `dev/ATENDIMENTO-EXCLUSAO.md` (fora do git) com `movies`, `series` e `lists`
+- [x] Ordem do deploy, lista da política e pendências das telas no `PLANO.md`
 
 ## Decisões
 Segue as decisões [013](../decisoes/013-documento-do-filme-no-firestore.md), [017](../decisoes/017-limpeza-mensal-com-admin-sdk.md), [018](../decisoes/018-nota-e-data-em-que-assistiu.md) e [026](../decisoes/026-series-separadas-dos-filmes.md). Nenhuma decisão nova.
