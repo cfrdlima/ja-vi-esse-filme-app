@@ -3,6 +3,9 @@
 appId: io.github.cfrdlima.ja_vi_esse_filme
 name: Sem conta
 ---
+# Fechado antes: limpar os dados com o app aberto faz o Android matar também a
+# abertura seguinte, e a tela fica preta.
+- stopApp
 - launchApp:
     stopApp: true
     # A escolha dos streamings fica no aparelho: cada volta começa do zero.
@@ -51,7 +54,7 @@ name: Sem conta
 - assertVisible: "Todos os gêneros"
 - assertVisible:
     text: "Meus streamings"
-    checked: true
+    selected: true
 - takeScreenshot: filtro-streamings
 - tapOn: "Voltar"
 - assertVisible: "Ou escolha um gênero"
