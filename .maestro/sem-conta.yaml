@@ -3,13 +3,15 @@
 appId: io.github.cfrdlima.ja_vi_esse_filme
 name: Sem conta
 ---
-# Fechado antes: limpar os dados com o app aberto faz o Android matar também a
-# abertura seguinte, e a tela fica preta.
+# A escolha dos streamings fica no aparelho: cada volta começa do zero. Limpar
+# os dados remove a tarefa do app, e o Android mata junto uma abertura feita
+# logo em seguida (tela preta). A espera separa as duas.
 - stopApp
+- clearState
+- waitForAnimationToEnd:
+    timeout: 3000
 - launchApp:
-    stopApp: true
-    # A escolha dos streamings fica no aparelho: cada volta começa do zero.
-    clearState: true
+    stopApp: false
 - extendedWaitUntil:
     visible: "Em cartaz"
     timeout: 60000
