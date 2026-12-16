@@ -4,9 +4,9 @@ import 'package:http/testing.dart';
 import 'package:ja_vi_esse_filme/core/config/app_config.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/network/tmdb_client.dart';
+import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/movies/data/datasources/movie_remote_data_source.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_category.dart';
-import 'package:ja_vi_esse_filme/features/movies/domain/entities/search_query.dart';
 
 import '../../../../helpers/fixtures.dart';
 

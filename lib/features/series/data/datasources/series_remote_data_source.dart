@@ -2,6 +2,7 @@ import '../../../../core/error/failures.dart';
 import '../../../../core/network/tmdb_client.dart';
 import '../../../../core/network/tmdb_page.dart';
 import '../../../../core/paging/paged_result.dart';
+import '../../../../core/search/search_query.dart';
 import '../../domain/entities/series.dart';
 import '../../domain/entities/series_category.dart';
 import '../../domain/entities/series_details.dart';
@@ -20,7 +21,23 @@ class SeriesRemoteDataSource {
     required int page,
   }) async {
     final json = await _client.get(_pathOf(category), query: {'page': '$page'});
-    return parseTmdbPage(json, (item) => SeriesModel.fromJson(item).toEntity());
+    return _parsePage(json);
+  }
+
+  Future<PagedResult<Series>> search(
+    SearchQuery query, {
+    required int page,
+  }) async {
+    final json = await _client.get(
+      'search/tv',
+      query: {
+        'query': query.text,
+        'page': '$page',
+        // Explícito, como na busca de filmes: o app é para 13+.
+        'include_adult': 'false',
+      },
+    );
+    return _parsePage(json);
   }
 
   /// Detalhes com o elenco da série toda, as traduções (decisão 008) e os
@@ -47,4 +64,7 @@ class SeriesRemoteDataSource {
     SeriesCategory.onTheAir => 'tv/on_the_air',
     SeriesCategory.topRated => 'tv/top_rated',
   };
+
+  PagedResult<Series> _parsePage(Map<String, Object?> json) =>
+      parseTmdbPage(json, (item) => SeriesModel.fromJson(item).toEntity());
 }

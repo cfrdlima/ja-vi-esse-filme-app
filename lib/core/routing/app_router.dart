@@ -9,11 +9,11 @@ import '../../features/discover/presentation/screens/discover_screen.dart';
 import '../../features/movies/domain/entities/movie.dart';
 import '../../features/movies/domain/repositories/movie_repository.dart';
 import '../../features/movies/presentation/screens/movie_details_screen.dart';
-import '../../features/movies/presentation/screens/search_screen.dart';
 import '../../features/movies/presentation/state/discover_notifier.dart';
 import '../../features/movies/presentation/state/movie_details_notifier.dart';
-import '../../features/movies/presentation/state/search_notifier.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/search/presentation/screens/search_screen.dart';
+import '../../features/search/presentation/state/search_notifier.dart';
 import '../../features/series/domain/entities/series.dart';
 import '../../features/series/domain/repositories/series_repository.dart';
 import '../../features/series/presentation/screens/series_details_screen.dart';
@@ -66,10 +66,16 @@ GoRouter createAppRouter({
       tabBranch(
         path: AppRoutes.search,
         root: ChangeNotifierProvider(
-          create: (_) => SearchNotifier(repository: movieRepository),
+          create: (_) => SearchNotifier(
+            movieRepository: movieRepository,
+            seriesRepository: seriesRepository,
+          ),
           child: const SearchScreen(),
         ),
-        routes: [_movieDetailsRoute(movieRepository)],
+        routes: [
+          _movieDetailsRoute(movieRepository),
+          _seriesDetailsRoute(seriesRepository),
+        ],
       ),
       tabBranch(
         path: AppRoutes.shelf,

@@ -1,4 +1,4 @@
-/// Termo de busca de filmes já normalizado e dentro dos limites.
+/// Termo de busca de filmes ou séries já normalizado e dentro dos limites.
 final class SearchQuery {
   /// Recusa com [InvalidSearchQuery] o termo fora de [minLength] e
   /// [maxLength] depois de normalizado.

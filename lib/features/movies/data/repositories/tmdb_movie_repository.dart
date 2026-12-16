@@ -1,7 +1,7 @@
+import '../../../../core/search/search_query.dart';
 import '../../domain/entities/movie_category.dart';
 import '../../domain/entities/movie_details.dart';
 import '../../domain/entities/movie_page.dart';
-import '../../domain/entities/search_query.dart';
 import '../../domain/repositories/movie_repository.dart';
 import '../datasources/movie_remote_data_source.dart';
 

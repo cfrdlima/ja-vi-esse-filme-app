@@ -1,4 +1,5 @@
 import '../../../../core/paging/paged_result.dart';
+import '../../../../core/search/search_query.dart';
 import '../../domain/entities/series.dart';
 import '../../domain/entities/series_category.dart';
 import '../../domain/entities/series_details.dart';
@@ -15,9 +16,14 @@ class TmdbSeriesRepository implements SeriesRepository {
     SeriesCategory category, {
     required int page,
   }) {
-    // O TMDB responderia 400 a uma página inválida; pedir isso é bug do app.
-    if (page < 1) throw RangeError.range(page, 1, null, 'page');
+    _checkPage(page);
     return _remote.byCategory(category, page: page);
+  }
+
+  @override
+  Future<PagedResult<Series>> search(SearchQuery query, {required int page}) {
+    _checkPage(page);
+    return _remote.search(query, page: page);
   }
 
   @override
@@ -25,5 +31,10 @@ class TmdbSeriesRepository implements SeriesRepository {
     // Todo id do TMDB é positivo; pedir outro é bug do app.
     if (id < 1) throw RangeError.range(id, 1, null, 'id');
     return _remote.details(id);
+  }
+
+  // O TMDB responderia 400 a uma página inválida; pedir isso é bug do app.
+  void _checkPage(int page) {
+    if (page < 1) throw RangeError.range(page, 1, null, 'page');
   }
 }

@@ -4,25 +4,37 @@ import 'package:flutter/foundation.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/error/retry_wait.dart';
+import '../../../../core/media/media_kind.dart';
 import '../../../../core/paging/paged_state.dart';
-import '../../domain/entities/movie.dart';
-import '../../domain/entities/search_query.dart';
-import '../../domain/repositories/movie_repository.dart';
+import '../../../../core/search/search_query.dart';
+import '../../../movies/domain/repositories/movie_repository.dart';
+import '../../../series/domain/repositories/series_repository.dart';
 import 'search_results_notifier.dart';
 import 'search_state.dart';
 
 export 'search_state.dart';
 
-/// Termo da aba Buscar. Cada termo novo abre uma lista de resultados própria e
-/// descarta a anterior, e com ela qualquer resposta atrasada do termo antigo.
+/// Termo da aba Buscar, um só para filmes e séries (decisão 026). Cada termo
+/// novo, ou a troca entre filmes e séries, abre uma lista de resultados própria
+/// e descarta a anterior, e com ela qualquer resposta atrasada.
 /// Nada do que é buscado fica guardado no aparelho.
 class SearchNotifier extends ChangeNotifier {
-  SearchNotifier({required this._repository});
+  SearchNotifier({
+    required this._movieRepository,
+    required this._seriesRepository,
+  });
 
   /// Espera depois da última tecla, para não pedir uma busca por letra.
   static const debounce = Duration(milliseconds: 400);
 
-  final MovieRepository _repository;
+  final MovieRepository _movieRepository;
+  final SeriesRepository _seriesRepository;
+
+  MediaKind _kind = MediaKind.movies;
+  MediaKind get kind => _kind;
+
+  /// O texto do campo, buscado do outro lado quando a pessoa troca.
+  String _text = '';
 
   SearchState _state = const SearchIdle();
   SearchState get state => _state;
@@ -42,6 +54,7 @@ class SearchNotifier extends ChangeNotifier {
   /// Texto do campo a cada tecla. Termo inválido muda o estado na hora; termo
   /// válido abre a busca depois do [debounce].
   void onQueryChanged(String text) {
+    _text = text;
     _debounceTimer?.cancel();
     // O termo que esperava o 429 deixou de ser o do campo.
     _waitingQuery = null;
@@ -52,6 +65,7 @@ class SearchNotifier extends ChangeNotifier {
 
   /// "Buscar" do teclado: abre a busca na hora, sem o [debounce].
   void submit(String text) {
+    _text = text;
     _debounceTimer?.cancel();
     _waitingQuery = null;
     _withValid(text, _open);
@@ -59,9 +73,22 @@ class SearchNotifier extends ChangeNotifier {
 
   /// Botão de limpar: volta ao estado inicial.
   void clear() {
+    _text = '';
     _debounceTimer?.cancel();
     _waitingQuery = null;
     _show(const SearchIdle());
+  }
+
+  /// Troca entre filmes e séries e busca na hora o termo do campo.
+  void select(MediaKind kind) {
+    if (kind == _kind) return;
+    _kind = kind;
+    _debounceTimer?.cancel();
+    _waitingQuery = null;
+    final previous = _state;
+    _withValid(_text, _open);
+    // Sem termo para buscar, o estado é o mesmo, mas o seletor mudou.
+    if (identical(previous, _state)) notifyListeners();
   }
 
   /// Chama [open] com o termo válido que ainda não está na tela. Termo
@@ -77,7 +104,10 @@ class SearchNotifier extends ChangeNotifier {
       });
       return;
     }
-    if (_state case SearchActive(:final results) when results.query == query) {
+    if (_state case SearchActive(
+      :final kind,
+      :final results,
+    ) when kind == _kind && results.query == query) {
       return;
     }
     open(query);
@@ -86,14 +116,27 @@ class SearchNotifier extends ChangeNotifier {
   void _open(SearchQuery query) {
     if (_rateLimitTimer?.isActive ?? false) {
       _waitingQuery = query;
+      // Só a lista do lado escolhido pode ficar na tela: ela já mostra o erro
+      // com a contagem.
+      if (_state case SearchActive(:final kind) when kind == _kind) return;
+      _show(const SearchWaiting());
       return;
     }
-    final results = SearchResultsNotifier(repository: _repository, query: query)
-      ..addListener(_watchRateLimit);
-    _show(SearchActive(results));
+    final active = _createSearch(query);
+    final results = active.results..addListener(_watchRateLimit);
+    _show(active);
     // A lista guarda o resultado, inclusive a falha, no estado.
     unawaited(results.load());
   }
+
+  SearchActive _createSearch(SearchQuery query) => switch (_kind) {
+    MediaKind.movies => MovieSearchActive(
+      MovieSearchResultsNotifier(repository: _movieRepository, query: query),
+    ),
+    MediaKind.series => SeriesSearchActive(
+      SeriesSearchResultsNotifier(repository: _seriesRepository, query: query),
+    ),
+  };
 
   /// Abre a espera quando a lista mostrada recebe um 429 com `Retry-After`,
   /// na primeira página ou na seguinte.
@@ -106,9 +149,9 @@ class SearchNotifier extends ChangeNotifier {
     }
   }
 
-  RateLimitFailure? _rateLimitOf(PagedState<Movie> state) => switch (state) {
-    PagedError<Movie>(failure: final RateLimitFailure failure) => failure,
-    PagedLoaded<Movie>(
+  RateLimitFailure? _rateLimitOf(PagedState<Object> state) => switch (state) {
+    PagedError(failure: final RateLimitFailure failure) => failure,
+    PagedLoaded(
       nextPage: NextPageFailed(failure: final RateLimitFailure failure),
     ) =>
       failure,

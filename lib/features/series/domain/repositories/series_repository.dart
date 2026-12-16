@@ -1,4 +1,5 @@
 import '../../../../core/paging/paged_result.dart';
+import '../../../../core/search/search_query.dart';
 import '../entities/series.dart';
 import '../entities/series_category.dart';
 import '../entities/series_details.dart';
@@ -11,6 +12,10 @@ abstract interface class SeriesRepository {
     SeriesCategory category, {
     required int page,
   });
+
+  /// Séries cujo nome (traduzido, original ou alternativo) bate com [query],
+  /// sem séries adultas. [page] começa em 1.
+  Future<PagedResult<Series>> search(SearchQuery query, {required int page});
 
   /// Detalhes da série [id], que é positivo. Série que o TMDB não tem é
   /// `NotFoundFailure`.

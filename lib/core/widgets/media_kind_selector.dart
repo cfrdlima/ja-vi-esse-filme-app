@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../media/media_kind.dart';
 import '../theme/app_theme_tokens.dart';
 
-/// O que uma tela mostra: filmes e séries nunca se misturam (decisão 026).
-enum MediaKind { movies, series }
-
-/// "Filmes | Séries" na largura da tela, no topo do Descobrir (override
-/// `descobrir.md`).
+/// "Filmes | Séries" na largura da tela, no topo do Descobrir e da Buscar
+/// (overrides `descobrir.md` e `buscar.md`).
 class MediaKindSelector extends StatelessWidget {
   const MediaKindSelector({
     required this.selected,

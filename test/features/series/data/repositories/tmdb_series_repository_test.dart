@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ja_vi_esse_filme/core/config/app_config.dart';
 import 'package:ja_vi_esse_filme/core/network/tmdb_client.dart';
+import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/series/data/datasources/series_remote_data_source.dart';
 import 'package:ja_vi_esse_filme/features/series/data/repositories/tmdb_series_repository.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_category.dart';
@@ -43,6 +44,26 @@ void main() {
 
     await expectLater(
       () => repository.byCategory(SeriesCategory.trending, page: 0),
+      throwsA(isA<RangeError>()),
+    );
+    expect(requests, 0);
+  });
+
+  test('deve devolver a página pedida da busca', () async {
+    final repository = repositoryWith(
+      '{"page":2,"total_pages":5,"results":[{"id":1,"name":"A"}]}',
+    );
+
+    final page = await repository.search(SearchQuery('dark'), page: 2);
+
+    expect((page.page, page.hasMore), (2, true));
+  });
+
+  test('deve recusar busca com página menor que 1 sem chamar o TMDB', () async {
+    final repository = repositoryWith('{}');
+
+    await expectLater(
+      () => repository.search(SearchQuery('dark'), page: 0),
       throwsA(isA<RangeError>()),
     );
     expect(requests, 0);

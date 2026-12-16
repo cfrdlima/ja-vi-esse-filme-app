@@ -154,13 +154,13 @@ abstract class AppLocalizations {
   /// **'Nenhum filme por aqui agora.'**
   String get discoverEmpty;
 
-  /// Opção do seletor no topo do Descobrir (decisão 026)
+  /// Opção do seletor no topo do Descobrir e da Buscar (decisão 026)
   ///
   /// In pt, this message translates to:
   /// **'Filmes'**
   String get mediaKindMovies;
 
-  /// Opção do seletor no topo do Descobrir (decisão 026)
+  /// Opção do seletor no topo do Descobrir e da Buscar (decisão 026)
   ///
   /// In pt, this message translates to:
   /// **'Séries'**
@@ -214,11 +214,17 @@ abstract class AppLocalizations {
   /// **'Buscar'**
   String get searchTitle;
 
-  /// Rótulo visível do campo de busca
+  /// Rótulo visível do campo de busca com Filmes escolhido
   ///
   /// In pt, this message translates to:
   /// **'Título do filme'**
   String get searchFieldLabel;
+
+  /// Rótulo visível do campo de busca com Séries escolhido
+  ///
+  /// In pt, this message translates to:
+  /// **'Título da série'**
+  String get searchSeriesFieldLabel;
 
   /// Tooltip e rótulo do leitor de tela do botão que apaga o termo digitado
   ///
@@ -237,6 +243,18 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Nenhum filme encontrado para “{query}”. Confira a grafia ou tente o título original.'**
   String searchEmpty(String query);
+
+  /// Estado vazio da Buscar com Séries escolhido, com o termo digitado e uma sugestão
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma série encontrada para “{query}”. Confira a grafia ou tente o título original.'**
+  String searchSeriesEmpty(String query);
+
+  /// Um termo espera o fim de um 429 do TMDB sem lista para mostrar (troca entre Filmes e Séries, ou termo apagado e redigitado); não há botão, porque a busca abre sozinha no fim
+  ///
+  /// In pt, this message translates to:
+  /// **'Muitos pedidos em pouco tempo. A busca continua sozinha daqui a pouco.'**
+  String get searchWaiting;
 
   /// Aviso quando o termo passa do tamanho máximo e não é buscado
   ///

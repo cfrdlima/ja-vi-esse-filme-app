@@ -1,4 +1,5 @@
 import 'package:ja_vi_esse_filme/core/paging/paged_result.dart';
+import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_category.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_details.dart';
@@ -15,9 +16,18 @@ class StubSeriesRepository implements SeriesRepository {
   Future<PagedResult<Series>> byCategory(
     SeriesCategory category, {
     required int page,
-  }) async => PagedResult(items: series, page: 1, totalPages: 1);
+  }) async => _page;
+
+  @override
+  Future<PagedResult<Series>> search(
+    SearchQuery query, {
+    required int page,
+  }) async => _page;
 
   @override
   Future<SeriesDetails> details(int id) async =>
       SeriesDetails(id: id, title: 'Série $id', overview: '');
+
+  PagedResult<Series> get _page =>
+      PagedResult(items: series, page: 1, totalPages: 1);
 }

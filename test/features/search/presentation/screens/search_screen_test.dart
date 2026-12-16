@@ -2,29 +2,40 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
+import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
+import 'package:ja_vi_esse_filme/core/search/search_query.dart';
+import 'package:ja_vi_esse_filme/core/widgets/media_kind_selector.dart';
 import 'package:ja_vi_esse_filme/core/widgets/poster_skeleton.dart';
-import 'package:ja_vi_esse_filme/features/movies/domain/entities/search_query.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/screens/search_screen.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
+import 'package:ja_vi_esse_filme/features/search/presentation/screens/search_screen.dart';
+import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
+import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
 import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/fake_movie_repository.dart';
+import '../../../../helpers/fake_series_repository.dart';
 import '../../../../helpers/test_app.dart';
 
 void main() {
   final l10n = lookupAppLocalizations(AppLocale.locale);
   late FakeMovieRepository repository;
+  late FakeSeriesRepository seriesRepository;
 
-  setUp(() => repository = FakeMovieRepository());
+  setUp(() {
+    repository = FakeMovieRepository();
+    seriesRepository = FakeSeriesRepository();
+  });
 
   // O provider cria e descarta o notifier com a árvore, como no app: o
   // debounce pendente é cancelado antes da checagem de timers do teste.
   Widget screen() => testApp(
     home: ChangeNotifierProvider(
-      create: (_) => SearchNotifier(repository: repository),
+      create: (_) => SearchNotifier(
+        movieRepository: repository,
+        seriesRepository: seriesRepository,
+      ),
       child: const SearchScreen(),
     ),
   );
@@ -438,6 +449,238 @@ void main() {
       await tester.pump();
 
       expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('séries', () {
+    Future<void> openSeries(WidgetTester tester) async {
+      await tester.tap(find.text(l10n.mediaKindSeries));
+      await tester.pump();
+    }
+
+    Future<void> answerSeries(WidgetTester tester, {int count = 2}) async {
+      seriesRepository.complete(
+        seriesPage(page: 1, count: count, totalPages: 1),
+      );
+      await tester.pump();
+    }
+
+    MediaKind selected(WidgetTester tester) => tester
+        .widget<MediaKindSelector>(find.byType(MediaKindSelector))
+        .selected;
+
+    testWidgets('deve abrir em filmes', (tester) async {
+      await pumpScreen(tester);
+
+      expect(selected(tester), MediaKind.movies);
+    });
+
+    testWidgets('deve pôr o seletor acima do campo', (tester) async {
+      await pumpScreen(tester);
+
+      expect(
+        tester.getBottomLeft(find.byType(MediaKindSelector)).dy,
+        lessThanOrEqualTo(tester.getTopLeft(find.byType(TextField)).dy),
+      );
+    });
+
+    testWidgets('o rótulo do campo não deve encostar no seletor com a fonte '
+        '2x', (tester) async {
+      useNarrowPhone(tester);
+      useLargeFont(tester);
+      await pumpScreen(tester);
+      // Com texto, o rótulo sobe para a borda do campo.
+      await tester.enterText(find.byType(TextField), 'd');
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(
+        tester.getRect(find.text(l10n.searchFieldLabel)).top,
+        greaterThanOrEqualTo(
+          tester.getRect(find.byType(SegmentedButton<MediaKind>)).bottom,
+        ),
+      );
+    });
+
+    testWidgets('deve marcar Séries ao tocar, mesmo sem termo', (tester) async {
+      await pumpScreen(tester);
+
+      await openSeries(tester);
+
+      expect(selected(tester), MediaKind.series);
+    });
+
+    testWidgets('deve trocar o rótulo do campo', (tester) async {
+      await pumpScreen(tester);
+
+      await openSeries(tester);
+
+      expect(
+        find.widgetWithText(TextField, l10n.searchSeriesFieldLabel),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a troca deve manter o texto e o foco do campo', (
+      tester,
+    ) async {
+      await pumpScreen(tester);
+      await typeAndWait(tester, 'dark');
+
+      await openSeries(tester);
+
+      final field = tester.widget<TextField>(find.byType(TextField));
+      expect(
+        (field.controller!.text, field.focusNode!.hasFocus),
+        ('dark', true),
+      );
+    });
+
+    testWidgets('deve mostrar o skeleton enquanto busca as séries', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await pumpScreen(tester);
+      await typeAndWait(tester, 'dark');
+
+      await openSeries(tester);
+
+      expect(find.bySemanticsLabel(l10n.seriesLoading), findsOneWidget);
+      semantics.dispose();
+    });
+
+    testWidgets('deve mostrar os pôsteres das séries', (tester) async {
+      await pumpScreen(tester);
+      await typeAndWait(tester, 'dark');
+      await openSeries(tester);
+
+      await answerSeries(tester, count: 3);
+
+      expect(find.byType(SeriesPoster), findsNWidgets(3));
+    });
+
+    testWidgets('deve dizer que nenhuma série foi encontrada', (tester) async {
+      await pumpScreen(tester);
+      await typeAndWait(tester, 'xyzxyz');
+      await openSeries(tester);
+
+      await answerSeries(tester, count: 0);
+
+      expect(find.text(l10n.searchSeriesEmpty('xyzxyz')), findsOneWidget);
+    });
+
+    testWidgets('deve tentar de novo nas séries depois do erro', (
+      tester,
+    ) async {
+      await pumpScreen(tester);
+      await typeAndWait(tester, 'dark');
+      await openSeries(tester);
+      seriesRepository.fail(const NetworkFailure());
+      await tester.pump();
+
+      await tester.tap(find.text(l10n.retry));
+      await tester.pump();
+
+      expect(seriesRepository.requestedQueries, [
+        SearchQuery('dark'),
+        SearchQuery('dark'),
+      ]);
+    });
+
+    testWidgets('deve avisar que a busca espera o limite do TMDB', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await pumpScreen(tester);
+      await typeAndWait(tester, 'dark');
+      repository.fail(
+        const RateLimitFailure(retryAfter: Duration(seconds: 10)),
+      );
+      await tester.pump();
+
+      await openSeries(tester);
+
+      expect(
+        tester.getSemantics(find.text(l10n.searchWaiting)),
+        isSemantics(isLiveRegion: true),
+      );
+      semantics.dispose();
+    });
+
+    group('acessibilidade num celular estreito', () {
+      final states = <String, Future<void> Function(WidgetTester)>{
+        'no inicial': openSeries,
+        'no sucesso': (tester) async {
+          await typeAndWait(tester, 'dark');
+          await openSeries(tester);
+          await answerSeries(tester);
+        },
+        'no vazio com um termo longo': (tester) async {
+          await typeAndWait(tester, 'um título de série bem comprido ' * 3);
+          await openSeries(tester);
+          await answerSeries(tester, count: 0);
+        },
+        'no erro': (tester) async {
+          await typeAndWait(tester, 'dark');
+          await openSeries(tester);
+          seriesRepository.fail(const RateLimitFailure());
+          await tester.pump();
+        },
+        'na espera do 429': (tester) async {
+          await typeAndWait(tester, 'dark');
+          repository.fail(
+            const RateLimitFailure(retryAfter: Duration(seconds: 10)),
+          );
+          await tester.pump();
+          await openSeries(tester);
+        },
+      };
+      for (final MapEntry(key: state, value: reach) in states.entries) {
+        for (final large in [false, true]) {
+          final font = large ? ' com a fonte 2x' : '';
+          testWidgets('deve ser acessível $state$font', (tester) async {
+            useNarrowPhone(tester);
+            if (large) useLargeFont(tester);
+            await pumpScreen(tester);
+            await reach(tester);
+            // O contraste vale no fim da animação do seletor.
+            await tester.pump(const Duration(seconds: 1));
+
+            await expectAccessible(tester);
+          });
+        }
+      }
+    });
+  });
+
+  group('teclado aberto num celular pequeno com a fonte 2x', () {
+    // 320x568 com 300 de teclado: sobra menos que o seletor e o campo juntos.
+    Future<void> pumpWithKeyboard(WidgetTester tester) async {
+      tester.view
+        ..physicalSize = const Size(320, 568)
+        ..devicePixelRatio = 1
+        ..viewInsets = const FakeViewPadding(bottom: 300);
+      addTearDown(tester.view.reset);
+      useLargeFont(tester);
+      await pumpScreen(tester);
+      await tester.showKeyboard(find.byType(TextField));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('não deve vazar', (tester) async {
+      await pumpWithKeyboard(tester);
+
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('deve manter o campo inteiro à vista', (tester) async {
+      await pumpWithKeyboard(tester);
+
+      final field = tester.getRect(find.byType(TextField));
+      expect(
+        field.top >= kToolbarHeight && field.bottom <= 568 - 300,
+        isTrue,
+        reason: 'campo em $field',
+      );
     });
   });
 

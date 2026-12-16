@@ -1,7 +1,7 @@
+import '../../../../core/search/search_query.dart';
 import '../entities/movie_category.dart';
 import '../entities/movie_details.dart';
 import '../entities/movie_page.dart';
-import '../entities/search_query.dart';
 
 /// Filmes: listas paginadas e detalhes. As falhas são as de `core/error/failures.dart`.
 abstract interface class MovieRepository {

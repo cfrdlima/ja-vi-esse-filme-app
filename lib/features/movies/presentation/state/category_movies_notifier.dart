@@ -1,14 +1,18 @@
+import '../../../../core/paging/paged_notifier.dart';
+import '../../domain/entities/movie.dart';
 import '../../domain/entities/movie_category.dart';
 import '../../domain/entities/movie_page.dart';
 import '../../domain/repositories/movie_repository.dart';
-import 'paged_movies_notifier.dart';
 
 /// A lista paginada de uma [MovieCategory] da Descobrir.
-class CategoryMoviesNotifier extends PagedMoviesNotifier {
+class CategoryMoviesNotifier extends PagedNotifier<Movie> {
   CategoryMoviesNotifier({required this._repository, required this.category});
 
   final MovieRepository _repository;
   final MovieCategory category;
+
+  @override
+  int idOf(Movie item) => item.id;
 
   @override
   Future<MoviePage> fetchPage(int page) =>

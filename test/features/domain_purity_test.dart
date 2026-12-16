@@ -21,6 +21,7 @@ void main() {
     'core/details/trailer.dart',
     'core/error/failures.dart',
     'core/paging/paged_result.dart',
+    'core/search/search_query.dart',
   };
   const packagePrefix = 'package:ja_vi_esse_filme/';
 
