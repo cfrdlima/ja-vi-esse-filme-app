@@ -44,6 +44,12 @@ enum MovieRuntime {
 
   /// Nulo é sem limite.
   final int? atMost;
+
+  bool includes(Duration runtime) {
+    final atMost = this.atMost;
+    return runtime.inMinutes >= atLeast &&
+        (atMost == null || runtime.inMinutes <= atMost);
+  }
 }
 
 /// O que a pessoa escolheu para estreitar a grade de um gênero. `null` é

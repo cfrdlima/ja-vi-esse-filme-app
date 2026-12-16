@@ -52,4 +52,19 @@ void main() {
 
     expect(await seen, isFalse);
   });
+
+  test('depois da resposta, não deve continuar ouvindo o título', () async {
+    final seen = WasWatched(shelf)(7);
+    shelf.emit(marked(ShelfMark.watched));
+    await seen;
+
+    expect(shelf.activeWatches, 0);
+  });
+
+  test('o logout no meio deve responder que não', () async {
+    final seen = WasWatched(shelf, maxWait: const Duration(minutes: 5))(7);
+    shelf.endWatch();
+
+    expect(await seen, isFalse);
+  });
 }

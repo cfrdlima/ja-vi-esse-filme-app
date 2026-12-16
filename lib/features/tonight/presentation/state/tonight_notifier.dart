@@ -16,6 +16,7 @@ class TonightNotifier<G extends Object> extends ChangeNotifier {
   TonightNotifier({
     required this._explore,
     required this._wasSeen,
+    required this._fits,
     required this._random,
   });
 
@@ -29,6 +30,7 @@ class TonightNotifier<G extends Object> extends ChangeNotifier {
   })
   _explore;
   final Future<bool> Function(int id) _wasSeen;
+  final Future<bool> Function(int id, TitleFilter filter) _fits;
   final Random _random;
 
   G? _genre;
@@ -95,6 +97,7 @@ class TonightNotifier<G extends Object> extends ChangeNotifier {
     return TitleDraw(
       fetchPage: (page) => _explore(genre, filter, page: page),
       wasSeen: _wasSeen,
+      fits: (id) => _fits(id, filter),
       random: _random,
     );
   }

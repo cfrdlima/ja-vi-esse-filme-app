@@ -10,6 +10,7 @@ import '../../features/discover/presentation/screens/discover_screen.dart';
 import '../../features/movies/domain/entities/movie.dart';
 import '../../features/movies/domain/entities/movie_genre.dart';
 import '../../features/movies/domain/repositories/movie_repository.dart';
+import '../../features/movies/domain/usecases/fits_runtime.dart';
 import '../../features/movies/presentation/formatting/movie_genre_label.dart';
 import '../../features/movies/presentation/screens/explore_movies_screen.dart';
 import '../../features/movies/presentation/screens/movie_details_screen.dart';
@@ -405,6 +406,8 @@ GoRoute _drawMovieRoute(MovieRepository movieRepository) => GoRoute(
           wasSeen: WasWatched(
             context.read<ByMediaKind<ShelfRepository>>().movies,
           ).call,
+          fits: (id, filter) =>
+              FitsRuntime(movieRepository)(id, filter.runtime),
           random: Random(),
         );
         unawaited(notifier.draw());
@@ -471,6 +474,7 @@ GoRoute _drawSeriesRoute(SeriesRepository seriesRepository) => GoRoute(
           wasSeen: WasWatched(
             context.read<ByMediaKind<ShelfRepository>>().series,
           ).call,
+          fits: (_, _) async => true,
           random: Random(),
         );
         unawaited(notifier.draw());

@@ -99,4 +99,47 @@ void main() {
 
     expect((drawn != null, checks.length), (true, 3));
   });
+
+  test('com dois títulos, não deve dar o mesmo duas vezes seguidas', () async {
+    final repeated = <int>[];
+    for (var seed = 0; seed < 30; seed++) {
+      final ids = await take(draw(totalPages: 1, seed: seed), 6);
+      for (var i = 1; i < ids.length; i++) {
+        if (ids[i] == ids[i - 1]) repeated.add(seed);
+      }
+    }
+
+    expect(repeated, isEmpty);
+  });
+
+  test('se a lista esvaziar no meio, não deve dar título', () async {
+    var totalPages = 1;
+    final shrinking = TitleDraw(
+      fetchPage: (page) async => pageOf(page, totalPages: totalPages),
+      wasSeen: (_) async => false,
+      fits: (_) async => true,
+      random: Random(1),
+    );
+    await take(shrinking, 2);
+    totalPages = 0;
+
+    expect(await take(shrinking, 2), [null, null]);
+  });
+
+  test('cancelado, deve parar de consultar a Estante', () async {
+    final checks = <int>[];
+    late final TitleDraw cancelled;
+    cancelled = TitleDraw(
+      fetchPage: (page) async => pageOf(page, totalPages: 500),
+      wasSeen: (id) async {
+        checks.add(id);
+        cancelled.cancel();
+        return true;
+      },
+      fits: (_) async => true,
+      random: Random(1),
+    );
+
+    expect([await cancelled.next(), checks.length], [null, 1]);
+  });
 }

@@ -13,7 +13,7 @@ void main() {
   Future<bool> fits(MovieRuntime runtime, Duration? actual) {
     final answer = FitsRuntime(repository)(7, runtime);
     repository.completeDetails(
-      MovieDetails(id: 7, title: 'Filme', runtime: actual),
+      MovieDetails(id: 7, title: 'Filme', overview: '', runtime: actual),
     );
     return answer;
   }

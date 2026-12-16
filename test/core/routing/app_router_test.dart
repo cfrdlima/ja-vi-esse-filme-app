@@ -36,6 +36,7 @@ import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_pos
 import 'package:ja_vi_esse_filme/features/shelf/data/repositories/unavailable_shelf_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/sources/tmdb_movie_copy_source.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/sources/tmdb_series_copy_source.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/movie_lists_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/title_copy_source.dart';
@@ -1520,6 +1521,57 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(SeriesDetailsScreen), findsOneWidget);
+    });
+
+    testWidgets('o sorteio das séries deve consultar a Estante das séries', (
+      tester,
+    ) async {
+      final moviesShelf = FakeShelfRepository();
+      final seriesShelf = FakeShelfRepository();
+      await pumpAppRouter(
+        tester,
+        series: const [Series(id: 1, name: 'Série 1')],
+        shelves: ByMediaKind(movies: moviesShelf, series: seriesShelf),
+      );
+      await tester.tap(find.text('Séries'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pump();
+      await tester.pump();
+      seriesShelf.emit(const NotOnShelf());
+      await tester.pumpAndSettle();
+
+      expect(
+        [moviesShelf.watchedTitleIds, seriesShelf.watchedTitleIds],
+        [
+          isEmpty,
+          [1],
+        ],
+      );
+    });
+
+    testWidgets('"Meus streamings" deve abrir na aba Descobrir e voltar', (
+      tester,
+    ) async {
+      final router = await pumpAppRouter(
+        tester,
+        movies: const [Movie(id: 1, title: 'Filme 1')],
+        shelves: noShelf,
+      );
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Meus streamings'));
+      await tester.pumpAndSettle();
+      final opened = router.state.matchedLocation;
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      expect(
+        [opened, router.state.matchedLocation],
+        [AppRoutes.discoverStreamings, AppRoutes.drawMovie],
+      );
     });
   });
 }

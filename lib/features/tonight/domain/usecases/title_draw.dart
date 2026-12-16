@@ -9,8 +9,9 @@ final class TitleDraw {
   TitleDraw({
     required this.fetchPage,
     required this.wasSeen,
+    required this.fits,
     required this.random,
-    this.maxSeenInARow = 20,
+    this.maxSkips = 20,
   });
 
   /// As páginas vêm da mais popular à menos: depois destas, os títulos são
@@ -19,11 +20,14 @@ final class TitleDraw {
 
   final Future<PagedResult<Suggestion>> Function(int page) fetchPage;
   final Future<bool> Function(int id) wasSeen;
+
+  /// Confere no título o que a lista do TMDB não garante.
+  final Future<bool> Function(int id) fits;
   final Random random;
 
-  /// Quantos já vistos pular antes de aceitar um. Quem já viu quase tudo não
+  /// Quantos títulos pular antes de aceitar um. Quem já viu quase tudo não
   /// pode ficar esperando.
-  final int maxSeenInARow;
+  final int maxSkips;
 
   int _lastPage = maxPages;
   late List<int> _pagesLeft = _allPages();
@@ -34,7 +38,7 @@ final class TitleDraw {
 
   /// Nulo quando nada serve: ou não há título, ou a pessoa já viu todos.
   Future<Suggestion?> next() async {
-    var seenInARow = 0;
+    var skipped = 0;
     while (true) {
       if (_titles.isEmpty) {
         if (_pagesLeft.isEmpty) {
@@ -46,7 +50,8 @@ final class TitleDraw {
         continue;
       }
       final title = _titles.removeLast();
-      if (await wasSeen(title.id) && ++seenInARow < maxSeenInARow) continue;
+      final skip = await wasSeen(title.id) || !await fits(title.id);
+      if (skip && ++skipped < maxSkips) continue;
       _foundInThisBag = true;
       return title;
     }

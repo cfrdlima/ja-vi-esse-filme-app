@@ -177,4 +177,19 @@ void main() {
 
     await expectAccessible(tester);
   });
+
+  testWidgets('"Sortear outro" não deve sair do lugar durante o sorteio', (
+    tester,
+  ) async {
+    useNarrowPhone(tester);
+    useLargeFont(tester);
+    await pumpScreen(tester);
+    await answer(tester);
+    final before = tester.getCenter(find.text(l10n.tonightAgain));
+
+    await tester.tap(find.text(l10n.tonightAgain));
+    await tester.pump();
+
+    expect(tester.getCenter(find.text(l10n.tonightAgain)), before);
+  });
 }
