@@ -23,6 +23,7 @@ import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dar
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/explore_movies_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/movie_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
+import 'package:ja_vi_esse_filme/features/people/domain/entities/person_summary.dart';
 import 'package:ja_vi_esse_filme/features/people/presentation/screens/person_screen.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/screens/search_screen.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
@@ -60,6 +61,7 @@ Future<GoRouter> pumpAppRouter(
   WidgetTester tester, {
   TextScaler textScaler = TextScaler.noScaling,
   List<Movie> movies = const [],
+  List<PersonSummary> people = const [],
   List<Series> series = const [],
   List<Movie> recommendedMovies = const [],
   List<Series> recommendedSeries = const [],
@@ -81,7 +83,11 @@ Future<GoRouter> pumpAppRouter(
       cast: cast,
       seasons: seasons,
     ),
-    personRepository: StubPersonRepository(movies: movies, series: series),
+    personRepository: StubPersonRepository(
+      movies: movies,
+      series: series,
+      people: people,
+    ),
     streamingServicesRepository: StubStreamingServicesRepository(),
     appVersion: appVersion,
   );
@@ -1455,5 +1461,22 @@ void main() {
         isTrue,
       );
     });
+  });
+
+  testWidgets('a pessoa achada na Buscar deve abrir a página dela', (
+    tester,
+  ) async {
+    await pumpAppRouter(
+      tester,
+      people: const [PersonSummary(id: 31, name: 'Tom Hanks')],
+    );
+    await tapDestination(tester, 'Buscar');
+    await tester.enterText(find.byType(TextField), 'tom');
+    await tester.pumpAndSettle(SearchNotifier.debounce);
+
+    await tester.tap(find.text('Tom Hanks'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(PersonScreen), findsOneWidget);
   });
 }

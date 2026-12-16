@@ -3,13 +3,15 @@
 appId: io.github.cfrdlima.ja_vi_esse_filme
 name: Sem conta
 ---
-# Fechado antes: limpar os dados com o app aberto faz o Android matar também a
-# abertura seguinte, e a tela fica preta.
+# A escolha dos streamings fica no aparelho: cada volta começa do zero. Limpar
+# os dados remove a tarefa do app, e o Android mata junto uma abertura feita
+# logo em seguida (tela preta). A espera separa as duas.
 - stopApp
+- clearState
+- waitForAnimationToEnd:
+    timeout: 3000
 - launchApp:
-    stopApp: true
-    # A escolha dos streamings fica no aparelho: cada volta começa do zero.
-    clearState: true
+    stopApp: false
 - extendedWaitUntil:
     visible: "Em cartaz"
     timeout: 60000
@@ -61,7 +63,7 @@ name: Sem conta
 
 # Filme com saga
 - tapOn: "Filmes"
-- tapOn: "Título do filme"
+- tapOn: "Filme, ator ou diretor"
 - inputText: "Matrix Reloaded"
 - pressKey: Enter
 - extendedWaitUntil:
@@ -91,6 +93,25 @@ name: Sem conta
 - takeScreenshot: saga
 - tapOn: "Voltar"
 
+# Pessoa pela busca: diretora, sem filme com o nome dela no título
+- tapOn: "Limpar busca"
+- inputText: "Greta Gerwig"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Pessoas"
+    timeout: 20000
+- takeScreenshot: pessoas
+- tapOn:
+    text: "Greta Gerwig"
+    index: 1
+- extendedWaitUntil:
+    visible: "Biografia"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Barbie"
+- takeScreenshot: diretora
+- tapOn: "Voltar"
+
 # Série com temporadas
 - tapOn: "Séries"
 - tapOn: "Limpar busca"
@@ -102,6 +123,8 @@ name: Sem conta
 - tapOn:
     text: "Breaking Bad.*"
     index: 1
+- assertVisible: "Série encerrada"
+- takeScreenshot: serie-encerrada
 - scrollUntilVisible:
     element: "Temporada 1, .*"
     centerElement: true

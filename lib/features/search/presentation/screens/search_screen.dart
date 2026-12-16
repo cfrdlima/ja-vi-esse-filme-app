@@ -13,11 +13,13 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../movies/domain/entities/movie_genre.dart';
 import '../../../movies/presentation/formatting/movie_genre_label.dart';
 import '../../../movies/presentation/widgets/paged_movies_view.dart';
+import '../../../people/domain/entities/person_summary.dart';
 import '../../../series/domain/entities/series_genre.dart';
 import '../../../series/presentation/formatting/series_genre_label.dart';
 import '../../../series/presentation/widgets/paged_series_view.dart';
 import '../state/search_notifier.dart';
 import '../widgets/genre_chips.dart';
+import '../widgets/people_strip.dart';
 
 /// Aba Buscar: o seletor "Filmes | Séries", o campo de busca e a grade do
 /// termo digitado, com paginação infinita.
@@ -165,12 +167,15 @@ class _SearchBody extends StatelessWidget {
         builder: (_, _) => PagedSeriesView(
           key: ObjectKey(results),
           notifier: results,
+          header: _peopleStrip(context, results.people),
           onSeriesTap: (series) => context.go(
             AppRoutes.seriesDetails(AppRoutes.search, series.id),
             extra: series,
           ),
           empty: StateMessage(
-            message: l10n.searchSeriesEmpty(results.query.text),
+            message: results.people.isEmpty
+                ? l10n.searchSeriesEmpty(results.query.text)
+                : l10n.searchOnlyPeople,
           ),
         ),
       ),
@@ -180,17 +185,31 @@ class _SearchBody extends StatelessWidget {
           // Um termo novo é uma grade nova, que começa do topo.
           key: ObjectKey(results),
           notifier: results,
+          header: _peopleStrip(context, results.people),
           onMovieTap: (movie) => context.go(
             AppRoutes.movieDetails(AppRoutes.search, movie.id),
             extra: movie,
           ),
           // Repetir a mesma busca daria o mesmo vazio: a ação é mudar o termo.
-          empty: StateMessage(message: l10n.searchEmpty(results.query.text)),
+          empty: StateMessage(
+            message: results.people.isEmpty
+                ? l10n.searchEmpty(results.query.text)
+                : l10n.searchOnlyPeople,
+          ),
         ),
       ),
     };
   }
 }
+
+Widget? _peopleStrip(BuildContext context, List<PersonSummary> people) =>
+    people.isEmpty
+    ? null
+    : PeopleStrip(
+        people: people,
+        onTap: (person) =>
+            context.go(AppRoutes.person(AppRoutes.search, person.id)),
+      );
 
 /// O convite a buscar e os gêneros do lado escolhido no seletor.
 class _IdleView extends StatelessWidget {

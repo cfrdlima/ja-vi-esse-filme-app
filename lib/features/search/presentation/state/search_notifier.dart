@@ -8,6 +8,8 @@ import '../../../../core/media/media_kind.dart';
 import '../../../../core/paging/paged_state.dart';
 import '../../../../core/search/search_query.dart';
 import '../../../movies/domain/repositories/movie_repository.dart';
+import '../../../people/domain/entities/person_summary.dart';
+import '../../../people/domain/repositories/person_repository.dart';
 import '../../../series/domain/repositories/series_repository.dart';
 import 'search_results_notifier.dart';
 import 'search_state.dart';
@@ -22,6 +24,7 @@ class SearchNotifier extends ChangeNotifier {
   SearchNotifier({
     required this._movieRepository,
     required this._seriesRepository,
+    required this._personRepository,
   });
 
   /// Espera depois da última tecla, para não pedir uma busca por letra.
@@ -29,6 +32,7 @@ class SearchNotifier extends ChangeNotifier {
 
   final MovieRepository _movieRepository;
   final SeriesRepository _seriesRepository;
+  final PersonRepository _personRepository;
 
   MediaKind _kind = MediaKind.movies;
   MediaKind get kind => _kind;
@@ -38,6 +42,10 @@ class SearchNotifier extends ChangeNotifier {
 
   SearchState _state = const SearchIdle();
   SearchState get state => _state;
+
+  /// As pessoas do último termo, as mesmas para filmes e séries: trocar de lado
+  /// não as pede de novo.
+  (SearchQuery, List<PersonSummary>)? _lastPeople;
 
   Timer? _debounceTimer;
 
@@ -76,6 +84,7 @@ class SearchNotifier extends ChangeNotifier {
     _text = '';
     _debounceTimer?.cancel();
     _waitingQuery = null;
+    _lastPeople = null;
     _show(const SearchIdle());
   }
 
@@ -129,12 +138,29 @@ class SearchNotifier extends ChangeNotifier {
     unawaited(results.load());
   }
 
+  Future<List<PersonSummary>> _searchPeople(SearchQuery query) async {
+    if (_lastPeople case (final last, final people) when last == query) {
+      return people;
+    }
+    final people = await _personRepository.search(query);
+    _lastPeople = (query, people);
+    return people;
+  }
+
   SearchActive _createSearch(SearchQuery query) => switch (_kind) {
     MediaKind.movies => MovieSearchActive(
-      MovieSearchResultsNotifier(repository: _movieRepository, query: query),
+      MovieSearchResultsNotifier(
+        repository: _movieRepository,
+        searchPeople: _searchPeople,
+        query: query,
+      ),
     ),
     MediaKind.series => SeriesSearchActive(
-      SeriesSearchResultsNotifier(repository: _seriesRepository, query: query),
+      SeriesSearchResultsNotifier(
+        repository: _seriesRepository,
+        searchPeople: _searchPeople,
+        query: query,
+      ),
     ),
   };
 
@@ -142,8 +168,8 @@ class SearchNotifier extends ChangeNotifier {
   /// na primeira página ou na seguinte.
   void _watchRateLimit() {
     if (_state case SearchActive(:final results)) {
-      if (_rateLimitOf(results.state) case final failure?
-          when !identical(failure, _rateLimit)) {
+      if (_rateLimitOf(results.state) ?? results.peopleRateLimit
+          case final failure? when !identical(failure, _rateLimit)) {
         _startRateLimitWait(failure);
       }
     }

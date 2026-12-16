@@ -77,16 +77,49 @@ class AppLocalizationsPt extends AppLocalizations {
   String get searchTitle => 'Buscar';
 
   @override
-  String get searchFieldLabel => 'Título do filme';
+  String get searchFieldLabel => 'Filme, ator ou diretor';
 
   @override
-  String get searchSeriesFieldLabel => 'Título da série';
+  String get searchSeriesFieldLabel => 'Série, ator ou diretor';
 
   @override
   String get searchClear => 'Limpar busca';
 
   @override
-  String get searchIdle => 'Busque pelo título, em português ou no original.';
+  String get searchIdle =>
+      'Busque pelo título, em português ou no original, ou pelo nome de um ator ou diretor.';
+
+  @override
+  String get searchPeopleTitle => 'Pessoas';
+
+  @override
+  String get searchOnlyPeople =>
+      'Nenhum título com esse nome. Toque numa pessoa acima para ver os trabalhos dela.';
+
+  @override
+  String seriesNextEpisode(DateTime date, int season, int number) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Próximo episódio: $dateString (temporada $season, episódio $number)';
+  }
+
+  @override
+  String seriesNextSpecial(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Próximo episódio: $dateString (especial)';
+  }
+
+  @override
+  String get seriesNextUnknown => 'Próximo episódio ainda sem data';
+
+  @override
+  String get seriesEnded => 'Série encerrada';
+
+  @override
+  String get seriesCanceled => 'Série cancelada';
 
   @override
   String searchEmpty(String query) {

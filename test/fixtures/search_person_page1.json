@@ -1,0 +1,13 @@
+{
+  "page": 1,
+  "results": [
+    { "adult": false, "id": 31, "known_for_department": "Acting", "name": "Tom Hanks", "original_name": "Tom Hanks", "popularity": 84.6, "profile_path": "/tom.jpg", "known_for": [{ "id": 13, "title": "Forrest Gump", "media_type": "movie" }] },
+    { "adult": false, "id": 32, "name": "Sem Foto", "profile_path": null, "known_for": [{ "id": 13, "media_type": "movie" }] },
+    { "adult": false, "id": 33, "name": "Sem Trabalhos", "profile_path": "/x.jpg", "known_for": [] },
+    { "adult": true, "id": 34, "name": "Adulto", "profile_path": "/y.jpg", "known_for": [{ "id": 13, "media_type": "movie" }] },
+    { "adult": false, "id": 31, "name": "Tom Hanks", "profile_path": "/tom.jpg", "known_for": [{ "id": 13, "media_type": "movie" }] },
+    { "adult": false, "id": null, "name": "Sem id", "profile_path": "/z.jpg", "known_for": [{ "id": 13, "media_type": "movie" }] }
+  ],
+  "total_pages": 1,
+  "total_results": 6
+}

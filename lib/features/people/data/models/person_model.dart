@@ -69,14 +69,26 @@ final class PersonModel {
   static String? _text(Object? value) =>
       TmdbJson.nonEmpty(TmdbJson.nonEmpty(value)?.trim());
 
-  // Só o `cast`: o `crew` traz o que a pessoa dirigiu ou produziu.
+  // Do `crew`, só o que faz alguém ser conhecido por um título: dirigir um
+  // filme ou criar uma série. Produzir,
+  // roteirizar ou dirigir um episódio encheriam a página.
+  static const _authorJobs = {'movie': 'Director', 'tv': 'Creator'};
+
+  Iterable<Map<String, Object?>> _combined(String block) =>
+      TmdbDetailsJson.objects(
+        TmdbDetailsJson.field(_json['combined_credits'], block),
+      );
+
   List<PersonCredit<T>> _credits<T>(
     String mediaType,
     T Function(Map<String, Object?> item) parseTitle,
   ) => parseTmdbItems([
-    for (final item in TmdbDetailsJson.objects(
-      TmdbDetailsJson.field(_json['combined_credits'], 'cast'),
-    ))
+    for (final item in [
+      ..._combined('cast'),
+      ..._combined(
+        'crew',
+      ).where((item) => item['job'] == _authorJobs[mediaType]),
+    ])
       if (item['media_type'] == mediaType) item,
   ], (item) => _credit(item, parseTitle(item)));
 
@@ -88,6 +100,7 @@ final class PersonModel {
           _ => 0,
         },
         isAppearance: _isAppearance(item),
+        isAuthorship: _authorJobs.containsValue(item['job']),
       );
 
   static bool _isAppearance(Map<String, Object?> item) {

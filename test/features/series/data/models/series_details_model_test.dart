@@ -273,4 +273,56 @@ void main() {
   test('deve ficar sem temporadas quando o bloco não vem', () {
     expect(parse({'id': 1}).seasons, isEmpty);
   });
+
+  group('próximo episódio', () {
+    test('deve ler a data, a temporada e o episódio', () {
+      final next = parse({
+        'id': 1,
+        'next_episode_to_air': {
+          'air_date': '2027-01-10',
+          'season_number': 3,
+          'episode_number': 4,
+        },
+      }).nextEpisode!;
+
+      expect(
+        (next.airDate, next.season, next.number),
+        (DateTime(2027, 1, 10), 3, 4),
+      );
+    });
+
+    test('sem data ou sem número, deve ficar sem próximo episódio', () {
+      expect([
+        for (final episode in [
+          null,
+          'texto',
+          {'air_date': null, 'season_number': 3, 'episode_number': 4},
+          {'air_date': '2027-01-10', 'season_number': 3},
+        ])
+          parse({'id': 1, 'next_episode_to_air': episode}).nextEpisode,
+      ], everyElement(isNull));
+    });
+
+    test('deve ler a situação que a tela mostra', () {
+      expect(
+        {
+          for (final status in [
+            'Returning Series',
+            'Ended',
+            'Canceled',
+            'Planned',
+            null,
+          ])
+            status: parse({'id': 1, 'status': status}).status,
+        },
+        {
+          'Returning Series': SeriesStatus.returning,
+          'Ended': SeriesStatus.ended,
+          'Canceled': SeriesStatus.canceled,
+          'Planned': null,
+          null: null,
+        },
+      );
+    });
+  });
 }

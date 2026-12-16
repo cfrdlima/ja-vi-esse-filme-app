@@ -30,6 +30,8 @@ Para caber numa interface simples:
 - **Gênero sem ordenação** na tela: só a escolha do gênero, por popularidade.
   **Emenda (sessão 048):** a lista de gêneros é fixa no app, traduzida, e não vem de `/genre/*/list`: ela quase não muda, e o TMDB manda parte dos gêneros de TV em inglês. Um gênero novo do TMDB só entra com uma versão nova. Os gêneros ficam no inicial da Buscar. O "Cinema TV" (10770) fica de fora: diz por onde o filme saiu, e não o tipo de história.
 
+- **Emenda (sessão 057):** a Buscar também acha atores e diretores (`/search/person`), com o mesmo termo do campo. A página da pessoa passa a incluir o que ela dirigiu ou criou. Os Detalhes da série dizem quando sai o próximo episódio (`next_episode_to_air`) ou se ela acabou (`status`), sem pedido novo.
+
 Ficam de fora: avaliações de usuários (texto livre, quase sempre em inglês), galeria de imagens, palavras-chave, bilheteria e orçamento, emissoras, e tudo da conta do TMDB (decisão 010).
 
 ## Consequências

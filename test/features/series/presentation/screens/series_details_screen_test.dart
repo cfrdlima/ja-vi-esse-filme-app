@@ -598,4 +598,85 @@ void main() {
       await expectAccessible(tester);
     });
   });
+
+  group('próximo episódio', () {
+    Future<void> pumpNext(
+      WidgetTester tester, {
+      UpcomingEpisode? next,
+      SeriesStatus? status,
+    }) => pumpWith(
+      tester,
+      SeriesDetails(
+        id: 7,
+        title: 'Série',
+        overview: '',
+        nextEpisode: next,
+        status: status,
+      ),
+    );
+
+    // Relativas a hoje: com data fixa, o teste venceria.
+    final tomorrow = DateUtils.addDaysToDate(
+      DateUtils.dateOnly(DateTime.now()),
+      1,
+    );
+    final yesterday = DateUtils.addDaysToDate(tomorrow, -2);
+
+    testWidgets('deve dizer a data, a temporada e o episódio', (tester) async {
+      await pumpNext(
+        tester,
+        next: UpcomingEpisode(season: 3, number: 4, airDate: tomorrow),
+        status: SeriesStatus.returning,
+      );
+
+      expect(
+        find.text(
+          'Próximo episódio: ${l10n.releaseDate(tomorrow)} '
+          '(temporada 3, episódio 4)',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('o especial não deve aparecer como temporada 0', (
+      tester,
+    ) async {
+      await pumpNext(
+        tester,
+        next: UpcomingEpisode(season: 0, number: 4, airDate: tomorrow),
+      );
+
+      expect(find.text(l10n.seriesNextSpecial(tomorrow)), findsOneWidget);
+    });
+
+    testWidgets('um episódio que já foi ao ar não é o próximo', (tester) async {
+      await pumpNext(
+        tester,
+        next: UpcomingEpisode(season: 3, number: 4, airDate: yesterday),
+        status: SeriesStatus.returning,
+      );
+
+      expect(find.text(l10n.seriesNextUnknown), findsOneWidget);
+    });
+
+    testWidgets('sem data marcada, deve dizer que ainda não há', (
+      tester,
+    ) async {
+      await pumpNext(tester, status: SeriesStatus.returning);
+
+      expect(find.text(l10n.seriesNextUnknown), findsOneWidget);
+    });
+
+    testWidgets('deve dizer que a série acabou', (tester) async {
+      await pumpNext(tester, status: SeriesStatus.ended);
+
+      expect(find.text(l10n.seriesEnded), findsOneWidget);
+    });
+
+    testWidgets('deve dizer que a série foi cancelada', (tester) async {
+      await pumpNext(tester, status: SeriesStatus.canceled);
+
+      expect(find.text(l10n.seriesCanceled), findsOneWidget);
+    });
+  });
 }

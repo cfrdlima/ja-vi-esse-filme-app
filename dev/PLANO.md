@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**056 — Nos meus streamings** (fechada em 2026-12-16) · [log](sessoes/056-meus-streamings.md)
-A grade de gêneros ganhou o filtro "Meus streamings", e o Perfil, a escolha dos serviços.
-**Próximo passo:** Próximo episódio e busca por ator ou diretor (Fase 8).
+**057 — Próximo episódio e busca por ator ou diretor** (fechada em 2026-12-16) · [log](sessoes/057-proximo-episodio-e-pessoas.md)
+A Buscar acha atores e diretores, e os Detalhes da série dizem quando sai o próximo episódio ou se ela acabou.
+**Próximo passo:** "O que ver hoje?" (Fase 8).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -124,7 +124,7 @@ Filmes e séries seguem separados (decisão 026). Cada item é uma sessão.
 - [x] Filtros por país e por nota do TMDB na Buscar (sessão 054), junto do gênero e com "Todos os gêneros"
 - [x] Filtro pela nota do próprio usuário na Estante, na aba Já vi (sessão 055)
 - [x] "Meus streamings" (sessão 056): escolher uma vez os serviços e ver só o que eles têm no Brasil ([028](decisoes/028-meus-streamings-no-aparelho.md))
-- [ ] Próximo episódio nos Detalhes da série (`next_episode_to_air`, `status`) e busca por ator ou diretor (`/search/person`)
+- [x] Próximo episódio e situação nos Detalhes da série, e busca por ator ou diretor (sessão 057)
 - [ ] "O que ver hoje?": sorteio de um título bem avaliado, com gênero e duração à escolha
 - [ ] Mais filtros: década, duração e classificação indicativa (esta só para filmes)
 - [ ] Por tema (palavras-chave) e por estúdio ou emissora

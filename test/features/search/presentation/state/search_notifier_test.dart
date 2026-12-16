@@ -7,19 +7,23 @@ import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
 import 'package:ja_vi_esse_filme/core/paging/paged_state.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
+import 'package:ja_vi_esse_filme/features/people/domain/entities/person_summary.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_results_notifier.dart';
 
 import '../../../../helpers/fake_movie_repository.dart';
+import '../../../../helpers/fake_person_repository.dart';
 import '../../../../helpers/fake_series_repository.dart';
 
 void main() {
   late FakeMovieRepository repository;
   late FakeSeriesRepository seriesRepository;
+  late FakePersonRepository personRepository;
 
   setUp(() {
     repository = FakeMovieRepository();
     seriesRepository = FakeSeriesRepository();
+    personRepository = FakePersonRepository();
   });
 
   /// Roda [body] com o relógio falso e descarta o notifier no fim.
@@ -28,6 +32,7 @@ void main() {
       final notifier = SearchNotifier(
         movieRepository: repository,
         seriesRepository: seriesRepository,
+        personRepository: personRepository,
       );
       body(notifier, async);
       notifier.dispose();
@@ -372,6 +377,7 @@ void main() {
         final notifier = SearchNotifier(
           movieRepository: repository,
           seriesRepository: seriesRepository,
+          personRepository: personRepository,
         );
         rateLimited(notifier, async);
         notifier.onQueryChanged('matriz');
@@ -706,6 +712,7 @@ void main() {
         SearchNotifier(
             movieRepository: repository,
             seriesRepository: seriesRepository,
+            personRepository: personRepository,
           )
           ..onQueryChanged('matrix')
           ..dispose();
@@ -720,6 +727,7 @@ void main() {
         final notifier = SearchNotifier(
           movieRepository: repository,
           seriesRepository: seriesRepository,
+          personRepository: personRepository,
         )..onQueryChanged('matrix');
         async.elapse(SearchNotifier.debounce);
         final results = resultsOf(notifier);
@@ -728,6 +736,136 @@ void main() {
 
         expect(() => results.addListener(() {}), throwsFlutterError);
       });
+    });
+  });
+
+  group('pessoas', () {
+    const tom = PersonSummary(id: 31, name: 'Tom Hanks');
+
+    setUp(() => personRepository.holdSearches = true);
+
+    void open(SearchNotifier notifier, FakeAsync async, String text) {
+      notifier.onQueryChanged(text);
+      async.elapse(SearchNotifier.debounce);
+    }
+
+    void answerTitles(FakeAsync async, {int count = 1}) {
+      repository.complete(moviePage(page: 1, count: count, totalPages: 1));
+      async.flushMicrotasks();
+    }
+
+    void answerPeople(FakeAsync async) {
+      personRepository.completeSearch(const [tom]);
+      async.flushMicrotasks();
+    }
+
+    test('deve buscar as pessoas com o mesmo termo', () {
+      withNotifier((notifier, async) {
+        open(notifier, async, 'tom');
+        answerTitles(async);
+        answerPeople(async);
+
+        expect(
+          [personRepository.requestedQueries, resultsOf(notifier).people],
+          [
+            [SearchQuery('tom')],
+            [tom],
+          ],
+        );
+      });
+    });
+
+    test('os títulos devem esperar as pessoas, para a grade não saltar', () {
+      withNotifier((notifier, async) {
+        open(notifier, async, 'tom');
+        answerTitles(async);
+
+        expect(resultsOf(notifier).state, isA<PagedLoading<Object>>());
+      });
+    });
+
+    test('a espera pelas pessoas deve ter um teto', () {
+      withNotifier((notifier, async) {
+        open(notifier, async, 'tom');
+        answerTitles(async);
+        async.elapse(SearchResultsNotifier.peopleWait);
+
+        expect(
+          [resultsOf(notifier).state, resultsOf(notifier).people],
+          [isA<PagedLoaded<Object>>(), isEmpty],
+        );
+      });
+    });
+
+    test('a falha das pessoas não deve derrubar os títulos', () {
+      withNotifier((notifier, async) {
+        open(notifier, async, 'tom');
+        personRepository.failSearch(const NetworkFailure());
+        answerTitles(async);
+
+        expect(resultsOf(notifier).state, isA<PagedLoaded<Object>>());
+      });
+    });
+
+    test('sem títulos e com as pessoas falhando, deve ser erro, e não vazio, '
+        'e tentar de novo deve refazer os dois', () {
+      withNotifier((notifier, async) {
+        open(notifier, async, 'tom');
+        personRepository.failSearch(const NetworkFailure());
+        answerTitles(async, count: 0);
+        final failed = resultsOf(notifier).state;
+
+        unawaited(resultsOf(notifier).load());
+        answerTitles(async, count: 0);
+        answerPeople(async);
+
+        expect(
+          [failed, resultsOf(notifier).state, resultsOf(notifier).people],
+          [
+            isA<PagedError<Object>>(),
+            isA<PagedEmpty<Object>>(),
+            [tom],
+          ],
+        );
+      });
+    });
+
+    test('o 429 das pessoas também deve segurar o termo seguinte', () {
+      withNotifier((notifier, async) {
+        open(notifier, async, 'tom');
+        personRepository.failSearch(
+          const RateLimitFailure(retryAfter: Duration(seconds: 20)),
+        );
+        answerTitles(async);
+
+        open(notifier, async, 'ana');
+        final during = personRepository.requestedQueries.length;
+        async.elapse(const Duration(seconds: 20));
+
+        expect((during, personRepository.requestedQueries.length), (1, 2));
+      });
+    });
+
+    test('trocar entre filmes e séries não deve pedir as pessoas de novo', () {
+      withNotifier((notifier, async) {
+        open(notifier, async, 'tom');
+        answerTitles(async);
+        answerPeople(async);
+
+        notifier.select(MediaKind.series);
+        async.flushMicrotasks();
+
+        expect(personRepository.requestedQueries.length, 1);
+      });
+    });
+
+    test('a resposta depois do dispose deve ser descartada', () {
+      withNotifier((notifier, async) => open(notifier, async, 'tom'));
+
+      expect(
+        () => personRepository.completeSearch(const [tom]),
+        returnsNormally,
+      );
     });
   });
 }

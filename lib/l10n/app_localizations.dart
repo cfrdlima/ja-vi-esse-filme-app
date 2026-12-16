@@ -217,13 +217,13 @@ abstract class AppLocalizations {
   /// Rótulo visível do campo de busca com Filmes escolhido
   ///
   /// In pt, this message translates to:
-  /// **'Título do filme'**
+  /// **'Filme, ator ou diretor'**
   String get searchFieldLabel;
 
   /// Rótulo visível do campo de busca com Séries escolhido
   ///
   /// In pt, this message translates to:
-  /// **'Título da série'**
+  /// **'Série, ator ou diretor'**
   String get searchSeriesFieldLabel;
 
   /// Tooltip e rótulo do leitor de tela do botão que apaga o termo digitado
@@ -235,8 +235,50 @@ abstract class AppLocalizations {
   /// Estado inicial da Buscar, sem termo ou com termo curto demais
   ///
   /// In pt, this message translates to:
-  /// **'Busque pelo título, em português ou no original.'**
+  /// **'Busque pelo título, em português ou no original, ou pelo nome de um ator ou diretor.'**
   String get searchIdle;
+
+  /// Faixa de atores e diretores acima dos títulos da busca
+  ///
+  /// In pt, this message translates to:
+  /// **'Pessoas'**
+  String get searchPeopleTitle;
+
+  /// Busca sem títulos, mas com pessoas
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum título com esse nome. Toque numa pessoa acima para ver os trabalhos dela.'**
+  String get searchOnlyPeople;
+
+  /// Cabeçalho dos detalhes da série com episódio marcado
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximo episódio: {date} (temporada {season}, episódio {number})'**
+  String seriesNextEpisode(DateTime date, int season, int number);
+
+  /// Como seriesNextEpisode, para um episódio fora das temporadas
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximo episódio: {date} (especial)'**
+  String seriesNextSpecial(DateTime date);
+
+  /// Série que continua, sem episódio marcado
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximo episódio ainda sem data'**
+  String get seriesNextUnknown;
+
+  /// Série que acabou
+  ///
+  /// In pt, this message translates to:
+  /// **'Série encerrada'**
+  String get seriesEnded;
+
+  /// Série que foi cancelada
+  ///
+  /// In pt, this message translates to:
+  /// **'Série cancelada'**
+  String get seriesCanceled;
 
   /// Estado vazio da Buscar, com o termo digitado e uma sugestão
   ///

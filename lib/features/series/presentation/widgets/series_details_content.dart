@@ -33,6 +33,24 @@ class SeriesDetailsContent extends StatelessWidget {
   /// Ver `DetailsScaffold`: é a mesma chave do skeleton.
   final Key? posterKey;
 
+  String? _whatIsNext(AppLocalizations l10n) {
+    final today = DateUtils.dateOnly(DateTime.now());
+    // O TMDB pode demorar a trocar o episódio que já foi ao ar.
+    if (details.nextEpisode case final next?
+        when !next.airDate.isBefore(today)) {
+      if (next.season == SeasonSummary.specialsNumber) {
+        return l10n.seriesNextSpecial(next.airDate);
+      }
+      return l10n.seriesNextEpisode(next.airDate, next.season, next.number);
+    }
+    return switch (details.status) {
+      SeriesStatus.returning => l10n.seriesNextUnknown,
+      SeriesStatus.ended => l10n.seriesEnded,
+      SeriesStatus.canceled => l10n.seriesCanceled,
+      null => null,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -52,6 +70,7 @@ class SeriesDetailsContent extends StatelessWidget {
       facts: [
         if (details.firstAirDate case final date?) l10n.releaseDate(date),
         if (details.seasonCount case final count?) l10n.seasonCount(count),
+        ?_whatIsNext(l10n),
       ],
       marks: TitleCopy.canCopy(titleId: details.id, title: details.title)
           ? ShelfMarksSection(
