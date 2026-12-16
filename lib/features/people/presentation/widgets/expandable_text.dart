@@ -20,7 +20,14 @@ class _ExpandableTextState extends State<ExpandableText> {
 
   bool _overflows(BuildContext context, TextStyle? style, double maxWidth) {
     final painter = TextPainter(
-      text: TextSpan(text: widget.text, style: style),
+      text: TextSpan(
+        text: widget.text,
+        // O `Text` engrossa a letra sozinho com o "texto em negrito" do
+        // Android; medida sem isso, a biografia seria cortada sem botão.
+        style: MediaQuery.boldTextOf(context)
+            ? (style ?? const TextStyle()).copyWith(fontWeight: FontWeight.bold)
+            : style,
+      ),
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
       maxLines: _collapsedLines,

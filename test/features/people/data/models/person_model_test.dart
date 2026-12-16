@@ -114,6 +114,8 @@ void main() {
     'Himself',
     'Herself (voice)',
     'Themselves',
+    'Ele mesmo',
+    'Ela Mesma',
     'Allen Bauer (archive footage)',
   ]) {
     test('deve tratar "$character" como participação, e não papel', () {

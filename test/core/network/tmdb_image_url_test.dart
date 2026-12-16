@@ -14,6 +14,12 @@ void main() {
     expect(url.toString(), 'https://image.tmdb.org/t/p/w185/pessoa.jpg');
   });
 
+  test('deve montar a URL da foto da página da pessoa em h632', () {
+    final url = TmdbImageUrl.largeProfile('/pessoa.jpg');
+
+    expect(url.toString(), 'https://image.tmdb.org/t/p/h632/pessoa.jpg');
+  });
+
   test('deve recusar caminho de foto de perfil fora do formato', () {
     expect(
       () => TmdbImageUrl.profile('//outro.host/x.jpg'),

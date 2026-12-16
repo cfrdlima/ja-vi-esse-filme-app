@@ -25,8 +25,15 @@ Tocar numa pessoa do elenco abre a página dela, com foto, biografia e os filmes
 
 ### Fechamento
 - [x] `flutter analyze` e `flutter test`
-- [ ] Emulador, com a API real
-- [ ] `/revisar` (toca rede: `security-auditor`)
+- [x] Emulador, com a API real
+- [x] `/revisar` (toca rede: `security-auditor`): nenhum bloqueante
+
+### Achados do `/revisar` aceitos
+- [x] RED/GREEN: "Ler mais" com o texto em negrito do Android
+- [x] RED/GREEN: "Ele mesmo" e "Ela mesma" como participação
+- [x] Teste da URL `h632`
+- [x] Política de privacidade: as pessoas abertas, no item do `PLANO.md`
+- [x] Apresentador com um papel só e pessoa adulta no `BACKLOG.md`
 
 ## Decisões
 

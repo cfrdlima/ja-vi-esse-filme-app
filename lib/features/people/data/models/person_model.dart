@@ -21,7 +21,8 @@ final class PersonModel {
   static const _talkGenre = 10767;
 
   static final _asThemselves = RegExp(
-    r'^(self|himself|herself|themselves)\b|\(archive footage\)',
+    r'^(self|himself|herself|themselves|ele mesmo|ela mesma)\b'
+    r'|\(archive footage\)',
     caseSensitive: false,
   );
 
