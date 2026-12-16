@@ -1,10 +1,13 @@
 import '../../../../core/details/tmdb_details_json.dart';
 import '../../../../core/network/tmdb_json.dart';
+import '../../../../core/network/tmdb_page.dart';
+import '../../domain/entities/series.dart';
 import '../../domain/entities/series_details.dart';
+import 'series_model.dart';
 
 /// Resposta de `/tv/{id}` com o `append_to_response`
-/// `aggregate_credits,translations,videos,watch/providers,content_ratings`,
-/// com parse defensivo ([TmdbJson]).
+/// `aggregate_credits,translations,videos,watch/providers,content_ratings,`
+/// `recommendations,similar`, com parse defensivo ([TmdbJson]).
 final class SeriesDetailsModel {
   const SeriesDetailsModel._(this._json, this._id);
 
@@ -55,7 +58,14 @@ final class SeriesDetailsModel {
     ),
     trailers: TmdbDetailsJson.trailers(_json),
     watchOptions: TmdbDetailsJson.watchOptions(_json),
+    recommendations: _titles('recommendations'),
+    similar: _titles('similar'),
     ageRating: TmdbDetailsJson.seriesAgeRating(_json),
+  );
+
+  List<Series> _titles(String block) => parseTmdbItems(
+    TmdbDetailsJson.field(_json[block], 'results'),
+    (item) => SeriesModel.fromJson(item).toEntity(),
   );
 
   // O `aggregate_credits` junta os papéis da pessoa na série toda; a tela

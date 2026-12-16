@@ -40,15 +40,14 @@ class SeriesRemoteDataSource {
     return _parsePage(json);
   }
 
-  /// Detalhes com o elenco da série toda, as traduções (decisão 008) e os
-  /// vídeos no mesmo pedido.
+  /// Detalhes com tudo o que a tela mostra no mesmo pedido, como nos filmes.
   Future<SeriesDetails> details(int id) async {
     final json = await _client.get(
       'tv/$id',
       query: {
         'append_to_response':
             'aggregate_credits,translations,videos,watch/providers,'
-            'content_ratings',
+            'content_ratings,recommendations,similar',
         // O mesmo filtro dos filmes: só o `language=pt-BR` deixaria a maioria
         // das séries sem trailer.
         'include_video_language': 'pt-BR,pt,en',

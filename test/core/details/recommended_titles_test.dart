@@ -34,10 +34,9 @@ void main() {
   });
 
   test('deve cortar em 15', () {
-    expect(
-      recommended(recommendations: [for (var i = 100; i < 120; i++) i]),
-      [for (var i = 100; i < 115; i++) i],
-    );
+    expect(recommended(recommendations: [for (var i = 100; i < 120; i++) i]), [
+      for (var i = 100; i < 115; i++) i,
+    ]);
   });
 
   test('deve ficar vazio sem recomendados nem semelhantes', () {

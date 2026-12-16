@@ -1,10 +1,13 @@
 import '../../../../core/details/tmdb_details_json.dart';
 import '../../../../core/network/tmdb_json.dart';
+import '../../../../core/network/tmdb_page.dart';
+import '../../domain/entities/movie.dart';
 import '../../domain/entities/movie_details.dart';
+import 'movie_model.dart';
 
 /// Resposta de `/movie/{id}` com o `append_to_response`
-/// `credits,translations,videos,watch/providers,release_dates`, com parse
-/// defensivo ([TmdbJson]).
+/// `credits,translations,videos,watch/providers,release_dates,`
+/// `recommendations,similar`, com parse defensivo ([TmdbJson]).
 final class MovieDetailsModel {
   const MovieDetailsModel._(this._json, this._id);
 
@@ -39,6 +42,13 @@ final class MovieDetailsModel {
     ),
     trailers: TmdbDetailsJson.trailers(_json),
     watchOptions: TmdbDetailsJson.watchOptions(_json),
+    recommendations: _titles('recommendations'),
+    similar: _titles('similar'),
     ageRating: TmdbDetailsJson.movieAgeRating(_json),
+  );
+
+  List<Movie> _titles(String block) => parseTmdbItems(
+    TmdbDetailsJson.field(_json[block], 'results'),
+    (item) => MovieModel.fromJson(item).toEntity(),
   );
 }

@@ -445,5 +445,24 @@
         ]
       }
     }
+  },
+  "recommendations": {
+    "page": 1,
+    "results": [
+      { "adult": false, "id": 438631, "title": "Duna", "original_title": "Dune", "poster_path": "/duna-1.jpg", "release_date": "2021-09-15", "vote_average": 7.8, "media_type": "movie" },
+      { "adult": true, "id": 900001, "title": "Filme adulto", "poster_path": null },
+      { "adult": false, "title": "Filme sem id" },
+      { "adult": false, "id": 335984, "title": "", "original_title": "Blade Runner 2049", "poster_path": null, "release_date": "", "vote_average": 0 }
+    ],
+    "total_pages": 2,
+    "total_results": 40
+  },
+  "similar": {
+    "page": 1,
+    "results": [
+      { "adult": false, "id": 841, "title": "Duna (1984)", "poster_path": "/duna-1984.jpg" }
+    ],
+    "total_pages": 1,
+    "total_results": 1
   }
 }

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/details/age_rating.dart';
 import 'package:ja_vi_esse_filme/core/details/trailer.dart';
 import 'package:ja_vi_esse_filme/features/movies/data/models/movie_details_model.dart';
+import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_details.dart';
 
 import '../../../../helpers/fixtures.dart';
@@ -291,5 +292,54 @@ void main() {
     ).toEntity();
 
     expect(details.ageRating, AgeRating.from14);
+  });
+
+  group('recomendados', () {
+    test(
+      'deve converter os recomendados, sem o adulto e sem o item sem id',
+      () {
+        expect(parseFixture('movie_details_full.json').recommended, [
+          Movie(
+            id: 438631,
+            title: 'Duna',
+            posterPath: '/duna-1.jpg',
+            releaseDate: DateTime(2021, 9, 15),
+            voteAverage: 7.8,
+          ),
+          const Movie(id: 335984, title: 'Blade Runner 2049'),
+        ]);
+      },
+    );
+
+    test('deve usar os semelhantes quando os recomendados vêm vazios', () {
+      final details = parse({
+        'id': 7,
+        'recommendations': {'page': 1, 'results': <Object?>[]},
+        'similar': {
+          'page': 1,
+          'results': [
+            {'id': 841, 'title': 'Duna (1984)'},
+          ],
+        },
+      });
+
+      expect(details.recommended, [const Movie(id: 841, title: 'Duna (1984)')]);
+    });
+
+    test('deve ficar sem recomendados quando os blocos vêm estragados', () {
+      final details = parse({
+        'id': 7,
+        'recommendations': 'x',
+        'similar': {
+          'results': [null, 3],
+        },
+      });
+
+      expect(details.recommended, isEmpty);
+    });
+
+    test('deve ficar sem recomendados quando os blocos não vêm', () {
+      expect(parse({'id': 7}).recommended, isEmpty);
+    });
   });
 }

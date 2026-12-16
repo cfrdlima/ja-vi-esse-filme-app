@@ -1,4 +1,6 @@
+import '../../../../core/details/recommended_titles.dart';
 import '../../../../core/details/title_details.dart';
+import 'movie.dart';
 
 /// Detalhes de um filme, como a tela de detalhes os mostra.
 final class MovieDetails extends TitleDetails {
@@ -15,7 +17,17 @@ final class MovieDetails extends TitleDetails {
     super.cast,
     super.trailers,
     super.watchOptions,
-  });
+    List<Movie> recommendations = const [],
+    List<Movie> similar = const [],
+  }) : recommended = recommendedTitles(
+         ownId: id,
+         recommendations: recommendations,
+         similar: similar,
+         idOf: (title) => title.id,
+       );
+
+  /// Os filmes de "Recomendados"; vazio quando o TMDB não tem nem semelhantes.
+  final List<Movie> recommended;
 
   final DateTime? releaseDate;
 
