@@ -29,9 +29,11 @@ const GRPC_RESOURCE_EXHAUSTED = 8;
 
 // Renova pelo TMDB as cópias vencidas que a Estante não renovou (decisão
 // 017). Um filme ou uma série que sumiu do TMDB é apagado, porque o app já não
-// consegue mostrar. As contagens, o teto e os 404 seguidos somam os dois.
-// Nas paradas (limite, token, cota, teto), o resto fica para a
-// próxima execução, e o relatório diz por quê.
+// consegue mostrar. As contagens e o teto somam os dois. Os 404 seguidos são
+// contados por coleção: com só o /tv com defeito, os filmes renovados no meio
+// zerariam uma contagem única, e as séries seriam apagadas. Nas paradas
+// (limite, token, cota, teto), o resto fica para a próxima execução, e o
+// relatório diz por quê.
 export async function renewExpiredCopies({
   db,
   source,
@@ -45,19 +47,20 @@ export async function renewExpiredCopies({
   report.expired = expired.length;
   if (dryRun) return report;
 
-  let notFoundStreak = 0;
+  const notFoundStreaks = Object.fromEntries(TITLE_COLLECTIONS.map((name) => [name, 0]));
   for (const title of expired) {
     if (report.renewed + report.removed >= maxWrites) {
       report.stopped = 'write-limit';
       break;
     }
+    const collection = title.ref.parent.id;
     try {
-      const outcome = await renewOne(title, source, notFoundStreak);
+      const outcome = await renewOne(title, source, notFoundStreaks[collection]);
       if (outcome === 'stop-not-found') {
         report.stopped = 'not-found-streak';
         break;
       }
-      notFoundStreak = outcome === 'removed' ? notFoundStreak + 1 : 0;
+      notFoundStreaks[collection] = outcome === 'removed' ? notFoundStreaks[collection] + 1 : 0;
       report[outcome]++;
     } catch (error) {
       const stop = stopReason(error);

@@ -395,17 +395,36 @@ describe('cópias vencidas do TMDB', () => {
     );
   });
 
-  test('deve contar os 404 seguidos de filmes e séries juntos', async () => {
+  // Com só o /tv com defeito, os filmes renovados entre as séries não podem
+  // zerar a contagem delas: a perda de marcas, nota e dia não tem volta.
+  test('deve parar nos 404 seguidos das séries mesmo com filmes renovados no meio', async () => {
+    const answers = {};
+    for (const [index, uid] of ['ana', 'bia', 'caio'].entries()) {
+      const copy = { title: 'Título antigo', cachedAt: daysAgo(200), watchedAt: daysAgo(300) };
+      await db.doc(`users/${uid}/movies/${index + 1}`).set(copy);
+      for (const n of [1, 2]) {
+        const id = (index + 1) * 100 + n;
+        await db.doc(`users/${uid}/series/${id}`).set(copy);
+        answers[id] = NOT_FOUND();
+      }
+    }
+
+    const report = await renew(fakeSource(answers));
+
+    assert.deepEqual(
+      { removed: report.removed, stopped: report.stopped },
+      { removed: 4, stopped: 'not-found-streak' },
+    );
+  });
+
+  test('não deve somar os 404 dos filmes aos das séries', async () => {
     const ids = ['1', '2', '3', '4', '5'];
     for (const id of ids.slice(0, 3)) await addMovie(id);
     for (const id of ids.slice(3)) await addSeries(id);
 
     const report = await renew(fakeSource(Object.fromEntries(ids.map((id) => [id, NOT_FOUND()]))));
 
-    assert.deepEqual(
-      { removed: report.removed, stopped: report.stopped },
-      { removed: 4, stopped: 'not-found-streak' },
-    );
+    assert.deepEqual({ removed: report.removed, stopped: report.stopped }, { removed: 5, stopped: null });
   });
 
   test('deve deixar a série renovada válida para a próxima marca do app', async () => {
