@@ -40,7 +40,7 @@ class FakeSeriesRepository implements SeriesRepository {
   final List<SeriesGenre> requestedGenres = [];
 
   @override
-  Future<PagedResult<Series>> byGenre(SeriesGenre genre, {required int page}) {
+  Future<PagedResult<Series>> explore(SeriesGenre genre, {required int page}) {
     requestedPages.add(page);
     requestedGenres.add(genre);
     return _enqueue();

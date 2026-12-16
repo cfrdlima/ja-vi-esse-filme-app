@@ -5,8 +5,8 @@ import '../../domain/entities/series_genre.dart';
 import '../../domain/repositories/series_repository.dart';
 
 /// A lista paginada de um gênero de séries.
-class GenreSeriesNotifier extends PagedNotifier<Series> {
-  GenreSeriesNotifier({required this._repository, required this.genre});
+class ExploreSeriesNotifier extends PagedNotifier<Series> {
+  ExploreSeriesNotifier({required this._repository, required this.genre});
 
   final SeriesRepository _repository;
   final SeriesGenre genre;
@@ -16,5 +16,5 @@ class GenreSeriesNotifier extends PagedNotifier<Series> {
 
   @override
   Future<PagedResult<Series>> fetchPage(int page) =>
-      _repository.byGenre(genre, page: page);
+      _repository.explore(genre, page: page);
 }

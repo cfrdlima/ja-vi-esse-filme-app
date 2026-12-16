@@ -40,9 +40,9 @@ class TmdbMovieRepository implements MovieRepository {
   }
 
   @override
-  Future<MoviePage> byGenre(MovieGenre genre, {required int page}) {
+  Future<MoviePage> explore(MovieGenre genre, {required int page}) {
     _checkPage(page);
-    return _remote.byGenre(genre, page: page);
+    return _remote.explore(genre, page: page);
   }
 
   // O TMDB responderia 400 a uma página inválida; pedir isso é bug do app.

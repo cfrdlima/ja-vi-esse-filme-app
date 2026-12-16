@@ -16,7 +16,7 @@ abstract interface class MovieRepository {
 
   /// Os títulos de um gênero, do mais popular ao menos, sem conteúdo adulto.
   /// [page] começa em 1.
-  Future<MoviePage> byGenre(MovieGenre genre, {required int page});
+  Future<MoviePage> explore(MovieGenre genre, {required int page});
 
   /// Detalhes do filme [id] (a partir de 1). Filme inexistente é
   /// `NotFoundFailure`.

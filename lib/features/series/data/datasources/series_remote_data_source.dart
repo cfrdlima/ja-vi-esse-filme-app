@@ -69,7 +69,7 @@ class SeriesRemoteDataSource {
   );
 
   /// Os mais populares do gênero primeiro.
-  Future<PagedResult<Series>> byGenre(
+  Future<PagedResult<Series>> explore(
     SeriesGenre genre, {
     required int page,
   }) async {

@@ -90,7 +90,7 @@ class MovieRemoteDataSource {
   }
 
   /// Os mais populares do gênero primeiro.
-  Future<MoviePage> byGenre(MovieGenre genre, {required int page}) async {
+  Future<MoviePage> explore(MovieGenre genre, {required int page}) async {
     final json = await _client.get(
       'discover/movie',
       query: {

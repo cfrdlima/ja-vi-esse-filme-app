@@ -55,7 +55,7 @@ class StubMovieRepository implements MovieRepository {
       MovieSaga(movies: sagaMovies);
 
   @override
-  Future<MoviePage> byGenre(MovieGenre genre, {required int page}) async =>
+  Future<MoviePage> explore(MovieGenre genre, {required int page}) async =>
       _page;
 
   MoviePage get _page => MoviePage(items: movies, page: 1, totalPages: 1);

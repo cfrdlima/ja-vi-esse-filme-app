@@ -21,7 +21,7 @@ abstract interface class SeriesRepository {
 
   /// Os títulos de um gênero, do mais popular ao menos, sem conteúdo adulto.
   /// [page] começa em 1.
-  Future<PagedResult<Series>> byGenre(SeriesGenre genre, {required int page});
+  Future<PagedResult<Series>> explore(SeriesGenre genre, {required int page});
 
   /// Detalhes da série [id], que é positivo. Série que o TMDB não tem é
   /// `NotFoundFailure`.

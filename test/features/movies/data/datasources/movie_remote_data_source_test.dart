@@ -383,7 +383,7 @@ void main() {
   test('deve pedir o gênero por popularidade, sem conteúdo adulto', () async {
     await dataSourceRespondingWith(
       '{"page":2,"total_pages":3,"results":[]}',
-    ).byGenre(MovieGenre.comedy, page: 2);
+    ).explore(MovieGenre.comedy, page: 2);
 
     expect(captured.url.path, '/3/discover/movie');
     expect(
@@ -403,7 +403,7 @@ void main() {
     for (final genre in MovieGenre.values) {
       await dataSourceRespondingWith(
         '{"page":1,"total_pages":1,"results":[]}',
-      ).byGenre(genre, page: 1);
+      ).explore(genre, page: 1);
       ids[genre] = captured.url.queryParameters['with_genres'];
     }
 

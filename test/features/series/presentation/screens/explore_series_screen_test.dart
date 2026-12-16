@@ -8,8 +8,8 @@ import 'package:ja_vi_esse_filme/core/widgets/poster_grid.dart';
 import 'package:ja_vi_esse_filme/core/widgets/retry_button.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.dart';
-import 'package:ja_vi_esse_filme/features/series/presentation/screens/series_genre_screen.dart';
-import 'package:ja_vi_esse_filme/features/series/presentation/state/genre_series_notifier.dart';
+import 'package:ja_vi_esse_filme/features/series/presentation/screens/explore_series_screen.dart';
+import 'package:ja_vi_esse_filme/features/series/presentation/state/explore_series_notifier.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
 import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
@@ -32,14 +32,14 @@ void main() {
     testApp(
       home: ChangeNotifierProvider(
         create: (_) {
-          final notifier = GenreSeriesNotifier(
+          final notifier = ExploreSeriesNotifier(
             repository: repository,
             genre: SeriesGenre.comedy,
           );
           unawaited(notifier.load());
           return notifier;
         },
-        child: SeriesGenreScreen(onSeriesTap: tapped.add),
+        child: ExploreSeriesScreen(onSeriesTap: tapped.add),
       ),
     ),
   );

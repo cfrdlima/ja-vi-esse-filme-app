@@ -60,7 +60,7 @@ class FakeMovieRepository implements MovieRepository {
   final List<MovieGenre> requestedGenres = [];
 
   @override
-  Future<MoviePage> byGenre(MovieGenre genre, {required int page}) {
+  Future<MoviePage> explore(MovieGenre genre, {required int page}) {
     requestedPages.add(page);
     requestedGenres.add(genre);
     return _enqueue();

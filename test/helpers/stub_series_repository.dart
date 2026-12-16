@@ -56,7 +56,7 @@ class StubSeriesRepository implements SeriesRepository {
       Season(number: number, name: 'Temporada $number', episodes: const []);
 
   @override
-  Future<PagedResult<Series>> byGenre(
+  Future<PagedResult<Series>> explore(
     SeriesGenre genre, {
     required int page,
   }) async => _page;

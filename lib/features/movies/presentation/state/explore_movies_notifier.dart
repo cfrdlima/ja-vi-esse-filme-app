@@ -5,8 +5,8 @@ import '../../domain/entities/movie_page.dart';
 import '../../domain/repositories/movie_repository.dart';
 
 /// A lista paginada de um gênero de filmes.
-class GenreMoviesNotifier extends PagedNotifier<Movie> {
-  GenreMoviesNotifier({required this._repository, required this.genre});
+class ExploreMoviesNotifier extends PagedNotifier<Movie> {
+  ExploreMoviesNotifier({required this._repository, required this.genre});
 
   final MovieRepository _repository;
   final MovieGenre genre;
@@ -16,5 +16,5 @@ class GenreMoviesNotifier extends PagedNotifier<Movie> {
 
   @override
   Future<MoviePage> fetchPage(int page) =>
-      _repository.byGenre(genre, page: page);
+      _repository.explore(genre, page: page);
 }

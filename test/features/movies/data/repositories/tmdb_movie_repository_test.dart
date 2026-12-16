@@ -129,7 +129,7 @@ void main() {
       '{"page":2,"total_pages":5,"results":[{"id":1,"title":"A"}]}',
     );
 
-    final page = await repository.byGenre(MovieGenre.comedy, page: 2);
+    final page = await repository.explore(MovieGenre.comedy, page: 2);
 
     expect((page.page, page.hasMore), (2, true));
   });
@@ -138,7 +138,7 @@ void main() {
     final repository = repositoryWith('{}');
 
     await expectLater(
-      () => repository.byGenre(MovieGenre.comedy, page: 0),
+      () => repository.explore(MovieGenre.comedy, page: 0),
       throwsA(isA<RangeError>()),
     );
     expect(requests, 0);
