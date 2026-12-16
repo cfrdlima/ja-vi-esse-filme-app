@@ -1,5 +1,5 @@
-// Cópia do título e do pôster de um filme pelo TMDB, do mesmo jeito que o
-// app faz (TmdbMovieCopySource e TitleCopy): título em pt-BR com o original
+// Cópia do título e do pôster de um filme ou de uma série pelo TMDB, do mesmo
+// jeito que o app faz (Tmdb*CopySource e TitleCopy): título em pt-BR com o original
 // de reserva, cortado em 300 unidades UTF-16, e o pôster só no formato do
 // TMDB. Diferença aceita: um título pt-BR só com espaços cai no original
 // aqui, e no app vira falha (emenda da decisão 017).
@@ -11,6 +11,13 @@ const TIMEOUT_MS = 10_000;
 // "The resource you requested could not be found." na API do TMDB.
 const TMDB_NOT_FOUND_CODE = 34;
 
+// O endereço e os campos do título de cada subcoleção do app: no TMDB, a
+// série tem name no lugar de title (decisão 026).
+const KINDS = {
+  movies: { path: 'movie', label: 'filme', title: 'title', originalTitle: 'original_title' },
+  series: { path: 'tv', label: 'série', title: 'name', originalTitle: 'original_name' },
+};
+
 export class TmdbError extends Error {
   constructor(message) {
     super(message);
@@ -18,25 +25,27 @@ export class TmdbError extends Error {
   }
 }
 
-export class MovieNotFoundError extends TmdbError {}
+export class TitleNotFoundError extends TmdbError {}
 export class RateLimitedError extends TmdbError {}
 export class UnauthorizedError extends TmdbError {}
 export class MissingTitleError extends TmdbError {}
 
 export function createTmdbCopySource({ token, fetch }) {
   return {
-    async fetchCopy(movieId) {
-      const json = await getDetails(movieId, { token, fetch });
-      const title = firstNonBlank(json.title, json.original_title);
-      if (title === null) throw new MissingTitleError(`filme ${movieId} sem título`);
+    async fetchCopy(titleId, collection) {
+      const kind = KINDS[collection];
+      if (!kind) throw new TypeError(`coleção sem endereço no TMDB: ${collection}`);
+      const json = await getDetails(titleId, kind, { token, fetch });
+      const title = firstNonBlank(json[kind.title], json[kind.originalTitle]);
+      if (title === null) throw new MissingTitleError(`${kind.label} ${titleId} sem título`);
       return { title: fitTitle(title), posterPath: imagePath(json.poster_path) };
     },
   };
 }
 
 // As mensagens levam só o id e o status, nunca a URL com cabeçalho nem o token.
-async function getDetails(movieId, { token, fetch }) {
-  const url = new URL(`${API_BASE}/movie/${movieId}`);
+async function getDetails(titleId, { path, label }, { token, fetch }) {
+  const url = new URL(`${API_BASE}/${path}/${titleId}`);
   url.searchParams.set('language', 'pt-BR');
   let response;
   let json;
@@ -47,15 +56,15 @@ async function getDetails(movieId, { token, fetch }) {
     });
     json = await readJson(response);
   } catch {
-    throw new TmdbError(`sem resposta do TMDB para o filme ${movieId}`);
+    throw new TmdbError(`sem resposta do TMDB (${label} ${titleId})`);
   }
   if (response.status === 401) throw new UnauthorizedError('o TMDB recusou o token de leitura');
   if (response.status === 429) throw new RateLimitedError('limite de requisições do TMDB');
   if (response.status === 404 && json?.status_code === TMDB_NOT_FOUND_CODE) {
-    throw new MovieNotFoundError(`filme ${movieId} não existe no TMDB`);
+    throw new TitleNotFoundError(`${label} ${titleId} não existe no TMDB`);
   }
-  if (!response.ok) throw new TmdbError(`TMDB respondeu ${response.status} para o filme ${movieId}`);
-  if (json === null) throw new TmdbError(`resposta do TMDB fora do formato para o filme ${movieId}`);
+  if (!response.ok) throw new TmdbError(`TMDB respondeu ${response.status} (${label} ${titleId})`);
+  if (json === null) throw new TmdbError(`resposta do TMDB fora do formato (${label} ${titleId})`);
   return json;
 }
 

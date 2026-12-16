@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { assertSucceeds } from '@firebase/rules-unit-testing';
 import { Timestamp } from 'firebase-admin/firestore';
 import { doc, serverTimestamp, updateDoc } from 'firebase/firestore';
-import { MOVIES, renewExpiredCopies } from '../../cleanup/expired-copies.js';
+import { TITLE_COLLECTIONS, renewExpiredCopies } from '../../cleanup/expired-copies.js';
 import { collectionsInApp } from '../user-collections.js';
 import {
   MissingTitleError,
-  MovieNotFoundError,
+  TitleNotFoundError,
   RateLimitedError,
   TmdbError,
   UnauthorizedError,
@@ -21,7 +21,7 @@ import { createTestEnvironment, googleContext } from '../environment.js';
 const DAY = 24 * 60 * 60 * 1000;
 const NOW = new Date('2040-01-01T12:00:00Z');
 const EMPTY = { expired: 0, renewed: 0, removed: 0, failed: 0, noTitle: 0, skipped: 0, stopped: null };
-const NOT_FOUND = () => new MovieNotFoundError('sumiu');
+const NOT_FOUND = () => new TitleNotFoundError('sumiu');
 const POSTER = '/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg';
 const NEW_POSTER = '/novoPoster123.jpg';
 
@@ -32,10 +32,13 @@ function daysAgo(days) {
 // Responde cada filme com uma cópia ou um erro, e guarda o que foi pedido.
 function fakeSource(answers = {}) {
   const requested = [];
+  const requestedFrom = [];
   return {
     requested,
-    async fetchCopy(movieId) {
+    requestedFrom,
+    async fetchCopy(movieId, collection) {
       requested.push(movieId);
+      requestedFrom.push(`${collection}/${movieId}`);
       const answer = answers[movieId] ?? { title: 'Título novo', posterPath: NEW_POSTER };
       if (answer instanceof Error) throw answer;
       return answer;
@@ -44,8 +47,13 @@ function fakeSource(answers = {}) {
 }
 
 describe('cópias vencidas do TMDB', () => {
-  test('deve procurar as cópias numa subcoleção que o app conhece', () => {
-    assert.ok(collectionsInApp().includes(MOVIES));
+  // Fora as listas, que não têm cópia do TMDB, toda subcoleção entra na
+  // limpeza: uma esquecida passaria do prazo de 6 meses.
+  test('deve procurar as cópias em todas as subcoleções do app com título', () => {
+    assert.deepEqual(
+      [...TITLE_COLLECTIONS].sort(),
+      collectionsInApp().filter((name) => name !== 'lists'),
+    );
   });
 
   const admin = createAdmin();
@@ -317,6 +325,102 @@ describe('cópias vencidas do TMDB', () => {
       renew(fakeSource({ 550: new TypeError('bug') })),
       (error) => error.partialReport?.renewed === 1,
     );
+  });
+
+  function addSeries(seriesId, fields = {}) {
+    return db.doc(`users/alice/series/${seriesId}`).set({
+      title: 'Título antigo',
+      posterPath: POSTER,
+      cachedAt: daysAgo(200),
+      watchedAt: daysAgo(300),
+      ...fields,
+    });
+  }
+
+  async function series(seriesId) {
+    return (await db.doc(`users/alice/series/${seriesId}`).get()).data();
+  }
+
+  test('deve renovar a cópia vencida da série', async () => {
+    await addSeries('1396');
+
+    await renew(fakeSource());
+
+    const { title, posterPath } = await series('1396');
+    assert.deepEqual({ title, posterPath }, { title: 'Título novo', posterPath: NEW_POSTER });
+  });
+
+  test('deve manter as marcas, a nota e o dia ao renovar a série', async () => {
+    const kept = { favoriteAt: daysAgo(250), rating: 7, watchedOn: '2039-06-15' };
+    await addSeries('1396', kept);
+
+    await renew(fakeSource());
+
+    const { title: _, posterPath: __, cachedAt: ___, ...rest } = await series('1396');
+    assert.deepEqual(rest, { watchedAt: daysAgo(300), ...kept });
+  });
+
+  // O mesmo id pode ser um filme e uma série (decisão 026).
+  test('deve buscar o filme e a série de mesmo id cada um no seu endereço', async () => {
+    await addMovie('550');
+    await addSeries('550');
+    const source = fakeSource();
+
+    await renew(source);
+
+    assert.deepEqual(source.requestedFrom, ['movies/550', 'series/550']);
+  });
+
+  test('deve apagar a série que sumiu do TMDB e manter o filme de mesmo id', async () => {
+    await addMovie('550', { ageDays: 10 });
+    await addSeries('550');
+
+    await renew(fakeSource({ 550: NOT_FOUND() }));
+
+    assert.deepEqual(
+      { movies: await movieIds(db, 'alice'), series: await series('550') },
+      { movies: ['550'], series: undefined },
+    );
+  });
+
+  test('deve somar filmes e séries no teto de escritas', async () => {
+    await addMovie('13');
+    await addSeries('1396');
+
+    const report = await renew(fakeSource(), { maxWrites: 1 });
+
+    assert.deepEqual(
+      { expired: report.expired, renewed: report.renewed, stopped: report.stopped },
+      { expired: 2, renewed: 1, stopped: 'write-limit' },
+    );
+  });
+
+  test('deve contar os 404 seguidos de filmes e séries juntos', async () => {
+    const ids = ['1', '2', '3', '4', '5'];
+    for (const id of ids.slice(0, 3)) await addMovie(id);
+    for (const id of ids.slice(3)) await addSeries(id);
+
+    const report = await renew(fakeSource(Object.fromEntries(ids.map((id) => [id, NOT_FOUND()]))));
+
+    assert.deepEqual(
+      { removed: report.removed, stopped: report.stopped },
+      { removed: 4, stopped: 'not-found-streak' },
+    );
+  });
+
+  test('deve deixar a série renovada válida para a próxima marca do app', async () => {
+    await addSeries('1396');
+    await renew(fakeSource());
+    const testEnv = await createTestEnvironment();
+
+    try {
+      const firestore = googleContext(testEnv, 'alice').firestore();
+      await assertSucceeds(updateDoc(doc(firestore, 'users/alice/series/1396'), {
+        watchlistAt: serverTimestamp(),
+      }));
+    } finally {
+      await testEnv.cleanup();
+    }
   });
 
   test('deve deixar o documento renovado válido para a próxima marca do app', async () => {
