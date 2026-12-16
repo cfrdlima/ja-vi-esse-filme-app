@@ -139,3 +139,5 @@ Ideias que surgiram e não estão no plano imediato. Marque **[prioritário]** o
 - Testes genéricos de `core/details` (`DetailsNotifier`, `TitleDetails`, `TmdbDetailsJson`) ainda na feature de filmes: mover para `test/core/details/` (`/revisar` da sessão 038)
 - Conferir num aparelho o TalkBack no seletor "Filmes | Séries" da Estante (o foco depois da troca) e a exclusão de uma conta de teste com séries marcadas; hoje só os testes automáticos cobrem (sessão 041)
 - Conferir num aparelho o TalkBack em "Onde assistir" e um título com o grupo "De graça"; hoje só os testes automáticos cobrem (sessão 042)
+- Pilha de Detalhes pelos Recomendados sem limite: as telas de baixo seguem montadas, com perto de 10 MB de pôsteres cada (estimativa, não medida). Medir e limitar a profundidade se houver relato de fechamento (auditoria da sessão 044)
+- Renovação das cópias vencidas da Estante com um pedido enxuto, sem `append_to_response`: hoje ela usa o `details()` e baixa elenco, vídeos, recomendados e semelhantes sem usar (auditoria da sessão 044)

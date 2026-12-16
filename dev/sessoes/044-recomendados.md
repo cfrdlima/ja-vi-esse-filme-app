@@ -27,7 +27,15 @@ Mostrar no fim dos Detalhes uma fileira de pôsteres "Recomendados": filmes no f
 ### Fechamento
 - [x] `flutter analyze` e `flutter test`
 - [x] Emulador: filme e série com recomendados, vários níveis de voltar, fonte grande; `append_to_response` confirmado na API real. Falta um título que use a reserva (ver Notas)
-- [ ] `/revisar` (toca rede: `security-auditor`)
+- [x] `/revisar` (toca rede: `security-auditor`): nenhum bloqueante
+
+### Achados do `/revisar` aceitos
+- [x] Teste do toque pelo leitor de tela no cartão
+- [x] Teste do filme e da série levados no `extra`, para o pôster aparecer antes dos detalhes
+- [x] Teste do caminho nas quatro origens
+- [x] Comentário do `AppRoutes` com a Estante e as listas
+- [x] Política de privacidade: imagens baixadas antes de rolar, no item do `PLANO.md`
+- [x] Memória da pilha e renovação da Estante no `BACKLOG.md`
 
 ## Decisões
 
