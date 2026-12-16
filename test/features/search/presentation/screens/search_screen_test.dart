@@ -8,6 +8,7 @@ import 'package:ja_vi_esse_filme/core/widgets/media_kind_selector.dart';
 import 'package:ja_vi_esse_filme/core/widgets/poster_skeleton.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
+import 'package:ja_vi_esse_filme/features/people/domain/entities/person_summary.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/screens/search_screen.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.dart';
@@ -17,6 +18,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/fake_movie_repository.dart';
+import '../../../../helpers/fake_person_repository.dart';
 import '../../../../helpers/fake_series_repository.dart';
 import '../../../../helpers/test_app.dart';
 
@@ -43,10 +45,12 @@ void main() {
   final l10n = lookupAppLocalizations(AppLocale.locale);
   late FakeMovieRepository repository;
   late FakeSeriesRepository seriesRepository;
+  late FakePersonRepository personRepository;
 
   setUp(() {
     repository = FakeMovieRepository();
     seriesRepository = FakeSeriesRepository();
+    personRepository = FakePersonRepository();
   });
 
   // O provider cria e descarta o notifier com a árvore, como no app: o
@@ -56,6 +60,7 @@ void main() {
       create: (_) => SearchNotifier(
         movieRepository: repository,
         seriesRepository: seriesRepository,
+        personRepository: personRepository,
       ),
       child: const SearchScreen(),
     ),
@@ -811,5 +816,54 @@ void main() {
         await expectAccessible(tester);
       });
     }
+  });
+
+  group('pessoas', () {
+    const people = [
+      PersonSummary(id: 31, name: 'Tom Hanks'),
+      PersonSummary(
+        id: 32,
+        name: 'Tom Cruise Mapother Quarto de Nome Comprido',
+      ),
+    ];
+
+    Future<void> search(WidgetTester tester, {int count = 2}) async {
+      await pumpScreen(tester);
+      await typeAndWait(tester, 'tom');
+      personRepository.completeSearch(people);
+      await answer(tester, count: count);
+    }
+
+    testWidgets('deve mostrar as pessoas acima dos títulos', (tester) async {
+      await search(tester);
+
+      expect(
+        tester.getBottomLeft(find.widgetWithText(ActionChip, 'Tom Hanks')).dy,
+        lessThan(tester.getTopLeft(find.byType(MoviePoster).first).dy),
+      );
+    });
+
+    testWidgets('sem ninguém, a faixa não deve aparecer', (tester) async {
+      await pumpScreen(tester);
+      await typeAndWait(tester, 'tom');
+      personRepository.completeSearch(const []);
+      await answer(tester);
+
+      expect(find.text(l10n.searchPeopleTitle), findsNothing);
+    });
+
+    testWidgets('sem títulos, deve apontar para as pessoas', (tester) async {
+      await search(tester, count: 0);
+
+      expect(find.text(l10n.searchOnlyPeople), findsOneWidget);
+    });
+
+    testWidgets('deve ser acessível com a fonte 2x em 320dp', (tester) async {
+      useNarrowPhone(tester);
+      useLargeFont(tester);
+      await search(tester);
+
+      await expectAccessible(tester);
+    });
   });
 }

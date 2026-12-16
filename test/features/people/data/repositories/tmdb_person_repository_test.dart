@@ -4,6 +4,7 @@ import 'package:http/testing.dart';
 import 'package:ja_vi_esse_filme/core/config/app_config.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/network/tmdb_client.dart';
+import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/people/data/datasources/person_remote_data_source.dart';
 import 'package:ja_vi_esse_filme/features/people/data/repositories/tmdb_person_repository.dart';
 
@@ -74,5 +75,48 @@ void main() {
       repositoryWith('{"name":"A"}').person(1),
       throwsA(isA<UnexpectedFailure>()),
     );
+  });
+
+  group('search', () {
+    test('deve buscar o termo sem conteúdo adulto', () async {
+      await repositoryWith(
+        readFixture('search_person_page1.json'),
+      ).search(SearchQuery('tom hanks'));
+
+      final url = requests.single.url;
+      expect(
+        (
+          url.path,
+          url.queryParameters['query'],
+          url.queryParameters['include_adult'],
+        ),
+        ('/3/search/person', 'tom hanks', 'false'),
+      );
+    });
+
+    test('deve trazer sem repetir só quem tem foto e trabalhos', () async {
+      final people = await repositoryWith(
+        readFixture('search_person_page1.json'),
+      ).search(SearchQuery('tom hanks'));
+
+      expect(
+        [
+          for (final person in people)
+            (person.id, person.name, person.photoPath),
+        ],
+        [(31, 'Tom Hanks', '/tom.jpg')],
+      );
+    });
+
+    test('deve tolerar a resposta sem lista', () async {
+      expect(await repositoryWith('{}').search(SearchQuery('tom')), isEmpty);
+    });
+
+    test('a falha deve subir tipada', () async {
+      await expectLater(
+        repositoryWith('{}', 429).search(SearchQuery('tom')),
+        throwsA(isA<RateLimitFailure>()),
+      );
+    });
   });
 }

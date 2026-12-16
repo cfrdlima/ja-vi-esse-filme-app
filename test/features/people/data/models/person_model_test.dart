@@ -136,4 +136,62 @@ void main() {
 
     expect([for (final m in person.movies) m.id], [1, 2]);
   });
+
+  test('deve trazer também o que a pessoa dirigiu ou criou, sem repetir', () {
+    final person = parse({
+      'id': 1,
+      'combined_credits': {
+        'cast': [
+          {
+            'id': 10,
+            'title': 'Atuou e dirigiu',
+            'vote_count': 50,
+            'character': 'Ele',
+            'media_type': 'movie',
+          },
+        ],
+        'crew': [
+          {
+            'id': 10,
+            'title': 'Atuou e dirigiu',
+            'vote_count': 50,
+            'job': 'Director',
+            'media_type': 'movie',
+          },
+          {
+            'id': 11,
+            'title': 'Só dirigiu',
+            'vote_count': 90,
+            'job': 'Director',
+            'media_type': 'movie',
+          },
+          {
+            'id': 12,
+            'title': 'Só produziu',
+            'vote_count': 99,
+            'job': 'Producer',
+            'media_type': 'movie',
+          },
+          {
+            'id': 13,
+            'name': 'Criou',
+            'vote_count': 5,
+            'job': 'Creator',
+            'media_type': 'tv',
+          },
+        ],
+      },
+    });
+
+    expect(
+      [
+        [for (final movie in person.movies) movie.title],
+        [for (final series in person.series) series.name],
+      ],
+      [
+        ['Só dirigiu', 'Atuou e dirigiu'],
+        ['Criou'],
+      ],
+    );
+  });
 }

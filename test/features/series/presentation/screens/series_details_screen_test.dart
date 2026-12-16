@@ -598,4 +598,61 @@ void main() {
       await expectAccessible(tester);
     });
   });
+
+  group('próximo episódio', () {
+    Future<void> pumpWith(
+      WidgetTester tester, {
+      UpcomingEpisode? next,
+      SeriesStatus? status,
+    }) async {
+      await pumpScreen(tester);
+      repository.completeDetails(
+        SeriesDetails(
+          id: 7,
+          title: 'Série',
+          overview: '',
+          nextEpisode: next,
+          status: status,
+        ),
+      );
+      await tester.pump();
+    }
+
+    testWidgets('deve dizer a data, a temporada e o episódio', (tester) async {
+      await pumpWith(
+        tester,
+        next: UpcomingEpisode(
+          season: 3,
+          number: 4,
+          airDate: DateTime(2027, 1, 10),
+        ),
+        status: SeriesStatus.returning,
+      );
+
+      expect(
+        find.text('Próximo episódio: 10/01/2027 (temporada 3, episódio 4)'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('sem data marcada, deve dizer que ainda não há', (
+      tester,
+    ) async {
+      await pumpWith(tester, status: SeriesStatus.returning);
+
+      expect(find.text(l10n.seriesNextUnknown), findsOneWidget);
+    });
+
+    testWidgets('deve dizer que a série acabou', (tester) async {
+      await pumpWith(tester, status: SeriesStatus.ended);
+
+      expect(find.text(l10n.seriesEnded), findsOneWidget);
+    });
+
+    testWidgets('deve dizer que a série foi cancelada', (tester) async {
+      await pumpWith(tester, status: SeriesStatus.canceled);
+
+      expect(find.text(l10n.seriesCanceled), findsOneWidget);
+    });
+  });
 }
