@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/config/app_config.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/network/tmdb_client.dart';
@@ -383,7 +384,7 @@ void main() {
   test('deve pedir o gênero por popularidade, sem conteúdo adulto', () async {
     await dataSourceRespondingWith(
       '{"page":2,"total_pages":3,"results":[]}',
-    ).explore(MovieGenre.comedy, page: 2);
+    ).explore(MovieGenre.comedy, const TitleFilter(), page: 2);
 
     expect(captured.url.path, '/3/discover/movie');
     expect(
@@ -403,7 +404,7 @@ void main() {
     for (final genre in MovieGenre.values) {
       await dataSourceRespondingWith(
         '{"page":1,"total_pages":1,"results":[]}',
-      ).explore(genre, page: 1);
+      ).explore(genre, const TitleFilter(), page: 1);
       ids[genre] = captured.url.queryParameters['with_genres'];
     }
 
@@ -427,5 +428,28 @@ void main() {
       MovieGenre.thriller: '53',
       MovieGenre.horror: '27',
     });
+  });
+
+  test('deve pedir todos os gêneros com o filtro escolhido', () async {
+    await dataSourceRespondingWith(
+      '{"page":1,"total_pages":1,"results":[]}',
+    ).explore(
+      null,
+      const TitleFilter(
+        country: OriginCountry.brazil,
+        rating: MinimumRating.seven,
+      ),
+      page: 1,
+    );
+
+    expect(
+      (
+        captured.url.path,
+        captured.url.queryParameters['with_genres'],
+        captured.url.queryParameters['with_origin_country'],
+        captured.url.queryParameters['vote_average.gte'],
+      ),
+      ('/3/discover/movie', null, 'BR', '7'),
+    );
   });
 }

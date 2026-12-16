@@ -242,7 +242,7 @@ void main() {
 
       expect(
         [find.byType(ActionChip), find.text(l10n.genreRomance)],
-        [findsNWidgets(MovieGenre.values.length), findsOneWidget],
+        [findsNWidgets(MovieGenre.values.length + 1), findsOneWidget],
       );
     });
 
@@ -254,7 +254,7 @@ void main() {
 
       expect(
         [find.byType(ActionChip), find.text(l10n.genreSoap)],
-        [findsNWidgets(SeriesGenre.values.length), findsOneWidget],
+        [findsNWidgets(SeriesGenre.values.length + 1), findsOneWidget],
       );
     });
 

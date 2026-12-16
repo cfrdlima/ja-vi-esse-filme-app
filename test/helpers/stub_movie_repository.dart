@@ -1,3 +1,4 @@
+import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
@@ -55,8 +56,11 @@ class StubMovieRepository implements MovieRepository {
       MovieSaga(movies: sagaMovies);
 
   @override
-  Future<MoviePage> explore(MovieGenre genre, {required int page}) async =>
-      _page;
+  Future<MoviePage> explore(
+    MovieGenre? genre,
+    TitleFilter filter, {
+    required int page,
+  }) async => _page;
 
   MoviePage get _page => MoviePage(items: movies, page: 1, totalPages: 1);
 }

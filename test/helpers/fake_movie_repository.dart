@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_category.dart';
@@ -57,12 +58,18 @@ class FakeMovieRepository implements MovieRepository {
 
   void failSaga(Object error) => _pendingSagas.removeAt(0).completeError(error);
 
-  final List<MovieGenre> requestedGenres = [];
+  final List<MovieGenre?> requestedGenres = [];
+  final List<TitleFilter> requestedFilters = [];
 
   @override
-  Future<MoviePage> explore(MovieGenre genre, {required int page}) {
+  Future<MoviePage> explore(
+    MovieGenre? genre,
+    TitleFilter filter, {
+    required int page,
+  }) {
     requestedPages.add(page);
     requestedGenres.add(genre);
+    requestedFilters.add(filter);
     return _enqueue();
   }
 

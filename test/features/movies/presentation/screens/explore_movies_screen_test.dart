@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/widgets/poster_grid.dart';
@@ -28,13 +29,16 @@ void main() {
     tapped = [];
   });
 
-  Future<void> pumpScreen(WidgetTester tester) => tester.pumpWidget(
+  Future<void> pumpScreen(
+    WidgetTester tester, {
+    MovieGenre? genre = MovieGenre.comedy,
+  }) => tester.pumpWidget(
     testApp(
       home: ChangeNotifierProvider(
         create: (_) {
           final notifier = ExploreMoviesNotifier(
             repository: repository,
-            genre: MovieGenre.comedy,
+            genre: genre,
           );
           unawaited(notifier.load());
           return notifier;
@@ -98,5 +102,61 @@ void main() {
     await tester.pump();
 
     await expectAccessible(tester);
+  });
+
+  Future<void> choose(WidgetTester tester, String filter, String option) async {
+    await tester.tap(find.widgetWithText(FilterChip, filter));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(option));
+    await tester.tap(find.text(option));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('sem gênero, deve mostrar "Todos os gêneros" na barra', (
+    tester,
+  ) async {
+    await pumpScreen(tester, genre: null);
+
+    expect(find.widgetWithText(AppBar, l10n.genresAll), findsOneWidget);
+  });
+
+  testWidgets('escolher o país e a nota deve pedir a lista com os dois', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+    repository.complete(moviePage(page: 1, totalPages: 1));
+    await tester.pump();
+
+    await choose(tester, l10n.filterCountry, l10n.countryBrazil);
+    repository.complete(moviePage(page: 1, totalPages: 1));
+    await tester.pump();
+    await choose(tester, l10n.filterRating, l10n.filterRatingAtLeast(7));
+
+    expect(repository.requestedFilters, const [
+      TitleFilter(),
+      TitleFilter(country: OriginCountry.brazil),
+      TitleFilter(country: OriginCountry.brazil, rating: MinimumRating.seven),
+    ]);
+  });
+
+  testWidgets('o vazio de um filtro deve oferecer limpar os filtros', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+    repository.complete(moviePage(page: 1, totalPages: 1));
+    await tester.pump();
+    await choose(tester, l10n.filterCountry, l10n.countryBrazil);
+    repository.complete(moviePage(page: 1, count: 0));
+    await tester.pump();
+
+    final message = find.text(l10n.exploreMoviesEmpty).evaluate().length;
+    await tester.ensureVisible(find.text(l10n.filterClear));
+    await tester.tap(find.text(l10n.filterClear));
+    await tester.pump();
+
+    expect(
+      (message, repository.requestedFilters.last),
+      (1, const TitleFilter()),
+    );
   });
 }
