@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:collection';
 
 import '../../../../core/error/failures.dart';
-import '../entities/shelf_movie.dart';
-import '../repositories/movie_copy_source.dart';
+import '../entities/shelf_title.dart';
 import '../repositories/shelf_repository.dart';
+import '../repositories/title_copy_source.dart';
 
 /// Renova com o TMDB as cópias vencidas da Estante (decisão 013), uma de
 /// cada vez para não esbarrar no limite de requisições, e cada filme uma
@@ -17,7 +17,7 @@ class ExpiredCopyRenewer {
   });
 
   final ShelfRepository _shelf;
-  final MovieCopySource _source;
+  final TitleCopySource _source;
   final DateTime Function() _now;
 
   final Set<int> _requested = {};
@@ -25,13 +25,13 @@ class ExpiredCopyRenewer {
   bool _running = false;
   bool _disposed = false;
 
-  /// Põe na fila os filmes de [movies] com a cópia vencida que ainda não
+  /// Põe na fila os filmes de [titles] com a cópia vencida que ainda não
   /// foram pedidos.
-  void renew(Iterable<ShelfMovie> movies) {
+  void renew(Iterable<ShelfTitle> titles) {
     final now = _now();
-    for (final movie in movies) {
-      final id = movie.copy.movieId;
-      if (movie.isCopyExpired(now) && _requested.add(id)) _queue.add(id);
+    for (final title in titles) {
+      final id = title.copy.titleId;
+      if (title.isCopyExpired(now) && _requested.add(id)) _queue.add(id);
     }
     if (!_running) unawaited(_drain());
   }

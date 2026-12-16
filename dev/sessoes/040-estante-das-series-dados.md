@@ -8,7 +8,7 @@ Guardar as marcas, a nota e o dia das séries em `users/{uid}/series/{seriesId}`
 ## Checklist
 
 ### Preparação
-- [ ] REFACTOR com os testes verdes: nomes neutros no que filmes e séries usam igual (`ShelfMovie` vira `ShelfTitle`, `MovieCopy` vira `TitleCopy`)
+- [x] REFACTOR com os testes verdes: nomes neutros no que filmes e séries usam igual (`ShelfMovie` vira `ShelfTitle`, `MovieCopy` vira `TitleCopy`)
 
 ### Regras e exclusão da conta
 - [ ] RED/GREEN: só o dono lê e escreve `series`, com o id do TMDB

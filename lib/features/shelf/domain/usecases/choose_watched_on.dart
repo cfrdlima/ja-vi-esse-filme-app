@@ -1,4 +1,4 @@
-import '../entities/shelf_movie.dart';
+import '../entities/shelf_title.dart';
 import '../entities/watched_on.dart';
 import '../repositories/shelf_repository.dart';
 
@@ -11,14 +11,14 @@ class ChooseWatchedOn {
   final ShelfRepository _shelf;
   final DateTime Function() _now;
 
-  /// Grava o [day] no [movie] assistido. Lança [ArgumentError] com o [day]
+  /// Grava o [day] no [title] assistido. Lança [ArgumentError] com o [day]
   /// depois de [today], sem gravar; as falhas são as do
   /// [ShelfRepository.setWatchedOn].
-  Future<void> call(ShelfMovie movie, WatchedOn day) {
+  Future<void> call(ShelfTitle title, WatchedOn day) {
     if (day.isAfter(today())) {
       throw ArgumentError.value(day, 'day', 'não pode ser no futuro');
     }
-    return _shelf.setWatchedOn(movie, day);
+    return _shelf.setWatchedOn(title, day);
   }
 
   /// O último dia que o seletor deixa escolher.

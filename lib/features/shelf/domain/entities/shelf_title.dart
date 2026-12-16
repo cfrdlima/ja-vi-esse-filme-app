@@ -1,17 +1,18 @@
-import 'movie_copy.dart';
 import 'rating.dart';
 import 'shelf_mark.dart';
+import 'title_copy.dart';
 import 'watched_on.dart';
 
-/// Um filme na Estante do usuário (decisão 013): a cópia do TMDB e quando
-/// cada marca entrou, pela hora do servidor. O filme assistido também pode
-/// ter a nota e o dia em que foi assistido (decisão 018), e o filme pode
-/// estar em listas personalizadas, com ou sem marca (decisão 019).
-final class ShelfMovie {
+/// Um filme ou uma série na Estante do usuário (decisões 013 e 026): a cópia
+/// do TMDB e quando cada marca entrou, pela hora do servidor. O título
+/// assistido também pode ter a nota e o dia em que foi assistido (decisão
+/// 018). Só o filme pode estar em listas personalizadas, com ou sem marca
+/// (decisões 019 e 026).
+final class ShelfTitle {
   /// Recusa com [ArgumentError] um filme sem marca e fora de qualquer lista
   /// (sem motivo, o documento é apagado, e o filme sai da Estante) e a
   /// [rating] ou o [watchedOn] sem a marca Assistido.
-  ShelfMovie({
+  ShelfTitle({
     required this.copy,
     required this.cachedAt,
     required Map<ShelfMark, DateTime> marks,
@@ -32,7 +33,7 @@ final class ShelfMovie {
   /// sempre abaixo disso, sem conta de calendário.
   static const copyMaxAge = Duration(days: 180);
 
-  final MovieCopy copy;
+  final TitleCopy copy;
 
   /// Quando a [copy] foi escrita, para contar o [copyMaxAge].
   final DateTime cachedAt;
@@ -85,7 +86,7 @@ final class ShelfMovie {
 
   @override
   bool operator ==(Object other) =>
-      other is ShelfMovie &&
+      other is ShelfTitle &&
       other.copy == copy &&
       other.cachedAt == cachedAt &&
       other.rating == rating &&

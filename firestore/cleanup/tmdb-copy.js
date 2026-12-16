@@ -1,5 +1,5 @@
 // Cópia do título e do pôster de um filme pelo TMDB, do mesmo jeito que o
-// app faz (TmdbMovieCopySource e MovieCopy): título em pt-BR com o original
+// app faz (TmdbMovieCopySource e TitleCopy): título em pt-BR com o original
 // de reserva, cortado em 300 unidades UTF-16, e o pôster só no formato do
 // TMDB. Diferença aceita: um título pt-BR só com espaços cai no original
 // aqui, e no app vira falha (emenda da decisão 017).

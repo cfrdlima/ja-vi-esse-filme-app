@@ -2,10 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/list_name.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_list.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/usecases/add_movie_to_list.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/usecases/create_movie_list.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/state/add_to_list_notifier.dart';
@@ -18,7 +18,7 @@ void main() {
   late ValueNotifier<ShelfEntry?> entry;
   late AddToListNotifier notifier;
 
-  final copy = MovieCopy(movieId: 550, title: 'Clube da Luta');
+  final copy = TitleCopy(titleId: 550, title: 'Clube da Luta');
   final terror = MovieList(
     id: 'Lst0aBcDeFgHiJkLmNoP',
     name: ListName('Terror'),
@@ -30,7 +30,7 @@ void main() {
   final at = DateTime.utc(2026, 11);
 
   ShelfEntry inLists(Set<MovieList> movieLists) => OnShelf(
-    ShelfMovie(
+    ShelfTitle(
       copy: copy,
       cachedAt: at,
       marks: const {},

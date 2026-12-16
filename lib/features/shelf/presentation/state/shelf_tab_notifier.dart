@@ -5,8 +5,8 @@ import 'package:flutter/foundation.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/paging/paged_state.dart';
 import '../../../auth/domain/entities/auth_state.dart';
-import '../../domain/entities/shelf_movie.dart';
 import '../../domain/entities/shelf_page.dart';
+import '../../domain/entities/shelf_title.dart';
 import '../../domain/usecases/expired_copy_renewer.dart';
 import 'shelf_tab_state.dart';
 
@@ -54,7 +54,7 @@ class ShelfTabNotifier extends ChangeNotifier {
 
   /// Os últimos filmes mostrados, para manter a tela enquanto o limite
   /// maior não chega e quando um erro chega depois deles.
-  List<ShelfMovie>? _movies;
+  List<ShelfTitle>? _movies;
   bool _hasMore = false;
   bool _disposed = false;
 
@@ -106,7 +106,7 @@ class ShelfTabNotifier extends ChangeNotifier {
   void _subscribe() {
     unawaited(_shelfSubscription?.cancel());
     _emit(switch (_movies) {
-      final List<ShelfMovie> movies when movies.isNotEmpty => ShelfTabReady(
+      final List<ShelfTitle> movies when movies.isNotEmpty => ShelfTabReady(
         movies: movies,
         hasMore: _hasMore,
         nextPage: const NextPageLoading(),
@@ -119,14 +119,14 @@ class ShelfTabNotifier extends ChangeNotifier {
   }
 
   void _onPage(ShelfPage page) {
-    _movies = page.movies;
+    _movies = page.titles;
     _hasMore = page.hasMore;
-    _renewer?.renew(page.movies);
+    _renewer?.renew(page.titles);
     _emit(
-      page.movies.isEmpty && !page.hasMore
+      page.titles.isEmpty && !page.hasMore
           ? const ShelfTabEmpty()
           : ShelfTabReady(
-              movies: page.movies,
+              movies: page.titles,
               hasMore: page.hasMore,
               capped: page.hasMore && _limit >= maxLimit,
             ),
@@ -139,7 +139,7 @@ class ShelfTabNotifier extends ChangeNotifier {
         : const UnexpectedFailure('erro fora da Estante na aba');
     // Sem filmes na tela, o erro ocupa a aba, com o "tentar de novo".
     _emit(switch (_movies) {
-      final List<ShelfMovie> movies when movies.isNotEmpty => ShelfTabReady(
+      final List<ShelfTitle> movies when movies.isNotEmpty => ShelfTabReady(
         movies: movies,
         hasMore: _hasMore,
         nextPage: NextPageFailed(failure),

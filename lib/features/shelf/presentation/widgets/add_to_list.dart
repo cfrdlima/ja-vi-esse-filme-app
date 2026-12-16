@@ -8,8 +8,8 @@ import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/retry_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/widgets/sign_in_sheet.dart';
-import '../../domain/entities/movie_copy.dart';
 import '../../domain/entities/shelf_entry.dart';
+import '../../domain/entities/title_copy.dart';
 import '../../domain/repositories/movie_lists_repository.dart';
 import '../../domain/usecases/add_movie_to_list.dart';
 import '../../domain/usecases/create_movie_list.dart';
@@ -26,7 +26,7 @@ import 'list_rows_skeleton.dart';
 class AddToListButton extends StatelessWidget {
   const AddToListButton({required this.copy, super.key});
 
-  final MovieCopy copy;
+  final TitleCopy copy;
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +42,7 @@ class AddToListButton extends StatelessWidget {
         valueListenable: marks.confirmedEntry,
         builder: (context, entry, _) => _Button(
           inLists: switch (entry) {
-            OnShelf(:final movie) => movie.listIds.isNotEmpty,
+            OnShelf(title: final movie) => movie.listIds.isNotEmpty,
             _ => false,
           },
           onPressed: () => unawaited(_open(context)),

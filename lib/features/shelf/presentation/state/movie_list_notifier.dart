@@ -7,9 +7,9 @@ import '../../../auth/domain/entities/auth_state.dart';
 import '../../domain/entities/list_name.dart';
 import '../../domain/entities/movie_list.dart';
 import '../../domain/entities/shelf_entry.dart';
-import '../../domain/entities/shelf_movie.dart';
-import '../../domain/repositories/movie_copy_source.dart';
+import '../../domain/entities/shelf_title.dart';
 import '../../domain/repositories/movie_lists_repository.dart';
+import '../../domain/repositories/title_copy_source.dart';
 import '../../domain/usecases/add_movie_to_list.dart';
 import 'movie_list_state.dart';
 
@@ -36,7 +36,7 @@ class MovieListNotifier extends ChangeNotifier {
   final String _listId;
   final MovieListsRepository _lists;
   final AddMovieToList _addMovie;
-  final MovieCopySource _copySource;
+  final TitleCopySource _copySource;
   final DateTime Function() _now;
   late final StreamSubscription<AuthState> _accountSubscription;
   StreamSubscription<List<MovieList>>? _listsSubscription;
@@ -87,7 +87,7 @@ class MovieListNotifier extends ChangeNotifier {
   }
 
   /// Tira o [movie] da lista; ele some da grade pelo stream.
-  Future<void> removeMovie(ShelfMovie movie) async {
+  Future<void> removeMovie(ShelfTitle movie) async {
     if (_confirmed case final list?) {
       await _lists.removeFromList(movie, list);
     }
@@ -96,11 +96,11 @@ class MovieListNotifier extends ChangeNotifier {
   /// Põe de volta o filme tirado, que entra no topo: a hora é a do servidor.
   /// Com a cópia vencida, busca outra no TMDB: regravar a velha renovaria o
   /// prazo de dados de mais de 6 meses (decisão 013).
-  Future<void> undoRemove(ShelfMovie movie) async {
+  Future<void> undoRemove(ShelfTitle movie) async {
     final list = _confirmed;
     if (list == null) return;
     final copy = movie.isCopyExpired(_now())
-        ? await _copySource.fetchCopy(movie.copy.movieId)
+        ? await _copySource.fetchCopy(movie.copy.titleId)
         : movie.copy;
     await _addMovie(copy, list, current: const NotOnShelf());
   }

@@ -1,19 +1,19 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/repositories/unavailable_shelf_repository.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/watched_on.dart';
 
 void main() {
   const repository = UnavailableShelfRepository();
-  final copy = MovieCopy(movieId: 550, title: 'Clube da Luta');
+  final copy = TitleCopy(titleId: 550, title: 'Clube da Luta');
 
   test('deve falhar a leitura com SignInRequiredFailure', () async {
     await expectLater(
-      repository.watchMovie(550),
+      repository.watchTitle(550),
       emitsError(isA<SignInRequiredFailure>()),
     );
   });
@@ -33,7 +33,7 @@ void main() {
   });
 
   test('deve falhar o desmarcar com SignInRequiredFailure', () async {
-    final movie = ShelfMovie(
+    final movie = ShelfTitle(
       copy: copy,
       cachedAt: DateTime.utc(2026, 11),
       marks: {ShelfMark.watched: DateTime.utc(2026, 11)},
@@ -52,7 +52,7 @@ void main() {
     );
   });
 
-  final watched = ShelfMovie(
+  final watched = ShelfTitle(
     copy: copy,
     cachedAt: DateTime.utc(2026, 11),
     marks: {ShelfMark.watched: DateTime.utc(2026, 11)},

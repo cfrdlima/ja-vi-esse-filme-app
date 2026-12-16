@@ -10,10 +10,10 @@ import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_reposito
 import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_notifier.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/widgets/google_sign_in_button.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/list_name.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_list.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/movie_lists_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/widgets/shelf_marks_section.dart';
@@ -29,7 +29,7 @@ import '../../../../helpers/test_app.dart';
 void main() {
   final l10n = lookupAppLocalizations(AppLocale.locale);
   final ana = AppUser(uid: 'ana123', displayName: 'Ana');
-  final copy = MovieCopy(movieId: 550, title: 'Clube da Luta');
+  final copy = TitleCopy(titleId: 550, title: 'Clube da Luta');
   final terror = MovieList(
     id: 'Lst0aBcDeFgHiJkLmNoP',
     name: ListName('Terror'),
@@ -93,7 +93,7 @@ void main() {
   }
 
   ShelfEntry inTerror() => OnShelf(
-    ShelfMovie(
+    ShelfTitle(
       copy: copy,
       cachedAt: DateTime.utc(2026, 11),
       marks: const {},

@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/rating.dart';
 import '../../domain/entities/shelf_mark.dart';
-import '../../domain/entities/shelf_movie.dart';
+import '../../domain/entities/shelf_title.dart';
 import '../../domain/entities/watched_on.dart';
 import '../../domain/repositories/shelf_repository.dart';
 import '../../domain/usecases/choose_watched_on.dart';
@@ -33,9 +33,9 @@ class WatchedDiaryNotifier extends ChangeNotifier {
 
   final ShelfRepository _shelf;
   final ChooseWatchedOn _chooseWatchedOn;
-  final ValueListenable<ShelfMovie?> _watchedMovie;
+  final ValueListenable<ShelfTitle?> _watchedMovie;
 
-  ShelfMovie? _movie;
+  ShelfTitle? _movie;
   _Pending<Rating>? _rating;
   _Pending<WatchedOn>? _watchedOn;
   int _writeCount = 0;
@@ -97,7 +97,7 @@ class WatchedDiaryNotifier extends ChangeNotifier {
   void retryWrite() => _failed?.retry();
 
   /// Nulo depois do dispose ou sem o filme assistido: não há o que gravar.
-  ShelfMovie? _writableMovie() => _disposed ? null : _movie;
+  ShelfTitle? _writableMovie() => _disposed ? null : _movie;
 
   void _writeRating(Rating? rating) {
     final movie = _writableMovie();

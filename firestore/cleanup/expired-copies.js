@@ -8,7 +8,7 @@ import {
 } from './tmdb-copy.js';
 
 // Prazo da cópia do TMDB (§1.C dos termos), o mesmo do app
-// (ShelfMovie.copyMaxAge) e da decisão 013.
+// (ShelfTitle.copyMaxAge) e da decisão 013.
 const COPY_MAX_AGE_DAYS = 180;
 const DAY_MS = 24 * 60 * 60 * 1000;
 

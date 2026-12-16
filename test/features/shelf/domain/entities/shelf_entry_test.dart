@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 
 void main() {
-  ShelfMovie movie() => ShelfMovie(
-    copy: MovieCopy(movieId: 550, title: 'Clube da Luta'),
+  ShelfTitle movie() => ShelfTitle(
+    copy: TitleCopy(titleId: 550, title: 'Clube da Luta'),
     cachedAt: DateTime.utc(2026, 11, 1),
     marks: {ShelfMark.watched: DateTime.utc(2026, 11, 2)},
   );

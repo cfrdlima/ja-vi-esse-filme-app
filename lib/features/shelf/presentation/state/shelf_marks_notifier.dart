@@ -4,14 +4,14 @@ import 'package:flutter/foundation.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../auth/domain/entities/auth_state.dart';
-import '../../domain/entities/movie_copy.dart';
 import '../../domain/entities/shelf_entry.dart';
 import '../../domain/entities/shelf_mark.dart';
-import '../../domain/entities/shelf_movie.dart';
+import '../../domain/entities/shelf_title.dart';
+import '../../domain/entities/title_copy.dart';
 import '../../domain/repositories/shelf_repository.dart';
 import 'shelf_marks_state.dart';
 
-/// As marcas de um filme nos Detalhes. Segue o `watchMovie` da conta logada
+/// As marcas de um filme nos Detalhes. Segue o `watchTitle` da conta logada
 /// e assina de novo quando a conta muda, porque o stream fica preso ao `uid`
 /// de quando foi aberto (sessão 021).
 ///
@@ -33,7 +33,7 @@ class ShelfMarksNotifier extends ChangeNotifier {
   }
 
   final ShelfRepository _shelf;
-  final MovieCopy _copy;
+  final TitleCopy _copy;
   late final StreamSubscription<AuthState> _accountSubscription;
   StreamSubscription<ShelfEntry>? _watchSubscription;
 
@@ -66,12 +66,12 @@ class ShelfMarksNotifier extends ChangeNotifier {
   ShelfMarksState _state = const ShelfMarksLoading();
   ShelfMarksState get state => _state;
 
-  final _watchedMovie = ValueNotifier<ShelfMovie?>(null);
+  final _watchedMovie = ValueNotifier<ShelfTitle?>(null);
 
   /// O filme que a nota e o dia usam (decisão 018): o último confirmado pela
   /// Estante, só enquanto a tela mostra o Assistido ligado e a Estante já o
   /// confirmou. Nulo nos outros casos, inclusive deslogado.
-  ValueListenable<ShelfMovie?> get watchedMovie => _watchedMovie;
+  ValueListenable<ShelfTitle?> get watchedMovie => _watchedMovie;
 
   final _confirmedEntry = ValueNotifier<ShelfEntry?>(null);
 
@@ -129,7 +129,7 @@ class ShelfMarksNotifier extends ChangeNotifier {
     _uid = uid;
     _emit(const ShelfMarksLoading());
     _watchSubscription = _shelf
-        .watchMovie(_copy.movieId)
+        .watchTitle(_copy.titleId)
         .listen(_onEntry, onError: _onWatchError, onDone: _onWatchDone);
   }
 
@@ -185,7 +185,9 @@ class ShelfMarksNotifier extends ChangeNotifier {
     final Future<void> write;
     if (marked) {
       write = _shelf.addMark(_copy, mark);
-    } else if (entry case OnShelf(:final movie) when movie.isMarked(mark)) {
+    } else if (entry case OnShelf(
+      title: final movie,
+    ) when movie.isMarked(mark)) {
       write = _shelf.removeMark(movie, mark);
     } else {
       // Tirar o que a Estante ainda não confirmou deixaria o pedido de pôr
@@ -234,7 +236,7 @@ class ShelfMarksNotifier extends ChangeNotifier {
   }
 
   bool _isConfirmed(ShelfMark mark) => switch (_confirmed) {
-    OnShelf(:final movie) => movie.isMarked(mark),
+    OnShelf(title: final movie) => movie.isMarked(mark),
     _ => false,
   };
 
@@ -252,7 +254,7 @@ class ShelfMarksNotifier extends ChangeNotifier {
     notifyListeners();
     _confirmedEntry.value = _confirmed;
     _watchedMovie.value = switch ((state, _confirmed)) {
-      (final ShelfMarksReady ready, OnShelf(:final movie))
+      (final ShelfMarksReady ready, OnShelf(title: final movie))
           when ready.isMarked(ShelfMark.watched) &&
               movie.isMarked(ShelfMark.watched) =>
         movie,

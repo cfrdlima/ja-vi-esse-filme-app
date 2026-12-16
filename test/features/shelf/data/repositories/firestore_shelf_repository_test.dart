@@ -5,13 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/firestore/user_data_write_lock.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/gateways/shelf_gateway.dart';
-import 'package:ja_vi_esse_filme/features/shelf/data/models/shelf_movie_model.dart';
+import 'package:ja_vi_esse_filme/features/shelf/data/models/shelf_title_model.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/repositories/firestore_shelf_repository.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/watched_on.dart';
 
 /// Grava as chamadas e devolve o que o teste mandar.
@@ -25,7 +25,7 @@ class _FakeShelfGateway implements ShelfGateway {
   Object? updateFailure;
 
   @override
-  Stream<Map<String, Object?>> watchMovie(String uid, int movieId) {
+  Stream<Map<String, Object?>> watchTitle(String uid, int movieId) {
     calls.add('watch $uid $movieId');
     return documents.stream;
   }
@@ -43,14 +43,14 @@ class _FakeShelfGateway implements ShelfGateway {
   }
 
   @override
-  Future<void> mergeMovie(
+  Future<void> mergeTitle(
     String uid,
     int movieId,
     Map<String, FieldWrite> fields,
   ) => _record('merge $uid $movieId', fields);
 
   @override
-  Future<void> updateMovie(
+  Future<void> updateTitle(
     String uid,
     int movieId,
     Map<String, FieldWrite> fields,
@@ -60,7 +60,7 @@ class _FakeShelfGateway implements ShelfGateway {
   }
 
   @override
-  Future<void> deleteMovie(String uid, int movieId) =>
+  Future<void> deleteTitle(String uid, int movieId) =>
       _record('delete $uid $movieId', null);
 
   Future<void> close() async {
@@ -86,10 +86,10 @@ void main() {
   String? uid;
   late FirestoreShelfRepository repository;
 
-  final copy = MovieCopy(movieId: 550, title: 'Clube da Luta');
+  final copy = TitleCopy(titleId: 550, title: 'Clube da Luta');
   final watchedAt = DateTime.utc(2026, 11, 2);
 
-  ShelfMovie movieWith(Set<ShelfMark> marks) => ShelfMovie(
+  ShelfTitle movieWith(Set<ShelfMark> marks) => ShelfTitle(
     copy: copy,
     cachedAt: DateTime.utc(2026, 11, 1),
     marks: {for (final mark in marks) mark: watchedAt},
@@ -110,25 +110,25 @@ void main() {
 
   tearDown(() => gateway.close());
 
-  group('watchMovie', () {
+  group('watchTitle', () {
     test('deve falhar com SignInRequiredFailure sem ninguém logado', () {
       uid = null;
 
       expect(
-        repository.watchMovie(550),
+        repository.watchTitle(550),
         emitsError(isA<SignInRequiredFailure>()),
       );
     });
 
     test('deve observar o filme do usuário logado', () async {
-      final subscription = repository.watchMovie(550).listen((_) {});
+      final subscription = repository.watchTitle(550).listen((_) {});
       await subscription.cancel();
 
       expect(gateway.calls, ['watch alice 550']);
     });
 
     test('deve emitir o filme na Estante a partir do documento', () async {
-      final entries = repository.watchMovie(550);
+      final entries = repository.watchTitle(550);
       final next = entries.first;
 
       gateway.documents.add({'title': 'Clube da Luta', 'watchedAt': watchedAt});
@@ -137,7 +137,7 @@ void main() {
     });
 
     test('deve emitir fora da Estante sem documento', () async {
-      final next = repository.watchMovie(550).first;
+      final next = repository.watchTitle(550).first;
 
       gateway.documents.add({});
 
@@ -145,18 +145,18 @@ void main() {
     });
 
     test('deve emitir UnexpectedFailure com o documento ilegível', () {
-      final entries = repository.watchMovie(550);
+      final entries = repository.watchTitle(550);
 
       expect(entries, emitsError(isA<UnexpectedFailure>()));
       gateway.documents.add({'watchedAt': watchedAt});
     });
 
     test('deve emitir UnexpectedFailure com um movieId fora das regras', () {
-      expect(repository.watchMovie(0), emitsError(isA<UnexpectedFailure>()));
+      expect(repository.watchTitle(0), emitsError(isA<UnexpectedFailure>()));
     });
 
     test('deve traduzir o erro do Firestore no stream', () {
-      final entries = repository.watchMovie(550);
+      final entries = repository.watchTitle(550);
 
       expect(entries, emitsError(isA<NetworkFailure>()));
       gateway.documents.addError(_firestoreError('unavailable'));
@@ -201,7 +201,7 @@ void main() {
 
       expect(
         repository.watchShelf(ShelfMark.watched, limit: 2),
-        emits(ShelfMovieModel.pageFrom(documents, limit: 2)),
+        emits(ShelfTitleModel.pageFrom(documents, limit: 2)),
       );
       gateway.shelfDocuments.add(documents);
     });
@@ -256,7 +256,7 @@ void main() {
 
       expect(
         gateway.lastFields,
-        ShelfMovieModel.markFields(copy, ShelfMark.watched),
+        ShelfTitleModel.markFields(copy, ShelfMark.watched),
       );
     });
 
@@ -299,7 +299,7 @@ void main() {
 
       expect(
         gateway.lastFields,
-        ShelfMovieModel.unmarkFields(ShelfMark.favorite),
+        ShelfTitleModel.unmarkFields(ShelfMark.favorite),
       );
     });
 
@@ -329,7 +329,7 @@ void main() {
 
     // O filme continua numa lista (decisão 019).
     test('deve atualizar, e não apagar, o filme numa lista', () async {
-      final movie = ShelfMovie(
+      final movie = ShelfTitle(
         copy: copy,
         cachedAt: DateTime.utc(2026, 11, 1),
         marks: {ShelfMark.watched: watchedAt},
@@ -372,26 +372,26 @@ void main() {
   // assistido.
   final day = WatchedOn(year: 2026, month: 11, day: 1);
   final personalWrites =
-      <(String, Future<void> Function(ShelfMovie), Map<String, FieldWrite>)>[
+      <(String, Future<void> Function(ShelfTitle), Map<String, FieldWrite>)>[
         (
           'rate',
           (movie) => repository.rate(movie, Rating(7)),
-          ShelfMovieModel.ratingFields(Rating(7)),
+          ShelfTitleModel.ratingFields(Rating(7)),
         ),
         (
           'clearRating',
           (movie) => repository.clearRating(movie),
-          ShelfMovieModel.noRatingFields(),
+          ShelfTitleModel.noRatingFields(),
         ),
         (
           'setWatchedOn',
           (movie) => repository.setWatchedOn(movie, day),
-          ShelfMovieModel.watchedOnFields(day),
+          ShelfTitleModel.watchedOnFields(day),
         ),
         (
           'clearWatchedOn',
           (movie) => repository.clearWatchedOn(movie),
-          ShelfMovieModel.noWatchedOnFields(),
+          ShelfTitleModel.noWatchedOnFields(),
         ),
       ];
 
@@ -478,7 +478,7 @@ void main() {
     test('deve atualizar só a cópia do model', () async {
       await repository.renewCopy(copy);
 
-      expect(gateway.lastFields, ShelfMovieModel.copyFields(copy));
+      expect(gateway.lastFields, ShelfTitleModel.copyFields(copy));
     });
 
     test('deve aceitar o documento que já não existe', () async {
@@ -605,7 +605,7 @@ void main() {
   group('closeStreams', () {
     test('deve encerrar os streams abertos', () async {
       final done = Completer<void>();
-      repository.watchMovie(550).listen(null, onDone: done.complete);
+      repository.watchTitle(550).listen(null, onDone: done.complete);
       await pumpEventQueue();
 
       await repository.closeStreams();
@@ -615,7 +615,7 @@ void main() {
     });
 
     test('deve parar de ouvir o Firestore', () async {
-      repository.watchMovie(550).listen(null);
+      repository.watchTitle(550).listen(null);
       await pumpEventQueue();
 
       await repository.closeStreams();
@@ -624,20 +624,20 @@ void main() {
     });
 
     test('deve contar o stream só depois de alguém ouvir', () {
-      repository.watchMovie(550);
+      repository.watchTitle(550);
 
       expect(repository.openStreamCount, 0);
     });
 
     test('deve contar o stream que alguém ouve', () async {
-      repository.watchMovie(550).listen(null);
+      repository.watchTitle(550).listen(null);
       await pumpEventQueue();
 
       expect(repository.openStreamCount, 1);
     });
 
     test('deve esquecer o stream que quem ouvia cancelou', () async {
-      final subscription = repository.watchMovie(550).listen(null);
+      final subscription = repository.watchTitle(550).listen(null);
       await pumpEventQueue();
 
       await subscription.cancel();
@@ -646,7 +646,7 @@ void main() {
     });
 
     test('deve esquecer o stream que o Firestore encerrou', () async {
-      repository.watchMovie(550).listen(null);
+      repository.watchTitle(550).listen(null);
       await pumpEventQueue();
 
       await gateway.close();
@@ -657,7 +657,7 @@ void main() {
 
     // Com quem ouve pausado, esperar o fim do stream travaria o logout.
     test('deve concluir com o stream pausado', () async {
-      repository.watchMovie(550).listen(null).pause();
+      repository.watchTitle(550).listen(null).pause();
       await pumpEventQueue();
 
       await expectLater(

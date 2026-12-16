@@ -1,10 +1,10 @@
 import '../../../../core/error/failures.dart';
-import '../../domain/entities/movie_copy.dart';
 import '../../domain/entities/rating.dart';
 import '../../domain/entities/shelf_entry.dart';
 import '../../domain/entities/shelf_mark.dart';
-import '../../domain/entities/shelf_movie.dart';
 import '../../domain/entities/shelf_page.dart';
+import '../../domain/entities/shelf_title.dart';
+import '../../domain/entities/title_copy.dart';
 import '../../domain/entities/watched_on.dart';
 import '../../domain/repositories/shelf_repository.dart';
 
@@ -15,7 +15,7 @@ final class UnavailableShelfRepository implements ShelfRepository {
   const UnavailableShelfRepository();
 
   @override
-  Stream<ShelfEntry> watchMovie(int movieId) =>
+  Stream<ShelfEntry> watchTitle(int titleId) =>
       Stream.error(const SignInRequiredFailure());
 
   @override
@@ -23,34 +23,34 @@ final class UnavailableShelfRepository implements ShelfRepository {
       Stream.error(const SignInRequiredFailure());
 
   @override
-  Future<void> addMark(MovieCopy copy, ShelfMark mark) async =>
+  Future<void> addMark(TitleCopy copy, ShelfMark mark) async =>
       throw const SignInRequiredFailure();
 
   @override
-  Future<void> removeMark(ShelfMovie movie, ShelfMark mark) async =>
+  Future<void> removeMark(ShelfTitle title, ShelfMark mark) async =>
       throw const SignInRequiredFailure();
 
   @override
-  Future<void> renewCopy(MovieCopy copy) async =>
+  Future<void> renewCopy(TitleCopy copy) async =>
       throw const SignInRequiredFailure();
 
   @override
-  Future<void> rate(ShelfMovie movie, Rating rating) async =>
+  Future<void> rate(ShelfTitle title, Rating rating) async =>
       throw const SignInRequiredFailure();
 
   @override
-  Future<void> clearRating(ShelfMovie movie) async =>
+  Future<void> clearRating(ShelfTitle title) async =>
       throw const SignInRequiredFailure();
 
   @override
-  Future<void> setWatchedOn(ShelfMovie movie, WatchedOn day) async =>
+  Future<void> setWatchedOn(ShelfTitle title, WatchedOn day) async =>
       throw const SignInRequiredFailure();
 
   @override
-  Future<void> clearWatchedOn(ShelfMovie movie) async =>
+  Future<void> clearWatchedOn(ShelfTitle title) async =>
       throw const SignInRequiredFailure();
 
-  /// O [watchMovie] e o [watchShelf] daqui já nascem com erro: não há stream
+  /// O [watchTitle] e o [watchShelf] daqui já nascem com erro: não há stream
   /// para fechar.
   @override
   Future<void> closeStreams() async {}

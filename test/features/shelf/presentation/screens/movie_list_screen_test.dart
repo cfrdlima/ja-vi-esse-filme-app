@@ -8,13 +8,13 @@ import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/list_name.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_list.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_page.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/movie_copy_source.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/movie_lists_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_repository.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/title_copy_source.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/screens/movie_list_screen.dart';
 import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
@@ -25,9 +25,9 @@ import '../../../../helpers/fake_movie_lists_repository.dart';
 import '../../../../helpers/fake_shelf_repository.dart';
 import '../../../../helpers/test_app.dart';
 
-class _SilentCopySource implements MovieCopySource {
+class _SilentCopySource implements TitleCopySource {
   @override
-  Future<MovieCopy> fetchCopy(int movieId) =>
+  Future<TitleCopy> fetchCopy(int movieId) =>
       Future.error(const NetworkFailure());
 }
 
@@ -43,8 +43,8 @@ void main() {
   late FakeShelfRepository shelf;
   late FakeAuthRepository auth;
 
-  ShelfMovie movie(int id) => ShelfMovie(
-    copy: MovieCopy(movieId: id, title: 'Filme $id'),
+  ShelfTitle movie(int id) => ShelfTitle(
+    copy: TitleCopy(titleId: id, title: 'Filme $id'),
     cachedAt: DateTime.now().toUtc(),
     marks: const {},
     lists: {terror.id: DateTime.utc(2026, 11)},
@@ -93,7 +93,7 @@ void main() {
         Provider<AuthRepository>.value(value: auth),
         Provider<ShelfRepository>.value(value: shelf),
         Provider<MovieListsRepository>.value(value: lists),
-        Provider<MovieCopySource>.value(value: _SilentCopySource()),
+        Provider<TitleCopySource>.value(value: _SilentCopySource()),
       ],
       child: testRouterApp(
         routerConfig: router,
@@ -117,8 +117,8 @@ void main() {
     await tester.pump();
   }
 
-  Future<void> emitPage(WidgetTester tester, List<ShelfMovie> movies) async {
-    lists.emitPage(ShelfPage(movies: movies, hasMore: false));
+  Future<void> emitPage(WidgetTester tester, List<ShelfTitle> movies) async {
+    lists.emitPage(ShelfPage(titles: movies, hasMore: false));
     await tester.pump();
     await tester.pump();
   }
@@ -181,7 +181,7 @@ void main() {
 
     await removeByLongPress(tester);
 
-    expect(lists.writes.single.movie?.copy.movieId, 550);
+    expect(lists.writes.single.movie?.copy.titleId, 550);
   });
 
   testWidgets('deve avisar o filme tirado com o desfazer', (tester) async {

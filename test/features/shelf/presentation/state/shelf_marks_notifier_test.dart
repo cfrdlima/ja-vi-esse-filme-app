@@ -4,10 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/state/shelf_marks_notifier.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/state/shelf_marks_state.dart';
 
@@ -20,9 +20,9 @@ void main() {
 
   final ana = AppUser(uid: 'ana123', displayName: 'Ana');
   final bia = AppUser(uid: 'bia456', displayName: 'Bia');
-  final copy = MovieCopy(movieId: 550, title: 'Clube da Luta');
+  final copy = TitleCopy(titleId: 550, title: 'Clube da Luta');
 
-  ShelfMovie movieWith(Set<ShelfMark> marks) => ShelfMovie(
+  ShelfTitle movieWith(Set<ShelfMark> marks) => ShelfTitle(
     copy: copy,
     cachedAt: DateTime.utc(2026, 11),
     marks: {for (final mark in marks) mark: DateTime.utc(2026, 11)},
@@ -79,7 +79,7 @@ void main() {
     test('deve assinar o filme da cópia quando a conta entra', () async {
       await signInAs(ana);
 
-      expect(shelf.watchedMovieIds, [550]);
+      expect(shelf.watchedTitleIds, [550]);
     });
 
     test(

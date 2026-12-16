@@ -11,14 +11,14 @@ import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_reposito
 import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_notifier.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/widgets/google_sign_in_button.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/list_name.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_list.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_page.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/movie_copy_source.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/movie_lists_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_repository.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/title_copy_source.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/screens/shelf_screen.dart';
 import 'package:provider/provider.dart';
 
@@ -29,11 +29,11 @@ import '../../../../helpers/fake_shelf_repository.dart';
 import '../../../../helpers/test_app.dart';
 
 /// Falha na hora sem rede: a renovação para e não mexe na tela.
-class _SilentCopySource implements MovieCopySource {
+class _SilentCopySource implements TitleCopySource {
   final List<int> requestedIds = [];
 
   @override
-  Future<MovieCopy> fetchCopy(int movieId) {
+  Future<TitleCopy> fetchCopy(int movieId) {
     requestedIds.add(movieId);
     return Future.error(const NetworkFailure());
   }
@@ -47,10 +47,10 @@ void main() {
 
   final ana = AppUser(uid: 'ana123', displayName: 'Ana');
 
-  ShelfMovie movie(int id, {DateTime? cachedAt, String? posterPath}) =>
-      ShelfMovie(
-        copy: MovieCopy(
-          movieId: id,
+  ShelfTitle movie(int id, {DateTime? cachedAt, String? posterPath}) =>
+      ShelfTitle(
+        copy: TitleCopy(
+          titleId: id,
           title: 'Filme $id',
           posterPath: posterPath,
         ),
@@ -58,8 +58,8 @@ void main() {
         marks: {ShelfMark.watched: DateTime.utc(2026, 11)},
       );
 
-  ShelfPage page(List<ShelfMovie> movies, {bool hasMore = false}) =>
-      ShelfPage(movies: movies, hasMore: hasMore);
+  ShelfPage page(List<ShelfTitle> movies, {bool hasMore = false}) =>
+      ShelfPage(titles: movies, hasMore: hasMore);
 
   setUp(() {
     shelf = FakeShelfRepository();
@@ -104,7 +104,7 @@ void main() {
         Provider<AuthRepository>.value(value: auth),
         Provider<ShelfRepository>.value(value: shelf),
         Provider<MovieListsRepository>.value(value: lists),
-        Provider<MovieCopySource>.value(value: source),
+        Provider<TitleCopySource>.value(value: source),
         ChangeNotifierProvider(
           create: (_) => SessionNotifier(repository: auth),
         ),

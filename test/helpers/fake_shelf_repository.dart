@@ -1,11 +1,11 @@
 import 'dart:async';
 
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_page.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/watched_on.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_repository.dart';
 
@@ -17,10 +17,10 @@ final class FakeShelfWrite {
   final ShelfMark mark;
 
   /// O filme passado ao `removeMark`; nulo num `addMark`.
-  final ShelfMovie? movie;
+  final ShelfTitle? movie;
 
   /// A cópia passada ao `addMark`; nula num `removeMark`.
-  final MovieCopy? copy;
+  final TitleCopy? copy;
 
   final _completer = Completer<void>();
 
@@ -38,7 +38,7 @@ final class FakePersonalWrite {
   FakePersonalWrite._(this.field, {required this.movie, required this.value});
 
   final PersonalField field;
-  final ShelfMovie movie;
+  final ShelfTitle movie;
   final Object? value;
 
   final _completer = Completer<void>();
@@ -50,17 +50,17 @@ final class FakePersonalWrite {
 
 enum PersonalField { rating, watchedOn }
 
-/// Estante controlada pelo teste: cada `watchMovie` abre um stream que o
+/// Estante controlada pelo teste: cada `watchTitle` abre um stream que o
 /// teste alimenta por [emit] e [emitError], e cada escrita fica pendente em
 /// [writes] até o teste completá-la.
 class FakeShelfRepository implements ShelfRepository {
   final List<StreamController<ShelfEntry>> _watches = [];
-  final List<int> watchedMovieIds = [];
+  final List<int> watchedTitleIds = [];
   final List<FakeShelfWrite> writes = [];
 
   int get watchCalls => _watches.length;
 
-  /// Se o último `watchMovie` ainda tem alguém ouvindo.
+  /// Se o último `watchTitle` ainda tem alguém ouvindo.
   bool get isWatching => _watches.isNotEmpty && _watches.last.hasListener;
 
   /// Quantos dos streams abertos ainda têm alguém ouvindo.
@@ -74,8 +74,8 @@ class FakeShelfRepository implements ShelfRepository {
   void endWatch() => unawaited(_watches.last.close());
 
   @override
-  Stream<ShelfEntry> watchMovie(int movieId) {
-    watchedMovieIds.add(movieId);
+  Stream<ShelfEntry> watchTitle(int movieId) {
+    watchedTitleIds.add(movieId);
     final controller = StreamController<ShelfEntry>();
     _watches.add(controller);
     return controller.stream;
@@ -106,14 +106,14 @@ class FakeShelfRepository implements ShelfRepository {
   }
 
   @override
-  Future<void> addMark(MovieCopy copy, ShelfMark mark) {
+  Future<void> addMark(TitleCopy copy, ShelfMark mark) {
     final write = FakeShelfWrite._(mark, movie: null, copy: copy);
     writes.add(write);
     return write._completer.future;
   }
 
   @override
-  Future<void> removeMark(ShelfMovie movie, ShelfMark mark) {
+  Future<void> removeMark(ShelfTitle movie, ShelfMark mark) {
     final write = FakeShelfWrite._(mark, movie: movie, copy: null);
     writes.add(write);
     return write._completer.future;
@@ -121,36 +121,36 @@ class FakeShelfRepository implements ShelfRepository {
 
   final List<FakePersonalWrite> personalWrites = [];
 
-  Future<void> _personal(PersonalField field, ShelfMovie movie, Object? value) {
+  Future<void> _personal(PersonalField field, ShelfTitle movie, Object? value) {
     final write = FakePersonalWrite._(field, movie: movie, value: value);
     personalWrites.add(write);
     return write._completer.future;
   }
 
   @override
-  Future<void> rate(ShelfMovie movie, Rating rating) =>
+  Future<void> rate(ShelfTitle movie, Rating rating) =>
       _personal(PersonalField.rating, movie, rating);
 
   @override
-  Future<void> clearRating(ShelfMovie movie) =>
+  Future<void> clearRating(ShelfTitle movie) =>
       _personal(PersonalField.rating, movie, null);
 
   @override
-  Future<void> setWatchedOn(ShelfMovie movie, WatchedOn day) =>
+  Future<void> setWatchedOn(ShelfTitle movie, WatchedOn day) =>
       _personal(PersonalField.watchedOn, movie, day);
 
   @override
-  Future<void> clearWatchedOn(ShelfMovie movie) =>
+  Future<void> clearWatchedOn(ShelfTitle movie) =>
       _personal(PersonalField.watchedOn, movie, null);
 
   /// As cópias passadas ao `renewCopy`, em ordem.
-  final List<MovieCopy> renewedCopies = [];
+  final List<TitleCopy> renewedCopies = [];
 
   /// Com `true`, o `renewCopy` nunca completa, como offline.
   bool holdRenewals = false;
 
   @override
-  Future<void> renewCopy(MovieCopy copy) {
+  Future<void> renewCopy(TitleCopy copy) {
     renewedCopies.add(copy);
     return holdRenewals ? Completer<void>().future : Future.value();
   }

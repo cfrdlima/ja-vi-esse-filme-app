@@ -66,7 +66,7 @@ describe('cópia do filme pelo TMDB', () => {
     assert.equal(copy.title, 'Fight Club');
   });
 
-  // As regras e o app contam unidades UTF-16 (MovieCopy._fitTitle), e um
+  // As regras e o app contam unidades UTF-16 (TitleCopy._fitTitle), e um
   // título maior impediria o app de desmarcar o filme depois.
   test('deve cortar o título em 300 unidades UTF-16, como o app e as regras', async () => {
     const { source } = sourceWith({ body: { title: '🎬'.repeat(151) } });

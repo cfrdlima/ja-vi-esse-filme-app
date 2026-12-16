@@ -1,8 +1,8 @@
 import '../entities/list_name.dart';
-import '../entities/movie_copy.dart';
 import '../entities/movie_list.dart';
-import '../entities/shelf_movie.dart';
 import '../entities/shelf_page.dart';
+import '../entities/shelf_title.dart';
+import '../entities/title_copy.dart';
 
 /// As listas personalizadas do usuário logado (decisão 019): cada lista em
 /// `users/{uid}/lists/{listId}`, só com o nome, e os filmes dela no mapa
@@ -54,12 +54,12 @@ abstract interface class MovieListsRepository {
   /// Põe o filme da [copy] na [list] com a hora do servidor e regrava a
   /// cópia, o que renova o prazo dela. Cria o documento do filme se ele não
   /// existir. As mesmas falhas do [createList].
-  Future<void> addToList(MovieCopy copy, MovieList list);
+  Future<void> addToList(TitleCopy copy, MovieList list);
 
   /// Tira o [movie] da [list]. Se o filme não tiver marca nem outra lista,
   /// apaga o documento. Um documento que não existe mais conta como
   /// sucesso. As mesmas falhas do [createList].
-  Future<void> removeFromList(ShelfMovie movie, MovieList list);
+  Future<void> removeFromList(ShelfTitle movie, MovieList list);
 
   /// Encerra os streams ainda abertos, como o `ShelfRepository.closeStreams`.
   Future<void> closeStreams();

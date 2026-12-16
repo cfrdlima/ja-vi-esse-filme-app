@@ -3,17 +3,17 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/list_name.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_list.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/usecases/add_movie_to_list.dart';
 
 import '../../../../helpers/fake_movie_lists_repository.dart';
 
 void main() {
-  final copy = MovieCopy(movieId: 550, title: 'Clube da Luta');
+  final copy = TitleCopy(titleId: 550, title: 'Clube da Luta');
   final at = DateTime.utc(2026, 11, 18);
 
   late FakeMovieListsRepository lists;
@@ -27,7 +27,7 @@ void main() {
   });
 
   ShelfEntry inTerror() => OnShelf(
-    ShelfMovie(
+    ShelfTitle(
       copy: copy,
       cachedAt: at,
       marks: const {},
@@ -36,7 +36,7 @@ void main() {
   );
 
   ShelfEntry watchedOnly() => OnShelf(
-    ShelfMovie(copy: copy, cachedAt: at, marks: {ShelfMark.watched: at}),
+    ShelfTitle(copy: copy, cachedAt: at, marks: {ShelfMark.watched: at}),
   );
 
   group('AddMovieToList', () {

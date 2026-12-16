@@ -5,10 +5,10 @@ import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/list_name.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_list.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/movie_copy_source.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/title_copy_source.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/usecases/add_movie_to_list.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/state/movie_list_notifier.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/state/movie_list_state.dart';
@@ -16,13 +16,13 @@ import 'package:ja_vi_esse_filme/features/shelf/presentation/state/movie_list_st
 import '../../../../helpers/fake_movie_lists_repository.dart';
 
 /// Responde na hora com uma cópia nova e grava os pedidos.
-class _CopySource implements MovieCopySource {
+class _CopySource implements TitleCopySource {
   final List<int> requestedIds = [];
 
   @override
-  Future<MovieCopy> fetchCopy(int movieId) async {
+  Future<TitleCopy> fetchCopy(int movieId) async {
     requestedIds.add(movieId);
-    return MovieCopy(movieId: movieId, title: 'Título novo');
+    return TitleCopy(titleId: movieId, title: 'Título novo');
   }
 }
 
@@ -42,8 +42,8 @@ void main() {
     id: 'Lst1aBcDeFgHiJkLmNoP',
     name: ListName('Comédia'),
   );
-  final copy = MovieCopy(movieId: 550, title: 'Clube da Luta');
-  final movie = ShelfMovie(
+  final copy = TitleCopy(titleId: 550, title: 'Clube da Luta');
+  final movie = ShelfTitle(
     copy: copy,
     cachedAt: DateTime.utc(2026, 11),
     marks: const {},
@@ -214,9 +214,9 @@ void main() {
       await emit([terror]);
     });
 
-    ShelfMovie expired() => ShelfMovie(
+    ShelfTitle expired() => ShelfTitle(
       copy: copy,
-      cachedAt: now.subtract(ShelfMovie.copyMaxAge),
+      cachedAt: now.subtract(ShelfTitle.copyMaxAge),
       marks: const {},
       lists: {terror.id: DateTime.utc(2026, 11, 2)},
     );

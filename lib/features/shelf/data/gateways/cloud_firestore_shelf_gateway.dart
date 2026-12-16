@@ -19,8 +19,8 @@ class CloudFirestoreShelfGateway implements ShelfGateway {
       .doc(uid)
       .collection(UserCollections.movies);
 
-  DocumentReference<Map<String, dynamic>> _movie(String uid, int movieId) =>
-      _movies(uid).doc('$movieId');
+  DocumentReference<Map<String, dynamic>> _movie(String uid, int titleId) =>
+      _movies(uid).doc('$titleId');
 
   /// Só o `orderBy`, sem `where`: o Firestore deixa de fora o documento sem
   /// o campo ordenado, e o `isNotEqualTo: null` da 7.1.0 é ignorado em
@@ -42,29 +42,29 @@ class CloudFirestoreShelfGateway implements ShelfGateway {
       );
 
   @override
-  Stream<Map<String, Object?>> watchMovie(String uid, int movieId) =>
-      _movie(uid, movieId).snapshots().map(_fieldsOf);
+  Stream<Map<String, Object?>> watchTitle(String uid, int titleId) =>
+      _movie(uid, titleId).snapshots().map(_fieldsOf);
 
   @override
-  Future<void> mergeMovie(
+  Future<void> mergeTitle(
     String uid,
-    int movieId,
+    int titleId,
     Map<String, FieldWrite> fields,
   ) => _movie(
     uid,
-    movieId,
+    titleId,
   ).set(FirestoreFields.write(fields), SetOptions(merge: true));
 
   @override
-  Future<void> updateMovie(
+  Future<void> updateTitle(
     String uid,
-    int movieId,
+    int titleId,
     Map<String, FieldWrite> fields,
-  ) => _movie(uid, movieId).update(FirestoreFields.write(fields));
+  ) => _movie(uid, titleId).update(FirestoreFields.write(fields));
 
   @override
-  Future<void> deleteMovie(String uid, int movieId) =>
-      _movie(uid, movieId).delete();
+  Future<void> deleteTitle(String uid, int titleId) =>
+      _movie(uid, titleId).delete();
 
   static Map<String, Object?> _fieldsOf(
     DocumentSnapshot<Map<String, dynamic>> snapshot,

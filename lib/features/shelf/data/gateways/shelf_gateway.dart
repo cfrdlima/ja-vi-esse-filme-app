@@ -70,10 +70,10 @@ final class DeleteField extends FieldWrite {
 }
 
 /// Um documento de `users/{uid}/movies`: o id (o do filme no TMDB, em
-/// texto) e os campos, já como o [ShelfGateway.watchMovie] os entrega.
+/// texto) e os campos, já como o [ShelfGateway.watchTitle] os entrega.
 typedef ShelfDocument = ({String id, Map<String, Object?> fields});
 
-/// Fachada fina sobre o `cloud_firestore` em `users/{uid}/movies/{movieId}`,
+/// Fachada fina sobre o `cloud_firestore` em `users/{uid}/movies/{titleId}`,
 /// para o repositório ser testado com fakes (decisão 013). Repassa as
 /// exceções do SDK (`FirebaseException`) sem traduzir: a tradução é do
 /// repositório.
@@ -81,11 +81,11 @@ abstract interface class ShelfGateway {
   /// Emite os campos do documento ao assinar e a cada mudança, com as datas
   /// já em `DateTime` (UTC). Uma data do servidor ainda pendente (escrita
   /// offline) vem estimada, e não nula. Sem documento, emite o mapa vazio.
-  Stream<Map<String, Object?>> watchMovie(String uid, int movieId);
+  Stream<Map<String, Object?>> watchTitle(String uid, int titleId);
 
   /// Os documentos com o campo [orderField], do maior para o menor valor,
   /// até o [limit], ao assinar e a cada mudança. As datas vêm como no
-  /// [watchMovie].
+  /// [watchTitle].
   Stream<List<ShelfDocument>> watchShelf(
     String uid,
     String orderField,
@@ -93,18 +93,18 @@ abstract interface class ShelfGateway {
   );
 
   /// `set` com `merge`: cria o documento ou mescla os campos.
-  Future<void> mergeMovie(
+  Future<void> mergeTitle(
     String uid,
-    int movieId,
+    int titleId,
     Map<String, FieldWrite> fields,
   );
 
   /// `update`: falha com `not-found` se o documento não existir.
-  Future<void> updateMovie(
+  Future<void> updateTitle(
     String uid,
-    int movieId,
+    int titleId,
     Map<String, FieldWrite> fields,
   );
 
-  Future<void> deleteMovie(String uid, int movieId);
+  Future<void> deleteTitle(String uid, int titleId);
 }

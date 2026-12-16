@@ -1,6 +1,6 @@
 import '../../../../core/error/failures.dart';
 import '../../../../core/paging/paged_state.dart';
-import '../../domain/entities/shelf_movie.dart';
+import '../../domain/entities/shelf_title.dart';
 
 /// Uma aba da Estante. A tela faz `switch` exaustivo nele.
 sealed class ShelfTabState {
@@ -31,13 +31,13 @@ final class ShelfTabEmpty extends ShelfTabState {
 
 final class ShelfTabReady extends ShelfTabState {
   ShelfTabReady({
-    required List<ShelfMovie> movies,
+    required List<ShelfTitle> movies,
     required this.hasMore,
     this.nextPage = const NextPageIdle(),
     this.capped = false,
   }) : movies = List.unmodifiable(movies);
 
-  final List<ShelfMovie> movies;
+  final List<ShelfTitle> movies;
   final bool hasMore;
 
   /// O rodapé: o limite maior a caminho ou o erro que chegou com os filmes
