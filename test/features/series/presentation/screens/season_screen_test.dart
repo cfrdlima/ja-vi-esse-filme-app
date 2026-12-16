@@ -128,10 +128,24 @@ void main() {
       [
         find.text('1. O Inverno Está Chegando'),
         find.text('17/04/2011 · 1 h 2 min'),
-        find.text('2. Episódio sem nome'),
+        find.text('Episódio 2'),
       ],
       [findsOneWidget, findsOneWidget, findsOneWidget],
     );
+  });
+
+  // O TMDB manda "Episódio 3" quando não há nome traduzido.
+  testWidgets('não deve repetir o número no nome genérico', (tester) async {
+    await pumpWith(
+      tester,
+      Season(
+        number: 1,
+        name: '',
+        episodes: const [Episode(number: 3, name: 'Episódio 3')],
+      ),
+    );
+
+    expect(find.text('Episódio 3'), findsOneWidget);
   });
 
   testWidgets('deve recolher a sinopse longa', (tester) async {

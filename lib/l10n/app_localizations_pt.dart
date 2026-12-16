@@ -361,7 +361,9 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get episodeUnnamed => 'Episódio sem nome';
+  String episodeUnnamed(int number) {
+    return 'Episódio $number';
+  }
 
   @override
   String get detailsSagaTitle => 'A saga completa';

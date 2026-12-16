@@ -604,11 +604,11 @@ abstract class AppLocalizations {
   /// **'{number}. {name}'**
   String episodeTitle(int number, String name);
 
-  /// No lugar do nome do episódio quando o TMDB não manda nenhum
+  /// Episódio sem nome próprio. É igual ao nome genérico que o TMDB manda em português
   ///
   /// In pt, this message translates to:
-  /// **'Episódio sem nome'**
-  String get episodeUnnamed;
+  /// **'Episódio {number}'**
+  String episodeUnnamed(int number);
 
   /// Título da seção com todos os filmes da coleção, nos detalhes do filme
   ///

@@ -64,6 +64,14 @@ class _EpisodeTile extends StatelessWidget {
 
   final Episode episode;
 
+  // Sem nome próprio, o número não aparece duas vezes ("3. Episódio 3").
+  static String _titleOf(AppLocalizations l10n, Episode episode) {
+    final unnamed = l10n.episodeUnnamed(episode.number);
+    return episode.name.isEmpty || episode.name == unnamed
+        ? unnamed
+        : l10n.episodeTitle(episode.number, episode.name);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -82,10 +90,7 @@ class _EpisodeTile extends StatelessWidget {
           Semantics(
             header: true,
             child: Text(
-              l10n.episodeTitle(
-                episode.number,
-                episode.name.isEmpty ? l10n.episodeUnnamed : episode.name,
-              ),
+              _titleOf(l10n, episode),
               style: theme.textTheme.titleMedium,
             ),
           ),

@@ -240,8 +240,11 @@
     "description": "Número e nome do episódio, na lista da temporada",
     "placeholders": { "number": { "type": "int" }, "name": { "type": "String" } }
   },
-  "episodeUnnamed": "Episódio sem nome",
-  "@episodeUnnamed": { "description": "No lugar do nome do episódio quando o TMDB não manda nenhum" },
+  "episodeUnnamed": "Episódio {number}",
+  "@episodeUnnamed": {
+    "description": "Episódio sem nome próprio. É igual ao nome genérico que o TMDB manda em português",
+    "placeholders": { "number": { "type": "int" } }
+  },
   "detailsSagaTitle": "A saga completa",
   "@detailsSagaTitle": { "description": "Título da seção com todos os filmes da coleção, nos detalhes do filme" },
   "sagaLoading": "Carregando a saga",
