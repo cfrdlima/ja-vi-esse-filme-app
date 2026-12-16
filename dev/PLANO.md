@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**050 — Fase 7: Revisão de simplicidade** (fechada em 2026-12-16) · [log](sessoes/050-simplicidade.md)
-Revisão de simplicidade: gêneros em texto corrido, no máximo três trailers, abas da Estante sempre à vista, dicas nos vazios e na lista, nota escrita por extenso e textos sem jargão.
-**Próximo passo:** o que falta depende do usuário (Fase 7): publicar a política 2.3, cópia do keystore e da senha, conta de distribuição limitada do Android e APK release no aparelho da família.
+**051 — Fase 7: Testes com o Maestro** (fechada em 2026-12-16) · [log](sessoes/051-maestro.md)
+Fluxos do Maestro no repositório, sem conta e com conta, passando com a fonte normal e com a grande. A política 2.3 está no ar.
+**Próximo passo:** do usuário (Fase 7): conta de distribuição limitada do Android com o registro do pacote, e APK release no aparelho da família.
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -111,9 +111,9 @@ Vale para filmes e séries, com os endpoints da decisão 027. Referência só de
 
 ## Fase 7 — Entrega para a família (decisão 025)
 - [x] Revisão de simplicidade (sessão 050): percorrer o app inteiro com a fonte grande, pensando em quem tem pouca prática com o celular (textos, número de opções por tela, abas escondidas pela rolagem). As telas com conta foram revistas só por código e teste: olhar no aparelho da família
-- [ ] Cópia do keystore e da senha fora da máquina (usuário; quanto antes, melhor)
-- [ ] Conta de distribuição limitada do Android e registro do pacote com o certificado de release (usuário)
+- [x] Cópia do keystore e da senha fora da máquina (feita pelo usuário, confirmada em 2026-12-16)
+- [ ] Conta de distribuição limitada do Android e registro do pacote com o certificado de release (usuário). **Antes de instalar o APK na família:** a [ajuda do console](https://support.google.com/android-developer-console/answer/17131204) diz que essa conta só registra pacote nunca visto antes no Android. Depois, autorizar cada aparelho (até 50) por QR code ou link, que vale 7 dias
 - [x] (política 2.2, publicada em 2026-12-16, sessão 041) Política de privacidade com as séries buscadas na Buscar, as listas abertas no Descobrir e as séries abertas nos Detalhes, também pela Buscar (seções 2, 3.1 e 4), publicada **antes de qualquer APK com séries** chegar à família (`security-auditor` da 037); se a Fase 5 já tiver publicado o texto, só conferir
 - [x] Texto da política 2.3 (sessão 049): gêneros, pessoas, coleções, temporadas, logos dos serviços de streaming e as imagens baixadas ao abrir os Detalhes (`docs/PRIVACIDADE.md`)
-- [ ] Publicar a política 2.3 no repositório de suporte (decisão 006), com a confirmação do usuário, **antes do próximo APK**. A vigência do texto é a data da publicação: ajustar se não sair em 2026-12-16
+- [x] Política 2.3 publicada no repositório de suporte (sessão 051, 2026-12-16)
 - [ ] APK release instalado e conferido num aparelho da família: login, Descobrir, Buscar, Estante, listas e atualização por cima da versão anterior. Atualizar juntos todos os aparelhos da família: um APK anterior às séries não as apaga ao excluir a conta (sessão 041)

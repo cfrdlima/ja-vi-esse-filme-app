@@ -43,6 +43,7 @@ flutter run --dart-define-from-file=env/dev.json \
 flutter build apk --dart-define-from-file=env/prod.json \
   --dart-define=APP_VERSION="$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)" \
   --obfuscate --split-debug-info=build/symbols    # release: pede o android/key.properties (decisão 024)
+maestro test .maestro/sem-conta.yaml              # fluxo no emulador; o com-conta.yaml escreve no Firebase real
 dart pub outdated                                 # dependências desatualizadas
 gitleaks detect --no-banner                       # vazamento de segredo antes de commitar
 (cd firestore && npm ci --ignore-scripts && npm test)  # regras do Firestore no emulador (Node 22, JDK 21)
