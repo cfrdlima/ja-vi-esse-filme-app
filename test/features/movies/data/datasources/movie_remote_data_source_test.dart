@@ -372,4 +372,10 @@ void main() {
       );
     });
   });
+
+  test('deve pedir a coleção pelo id dela', () async {
+    await dataSourceRespondingWith('{"id":10}').saga(10);
+
+    expect(captured.url.path, '/3/collection/10');
+  });
 }

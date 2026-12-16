@@ -13,14 +13,14 @@ import '../widgets/movie_details_skeleton.dart';
 /// Detalhes de um filme, numa rota dentro da aba que o abriu.
 class MovieDetailsScreen extends StatelessWidget {
   const MovieDetailsScreen({
-    required this.onRecommendedTap,
+    required this.onMovieTap,
     required this.onCastTap,
     this.preview,
     super.key,
   });
 
-  /// O filme tocado em "Recomendados".
-  final ValueChanged<Movie> onRecommendedTap;
+  /// O filme tocado em "A saga completa" ou em "Recomendados".
+  final ValueChanged<Movie> onMovieTap;
 
   /// A pessoa tocada no elenco.
   final ValueChanged<CastMember> onCastTap;
@@ -43,7 +43,7 @@ class MovieDetailsScreen extends StatelessWidget {
       contentBuilder: (details, posterKey) => MovieDetailsContent(
         details: details,
         posterKey: posterKey,
-        onRecommendedTap: onRecommendedTap,
+        onMovieTap: onMovieTap,
         onCastTap: onCastTap,
       ),
     );

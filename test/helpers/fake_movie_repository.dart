@@ -5,6 +5,7 @@ import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_category.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_details.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_page.dart';
+import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_saga.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/repositories/movie_repository.dart';
 
 /// Repositório controlado pelo teste: cada pedido fica pendente até o teste
@@ -39,6 +40,21 @@ class FakeMovieRepository implements MovieRepository {
     _pendingDetails.add(completer);
     return completer.future;
   }
+
+  final List<int> requestedSagas = [];
+  final List<Completer<MovieSaga>> _pendingSagas = [];
+
+  @override
+  Future<MovieSaga> saga(int collectionId) {
+    requestedSagas.add(collectionId);
+    final completer = Completer<MovieSaga>();
+    _pendingSagas.add(completer);
+    return completer.future;
+  }
+
+  void completeSaga(MovieSaga saga) => _pendingSagas.removeAt(0).complete(saga);
+
+  void failSaga(Object error) => _pendingSagas.removeAt(0).completeError(error);
 
   Future<MoviePage> _enqueue() {
     final completer = Completer<MoviePage>();

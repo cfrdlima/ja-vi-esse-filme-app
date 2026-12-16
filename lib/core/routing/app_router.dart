@@ -123,23 +123,29 @@ GoRoute _movieDetailsRoute(MovieRepository movieRepository) => GoRoute(
     final movieId = _tmdbIdOf(state.pathParameters['id']!);
     return MaterialPage(
       key: state.pageKey,
-      child: ChangeNotifierProvider(
+      child: MultiProvider(
         // O go_router reaproveita a página quando só o `:id` muda (a chave dela
         // é o caminho-padrão); com a chave pelo id, outro filme é outro notifier.
         key: ValueKey(state.pathParameters['id']),
-        create: (_) {
-          final notifier = MovieDetailsNotifier(
-            repository: movieRepository,
-            movieId: movieId,
-          );
-          unawaited(notifier.load());
-          return notifier;
-        },
+        providers: [
+          // A saga carrega à parte, quando o filme tem uma.
+          Provider<MovieRepository>.value(value: movieRepository),
+          ChangeNotifierProvider(
+            create: (_) {
+              final notifier = MovieDetailsNotifier(
+                repository: movieRepository,
+                movieId: movieId,
+              );
+              unawaited(notifier.load());
+              return notifier;
+            },
+          ),
+        ],
         // O filme tocado na grade vem no `extra`, para o pôster já estar no
         // lugar quando o Hero voa. A URL direta chega sem ele, e um filme de
         // outro id não serve: o pôster seria o errado.
         child: MovieDetailsScreen(
-          onRecommendedTap: (movie) => _openOnTop(
+          onMovieTap: (movie) => _openOnTop(
             context,
             from: state,
             location: AppRoutes.movieDetails(_originOf(state), movie.id),

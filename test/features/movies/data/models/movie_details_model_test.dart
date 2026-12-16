@@ -342,4 +342,17 @@ void main() {
       expect(parse({'id': 7}).recommended, isEmpty);
     });
   });
+
+  for (final (reason, collection, expected) in <(String, Object?, int?)>[
+    ('a coleção', {'id': 10, 'name': 'Star Wars'}, 10),
+    ('nenhuma coleção', null, null),
+    ('uma coleção estragada', 'x', null),
+    ('uma coleção com id que não é de coleção nenhuma', {'id': 0}, null),
+  ]) {
+    test('deve ler $reason do filme', () {
+      final details = parse({'id': 7, 'belongs_to_collection': collection});
+
+      expect(details.collectionId, expected);
+    });
+  }
 }

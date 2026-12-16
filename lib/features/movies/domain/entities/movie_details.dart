@@ -11,6 +11,7 @@ final class MovieDetails extends TitleDetails {
     super.posterPath,
     this.releaseDate,
     this.runtime,
+    this.collectionId,
     super.voteAverage,
     super.ageRating,
     super.genres,
@@ -28,6 +29,9 @@ final class MovieDetails extends TitleDetails {
 
   /// Os filmes de "Recomendados"; vazio quando o TMDB não tem nem semelhantes.
   final List<Movie> recommended;
+
+  /// A coleção de que o filme faz parte; `null` quando ele não é de nenhuma.
+  final int? collectionId;
 
   final DateTime? releaseDate;
 

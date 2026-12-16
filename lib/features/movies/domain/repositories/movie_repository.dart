@@ -2,6 +2,7 @@ import '../../../../core/search/search_query.dart';
 import '../entities/movie_category.dart';
 import '../entities/movie_details.dart';
 import '../entities/movie_page.dart';
+import '../entities/movie_saga.dart';
 
 /// Filmes: listas paginadas e detalhes. As falhas são as de `core/error/failures.dart`.
 abstract interface class MovieRepository {
@@ -15,4 +16,8 @@ abstract interface class MovieRepository {
   /// Detalhes do filme [id] (a partir de 1). Filme inexistente é
   /// `NotFoundFailure`.
   Future<MovieDetails> details(int id);
+
+  /// Os filmes da coleção [collectionId] (a partir de 1), que vem em
+  /// `MovieDetails.collectionId`.
+  Future<MovieSaga> saga(int collectionId);
 }

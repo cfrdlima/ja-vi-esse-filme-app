@@ -4,6 +4,7 @@ import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_category.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_details.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_page.dart';
+import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_saga.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/repositories/movie_repository.dart';
 
 /// Responde na hora com uma página única de [movies] (vazia por padrão), para os testes do app inteiro
@@ -14,6 +15,7 @@ class StubMovieRepository implements MovieRepository {
     this.movies = const [],
     this.recommended = const [],
     this.cast = const [],
+    this.sagaMovies = const [],
   });
 
   final List<Movie> movies;
@@ -23,6 +25,9 @@ class StubMovieRepository implements MovieRepository {
 
   /// O elenco de todo título.
   final List<CastMember> cast;
+
+  /// A saga de todo filme; vazia, nenhum tem coleção.
+  final List<Movie> sagaMovies;
 
   @override
   Future<MoviePage> byCategory(
@@ -41,7 +46,12 @@ class StubMovieRepository implements MovieRepository {
     overview: '',
     recommendations: recommended,
     cast: cast,
+    collectionId: sagaMovies.isEmpty ? null : 1,
   );
+
+  @override
+  Future<MovieSaga> saga(int collectionId) async =>
+      MovieSaga(movies: sagaMovies);
 
   MoviePage get _page => MoviePage(items: movies, page: 1, totalPages: 1);
 }

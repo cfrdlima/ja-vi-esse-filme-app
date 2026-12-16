@@ -1,10 +1,12 @@
 import '../../../../core/error/failures.dart';
 import '../../../../core/network/tmdb_client.dart';
+import '../../../../core/network/tmdb_json.dart';
 import '../../../../core/network/tmdb_page.dart';
 import '../../../../core/search/search_query.dart';
 import '../../domain/entities/movie_category.dart';
 import '../../domain/entities/movie_details.dart';
 import '../../domain/entities/movie_page.dart';
+import '../../domain/entities/movie_saga.dart';
 import '../models/movie_details_model.dart';
 import '../models/movie_model.dart';
 
@@ -69,6 +71,21 @@ class MovieRemoteDataSource {
     } on FormatException {
       throw const UnexpectedFailure('detalhes do filme sem id');
     }
+  }
+
+  Future<MovieSaga> saga(int collectionId) async {
+    final json = await _client.get('collection/$collectionId');
+    return MovieSaga(
+      movies: parseTmdbItems(
+        json['parts'],
+        // A documentação mostra `name` nos filmes da coleção, e a API já
+        // respondeu com `title`: vale o que vier.
+        (item) => MovieModel.fromJson({
+          ...item,
+          'title': TmdbJson.nonEmpty(item['title']) ?? item['name'],
+        }).toEntity(),
+      ),
+    );
   }
 
   bool _dependsOnRegion(MovieCategory category) => switch (category) {

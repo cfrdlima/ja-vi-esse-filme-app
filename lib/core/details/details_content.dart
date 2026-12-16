@@ -5,6 +5,7 @@ import '../theme/app_sizes.dart';
 import '../theme/app_theme_tokens.dart';
 import '../widgets/section_title.dart';
 import 'age_rating.dart';
+import 'card_row.dart';
 import 'cast_member.dart';
 import 'cast_member_card.dart';
 import 'recommended_card.dart';
@@ -13,7 +14,7 @@ import 'trailer_list.dart';
 import 'watch_section.dart';
 
 /// Sucesso dos detalhes: cabeçalho, marcas, onde assistir, gêneros, sinopse,
-/// elenco, trailers e recomendados (override `detalhes.md`). O que o TMDB não
+/// elenco, trailers, saga e recomendados (override `detalhes.md`). O que o TMDB não
 /// mandou some, sem traço.
 class DetailsContent extends StatelessWidget {
   const DetailsContent({
@@ -23,6 +24,7 @@ class DetailsContent extends StatelessWidget {
     required this.facts,
     required this.onCastTap,
     this.marks,
+    this.saga,
     this.recommended = const [],
     super.key,
   });
@@ -41,6 +43,9 @@ class DetailsContent extends StatelessWidget {
 
   /// As marcas da Estante, logo abaixo do cabeçalho.
   final Widget? marks;
+
+  /// A seção da saga, com o próprio respiro em cima: ela pode sumir sozinha.
+  final Widget? saga;
 
   /// Os títulos de "Recomendados"; vazia, a seção some.
   final List<RecommendedCard> recommended;
@@ -85,7 +90,7 @@ class DetailsContent extends StatelessWidget {
                 SizedBox(height: spacing.lg),
                 SectionTitle(text: l10n.detailsCastTitle),
                 SizedBox(height: spacing.sm),
-                _CardRow(
+                CardRow(
                   cards: [
                     for (final member in details.cast)
                       CastMemberCard(
@@ -101,11 +106,12 @@ class DetailsContent extends StatelessWidget {
                 SizedBox(height: spacing.sm),
                 TrailerList(trailers: details.trailers),
               ],
+              ?saga,
               if (recommended.isNotEmpty) ...[
                 SizedBox(height: spacing.lg),
                 SectionTitle(text: l10n.detailsRecommendedTitle),
                 SizedBox(height: spacing.sm),
-                _CardRow(cards: recommended),
+                CardRow(cards: recommended),
               ],
             ],
           ),
@@ -246,28 +252,6 @@ class _Overview extends StatelessWidget {
       AppLocalizations.of(context).detailsNoOverview,
       style: theme.textTheme.bodyLarge?.copyWith(
         color: theme.colorScheme.onSurfaceVariant,
-      ),
-    );
-  }
-}
-
-/// Fileira horizontal sem altura fixa, para o elenco e os recomendados: são no
-/// máximo 15 cartões, e a altura acompanha a fonte grande (override
-/// `detalhes.md`).
-class _CardRow extends StatelessWidget {
-  const _CardRow({required this.cards});
-
-  final List<Widget> cards;
-
-  @override
-  Widget build(BuildContext context) {
-    final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: spacing.sm,
-        children: cards,
       ),
     );
   }

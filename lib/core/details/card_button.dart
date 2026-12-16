@@ -15,7 +15,9 @@ class CardButton extends StatelessWidget {
 
   final String label;
   final double width;
-  final VoidCallback onTap;
+
+  /// `null` quando o cartão só informa: ele deixa de ser um botão.
+  final VoidCallback? onTap;
 
   /// De cima para baixo, alinhados à esquerda.
   final List<Widget> children;
@@ -25,7 +27,7 @@ class CardButton extends StatelessWidget {
     final radii = Theme.of(context).extension<AppThemeTokens>()!.radii;
     return Semantics(
       label: label,
-      button: true,
+      button: onTap != null,
       // O `excludeSemantics` tira a ação do InkWell da árvore; ela é repetida
       // aqui para o leitor de tela poder tocar.
       onTap: onTap,
@@ -39,15 +41,16 @@ class CardButton extends StatelessWidget {
               children: children,
             ),
             // O ripple fica por cima: por baixo, a imagem o esconderia.
-            Positioned.fill(
-              child: Material(
-                type: MaterialType.transparency,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(radii.md),
-                  onTap: onTap,
+            if (onTap != null)
+              Positioned.fill(
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(radii.md),
+                    onTap: onTap,
+                  ),
                 ),
               ),
-            ),
           ],
         ),
       ),
