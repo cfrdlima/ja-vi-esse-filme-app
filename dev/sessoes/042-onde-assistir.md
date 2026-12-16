@@ -23,7 +23,14 @@ Mostrar nos Detalhes do filme e da série, logo depois das marcas, onde o títul
 ### Fechamento
 - [x] `flutter analyze` e `flutter test`
 - [x] Emulador: filme e série com provedores, título sem provedor, fonte grande; confirmar o `append_to_response` na API real
-- [ ] `/revisar` (toca rede: `security-auditor`)
+- [x] `/revisar` (toca rede: `security-auditor`)
+
+### Achados do `/revisar` aceitos
+- [x] RED/GREEN: o plano com anúncios some quando o serviço principal está no mesmo grupo (pedido do usuário, visto no emulador)
+- [x] Teste do logo do serviço na tela e da ordem dos três grupos
+- [x] RED/GREEN: mais espaço entre os grupos que entre as linhas de um grupo
+- [x] Comentários em até 80 colunas
+- [x] Logos na política de privacidade: anotado no plano, para antes do próximo APK
 
 ## Decisões
 Segue as decisões [001](../decisoes/001-chave-tmdb-e-sessao.md), [009](../decisoes/009-url-launcher-e-links-externos.md), [026](../decisoes/026-series-separadas-dos-filmes.md) e [027](../decisoes/027-recursos-do-tmdb.md). Escolhas do usuário nesta sessão: três grupos, e provedores só informativos, sem toque.
@@ -34,8 +41,12 @@ Segue as decisões [001](../decisoes/001-chave-tmdb-e-sessao.md), [009](../decis
 - `4da5374` add: onde assistir no Brasil no pedido dos detalhes
 - `4a9ffed` docs: override dos Detalhes e da Sobre com onde assistir
 - `c40bcc2` add: seção Onde assistir nos Detalhes e crédito ao JustWatch
+- `c903d89` docs: teste de Onde assistir no emulador
+- `b7915a8` docs: logos dos serviços na próxima versão da política
+- `5799b99` fix: planos com anúncios repetidos e separação dos grupos em Onde assistir
 
 ## Notas
 - **Emulador (16/12, sem conta, API real):** o `append_to_response=watch/providers` funciona no filme e na série. Homem-Aranha e Batman (assinatura e aluguel), O Espetáculo Vai Começar e Signal (assinatura) mostram a seção; Vingadores: Doutor Destino e Eşref Tek, sem serviço no Brasil, não mostram. Fonte em 2x sem corte em Signal.
-- **Não conferido no emulador:** TalkBack, o grupo "De graça" (nenhum título aberto o tinha) e o crédito na tela Sobre (só nos testes automáticos).
+- **Não conferido no emulador:** TalkBack e o grupo "De graça", que nenhum título aberto tinha (só nos testes automáticos).
 - O TMDB separa as variantes do mesmo serviço, com o nome em inglês ("Netflix Standard with Ads", "HBO Max Amazon Channel").
+- **Depois das correções:** Signal mostra só Netflix, Amazon Prime Video e Tencent Video, e o crédito ao JustWatch foi conferido na tela Sobre. As correções não passaram por uma segunda revisão.
