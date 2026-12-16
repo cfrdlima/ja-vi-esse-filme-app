@@ -177,7 +177,8 @@ void main() {
 
         expect(
           find.text(
-            'Entre para guardar os filmes que você viu, quer ver e mais gosta.',
+            'Entre para guardar os filmes e as séries que você viu, quer ver e '
+            'mais gosta.',
           ),
           findsOneWidget,
         );

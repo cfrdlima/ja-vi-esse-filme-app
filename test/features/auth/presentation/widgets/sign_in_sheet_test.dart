@@ -52,7 +52,10 @@ void main() {
   testWidgets('deve mostrar o título e o convite', (tester) async {
     await openSheet(tester);
 
-    expect(find.text('Entre para guardar seus filmes'), findsOneWidget);
+    expect(
+      find.text('Entre para guardar seus filmes e séries'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('deve marcar o título como cabeçalho', (tester) async {
@@ -60,8 +63,11 @@ void main() {
     await openSheet(tester);
 
     expect(
-      tester.getSemantics(find.text('Entre para guardar seus filmes')),
-      matchesSemantics(label: 'Entre para guardar seus filmes', isHeader: true),
+      tester.getSemantics(find.text('Entre para guardar seus filmes e séries')),
+      matchesSemantics(
+        label: 'Entre para guardar seus filmes e séries',
+        isHeader: true,
+      ),
     );
     semantics.dispose();
   });

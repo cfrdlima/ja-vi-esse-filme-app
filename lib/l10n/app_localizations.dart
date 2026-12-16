@@ -343,7 +343,7 @@ abstract class AppLocalizations {
   /// Ação que precisa de conta, como marcar um filme, sem ninguém logado
   ///
   /// In pt, this message translates to:
-  /// **'Entre com o Google para guardar seus filmes.'**
+  /// **'Entre com o Google para guardar seus filmes e séries.'**
   String get failureSignInRequired;
 
   /// Criar lista com a conta já no teto de listas (decisão 019)
@@ -505,7 +505,7 @@ abstract class AppLocalizations {
   /// Título do Perfil sem conta, acima do botão Entrar com o Google
   ///
   /// In pt, this message translates to:
-  /// **'Entre para guardar seus filmes'**
+  /// **'Entre para guardar seus filmes e séries'**
   String get profileSignedOutTitle;
 
   /// Texto de apoio do Perfil sem conta: o que a conta guarda e que o login é opcional
@@ -583,7 +583,7 @@ abstract class AppLocalizations {
   /// Resumo da política de privacidade; acompanha a versão publicada (decisão 006)
   ///
   /// In pt, this message translates to:
-  /// **'O app não tem servidor próprio, e as buscas vão direto ao TMDB. A conta é opcional e só com o Google: com ela, a sua conta e os filmes que você marca ficam no Firebase, do Google. Os relatórios de erro só vão ao Google se você ligar o envio no Perfil. Não há anúncios nem analytics.'**
+  /// **'O app não tem servidor próprio, e as buscas vão direto ao TMDB. A conta é opcional e só com o Google: com ela, a sua conta e os filmes e as séries que você marca ficam no Firebase, do Google. Os relatórios de erro só vão ao Google se você ligar o envio no Perfil. Não há anúncios nem analytics.'**
   String get aboutPrivacySummary;
 
   /// Link que abre a política publicada no GitHub Pages
@@ -733,7 +733,7 @@ abstract class AppLocalizations {
   /// Título da folha de login que abre ao marcar um filme sem conta
   ///
   /// In pt, this message translates to:
-  /// **'Entre para guardar seus filmes'**
+  /// **'Entre para guardar seus filmes e séries'**
   String get signInSheetTitle;
 
   /// Texto da folha de login que abre ao marcar um filme sem conta
@@ -757,7 +757,7 @@ abstract class AppLocalizations {
   /// Texto de apoio abaixo do Excluir conta
   ///
   /// In pt, this message translates to:
-  /// **'Apaga a conta e todos os filmes marcados.'**
+  /// **'Apaga a conta e todos os filmes e séries marcados.'**
   String get profileDeleteAccountHint;
 
   /// Botão depois de uma exclusão que falhou; exclui sem o diálogo, já confirmado
@@ -781,7 +781,7 @@ abstract class AppLocalizations {
   /// Texto do diálogo: o que é apagado, que não tem volta e que o seletor do Google abre
   ///
   /// In pt, this message translates to:
-  /// **'Vamos apagar tudo o que você marcou em Já vi, Quero ver e Favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.'**
+  /// **'Vamos apagar os filmes e as séries que você marcou em Já vi, Quero ver e Favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.'**
   String get deleteAccountDialogBody;
 
   /// Fecha o diálogo da exclusão sem fazer nada
@@ -907,7 +907,7 @@ abstract class AppLocalizations {
   /// Convite para entrar na aba Estante sem conta
   ///
   /// In pt, this message translates to:
-  /// **'Entre para guardar os filmes que você viu, quer ver e mais gosta.'**
+  /// **'Entre para guardar os filmes e as séries que você viu, quer ver e mais gosta.'**
   String get shelfSignInBody;
 
   /// Rodapé da aba da Estante quando ela chega ao teto de filmes e ainda há mais

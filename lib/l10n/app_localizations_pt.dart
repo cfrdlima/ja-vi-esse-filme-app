@@ -161,7 +161,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get failureSignInRequired =>
-      'Entre com o Google para guardar seus filmes.';
+      'Entre com o Google para guardar seus filmes e séries.';
 
   @override
   String get failureListLimit =>
@@ -282,7 +282,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get profileAccountLoading => 'Carregando a conta';
 
   @override
-  String get profileSignedOutTitle => 'Entre para guardar seus filmes';
+  String get profileSignedOutTitle => 'Entre para guardar seus filmes e séries';
 
   @override
   String get profileSignedOutBody =>
@@ -326,7 +326,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get aboutPrivacySummary =>
-      'O app não tem servidor próprio, e as buscas vão direto ao TMDB. A conta é opcional e só com o Google: com ela, a sua conta e os filmes que você marca ficam no Firebase, do Google. Os relatórios de erro só vão ao Google se você ligar o envio no Perfil. Não há anúncios nem analytics.';
+      'O app não tem servidor próprio, e as buscas vão direto ao TMDB. A conta é opcional e só com o Google: com ela, a sua conta e os filmes e as séries que você marca ficam no Firebase, do Google. Os relatórios de erro só vão ao Google se você ligar o envio no Perfil. Não há anúncios nem analytics.';
 
   @override
   String get aboutPrivacyPolicyLink => 'Política de privacidade';
@@ -420,7 +420,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get unwatchDialogConfirm => 'Tirar';
 
   @override
-  String get signInSheetTitle => 'Entre para guardar seus filmes';
+  String get signInSheetTitle => 'Entre para guardar seus filmes e séries';
 
   @override
   String get signInSheetBody =>
@@ -434,7 +434,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get profileDeleteAccountHint =>
-      'Apaga a conta e todos os filmes marcados.';
+      'Apaga a conta e todos os filmes e séries marcados.';
 
   @override
   String get profileDeleteAccountRetry => 'Tentar excluir de novo';
@@ -447,7 +447,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deleteAccountDialogBody =>
-      'Vamos apagar tudo o que você marcou em Já vi, Quero ver e Favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.';
+      'Vamos apagar os filmes e as séries que você marcou em Já vi, Quero ver e Favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.';
 
   @override
   String get deleteAccountDialogCancel => 'Cancelar';
@@ -512,7 +512,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get shelfSignInBody =>
-      'Entre para guardar os filmes que você viu, quer ver e mais gosta.';
+      'Entre para guardar os filmes e as séries que você viu, quer ver e mais gosta.';
 
   @override
   String shelfMoviesCapped(int count) {
