@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**045 — Fase 6: Página do ator** (fechada em 2026-12-16) · [log](sessoes/045-pagina-do-ator.md)
-Tocar numa pessoa do elenco abre a página dela, com foto, biografia recolhida e os filmes e as séries em que atuou, os mais conhecidos primeiro. Tocar num título empilha os Detalhes.
-**Próximo passo:** sessão 046: A saga completa, com os filmes da coleção nos Detalhes do filme (Fase 6).
+**046 — Fase 6: A saga completa** (fechada em 2026-12-16) · [log](sessoes/046-saga-completa.md)
+Os Detalhes do filme mostram todos os filmes da coleção, na ordem de lançamento, com o aberto marcado. A coleção vem num pedido à parte e some quando não há outro filme.
+**Próximo passo:** sessão 047: Temporadas e episódios da série, só leitura (Fase 6).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -105,7 +105,7 @@ Vale para filmes e séries, com os endpoints da decisão 027. Referência só de
 - [x] Classificação indicativa do Brasil nos Detalhes (sessão 043), por extenso no cabeçalho
 - [x] Recomendados nos Detalhes (sessão 044), com os Semelhantes de reserva e os Detalhes empilhados
 - [x] Página do ator (sessão 045): foto, biografia e os filmes e séries em que atuou, aberta pelo elenco
-- [ ] A saga completa: os filmes da coleção, nos Detalhes do filme
+- [x] A saga completa (sessão 046): os filmes da coleção, nos Detalhes do filme, na ordem de lançamento
 - [ ] Temporadas e episódios da série, só leitura
 - [ ] Explorar por gênero (`include_adult=false`)
 
