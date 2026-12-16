@@ -19,7 +19,8 @@ Estante, Perfil e Detalhes) só viu os hosts do TMDB. A 2.1 foi publicada em
 11 de dezembro de 2026. A 2.2 (sessão 041, decisão 026) acrescenta as séries:
 buscadas, abertas e marcadas. A 2.2 foi publicada em 16 de dezembro de 2026.
 A 2.3 (sessão 049, decisão 027) acrescenta o que os Detalhes e os gêneros pedem
-ao TMDB, e corrige quais imagens são baixadas.
+ao TMDB, e corrige quais imagens são baixadas. A 2.3 foi
+publicada em 16 de dezembro de 2026.
 -->
 
 Esta política explica quais dados o app **Já vi este filme ?** trata, para quê, com quem eles são compartilhados e como você pode exercer seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD). Ao criar a conta, você passa a usar o serviço da Estante como ele está descrito aqui.

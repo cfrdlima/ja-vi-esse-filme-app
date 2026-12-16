@@ -1,0 +1,83 @@
+# Descobrir, Buscar, gêneros, Detalhes, pessoa, saga e temporadas, sem conta.
+# Usa a API real do TMDB. Os textos conferidos são títulos estáveis.
+appId: io.github.cfrdlima.ja_vi_esse_filme
+name: Sem conta
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "Em cartaz"
+    timeout: 60000
+
+# Descobrir: séries separadas dos filmes
+- tapOn: "Séries"
+- extendedWaitUntil:
+    visible: "No ar"
+    timeout: 20000
+- assertNotVisible: "Em cartaz"
+
+# Buscar: gêneros antes de digitar
+- tapOn: "Buscar.*"
+- assertVisible: "Ou escolha um gênero"
+- assertVisible: "Faroeste"
+- tapOn: "Séries"
+- assertVisible: "Novela"
+- tapOn: "Ficção e fantasia"
+- assertVisible: "Ficção e fantasia"
+- assertNotVisible: "Ou escolha um gênero"
+- tapOn: "Voltar"
+- assertVisible: "Ou escolha um gênero"
+
+# Filme com saga
+- tapOn: "Filmes"
+- tapOn: "Título do filme"
+- inputText: "Matrix Reloaded"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Matrix Reloaded"
+    timeout: 20000
+- tapOn:
+    text: "Matrix Reloaded"
+    index: 1
+- extendedWaitUntil:
+    visible: "Já vi"
+    timeout: 20000
+- takeScreenshot: detalhes-do-filme
+- scrollUntilVisible:
+    element: "Keanu Reeves.*"
+    centerElement: true
+- tapOn: "Keanu Reeves.*"
+- extendedWaitUntil:
+    visible: "Biografia"
+    timeout: 20000
+- tapOn: "Voltar"
+- scrollUntilVisible:
+    element: "A saga completa"
+    centerElement: true
+- extendedWaitUntil:
+    visible: ".*Este filme"
+    timeout: 20000
+- takeScreenshot: saga
+- tapOn: "Voltar"
+
+# Série com temporadas
+- tapOn: "Séries"
+- tapOn: "Limpar busca"
+- inputText: "Breaking Bad"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Breaking Bad.*"
+    timeout: 20000
+- tapOn:
+    text: "Breaking Bad.*"
+    index: 1
+- scrollUntilVisible:
+    element: "Temporada 1, .*"
+    centerElement: true
+- tapOn: "Temporada 1, .*"
+- extendedWaitUntil:
+    visible: "1\\. .*"
+    timeout: 20000
+- takeScreenshot: temporada
+- tapOn: "Voltar"
+- tapOn: "Voltar"

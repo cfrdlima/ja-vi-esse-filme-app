@@ -111,7 +111,7 @@ Vale para filmes e séries, com os endpoints da decisão 027. Referência só de
 
 ## Fase 7 — Entrega para a família (decisão 025)
 - [x] Revisão de simplicidade (sessão 050): percorrer o app inteiro com a fonte grande, pensando em quem tem pouca prática com o celular (textos, número de opções por tela, abas escondidas pela rolagem). As telas com conta foram revistas só por código e teste: olhar no aparelho da família
-- [ ] Cópia do keystore e da senha fora da máquina (usuário; quanto antes, melhor)
+- [x] Cópia do keystore e da senha fora da máquina (feita pelo usuário, confirmada em 2026-12-16)
 - [ ] Conta de distribuição limitada do Android e registro do pacote com o certificado de release (usuário)
 - [x] (política 2.2, publicada em 2026-12-16, sessão 041) Política de privacidade com as séries buscadas na Buscar, as listas abertas no Descobrir e as séries abertas nos Detalhes, também pela Buscar (seções 2, 3.1 e 4), publicada **antes de qualquer APK com séries** chegar à família (`security-auditor` da 037); se a Fase 5 já tiver publicado o texto, só conferir
 - [x] Texto da política 2.3 (sessão 049): gêneros, pessoas, coleções, temporadas, logos dos serviços de streaming e as imagens baixadas ao abrir os Detalhes (`docs/PRIVACIDADE.md`)

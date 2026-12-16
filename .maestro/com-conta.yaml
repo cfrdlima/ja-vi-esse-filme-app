@@ -1,0 +1,96 @@
+# Marcar, dar nota, criar uma lista e desfazer tudo, com a conta já aberta.
+# Escreve no Firebase real: rode só com uma conta de teste ou a sua, e com o
+# "Plano 9 do Espaço Sideral" sem marcas. Se parar no meio, apague a lista
+# "Teste Maestro" e tire o filme do Já vi à mão.
+appId: io.github.cfrdlima.ja_vi_esse_filme
+name: Com conta
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "Em cartaz"
+    timeout: 60000
+
+# As quatro abas da Estante à vista
+- tapOn: "Estante.*"
+- extendedWaitUntil:
+    visible: "Já vi\\nGuia 1 de 4"
+    timeout: 30000
+- assertVisible: "Listas\\nGuia 4 de 4"
+- takeScreenshot: estante
+
+# Marcar e dar nota
+- tapOn: "Buscar.*"
+- tapOn: "Título do filme"
+- inputText: "Plan 9 from Outer Space"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Plano 9 do Espaço Sideral"
+    timeout: 20000
+- tapOn: "Plano 9 do Espaço Sideral"
+- extendedWaitUntil:
+    visible: "Adicionar à lista"
+    timeout: 20000
+- assertNotVisible: ".*Sua nota"
+- tapOn: "Já vi"
+- extendedWaitUntil:
+    visible: ".*Sua nota"
+    timeout: 10000
+- tapOn:
+    text: ".*Sua nota"
+    point: "90%,50%"
+- waitForAnimationToEnd
+- takeScreenshot: nota
+
+# Criar a lista com o filme
+- tapOn: "Adicionar à lista"
+- tapOn: "Nova lista"
+- inputText: "Teste Maestro"
+- tapOn: "Criar"
+- extendedWaitUntil:
+    visible: "Teste Maestro"
+    timeout: 10000
+- back
+
+# O filme está no Já vi e na lista
+- tapOn: "Estante.*"
+- extendedWaitUntil:
+    visible: "Plano 9 do Espaço Sideral"
+    timeout: 20000
+- tapOn: "Listas.*"
+- tapOn: "Teste Maestro"
+- extendedWaitUntil:
+    visible: "Para tirar um filme, segure o dedo no pôster."
+    timeout: 20000
+- takeScreenshot: lista
+
+# Tirar o filme e apagar a lista
+- longPressOn: "Plano 9 do Espaço Sideral"
+- tapOn: "Tirar da lista"
+- extendedWaitUntil:
+    visible: "Nenhum filme nesta lista.*"
+    timeout: 10000
+- tapOn: "Opções da lista Teste Maestro"
+- tapOn: "Apagar"
+- extendedWaitUntil:
+    visible: "Só esta lista é apagada.*"
+    timeout: 10000
+- tapOn: "Apagar"
+- extendedWaitUntil:
+    visible: "Nova lista"
+    timeout: 30000
+- extendedWaitUntil:
+    notVisible: "Teste Maestro"
+    timeout: 30000
+
+# Tirar a marca
+- tapOn: "Já vi.*"
+- tapOn: "Plano 9 do Espaço Sideral"
+- extendedWaitUntil:
+    visible: ".*Sua nota"
+    timeout: 20000
+- tapOn: "Já vi"
+- tapOn: "Tirar"
+- extendedWaitUntil:
+    notVisible: ".*Sua nota"
+    timeout: 10000
