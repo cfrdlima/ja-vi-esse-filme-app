@@ -35,10 +35,10 @@ void main() {
       expect(theme.scaffoldBackgroundColor, AppColors.background);
     });
 
-    test('deve usar Playfair Display nos títulos', () {
+    test('deve usar Inter nos títulos', () {
       expect(
         theme.textTheme.headlineLarge!.fontFamily,
-        AppTypography.headingFamily,
+        AppTypography.bodyFamily,
       );
     });
 

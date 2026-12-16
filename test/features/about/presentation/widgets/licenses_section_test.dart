@@ -106,7 +106,7 @@ void main() {
     expect(
       (
         find.text('Inter').evaluate().length,
-        find.text('Playfair Display').evaluate().length,
+        find.text('Google Sans').evaluate().length,
       ),
       (1, 1),
     );

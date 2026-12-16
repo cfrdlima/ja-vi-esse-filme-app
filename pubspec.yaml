@@ -41,14 +41,10 @@ flutter:
     - assets/images/google_g_logo.png
     # Licenças das fontes, lidas pela página de licenças (LicenseRegistry).
     - assets/fonts/Inter-OFL.txt
-    - assets/fonts/PlayfairDisplay-OFL.txt
     - assets/fonts/GoogleSans-OFL.txt
 
   # Fontes variáveis (OFL, google/fonts): o FontWeight controla o eixo wght.
   fonts:
-    - family: PlayfairDisplay
-      fonts:
-        - asset: assets/fonts/PlayfairDisplay-Variable.ttf
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter-Variable.ttf

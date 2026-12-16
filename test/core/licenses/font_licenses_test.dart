@@ -23,12 +23,14 @@ void main() {
     );
   });
 
-  test('deve registrar a licença da Playfair Display', () async {
+  test('não deve listar a Playfair Display, que saiu do app', () async {
     registerFontLicenses();
 
+    final entries = await LicenseRegistry.licenses.toList();
+
     expect(
-      await licenseTextOf('Playfair Display'),
-      contains('Copyright 2017 The Playfair Display Project Authors'),
+      entries.expand((e) => e.packages),
+      isNot(contains('Playfair Display')),
     );
   });
 

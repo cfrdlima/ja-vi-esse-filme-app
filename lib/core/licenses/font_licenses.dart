@@ -13,9 +13,6 @@ Stream<LicenseEntry> _fontLicenses() async* {
     'Inter',
   ], await rootBundle.loadString('assets/fonts/Inter-OFL.txt'));
   yield LicenseEntryWithLineBreaks(const [
-    'Playfair Display',
-  ], await rootBundle.loadString('assets/fonts/PlayfairDisplay-OFL.txt'));
-  yield LicenseEntryWithLineBreaks(const [
     'Google Sans',
   ], await rootBundle.loadString('assets/fonts/GoogleSans-OFL.txt'));
 }
