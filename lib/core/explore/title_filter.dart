@@ -84,6 +84,61 @@ enum MaximumAge {
   final int years;
 }
 
+/// Do que o título fala. Na ordem alfabética dos nomes em português.
+enum TitleTheme {
+  anime,
+  trueStory,
+  book,
+  biography,
+  wedding,
+  dinosaurs,
+  highSchool,
+  space,
+  sports,
+  dystopia,
+  magic,
+  musical,
+  christmas,
+  pirates,
+  robots,
+  heist,
+  serialKiller,
+  superheroes,
+  vampires,
+  timeTravel,
+  zombies,
+}
+
+/// O estúdio de um filme. Na ordem alfabética.
+enum Studio {
+  a24,
+  disney,
+  dreamworks,
+  ghibli,
+  illumination,
+  marvel,
+  paramount,
+  pixar,
+  sony,
+  universal,
+  warner,
+}
+
+/// A emissora ou o serviço que lançou uma série. Na ordem alfabética.
+enum Network {
+  abc,
+  appleTv,
+  bbcOne,
+  disneyPlus,
+  fox,
+  globo,
+  hbo,
+  nbc,
+  netflix,
+  primeVideo,
+  tvn,
+}
+
 /// O que a pessoa escolheu para estreitar a grade de um gênero. `null` é
 /// "qualquer um".
 final class TitleFilter {
@@ -93,6 +148,9 @@ final class TitleFilter {
     this.runtime,
     this.decade,
     this.maximumAge,
+    this.theme,
+    this.studio,
+    this.network,
     this.streamings = const {},
   });
 
@@ -106,6 +164,14 @@ final class TitleFilter {
 
   /// Só para os filmes: o TMDB não filtra as séries por ela.
   final MaximumAge? maximumAge;
+
+  final TitleTheme? theme;
+
+  /// Só para os filmes.
+  final Studio? studio;
+
+  /// Só para as séries.
+  final Network? network;
 
   /// Os ids dos serviços de streaming; vazio é "em qualquer lugar".
   final Set<int> streamings;
@@ -125,6 +191,12 @@ final class TitleFilter {
   TitleFilter withMaximumAge(MaximumAge? maximumAge) =>
       _copyWith(maximumAge: (maximumAge,));
 
+  TitleFilter withTheme(TitleTheme? theme) => _copyWith(theme: (theme,));
+
+  TitleFilter withStudio(Studio? studio) => _copyWith(studio: (studio,));
+
+  TitleFilter withNetwork(Network? network) => _copyWith(network: (network,));
+
   TitleFilter withStreamings(Set<int> streamings) =>
       _copyWith(streamings: streamings);
 
@@ -136,6 +208,9 @@ final class TitleFilter {
     (MovieRuntime?,)? runtime,
     (Decade?,)? decade,
     (MaximumAge?,)? maximumAge,
+    (TitleTheme?,)? theme,
+    (Studio?,)? studio,
+    (Network?,)? network,
     Set<int>? streamings,
   }) => TitleFilter(
     country: country == null ? this.country : country.$1,
@@ -143,6 +218,9 @@ final class TitleFilter {
     runtime: runtime == null ? this.runtime : runtime.$1,
     decade: decade == null ? this.decade : decade.$1,
     maximumAge: maximumAge == null ? this.maximumAge : maximumAge.$1,
+    theme: theme == null ? this.theme : theme.$1,
+    studio: studio == null ? this.studio : studio.$1,
+    network: network == null ? this.network : network.$1,
     streamings: streamings ?? this.streamings,
   );
 
@@ -154,6 +232,9 @@ final class TitleFilter {
       other.runtime == runtime &&
       other.decade == decade &&
       other.maximumAge == maximumAge &&
+      other.theme == theme &&
+      other.studio == studio &&
+      other.network == network &&
       other.streamings.length == streamings.length &&
       other.streamings.containsAll(streamings);
 
@@ -164,6 +245,9 @@ final class TitleFilter {
     runtime,
     decade,
     maximumAge,
+    theme,
+    studio,
+    network,
     Object.hashAllUnordered(streamings),
   );
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../explore/title_filter.dart';
+import '../l10n/filter_labels.dart';
 import '../media/media_kind.dart';
 import '../theme/app_theme_tokens.dart';
 import 'filter_chip_menu.dart';
@@ -30,7 +31,7 @@ class TitleFiltersBar extends StatefulWidget {
 }
 
 class _TitleFiltersBarState extends State<TitleFiltersBar> {
-  // Seis chips tomariam o lugar dos pôsteres: os menos usados esperam o toque
+  // Tantos chips tomariam o lugar dos pôsteres: os menos usados esperam o toque
   // em "Mais filtros". Abertos, ficam, para não sumirem debaixo do dedo.
   bool _showsAll = false;
   final _decadeFocus = FocusNode();
@@ -38,7 +39,10 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
   bool get _hasHiddenChoice =>
       widget.filter.decade != null ||
       widget.filter.runtime != null ||
-      widget.filter.maximumAge != null;
+      widget.filter.maximumAge != null ||
+      widget.filter.theme != null ||
+      widget.filter.studio != null ||
+      widget.filter.network != null;
 
   @override
   void initState() {
@@ -90,28 +94,49 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
               labelOf: (rating) => l10n.filterRatingAtLeast(rating.value),
               onSelected: (rating) => onChanged(filter.withRating(rating)),
             ),
-            ...switch (kind) {
-              // Um chip só não vale um "Mais filtros".
-              MediaKind.series => [
-                _DecadeChip(filter: filter, onChanged: onChanged),
-              ],
-              MediaKind.movies when _showsAll => [
-                _DecadeChip(
-                  filter: filter,
-                  onChanged: onChanged,
-                  focusNode: _decadeFocus,
-                ),
+            if (_showsAll) ...[
+              _DecadeChip(
+                filter: filter,
+                onChanged: onChanged,
+                focusNode: _decadeFocus,
+              ),
+              if (kind == MediaKind.movies) ...[
                 RuntimeFilterChip(filter: filter, onChanged: onChanged),
                 _AgeChip(filter: filter, onChanged: onChanged),
               ],
-              MediaKind.movies => [
-                ActionChip(
-                  avatar: const Icon(Icons.tune),
-                  label: Text(l10n.filterMore),
-                  onPressed: _showAll,
+              FilterChipMenu<TitleTheme>(
+                title: l10n.filterTheme,
+                anyLabel: l10n.filterThemeAny,
+                options: TitleTheme.values,
+                selected: filter.theme,
+                labelOf: (theme) => themeLabel(l10n, theme),
+                onSelected: (theme) => onChanged(filter.withTheme(theme)),
+              ),
+              switch (kind) {
+                MediaKind.movies => FilterChipMenu<Studio>(
+                  title: l10n.filterStudio,
+                  anyLabel: l10n.filterStudioAny,
+                  options: Studio.values,
+                  selected: filter.studio,
+                  labelOf: studioName,
+                  onSelected: (studio) => onChanged(filter.withStudio(studio)),
                 ),
-              ],
-            },
+                MediaKind.series => FilterChipMenu<Network>(
+                  title: l10n.filterNetwork,
+                  anyLabel: l10n.filterNetworkAny,
+                  options: Network.values,
+                  selected: filter.network,
+                  labelOf: networkName,
+                  onSelected: (network) =>
+                      onChanged(filter.withNetwork(network)),
+                ),
+              },
+            ] else
+              ActionChip(
+                avatar: const Icon(Icons.tune),
+                label: Text(l10n.filterMore),
+                onPressed: _showAll,
+              ),
           ],
         ),
       ),
@@ -141,10 +166,10 @@ class _DecadeChip extends StatelessWidget {
   const _DecadeChip({
     required this.filter,
     required this.onChanged,
-    this.focusNode,
+    required this.focusNode,
   });
 
-  final FocusNode? focusNode;
+  final FocusNode focusNode;
 
   final TitleFilter filter;
   final ValueChanged<TitleFilter> onChanged;

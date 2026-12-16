@@ -1708,6 +1708,168 @@ abstract class AppLocalizations {
   /// **'{years, plural, =0{Livre} other{Até {years} anos}}'**
   String filterAgeUpTo(int years);
 
+  /// Filtro do assunto do título, no chip e no alto da folha
+  ///
+  /// In pt, this message translates to:
+  /// **'Tema'**
+  String get filterTheme;
+
+  /// Opção que tira o filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualquer tema'**
+  String get filterThemeAny;
+
+  /// Filtro do estúdio do filme, no chip e no alto da folha
+  ///
+  /// In pt, this message translates to:
+  /// **'Estúdio'**
+  String get filterStudio;
+
+  /// Opção que tira o filtro de estúdio
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualquer estúdio'**
+  String get filterStudioAny;
+
+  /// Filtro da emissora ou do serviço que lançou a série
+  ///
+  /// In pt, this message translates to:
+  /// **'Emissora'**
+  String get filterNetwork;
+
+  /// Opção que tira o filtro de emissora
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualquer emissora'**
+  String get filterNetworkAny;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Anime'**
+  String get themeAnime;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Baseado em fatos reais'**
+  String get themeTrueStory;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Baseado em livro'**
+  String get themeBook;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Biografia'**
+  String get themeBiography;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Casamento'**
+  String get themeWedding;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Dinossauros'**
+  String get themeDinosaurs;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Escola'**
+  String get themeHighSchool;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Espaço'**
+  String get themeSpace;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Esporte'**
+  String get themeSports;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Futuro sombrio'**
+  String get themeDystopia;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Magia'**
+  String get themeMagic;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Musical'**
+  String get themeMusical;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Natal'**
+  String get themeChristmas;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Piratas'**
+  String get themePirates;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Robôs'**
+  String get themeRobots;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Roubos e golpes'**
+  String get themeHeist;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Serial killer'**
+  String get themeSerialKiller;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Super-heróis'**
+  String get themeSuperheroes;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Vampiros'**
+  String get themeVampires;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Viagem no tempo'**
+  String get themeTimeTravel;
+
+  /// Opção do filtro de tema
+  ///
+  /// In pt, this message translates to:
+  /// **'Zumbis'**
+  String get themeZombies;
+
   /// Botão do vazio de uma grade filtrada
   ///
   /// In pt, this message translates to:

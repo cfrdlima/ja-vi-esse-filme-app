@@ -102,6 +102,9 @@ name: Sem conta
 - tapOn: "Até 12 anos"
 - assertVisible: "Década: Anos 1990"
 - assertVisible: "Classificação: Até 12 anos"
+- tapOn: "Estúdio"
+- tapOn: "Pixar"
+- assertVisible: "Estúdio: Pixar"
 - assertNotVisible: "Nenhum filme com esses filtros."
 - takeScreenshot: mais-filtros
 - tapOn: "Voltar"

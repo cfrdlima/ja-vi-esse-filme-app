@@ -198,6 +198,7 @@ void main() {
       ]) {
         await tester.tap(find.text(chip));
         await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text(option));
         await tester.tap(find.text(option));
         await tester.pumpAndSettle();
       }
@@ -232,6 +233,7 @@ void main() {
       ]) {
         await tester.tap(find.text(chip));
         await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text(option));
         await tester.tap(find.text(option));
         await tester.pumpAndSettle();
       }

@@ -33,6 +33,11 @@ Map<String, String> discoverQuery(
     'certification_country': 'BR',
     'certification.lte': age == MaximumAge.everyone ? 'L' : '${age.years}',
   },
+  if (filter.theme case final theme?) 'with_keywords': '${_keywordOf(theme)}',
+  if (filter.studio case final studio?)
+    'with_companies': '${_companyOf(studio)}',
+  if (filter.network case final network?)
+    'with_networks': '${_networkOf(network)}',
   if (filter.streamings.isNotEmpty) ...{
     // O `|` é "qualquer um destes". Em ordem, para o mesmo filtro dar sempre
     // o mesmo pedido.
@@ -69,4 +74,61 @@ String _codeOf(OriginCountry country) => switch (country) {
   OriginCountry.portugal => 'PT',
   OriginCountry.unitedKingdom => 'GB',
   OriginCountry.turkey => 'TR',
+};
+
+// Números do TMDB, conferidos no app pelo que cada um traz (sessão 060).
+
+/// A palavra-chave do TMDB.
+int _keywordOf(TitleTheme value) => switch (value) {
+  TitleTheme.anime => 210024,
+  TitleTheme.trueStory => 9672,
+  TitleTheme.book => 818,
+  TitleTheme.biography => 5565,
+  TitleTheme.wedding => 13027,
+  TitleTheme.dinosaurs => 12616,
+  TitleTheme.highSchool => 6270,
+  TitleTheme.space => 9882,
+  TitleTheme.sports => 6075,
+  TitleTheme.dystopia => 4565,
+  TitleTheme.magic => 2343,
+  TitleTheme.musical => 4344,
+  TitleTheme.christmas => 207317,
+  TitleTheme.pirates => 12988,
+  TitleTheme.robots => 14544,
+  TitleTheme.heist => 10051,
+  TitleTheme.serialKiller => 10714,
+  TitleTheme.superheroes => 9715,
+  TitleTheme.vampires => 3133,
+  TitleTheme.timeTravel => 4379,
+  TitleTheme.zombies => 12377,
+};
+
+/// A produtora do TMDB.
+int _companyOf(Studio value) => switch (value) {
+  Studio.a24 => 41077,
+  Studio.disney => 2,
+  Studio.dreamworks => 521,
+  Studio.ghibli => 10342,
+  Studio.illumination => 6704,
+  Studio.marvel => 420,
+  Studio.paramount => 4,
+  Studio.pixar => 3,
+  Studio.sony => 5,
+  Studio.universal => 33,
+  Studio.warner => 174,
+};
+
+/// A emissora do TMDB.
+int _networkOf(Network value) => switch (value) {
+  Network.abc => 2,
+  Network.appleTv => 2552,
+  Network.bbcOne => 4,
+  Network.disneyPlus => 2739,
+  Network.fox => 19,
+  Network.globo => 3290,
+  Network.hbo => 49,
+  Network.nbc => 6,
+  Network.netflix => 213,
+  Network.primeVideo => 1024,
+  Network.tvn => 866,
 };
