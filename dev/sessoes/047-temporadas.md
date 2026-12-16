@@ -1,6 +1,6 @@
 # Sessão 047 — Fase 6: Temporadas e episódios
 
-**Data**: 2026-12-16 · **Branch**: `feature/047-temporadas` · **Status**: aberta
+**Data**: 2026-12-16 · **Branch**: `feature/047-temporadas` · **Status**: fechada em 2026-12-16
 
 ## Objetivo
 Mostrar nos Detalhes da série uma fileira com as temporadas. Tocar numa delas abre a lista dos episódios, só para leitura.
@@ -32,7 +32,16 @@ Mostrar nos Detalhes da série uma fileira com as temporadas. Tocar numa delas a
 - [x] Política de privacidade: as temporadas, no item do `PLANO.md`
 
 ## Decisões
+Segue as decisões [001](../decisoes/001-chave-tmdb-e-sessao.md), [026](../decisoes/026-series-separadas-dos-filmes.md) e [027](../decisoes/027-recursos-do-tmdb.md). A temporada abre uma tela própria, e não uma lista expansível. A sinopse de episódio sem tradução some (override `temporada.md`). Nenhuma decisão nova.
 
 ## Commits
+- `d3ee3e6` refactor: texto recolhido, duração e título de seção no core
+- `79425fe` add: temporadas e episódios da série
+- `5632a4a` fix: número do episódio repetido no nome genérico
+- `dd85735` fix: achados do /revisar da 047
 
 ## Notas
+- **Emulador (16/12, sem conta, API real, Api34_Phone):** Eşref Tek mostra "Temporada 1, 8 episódios", e a temporada lista os oito, com data e duração; fonte 2x sem corte; o voltar devolve a série.
+- **Não conferido no emulador:** série com muitas temporadas e especiais, episódio com sinopse, TalkBack e as outras três origens (cobertas por teste).
+- **`/revisar`:** achados aceitos sem perguntar, como na 045.
+- **Fechamento:** lockfile, l10n, format, analyze, 2646 testes do Flutter, 414 das regras e da limpeza no emulador e gitleaks conferidos localmente, porque o GitHub Actions continua travado.

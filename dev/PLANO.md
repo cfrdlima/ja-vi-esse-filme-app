@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**046 — Fase 6: A saga completa** (fechada em 2026-12-16) · [log](sessoes/046-saga-completa.md)
-Os Detalhes do filme mostram todos os filmes da coleção, na ordem de lançamento, com o aberto marcado. A coleção vem num pedido à parte e some quando não há outro filme.
-**Próximo passo:** sessão 047: Temporadas e episódios da série, só leitura (Fase 6).
+**047 — Fase 6: Temporadas e episódios** (fechada em 2026-12-16) · [log](sessoes/047-temporadas.md)
+Os Detalhes da série mostram a fileira das temporadas, com os especiais no fim. Tocar numa delas abre a lista dos episódios, com data, duração e sinopse.
+**Próximo passo:** sessão 048: Explorar por gênero (Fase 6).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -106,7 +106,7 @@ Vale para filmes e séries, com os endpoints da decisão 027. Referência só de
 - [x] Recomendados nos Detalhes (sessão 044), com os Semelhantes de reserva e os Detalhes empilhados
 - [x] Página do ator (sessão 045): foto, biografia e os filmes e séries em que atuou, aberta pelo elenco
 - [x] A saga completa (sessão 046): os filmes da coleção, nos Detalhes do filme, na ordem de lançamento
-- [ ] Temporadas e episódios da série, só leitura
+- [x] Temporadas e episódios da série (sessão 047), só leitura
 - [ ] Explorar por gênero (`include_adult=false`)
 
 ## Fase 7 — Entrega para a família (decisão 025)
