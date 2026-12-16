@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**058 — O que ver hoje?** (fechada em 2026-12-16) · [log](sessoes/058-o-que-ver-hoje.md)
-O Descobrir ganhou o botão "O que ver hoje?", que sorteia um filme ou uma série bem avaliados que a pessoa ainda não viu.
-**Próximo passo:** Mais filtros (Fase 8).
+**059 — Mais filtros** (fechada em 2026-12-16) · [log](sessoes/059-mais-filtros.md)
+A grade de um gênero ganhou os filtros de década e, nos filmes, de duração e classificação indicativa.
+**Próximo passo:** Por tema e por estúdio ou emissora (Fase 8).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -126,7 +126,7 @@ Filmes e séries seguem separados (decisão 026). Cada item é uma sessão.
 - [x] "Meus streamings" (sessão 056): escolher uma vez os serviços e ver só o que eles têm no Brasil ([028](decisoes/028-meus-streamings-no-aparelho.md))
 - [x] Próximo episódio e situação nos Detalhes da série, e busca por ator ou diretor (sessão 057)
 - [x] "O que ver hoje?": sorteio de um título bem avaliado, com gênero e duração à escolha (sessão 058)
-- [ ] Mais filtros: década, duração e classificação indicativa (esta só para filmes)
+- [x] Mais filtros: década (filmes e séries), duração e classificação indicativa (só filmes) (sessão 059)
 - [ ] Por tema (palavras-chave) e por estúdio ou emissora
 - [ ] Atores em alta na semana (`/trending/person/week`)
 - [ ] Fotos do filme e da série (`/images`). Emenda a decisão 027, que deixava a galeria de fora
