@@ -195,30 +195,80 @@ void main() {
     );
   });
 
-  test('cada opção deve ter um número só dela', () {
-    Set<String?> idsOf<T>(List<T> options, TitleFilter Function(T) filterOf) =>
-        {
-          for (final option in options)
-            switch (discoverQuery(
-              filterOf(option),
-              kind: MediaKind.movies,
-              genreId: null,
-              page: 1,
-            )) {
-              final query =>
-                query['with_keywords'] ??
-                    query['with_companies'] ??
-                    query['with_networks'],
-            },
-        };
+  test('cada opção deve ter o número dela no TMDB', () {
+    String? idOf(TitleFilter filter, String field) => discoverQuery(
+      filter,
+      kind: MediaKind.movies,
+      genreId: null,
+      page: 1,
+    )[field];
 
     expect(
       [
-        idsOf(TitleTheme.values, (t) => TitleFilter(theme: t)).length,
-        idsOf(Studio.values, (s) => TitleFilter(studio: s)).length,
-        idsOf(Network.values, (n) => TitleFilter(network: n)).length,
+        {
+          for (final t in TitleTheme.values)
+            t: idOf(TitleFilter(theme: t), 'with_keywords'),
+        },
+        {
+          for (final s in Studio.values)
+            s: idOf(TitleFilter(studio: s), 'with_companies'),
+        },
+        {
+          for (final n in Network.values)
+            n: idOf(TitleFilter(network: n), 'with_networks'),
+        },
       ],
-      [TitleTheme.values.length, Studio.values.length, Network.values.length],
+      const [
+        {
+          TitleTheme.anime: '210024',
+          TitleTheme.book: '818',
+          TitleTheme.biography: '5565',
+          TitleTheme.wedding: '13027',
+          TitleTheme.dinosaurs: '12616',
+          TitleTheme.highSchool: '6270',
+          TitleTheme.space: '9882',
+          TitleTheme.sports: '6075',
+          TitleTheme.trueStory: '9672',
+          TitleTheme.dystopia: '4565',
+          TitleTheme.magic: '2343',
+          TitleTheme.musical: '4344',
+          TitleTheme.christmas: '207317',
+          TitleTheme.pirates: '12988',
+          TitleTheme.robots: '14544',
+          TitleTheme.heist: '10051',
+          TitleTheme.serialKiller: '10714',
+          TitleTheme.superheroes: '9715',
+          TitleTheme.vampires: '3133',
+          TitleTheme.timeTravel: '4379',
+          TitleTheme.zombies: '12377',
+        },
+        {
+          Studio.a24: '41077',
+          Studio.disney: '2',
+          Studio.dreamworks: '521',
+          Studio.ghibli: '10342',
+          Studio.illumination: '6704',
+          Studio.marvel: '420',
+          Studio.paramount: '4',
+          Studio.pixar: '3',
+          Studio.sony: '5',
+          Studio.universal: '33',
+          Studio.warner: '174',
+        },
+        {
+          Network.abc: '2',
+          Network.appleTv: '2552',
+          Network.bbcOne: '4',
+          Network.disneyPlus: '2739',
+          Network.fox: '19',
+          Network.globo: '3290',
+          Network.hbo: '49',
+          Network.nbc: '6',
+          Network.netflix: '213',
+          Network.primeVideo: '1024',
+          Network.tvn: '866',
+        },
+      ],
     );
   });
 }

@@ -77,11 +77,20 @@ void main() {
     useLargeFont(tester);
     final cut = <String>[];
 
-    for (final country in OriginCountry.values) {
-      await pumpBar(
-        tester,
-        TitleFilter(country: country, rating: MinimumRating.eight),
-      );
+    for (final (kind, filter) in [
+      for (final country in OriginCountry.values)
+        (
+          MediaKind.movies,
+          TitleFilter(country: country, rating: MinimumRating.eight),
+        ),
+      for (final theme in TitleTheme.values)
+        (MediaKind.movies, TitleFilter(theme: theme)),
+      for (final studio in Studio.values)
+        (MediaKind.movies, TitleFilter(studio: studio)),
+      for (final network in Network.values)
+        (MediaKind.series, TitleFilter(network: network)),
+    ]) {
+      await pumpBar(tester, filter, kind: kind);
       for (final label in tester.renderObjectList<RenderParagraph>(
         find.descendant(
           of: find.byType(FilterChip),
@@ -137,12 +146,26 @@ void main() {
       );
     });
 
-    testWidgets('com um deles escolhido, já deve abrir à vista', (
+    testWidgets('com qualquer um deles escolhido, já deve abrir à vista', (
       tester,
     ) async {
-      await pumpBar(tester, const TitleFilter(decade: Decade.nineties));
+      final hidden = <TitleFilter>[];
+      for (final filter in const [
+        TitleFilter(decade: Decade.nineties),
+        TitleFilter(runtime: MovieRuntime.upTo90),
+        TitleFilter(maximumAge: MaximumAge.ten),
+        TitleFilter(theme: TitleTheme.christmas),
+        TitleFilter(studio: Studio.pixar),
+        TitleFilter(network: Network.hbo),
+      ]) {
+        await tester.pumpWidget(const SizedBox());
+        await pumpBar(tester, filter);
+        if (find.text(l10n.filterMore).evaluate().isNotEmpty) {
+          hidden.add(filter);
+        }
+      }
 
-      expect(find.text(l10n.filterDecadeOf(1990)), findsOneWidget);
+      expect(hidden, isEmpty);
     });
 
     testWidgets('cada tipo deve ter só os filtros que valem para ele', (

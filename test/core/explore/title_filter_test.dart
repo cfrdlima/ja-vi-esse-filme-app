@@ -125,4 +125,18 @@ void main() {
       ),
     );
   });
+
+  test('filtros que diferem só num dos novos devem ser diferentes', () {
+    const filters = [
+      TitleFilter(),
+      TitleFilter(theme: TitleTheme.christmas),
+      TitleFilter(theme: TitleTheme.zombies),
+      TitleFilter(studio: Studio.pixar),
+      TitleFilter(studio: Studio.disney),
+      TitleFilter(network: Network.hbo),
+      TitleFilter(network: Network.globo),
+    ];
+
+    expect(filters.toSet().length, filters.length);
+  });
 }
