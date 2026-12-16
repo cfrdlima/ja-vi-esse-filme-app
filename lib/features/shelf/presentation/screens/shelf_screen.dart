@@ -73,35 +73,44 @@ class _ShelfTabs extends StatefulWidget {
 
 class _ShelfTabsState extends State<_ShelfTabs> {
   MediaKind _kind = MediaKind.movies;
+  int _firstTab = 0;
+
+  // O seletor passa de um tipo para o outro sem perder o foco do leitor de
+  // tela nem a animação, como no Descobrir.
+  final _selectorKey = GlobalKey();
 
   @override
-  Widget build(BuildContext context) => DefaultTabController(
-    length: switch (_kind) {
-      MediaKind.movies => ShelfMark.values.length + 1,
-      // Sem as Listas, que são só de filmes (decisão 026).
-      MediaKind.series => ShelfMark.values.length,
-    },
-    // Com o "Remover animações", a aba troca de uma vez; `null` é a
-    // duração padrão do Material.
-    animationDuration: MediaQuery.disableAnimationsOf(context)
-        ? Duration.zero
-        : null,
-    child: Scaffold(
-      appBar: AppBar(title: widget.title),
-      body: Column(
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: widget.title),
+    body: DefaultTabController(
+      // Um controller por tipo: com o `length` mudando no mesmo, a
+      // `TabBarView` desmontada seguiria ouvindo a animação dele, com uma
+      // exceção por quadro. Também só deixa um tipo vivo por vez.
+      key: ValueKey(_kind),
+      initialIndex: _firstTab,
+      length: switch (_kind) {
+        MediaKind.movies => ShelfMark.values.length + 1,
+        // Sem as Listas, que são só de filmes (decisão 026).
+        MediaKind.series => ShelfMark.values.length,
+      },
+      // Com o "Remover animações", a aba troca de uma vez; `null` é a
+      // duração padrão do Material.
+      animationDuration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : null,
+      child: Column(
         children: [
           Builder(
             builder: (context) => MediaKindSelector(
+              key: _selectorKey,
               selected: _kind,
               onSelected: (kind) =>
-                  _select(kind, DefaultTabController.of(context)),
+                  _select(kind, DefaultTabController.of(context).index),
             ),
           ),
           ShelfTabBar(kind: _kind),
           Expanded(
             child: TabBarView(
-              // Só um tipo vivo por vez: os streams do outro fecham.
-              key: ValueKey(_kind),
               children: [
                 for (final (index, mark) in ShelfMark.values.indexed)
                   ShelfTab(kind: _kind, mark: mark, index: index),
@@ -116,10 +125,10 @@ class _ShelfTabsState extends State<_ShelfTabs> {
 
   // A aba continua a mesma na troca. Só as Listas não têm par nas séries, e
   // aí volta à primeira, em vez de parar na última marca.
-  void _select(MediaKind kind, TabController tabs) {
-    if (tabs.index >= ShelfMark.values.length) tabs.index = 0;
-    setState(() => _kind = kind);
-  }
+  void _select(MediaKind kind, int currentTab) => setState(() {
+    _firstTab = currentTab < ShelfMark.values.length ? currentTab : 0;
+    _kind = kind;
+  });
 }
 
 class _SignInInvite extends StatelessWidget {

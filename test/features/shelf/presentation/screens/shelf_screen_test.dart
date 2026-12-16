@@ -734,6 +734,62 @@ void main() {
           expect(tabLabels(tester).last, 'Listas');
         });
 
+        // Um controller reaproveitado entre os tipos deixava a `TabBarView`
+        // velha ouvindo a animação, com uma exceção por quadro.
+        testWidgets('deve trocar de aba depois de abrir as séries', (
+          tester,
+        ) async {
+          await openSeries(tester);
+
+          await tester.tap(find.text('Favoritos'));
+          await settleTabs(tester);
+
+          expect(
+            (seriesShelf.shelfCalls.last.mark, tester.takeException()),
+            (ShelfMark.favorite, null),
+          );
+        });
+
+        testWidgets('deve abrir as séries no meio da troca de aba', (
+          tester,
+        ) async {
+          await pumpSignedIn(tester);
+          await tester.tap(find.text('Favoritos'));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 100));
+
+          await select(tester, 'Séries');
+
+          expect(
+            (seriesShelf.shelfCalls.last.mark, tester.takeException()),
+            (ShelfMark.favorite, null),
+          );
+        });
+
+        testWidgets('deve abrir as Listas depois de voltar aos filmes', (
+          tester,
+        ) async {
+          await openSeries(tester);
+          await select(tester, 'Filmes');
+
+          await tester.tap(find.text('Listas'));
+          await settleTabs(tester);
+
+          expect((lists.activeListWatches, tester.takeException()), (1, null));
+        });
+
+        // O leitor de tela não pode perder o lugar ao trocar o tipo.
+        testWidgets('deve manter o mesmo seletor ao trocar o tipo', (
+          tester,
+        ) async {
+          await pumpSignedIn(tester);
+          final before = tester.element(find.byType(MediaKindSelector));
+
+          await select(tester, 'Séries');
+
+          expect(tester.element(find.byType(MediaKindSelector)), same(before));
+        });
+
         testWidgets('deve mostrar o skeleton enquanto carrega', (tester) async {
           await openSeries(tester);
 
