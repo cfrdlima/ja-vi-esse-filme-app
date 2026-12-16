@@ -141,6 +141,38 @@ void main() {
     ]);
   });
 
+  testWidgets('o foco deve continuar no filtro quando a lista muda de estado', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+    final chip = find.widgetWithText(FilterChip, l10n.filterCountry);
+    Focus.of(
+      tester.element(
+        find.descendant(of: chip, matching: find.byType(Row)).first,
+      ),
+    ).requestFocus();
+    await tester.pump();
+    final focused = FocusManager.instance.primaryFocus;
+
+    repository.complete(moviePage(page: 1, totalPages: 1));
+    await tester.pump();
+    await tester.pump();
+
+    expect(
+      (
+        FocusManager.instance.primaryFocus == focused,
+        find
+            .descendant(
+              of: chip,
+              matching: find.byWidget(focused!.context!.widget),
+            )
+            .evaluate()
+            .length,
+      ),
+      (true, 1),
+    );
+  });
+
   testWidgets('o vazio de um filtro deve oferecer limpar os filtros', (
     tester,
   ) async {

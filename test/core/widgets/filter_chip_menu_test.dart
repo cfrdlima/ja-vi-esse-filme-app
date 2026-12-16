@@ -50,6 +50,14 @@ void main() {
     expect(chip.selected, isTrue);
   });
 
+  testWidgets('com escolha, o leitor de tela deve ouvir o nome do filtro', (
+    tester,
+  ) async {
+    await pumpMenu(tester, selected: 7);
+
+    expect(find.bySemanticsLabel('Nota: Nota 7 ou mais'), findsOneWidget);
+  });
+
   testWidgets('tocar numa opção deve avisar e fechar a folha', (tester) async {
     await pumpMenu(tester);
     await open(tester);
