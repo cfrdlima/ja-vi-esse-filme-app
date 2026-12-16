@@ -100,4 +100,4 @@ O mapping do R8 (falhas Java e Kotlin) sai sozinho no build, pelo plugin Gradle 
 
 Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.
 
-As fontes Playfair Display e Inter são distribuídas sob a SIL Open Font License (veja `assets/fonts/`).
+As fontes Inter e Google Sans são distribuídas sob a SIL Open Font License (veja `assets/fonts/`).

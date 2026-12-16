@@ -21,7 +21,7 @@
 - Ordem de leitura: identidade do app, dados do TMDB, privacidade, licenças.
 
 ## Identidade do app
-- Nome "Já vi este filme ?" em `headlineSmall` (Playfair Display), que é a marca mais destacada da tela, e a versão em `bodyMedium` `onSurfaceVariant` ("Versão 1.0.0"). A versão vem do build (`--dart-define=APP_VERSION`, tirada do `pubspec.yaml`); sem ela, a linha some.
+- Nome "Já vi este filme ?" em `headlineSmall`, que é a marca mais destacada da tela, e a versão em `bodyMedium` `onSurfaceVariant` ("Versão 1.0.0"). A versão vem do build (`--dart-define=APP_VERSION`, tirada do `pubspec.yaml`); sem ela, a linha some.
 
 ## Dados do TMDB
 - Título de seção "Dados e imagens" em `titleMedium`, marcado como cabeçalho para o leitor de tela.
@@ -41,7 +41,7 @@
 
 ## Licenças
 - Título de seção "Licenças" e um `ListTile` "Licenças de código aberto" com o ícone `description_outlined` decorativo e o chevron à direita.
-- Tocar abre o `showLicensePage` do Flutter, com o nome e a versão do app no topo. Fica sem ícone até o ícone do app existir (Fase 4). A lista inclui as fontes Inter e Playfair Display (OFL), registradas no `LicenseRegistry`, além das licenças dos pacotes, que o Flutter já junta.
+- Tocar abre o `showLicensePage` do Flutter, com o nome e a versão do app no topo. Fica sem ícone até o ícone do app existir (Fase 4). A lista inclui as fontes Inter e Google Sans (OFL), registradas no `LicenseRegistry`, além das licenças dos pacotes, que o Flutter já junta.
 - A página de licenças é do Flutter e herda o tema do app; não recebe override.
 
 ## Estados

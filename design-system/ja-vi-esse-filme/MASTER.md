@@ -55,17 +55,17 @@ Regras:
 
 ## 3. Tipografia
 
-**Playfair Display** (títulos) + **Inter** (texto e interface). Ambas OFL, **empacotadas** em `assets/fonts/` (sem `google_fonts`).
+**Inter** em tudo, em negrito (700) nos títulos. OFL, **empacotada** em `assets/fonts/` (sem `google_fonts`). A Playfair Display dos títulos saiu na sessão 053, a pedido do usuário.
 
 | Estilo M3 | Família | Peso | Tamanho / altura |
 |---|---|---|---|
-| `displayLarge` | Playfair Display | 700 | 57 / 64 |
-| `displayMedium` | Playfair Display | 700 | 45 / 52 |
-| `displaySmall` | Playfair Display | 700 | 36 / 44 |
-| `headlineLarge` | Playfair Display | 700 | 32 / 40 |
-| `headlineMedium` | Playfair Display | 700 | 28 / 36 |
-| `headlineSmall` | Playfair Display | 600 | 24 / 32 |
-| `titleLarge` | Playfair Display | 600 | 22 / 28 |
+| `displayLarge` | Inter | 700 | 57 / 64 |
+| `displayMedium` | Inter | 700 | 45 / 52 |
+| `displaySmall` | Inter | 700 | 36 / 44 |
+| `headlineLarge` | Inter | 700 | 32 / 40 |
+| `headlineMedium` | Inter | 700 | 28 / 36 |
+| `headlineSmall` | Inter | 700 | 24 / 32 |
+| `titleLarge` | Inter | 700 | 22 / 28 |
 | `titleMedium` | Inter | 600 | 16 / 24 |
 | `titleSmall` | Inter | 600 | 14 / 20 |
 | `bodyLarge` | Inter | 400 | 16 / 24 |
@@ -76,7 +76,7 @@ Regras:
 | `labelSmall` | Inter | 500 | 11 / 16 |
 
 Regras:
-- Playfair só em títulos (nome do filme, títulos de seção). Metadados, botões e corpo em Inter.
+- O negrito (700) é só dos títulos (nome do filme, títulos de seção). O peso e o tamanho separam o título do resto.
 - Família padrão do app: Inter. Qualquer estilo fora da tabela (inclusive o `primaryTextTheme`) sai em Inter, nunca em Roboto.
 - `letterSpacing` 0 em todos os estilos, exceto `label*` com 0,1. Não herdar os espaçamentos do M3 (0,25–0,5), que deixam a Inter aberta demais.
 - Corpo base 16; nada de texto corrido abaixo de 12.
