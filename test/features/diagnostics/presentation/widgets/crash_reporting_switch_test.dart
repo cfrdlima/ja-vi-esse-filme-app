@@ -51,7 +51,9 @@ void main() {
     await pumpSwitch(tester);
 
     expect(
-      find.textContaining('Não vão nome, e-mail nem filmes'),
+      find.textContaining(
+        'Não vão nome, e-mail nem os filmes e as séries marcados',
+      ),
       findsOneWidget,
     );
   });

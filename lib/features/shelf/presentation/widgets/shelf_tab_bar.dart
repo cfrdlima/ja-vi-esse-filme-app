@@ -53,7 +53,14 @@ class ShelfTabBar extends StatelessWidget {
 
   static double _widthOf(BuildContext context, String text, TextStyle? style) {
     final painter = TextPainter(
-      text: TextSpan(text: text, style: style),
+      text: TextSpan(
+        text: text,
+        // O `Text` engrossa a letra sozinho com o "texto em negrito" do
+        // Android; medida sem isso, a aba cortaria o nome.
+        style: MediaQuery.boldTextOf(context)
+            ? (style ?? const TextStyle()).copyWith(fontWeight: FontWeight.bold)
+            : style,
+      ),
       textDirection: Directionality.of(context),
       textScaler: MediaQuery.textScalerOf(context),
       maxLines: 1,

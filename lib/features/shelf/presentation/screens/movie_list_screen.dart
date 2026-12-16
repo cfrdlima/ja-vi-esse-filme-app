@@ -34,7 +34,7 @@ import '../widgets/write_notice.dart';
 
 /// Uma lista personalizada, empilhada na aba Estante (override `estante.md`,
 /// decisão 019). Lê do contexto o [MovieListsRepository], o
-/// [ShelfRepository], o [TitleCopySource] e o [AuthRepository].
+/// [ShelfRepository], as fontes das cópias e o [AuthRepository].
 class MovieListScreen extends StatelessWidget {
   const MovieListScreen({required this.listId, this.initial, super.key});
 
@@ -53,7 +53,7 @@ class MovieListScreen extends StatelessWidget {
           initial: initial?.id == listId ? initial : null,
           lists: lists,
           addMovie: AddMovieToList(lists),
-          copySource: context.read<TitleCopySource>(),
+          copySource: context.read<ByMediaKind<TitleCopySource>>().movies,
           now: () => DateTime.now().toUtc(),
           account: context.read<AuthRepository>().authStateChanges,
         );
@@ -144,7 +144,7 @@ class _ListMovies extends StatelessWidget {
       create: (context) {
         final lists = context.read<MovieListsRepository>();
         final shelf = context.read<ByMediaKind<ShelfRepository>>().movies;
-        final source = context.read<TitleCopySource>();
+        final source = context.read<ByMediaKind<TitleCopySource>>().movies;
         return ShelfTabNotifier(
           watchPage: (limit) => lists.watchList(list, limit: limit),
           account: context.read<AuthRepository>().authStateChanges,

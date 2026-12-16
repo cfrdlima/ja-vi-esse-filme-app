@@ -33,6 +33,7 @@ void main() {
       'no título do Perfil sem conta': l10n.profileSignedOutTitle,
       'na falha de quem não entrou': l10n.failureSignInRequired,
       'na dica do Excluir conta': l10n.profileDeleteAccountHint,
+      'no switch dos relatórios de erro': l10n.crashReportsDescription,
       'na confirmação da exclusão': l10n.deleteAccountDialogBody,
     };
     for (final MapEntry(key: place, value: text) in texts.entries) {

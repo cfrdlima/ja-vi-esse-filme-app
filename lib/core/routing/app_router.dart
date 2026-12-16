@@ -84,16 +84,13 @@ GoRouter createAppRouter({
         // A renovação das cópias vencidas busca no mesmo TMDB dos Detalhes
         // (decisão 013).
         root: Provider<ByMediaKind<TitleCopySource>>(
-          create: (_) => ByMediaKind(
-            movies: TmdbMovieCopySource(movies: movieRepository),
-            series: TmdbSeriesCopySource(series: seriesRepository),
-          ),
+          create: (_) => _copySources(movieRepository, seriesRepository),
           child: const ShelfScreen(),
         ),
         routes: [
           _movieDetailsRoute(movieRepository),
           _seriesDetailsRoute(seriesRepository),
-          _movieListRoute(movieRepository),
+          _movieListRoute(movieRepository, seriesRepository),
         ],
       ),
       tabBranch(
@@ -173,12 +170,15 @@ GoRoute _seriesDetailsRoute(SeriesRepository seriesRepository) => GoRoute(
 /// Uma lista personalizada (decisão 019), com os Detalhes empilhados nela.
 /// A renovação das cópias vencidas usa o mesmo TMDB da aba: o provider da
 /// aba não chega às sub-rotas.
-GoRoute _movieListRoute(MovieRepository movieRepository) => GoRoute(
+GoRoute _movieListRoute(
+  MovieRepository movieRepository,
+  SeriesRepository seriesRepository,
+) => GoRoute(
   path: 'listas/:listId',
   pageBuilder: (_, state) => MaterialPage(
     key: state.pageKey,
-    child: Provider<TitleCopySource>(
-      create: (_) => TmdbMovieCopySource(movies: movieRepository),
+    child: Provider<ByMediaKind<TitleCopySource>>(
+      create: (_) => _copySources(movieRepository, seriesRepository),
       child: MovieListScreen(
         // Outra lista é outro notifier, como nos Detalhes.
         key: ValueKey(state.pathParameters['listId']),
@@ -191,6 +191,14 @@ GoRoute _movieListRoute(MovieRepository movieRepository) => GoRoute(
     ),
   ),
   routes: [_movieDetailsRoute(movieRepository)],
+);
+
+ByMediaKind<TitleCopySource> _copySources(
+  MovieRepository movieRepository,
+  SeriesRepository seriesRepository,
+) => ByMediaKind(
+  movies: TmdbMovieCopySource(movies: movieRepository),
+  series: TmdbSeriesCopySource(series: seriesRepository),
 );
 
 /// Sub-rota do Perfil. A página é explícita pelo mesmo motivo da rota de

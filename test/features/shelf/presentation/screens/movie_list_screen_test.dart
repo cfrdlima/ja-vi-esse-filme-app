@@ -94,7 +94,12 @@ void main() {
         Provider<AuthRepository>.value(value: auth),
         Provider<ByMediaKind<ShelfRepository>>.value(value: onlyMovies(shelf)),
         Provider<MovieListsRepository>.value(value: lists),
-        Provider<TitleCopySource>.value(value: _SilentCopySource()),
+        Provider<ByMediaKind<TitleCopySource>>.value(
+          value: ByMediaKind(
+            movies: _SilentCopySource(),
+            series: _SilentCopySource(),
+          ),
+        ),
       ],
       child: testRouterApp(
         routerConfig: router,
