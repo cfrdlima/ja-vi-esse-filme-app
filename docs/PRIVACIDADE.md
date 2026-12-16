@@ -1,6 +1,6 @@
 # Política de Privacidade — Já vi este filme ?
 
-**Versão:** 2.2 · **Vigência:** a partir de 16 de dezembro de 2026
+**Versão:** 2.3 · **Vigência:** a partir de 16 de dezembro de 2026
 
 <!--
 Fonte da verdade da política (decisões 006 e 016). Toda sessão que mudar o que
@@ -18,6 +18,8 @@ quando o app usa a conta: a prova de rede sem conta da 034 (abertura,
 Estante, Perfil e Detalhes) só viu os hosts do TMDB. A 2.1 foi publicada em
 11 de dezembro de 2026. A 2.2 (sessão 041, decisão 026) acrescenta as séries:
 buscadas, abertas e marcadas. A 2.2 foi publicada em 16 de dezembro de 2026.
+A 2.3 (sessão 049, decisão 027) acrescenta o que os Detalhes e os gêneros pedem
+ao TMDB, e corrige quais imagens são baixadas.
 -->
 
 Esta política explica quais dados o app **Já vi este filme ?** trata, para quê, com quem eles são compartilhados e como você pode exercer seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD). Ao criar a conta, você passa a usar o serviço da Estante como ele está descrito aqui.
@@ -48,13 +50,15 @@ O app usa a API do **The Movie Database (TMDB)**, mas não é endossado, certifi
 Para mostrar as listas do Descobrir e para buscar e abrir filmes e séries, o aparelho se conecta diretamente aos servidores do TMDB (`api.themoviedb.org` e `image.tmdb.org`). Nessas conexões, o TMDB recebe:
 
 - o **endereço IP** e dados técnicos da conexão;
-- os **termos de busca** que você digita, as listas que você abre no Descobrir e os filmes e as séries que você abre;
-- os **pôsteres e fotos** que aparecem na tela e ainda não estão guardados no aparelho, inclusive os dos filmes e das séries da sua Estante;
+- os **termos de busca** que você digita, as listas que você abre no Descobrir, os **gêneros que você toca na Buscar** e até onde você rola cada uma dessas listas;
+- os identificadores dos **filmes e das séries que você abre**, das **pessoas do elenco que você abre** e das **temporadas das séries que você abre** (só ao tocar na temporada);
+- o identificador da **coleção do filme**: quando você abre um filme que faz parte de uma saga, o app pede sozinho os outros filmes dela;
+- os pedidos das **imagens** das telas que você abre e que ainda não estão guardadas no aparelho: pôsteres, inclusive os da sua Estante, fotos de pessoas e logos dos serviços de streaming. Ao abrir um filme, uma série ou uma pessoa, o app baixa de uma vez as imagens das fileiras dela (elenco, saga, temporadas, recomendados e trabalhos da pessoa), mesmo as que ainda não rolaram para a vista;
 - se você tem conta, os identificadores dos filmes e das séries marcados com a cópia vencida: quando você abre a Estante, o app pede ao TMDB os dados deles, mesmo sem você abri-los (seção 3.2).
 
 As requisições se identificam com uma credencial do próprio app, e não com uma credencial sua. O app não manda ao TMDB nenhum dado da sua conta e não guarda o seu histórico de busca.
 
-Para a navegação ser mais rápida e gastar menos dados, o app guarda temporariamente no aparelho os **pôsteres e as fotos do elenco que aparecem na tela** e um índice com o endereço de cada imagem. Esse cache fica só no aparelho e não vai para ninguém. A limpeza acontece enquanto o app está em uso: as imagens sem uso há mais de 30 dias saem na próxima vez que você abre o app, e o cache fica em torno de 200 imagens, podendo passar disso por até um dia. O Android também pode apagá-lo quando precisar de espaço. Para apagar o cache na hora, veja a seção 8.
+Para a navegação ser mais rápida e gastar menos dados, o app guarda temporariamente no aparelho as **imagens das telas que você abre** (pôsteres, fotos de pessoas e logos dos serviços de streaming) e um índice com o endereço de cada imagem. Esse cache fica só no aparelho e não vai para ninguém. A limpeza acontece enquanto o app está em uso: as imagens sem uso há mais de 30 dias saem na próxima vez que você abre o app, e o cache fica em torno de 200 imagens, podendo passar disso por até um dia. O Android também pode apagá-lo quando precisar de espaço. Para apagar o cache na hora, veja a seção 8.
 
 <!-- Os números do cache (30 dias, cerca de 200 imagens) são o padrão do flutter_cache_manager 3.4.5, dependência transitiva do cached_network_image. Conferir a cada atualização do pacote (checklist de release). -->
 
@@ -125,7 +129,7 @@ Se a verificação falhar (por exemplo, num aparelho modificado), o Google pode 
 
 | Dado | Finalidade | Base legal (LGPD, art. 7º) |
 |---|---|---|
-| IP, termos de busca, listas do Descobrir, filmes e séries abertos e imagens que aparecem na tela, recebidos pelo TMDB | Buscar e exibir as informações de filmes e séries que você pede | Execução de contrato ou de procedimentos ligados a ele, a seu pedido (inciso V): o app só envia ao TMDB o necessário para entregar o conteúdo que você pede |
+| IP, termos de busca, listas do Descobrir, gêneros, filmes, séries, temporadas e pessoas que você abre, coleção do filme aberto e imagens dessas telas, recebidos pelo TMDB | Buscar e exibir as informações de filmes e séries que você pede | Execução de contrato ou de procedimentos ligados a ele, a seu pedido (inciso V): o app só envia ao TMDB o necessário para entregar o conteúdo que você pede |
 | IP e identificadores dos filmes e das séries marcados com a cópia vencida, recebidos pelo TMDB ao abrir a Estante | Manter atualizados o título e o pôster dos filmes e das séries da sua Estante | Execução de contrato (inciso V): é parte do serviço da Estante que você usa com a conta |
 | Nome, e-mail, endereço da foto, identificadores e datas da conta | Entrar com o Google, mostrar a conta no Perfil e ligar as marcas a ela | Execução de contrato (inciso V) |
 | Filmes e séries marcados, datas das marcas, nota e dia em que assistiu, e cópias do título e do pôster | Guardar e mostrar a sua Estante em qualquer aparelho em que você entrar | Execução de contrato (inciso V) |
@@ -134,7 +138,7 @@ Se a verificação falhar (por exemplo, num aparelho modificado), o Google pode 
 | Mensagens dos pedidos por e-mail | Atender o pedido e guardar o registro de que ele foi atendido | Atender um pedido sobre os seus dados: cumprimento de obrigação legal (inciso II). Guardar o registro: exercício regular de direitos (inciso VI) |
 | Relatórios de erro enviados ao Firebase Crashlytics (mensagem e caminho do erro, dados técnicos do aparelho e identificadores aleatórios da instalação) | Encontrar e corrigir falhas do app | Consentimento (inciso I): só com o switch ligado, e você revoga desligando-o |
 | Atestado do Play Integrity (pacote, versão e certificado do app, licença, atestado do aparelho e IP) e comprovante do App Check, recebidos pelo Google | Garantir que só o app original, num aparelho íntegro, acesse a conta e os filmes e as séries marcados, e que o serviço não seja esgotado por abuso | Execução de contrato (inciso V): só acontece quando você usa a conta, e protege o serviço da Estante que você usa com ela |
-| Cache local de pôsteres, fotos do elenco e índice com o endereço das imagens | Deixar a navegação mais rápida e gastar menos dados | Legítimo interesse (inciso IX); fica só no aparelho |
+| Cache local de pôsteres, fotos de pessoas, logos dos serviços de streaming e índice com o endereço das imagens | Deixar a navegação mais rápida e gastar menos dados | Legítimo interesse (inciso IX); fica só no aparelho |
 
 Este app não usa seus dados para publicidade, perfil de consumo nem treinamento de modelos de IA.
 
@@ -210,4 +214,4 @@ O app é destinado a pessoas a partir de **13 anos** e não é direcionado a cri
 
 Quando o app passar a tratar dados novos, esta política é atualizada antes da versão do app que traz a mudança, com nova versão e data de vigência. A versão em vigor fica em <https://cfrdlima.github.io/ja-vi-esse-filme-suporte/>.
 
-A versão 2.0 substitui a 1.0, de 24 de outubro de 2026, e acrescenta a conta Google, os filmes marcados, a nota e o dia em que você assistiu, as listas personalizadas, a exclusão da conta e os relatórios de erro, enviados só se você ligar. A 2.1, de 11 de dezembro de 2026, acrescenta a verificação do app (seção 3.5). A 2.2 acrescenta as séries que você busca, abre e marca, com a nota e o dia em que assistiu, e passa a citar as listas de filmes e séries que você abre no Descobrir.
+A versão 2.0 substitui a 1.0, de 24 de outubro de 2026, e acrescenta a conta Google, os filmes marcados, a nota e o dia em que você assistiu, as listas personalizadas, a exclusão da conta e os relatórios de erro, enviados só se você ligar. A 2.1, de 11 de dezembro de 2026, acrescenta a verificação do app (seção 3.5). A 2.2 acrescenta as séries que você busca, abre e marca, com a nota e o dia em que assistiu, e passa a citar as listas de filmes e séries que você abre no Descobrir. A 2.3 acrescenta o que o TMDB recebe quando você toca num gênero, numa pessoa do elenco ou numa temporada, ou abre um filme de uma saga, e os logos dos serviços de streaming, e explica que as imagens de uma tela são baixadas mesmo antes de aparecerem.
