@@ -33,7 +33,7 @@ Marcar séries, com nota e dia, nos Detalhes, e ver as séries marcadas na Estan
 
 ### Fechamento
 - [x] `flutter analyze` e `flutter test`
-- [ ] Emulador: fluxo completo, fonte grande, e um filme e uma série com o mesmo id
+- [x] Emulador: fluxo completo, fonte grande, e um filme e uma série com o mesmo id
 - [x] `/revisar` (toca auth e storage: `security-auditor`)
 - [ ] Política e página de exclusão publicadas (decisão 006), com a confirmação do usuário, antes de qualquer APK
 - [ ] Avisar o usuário: atualizar juntos todos os aparelhos da família
@@ -51,3 +51,6 @@ Marcar séries, com nota e dia, nos Detalhes, e ver as séries marcadas na Estan
 ## Commits
 
 ## Notas
+- **Emulador (16/12, conta real, marcas de teste apagadas no fim):** a série Breaking Bad e o filme O Espelho têm o mesmo id no TMDB (1396). Marcar, dar nota e dia e desmarcar a série não mexeu no filme, e a Estante voltou ao que era antes do teste. Abas, troca entre filmes e séries e Detalhes abertos pela Estante conferidos sem corte, também com a fonte em 2x. O logout não deixou erro de permissão no log.
+- **Não conferido no emulador:** TalkBack no seletor e exclusão da conta com séries marcadas (só nos testes automáticos).
+- A vigência da política 2.2 passou de 15 para 16 de dezembro, porque ela ainda não foi publicada. Ajustar de novo se a publicação atrasar.

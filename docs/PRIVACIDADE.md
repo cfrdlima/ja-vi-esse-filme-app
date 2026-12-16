@@ -1,6 +1,6 @@
 # Política de Privacidade — Já vi este filme ?
 
-**Versão:** 2.2 · **Vigência:** a partir de 15 de dezembro de 2026
+**Versão:** 2.2 · **Vigência:** a partir de 16 de dezembro de 2026
 
 <!--
 Fonte da verdade da política (decisões 006 e 016). Toda sessão que mudar o que
