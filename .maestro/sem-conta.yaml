@@ -21,7 +21,8 @@ name: Sem conta
 - assertVisible: "Ou escolha um gênero"
 - assertVisible: "Faroeste"
 - tapOn: "Séries"
-- assertVisible: "Novela"
+- scrollUntilVisible:
+    element: "Novela"
 - tapOn: "Ficção e fantasia"
 - assertVisible: "Ficção e fantasia"
 - assertNotVisible: "Ou escolha um gênero"
