@@ -23,10 +23,15 @@ void main() {
     WidgetTester tester,
     TitleFilter filter, {
     MediaKind kind = MediaKind.movies,
+    ValueChanged<TitleFilter>? onChanged,
   }) => tester.pumpWidget(
     testApp(
       home: Scaffold(
-        body: TitleFiltersBar(kind: kind, filter: filter, onChanged: (_) {}),
+        body: TitleFiltersBar(
+          kind: kind,
+          filter: filter,
+          onChanged: onChanged ?? (_) {},
+        ),
       ),
     ),
   );
@@ -161,6 +166,44 @@ void main() {
       await pumpBar(tester, const TitleFilter(maximumAge: MaximumAge.twelve));
 
       await expectAccessible(tester);
+    });
+
+    testWidgets('cada escolha deve ir para o filtro dela', (tester) async {
+      final chosen = <TitleFilter>[];
+      await pumpBar(tester, const TitleFilter(), onChanged: chosen.add);
+      await tester.tap(find.text(l10n.filterMore));
+      await tester.pump();
+
+      for (final (chip, option) in [
+        (l10n.filterDecade, l10n.filterDecadeBefore(1980)),
+        (l10n.filterRuntime, l10n.filterRuntimeOver120),
+        (l10n.filterAge, l10n.filterAgeUpTo(0)),
+      ]) {
+        await tester.tap(find.text(chip));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(option));
+        await tester.pumpAndSettle();
+      }
+
+      expect(chosen, const [
+        TitleFilter(decade: Decade.older),
+        TitleFilter(runtime: MovieRuntime.over120),
+        TitleFilter(maximumAge: MaximumAge.everyone),
+      ]);
+    });
+
+    testWidgets('o foco deve passar para o primeiro filtro que apareceu', (
+      tester,
+    ) async {
+      await pumpBar(tester, const TitleFilter());
+
+      await tester.tap(find.text(l10n.filterMore));
+      await tester.pumpAndSettle();
+
+      expect(
+        Focus.of(tester.element(find.text(l10n.filterDecade))).hasFocus,
+        isTrue,
+      );
     });
   });
 }

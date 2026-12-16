@@ -339,6 +339,7 @@ void main() {
       const TitleFilter(
         country: OriginCountry.brazil,
         rating: MinimumRating.seven,
+        decade: Decade.nineties,
       ),
       page: 1,
     );
@@ -349,8 +350,9 @@ void main() {
         captured.url.queryParameters['with_genres'],
         captured.url.queryParameters['with_origin_country'],
         captured.url.queryParameters['vote_average.gte'],
+        captured.url.queryParameters['first_air_date.gte'],
       ),
-      ('/3/discover/tv', null, 'BR', '7'),
+      ('/3/discover/tv', null, 'BR', '7', '1990-01-01'),
     );
   });
 }
