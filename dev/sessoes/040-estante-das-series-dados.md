@@ -11,26 +11,32 @@ Guardar as marcas, a nota e o dia das séries em `users/{uid}/series/{seriesId}`
 - [x] REFACTOR com os testes verdes: nomes neutros no que filmes e séries usam igual (`ShelfMovie` vira `ShelfTitle`, `MovieCopy` vira `TitleCopy`)
 
 ### Regras e exclusão da conta
-- [ ] RED/GREEN: só o dono lê e escreve `series`, com o id do TMDB
-- [ ] RED/GREEN: formato, datas do servidor, nota e dia como no filme; `lists` e documento sem marca recusados
-- [ ] RED/GREEN: `series` no `UserCollections.all`, e a exclusão da conta não deixa nada
+- [x] RED/GREEN: só o dono lê e escreve `series`, com o id do TMDB
+- [x] RED/GREEN: formato, datas do servidor, nota e dia como no filme; `lists` e documento sem marca recusados
+- [x] RED/GREEN: `series` no `UserCollections.all`, e a exclusão da conta não deixa nada
 
 ### Dados
-- [ ] RED/GREEN: gateway e repositório na coleção escolhida, sem misturar filme e série com o mesmo id
-- [ ] RED/GREEN: `TmdbSeriesCopySource`, pelo `SeriesRepository.details`
+- [x] RED/GREEN: gateway e repositório na coleção escolhida, sem misturar filme e série com o mesmo id
+- [x] RED/GREEN: `TmdbSeriesCopySource`, pelo `SeriesRepository.details`
 
 ### Limpeza mensal
-- [ ] RED/GREEN: cópia da série por `/tv/{id}` (`name`, com `original_name` de reserva)
-- [ ] RED/GREEN: série vencida renovada sem perder marcas, nota e dia; a que sumiu do TMDB é apagada
-- [ ] RED/GREEN: travas e teto de escritas somam filmes e séries; relatório e `dev/LIMPEZA-MENSAL.md` atualizados
+- [x] RED/GREEN: cópia da série por `/tv/{id}` (`name`, com `original_name` de reserva)
+- [x] RED/GREEN: série vencida renovada sem perder marcas, nota e dia; a que sumiu do TMDB é apagada
+- [x] RED/GREEN: travas e teto de escritas somam filmes e séries; relatório e `dev/LIMPEZA-MENSAL.md` atualizados
 
 ### Fechamento
-- [ ] `flutter analyze`, `flutter test` e testes das regras no emulador
+- [x] `flutter analyze`, `flutter test` e testes das regras no emulador
 - [ ] `/revisar` (toca storage e regras: `security-auditor`)
 - [ ] Deploy das regras, só com confirmação do usuário
 
 ## Decisões
+Segue as decisões [013](../decisoes/013-documento-do-filme-no-firestore.md), [017](../decisoes/017-limpeza-mensal-com-admin-sdk.md), [018](../decisoes/018-nota-e-data-em-que-assistiu.md) e [026](../decisoes/026-series-separadas-dos-filmes.md). Nenhuma decisão nova.
 
 ## Commits
 
 ## Notas
+- O repositório não mudou para as séries: cada instância do gateway fica presa à coleção do `MediaKind` dela.
+- Os testes das regras do documento do filme rodam agora em `movies` e em `series` (`describeShelf`), com as mesmas asserções.
+- A limpeza mensal recusa uma coleção sem endereço no TMDB, para nunca buscar um filme com o id de uma série.
+- O emulador pede o JDK 21, e o `java` padrão da máquina é o 17: `JAVA_HOME=/usr/lib/jvm/java-21-openjdk` no comando.
+- Para a próxima sessão: montar o `ShelfRepository` e o `TmdbSeriesCopySource` das séries, e fechar os streams das séries no logout (`closeUserDataStreams`).
