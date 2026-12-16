@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**051 — Fase 7: Testes com o Maestro** (fechada em 2026-12-16) · [log](sessoes/051-maestro.md)
-Fluxos do Maestro no repositório, sem conta e com conta, passando com a fonte normal e com a grande. A política 2.3 está no ar.
-**Próximo passo:** do usuário (Fase 7): registro do pacote no Play Console, e APK release no aparelho da família.
+**052 — Fase 7: APK release 0.2.0** (fechada em 2026-12-16) · [log](sessoes/052-apk-0-2-0.md)
+APK release 0.2.0 gerado e conferido no emulador, inclusive atualizando por cima da 0.1.0. O registro do pacote foi enviado ao Google e está em análise.
+**Próximo passo:** do usuário (Fase 7): instalar a 0.2.0 no aparelho da família e conferir o login e a Estante; avisar quando o registro do pacote virar "Registrado".
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -112,8 +112,8 @@ Vale para filmes e séries, com os endpoints da decisão 027. Referência só de
 ## Fase 7 — Entrega para a família (decisão 025)
 - [x] Revisão de simplicidade (sessão 050): percorrer o app inteiro com a fonte grande, pensando em quem tem pouca prática com o celular (textos, número de opções por tela, abas escondidas pela rolagem). As telas com conta foram revistas só por código e teste: olhar no aparelho da família
 - [x] Cópia do keystore e da senha fora da máquina (feita pelo usuário, confirmada em 2026-12-16)
-- [ ] Registrar o pacote com o certificado de release no Play Console do usuário, em **Android developer verification**, como app distribuído fora do Play (usuário; emenda da decisão 025), antes de instalar o APK na família
+- [ ] Registro do pacote no Play Console (emenda da decisão 025): enviado em 2026-12-16 com o certificado de release, "Em análise". Falta o status "Registrado"
 - [x] (política 2.2, publicada em 2026-12-16, sessão 041) Política de privacidade com as séries buscadas na Buscar, as listas abertas no Descobrir e as séries abertas nos Detalhes, também pela Buscar (seções 2, 3.1 e 4), publicada **antes de qualquer APK com séries** chegar à família (`security-auditor` da 037); se a Fase 5 já tiver publicado o texto, só conferir
 - [x] Texto da política 2.3 (sessão 049): gêneros, pessoas, coleções, temporadas, logos dos serviços de streaming e as imagens baixadas ao abrir os Detalhes (`docs/PRIVACIDADE.md`)
 - [x] Política 2.3 publicada no repositório de suporte (sessão 051, 2026-12-16)
-- [ ] APK release instalado e conferido num aparelho da família: login, Descobrir, Buscar, Estante, listas e atualização por cima da versão anterior. Atualizar juntos todos os aparelhos da família: um APK anterior às séries não as apaga ao excluir a conta (sessão 041)
+- [ ] APK release 0.2.0 (gerado na sessão 052) instalado e conferido num aparelho da família: login, Descobrir, Buscar, Estante, listas e atualização por cima da versão anterior. Atualizar juntos todos os aparelhos da família: um APK anterior às séries não as apaga ao excluir a conta (sessão 041)
