@@ -157,6 +157,14 @@ class _FakeMoviesGateway implements ShelfGateway {
   }
 
   @override
+  Stream<List<ShelfDocument>> watchAtLeast(
+    String uid,
+    String field,
+    int minimum,
+    int limit,
+  ) => const Stream.empty();
+
+  @override
   Future<void> mergeTitle(
     String uid,
     int movieId,

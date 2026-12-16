@@ -5,6 +5,7 @@ import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/paging/paged_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_page.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
@@ -82,6 +83,7 @@ void main() {
 
   ShelfTabNotifier newNotifier() => ShelfTabNotifier(
     watchPage: (limit) => shelf.watchShelf(ShelfMark.watchlist, limit: limit),
+    watchRated: (minimum, limit) => shelf.watchRated(minimum, limit: limit),
     account: account.stream,
     newRenewer: () {
       final renewer = ExpiredCopyRenewer(
@@ -482,6 +484,75 @@ void main() {
         await signInAs(bia);
 
         expect(renewers, hasLength(2));
+      });
+    });
+
+    group('filtro pela nota', () {
+      test('deve assinar pela nota desde o primeiro limite', () async {
+        await signInAs(ana);
+        await emitPage(page([1], hasMore: true));
+        notifier
+          ..loadMore()
+          ..showRatedFrom(Rating(8));
+
+        expect(shelf.ratedCalls, [
+          (minimum: Rating(8), limit: ShelfTabNotifier.pageSize),
+        ]);
+      });
+
+      test('deve tirar da tela os títulos de antes', () async {
+        await signInAs(ana);
+        await emitPage(page([1]));
+
+        notifier.showRatedFrom(Rating(8));
+
+        expect(notifier.state, isA<ShelfTabLoading>());
+      });
+
+      test('deve parar de ouvir a aba inteira', () async {
+        await signInAs(ana);
+
+        notifier.showRatedFrom(Rating(8));
+        await pumpEventQueue();
+
+        expect(shelf.activeShelves, 1);
+      });
+
+      test('a mesma nota não deve assinar de novo', () async {
+        await signInAs(ana);
+
+        notifier
+          ..showRatedFrom(Rating(8))
+          ..showRatedFrom(Rating(8));
+
+        expect(shelf.ratedCalls, hasLength(1));
+      });
+
+      test('sem nota, deve voltar à aba inteira', () async {
+        await signInAs(ana);
+        notifier
+          ..showRatedFrom(Rating(8))
+          ..showRatedFrom(null);
+
+        expect((shelf.shelfCalls.length, notifier.minimumRating), (2, null));
+      });
+
+      test('outra conta deve começar sem o filtro', () async {
+        await signInAs(ana);
+        notifier.showRatedFrom(Rating(8));
+
+        await signInAs(bia);
+
+        expect((shelf.shelfCalls.length, notifier.minimumRating), (2, null));
+      });
+
+      test('sem conta, só deve guardar a escolha', () {
+        notifier.showRatedFrom(Rating(8));
+
+        expect(
+          (shelf.ratedCalls.length, notifier.state.runtimeType),
+          (0, ShelfTabLoading),
+        );
       });
     });
 
