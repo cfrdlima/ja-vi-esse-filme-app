@@ -4,6 +4,7 @@ import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/l10n/failure_message.dart';
 import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
+import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_spacing.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
@@ -78,7 +79,8 @@ void main() {
               body: SingleChildScrollView(
                 padding: EdgeInsets.all(AppSpacing.standard.md),
                 child: const ShelfMarksSection(
-                  movieId: 550,
+                  kind: MediaKind.movies,
+                  titleId: 550,
                   title: 'Clube da Luta',
                 ),
               ),

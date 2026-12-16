@@ -9,8 +9,13 @@ import 'package:ja_vi_esse_filme/core/details/trailer_list.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/links/external_link_opener.dart';
+import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_sizes.dart';
 import 'package:ja_vi_esse_filme/core/widgets/retry_button.dart';
+import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
+import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
+import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_repository.dart';
+import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_notifier.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_details.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/screens/series_details_screen.dart';
@@ -18,26 +23,64 @@ import 'package:ja_vi_esse_filme/features/series/presentation/state/series_detai
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_details_content.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster_hero.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_repository.dart';
+import 'package:ja_vi_esse_filme/features/shelf/presentation/widgets/shelf_marks_bar.dart';
 import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../helpers/accessibility.dart';
+import '../../../../helpers/fake_auth_repository.dart';
 import '../../../../helpers/fake_link_opener.dart';
 import '../../../../helpers/fake_series_repository.dart';
+import '../../../../helpers/fake_shelf_repository.dart';
 import '../../../../helpers/test_app.dart';
 
 void main() {
   final l10n = lookupAppLocalizations(AppLocale.locale);
   late FakeSeriesRepository repository;
+  late FakeShelfRepository movieShelf;
+  late FakeShelfRepository seriesShelf;
+  late FakeAuthRepository auth;
 
-  setUp(() => repository = FakeSeriesRepository());
+  setUp(() {
+    repository = FakeSeriesRepository();
+    movieShelf = FakeShelfRepository();
+    seriesShelf = FakeShelfRepository();
+    // Deslogado: as marcas ficam paradas, sem o pulso do skeleton.
+    auth = FakeAuthRepository()..emit(const SignedOut());
+  });
+
+  tearDown(() async {
+    movieShelf.close();
+    seriesShelf.close();
+    await auth.close();
+  });
+
+  // Sem o `MovieListsRepository`: a série não tem listas (decisão 026), e
+  // pedi-lo derrubaria o teste. Acima do `MaterialApp`, como no `main.dart`.
+  Widget shelfProviders(Widget app) => MultiProvider(
+    providers: [
+      Provider<ByMediaKind<ShelfRepository>>.value(
+        value: ByMediaKind(movies: movieShelf, series: seriesShelf),
+      ),
+      Provider<AuthRepository>.value(value: auth),
+      ChangeNotifierProvider(create: (_) => SessionNotifier(repository: auth)),
+    ],
+    child: app,
+  );
 
   // Sem pôster nem foto: com URL, o `cached_network_image` pede o
   // `path_provider`, que não existe no teste (decisão 020).
   final complete = SeriesDetails(
     id: 7,
     title: 'A Guerra dos Tronos',
-    overview: 'Sete famílias nobres lutam por Westeros.',
+    // Comprida como as do TMDB: no fim da rolagem, as marcas saem da tela em
+    // vez de pararem cortadas pela barra do topo.
+    overview: 'Sete famílias nobres lutam por Westeros. ' * 6,
     firstAirDate: DateTime(2011, 4, 17),
     seasonCount: 8,
     voteAverage: 8.46,
@@ -74,7 +117,7 @@ void main() {
   );
 
   Widget screen({Series? preview}) =>
-      testApp(home: detailsScreen(preview: preview));
+      shelfProviders(testApp(home: detailsScreen(preview: preview)));
 
   Future<void> pumpWith(WidgetTester tester, SeriesDetails details) async {
     await tester.pumpWidget(screen());
@@ -228,19 +271,21 @@ void main() {
 
     // Uma grade de um pôster só, que empilha os detalhes como a aba faz.
     Future<void> pumpGrid(WidgetTester tester) => tester.pumpWidget(
-      testApp(
-        home: Builder(
-          builder: (context) => Align(
-            alignment: Alignment.bottomRight,
-            child: SizedBox(
-              width: gridWidth,
-              child: SeriesPosterHero(
-                seriesId: 7,
-                child: SeriesPoster(
-                  series: preview,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => detailsScreen(preview: preview),
+      shelfProviders(
+        testApp(
+          home: Builder(
+            builder: (context) => Align(
+              alignment: Alignment.bottomRight,
+              child: SizedBox(
+                width: gridWidth,
+                child: SeriesPosterHero(
+                  seriesId: 7,
+                  child: SeriesPoster(
+                    series: preview,
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => detailsScreen(preview: preview),
+                      ),
                     ),
                   ),
                 ),
@@ -284,11 +329,118 @@ void main() {
     });
   });
 
+  group('marcas da série', () {
+    final ana = AppUser(uid: 'ana123', displayName: 'Ana');
+    final watchedAt = DateTime.utc(2026, 11, 10);
+
+    Future<void> pumpSignedIn(
+      WidgetTester tester, {
+      ShelfEntry entry = const NotOnShelf(),
+    }) async {
+      auth.emit(SignedIn(ana));
+      await pumpWith(tester, complete);
+      await tester.pump();
+      seriesShelf.emit(entry);
+      await tester.pump();
+    }
+
+    final watched = OnShelf(
+      ShelfTitle(
+        copy: TitleCopy(titleId: 7, title: 'A Guerra dos Tronos'),
+        cachedAt: watchedAt,
+        marks: {ShelfMark.watched: watchedAt},
+      ),
+    );
+
+    testWidgets('deve ler as marcas na Estante das séries', (tester) async {
+      await pumpSignedIn(tester);
+
+      expect(seriesShelf.watchedTitleIds, [7]);
+    });
+
+    // O mesmo id pode ser um filme e uma série (decisão 026).
+    testWidgets('não deve tocar na Estante dos filmes', (tester) async {
+      await pumpSignedIn(tester);
+
+      await tester.tap(find.text(l10n.shelfMarkFavorite));
+      await tester.pump();
+
+      expect((movieShelf.watchCalls, movieShelf.writes.length), (0, 0));
+    });
+
+    testWidgets('deve marcar com a cópia da série', (tester) async {
+      await pumpSignedIn(tester);
+
+      await tester.tap(find.text(l10n.shelfMarkFavorite));
+      await tester.pump();
+
+      final write = seriesShelf.writes.single;
+      expect(
+        (write.mark, write.copy?.titleId, write.copy?.title),
+        (ShelfMark.favorite, 7, 'A Guerra dos Tronos'),
+      );
+    });
+
+    testWidgets('deve gravar a nota na série assistida', (tester) async {
+      await pumpSignedIn(tester, entry: watched);
+
+      await tester.tap(find.byKey(const ValueKey('diary-star-4')));
+      await tester.pump();
+
+      expect(seriesShelf.personalWrites.single.field, PersonalField.rating);
+    });
+
+    testWidgets('deve mostrar o dia na série assistida', (tester) async {
+      await pumpSignedIn(tester, entry: watched);
+
+      expect(find.text(l10n.diaryDayLabel), findsOneWidget);
+    });
+
+    testWidgets('não deve oferecer as listas, que são só de filmes', (
+      tester,
+    ) async {
+      await pumpSignedIn(tester, entry: watched);
+
+      expect(
+        (
+          find.byType(ShelfMarksBar).evaluate().length,
+          find.text(l10n.addToListAction).evaluate().length,
+        ),
+        (1, 0),
+      );
+    });
+
+    testWidgets('não deve mostrar as marcas na série sem título', (
+      tester,
+    ) async {
+      await pumpWith(tester, SeriesDetails(id: 7, title: '', overview: ''));
+
+      expect(find.byType(ShelfMarksBar), findsNothing);
+    });
+  });
+
   group('acessibilidade num celular estreito', () {
     final states = <String, Future<void> Function(WidgetTester)>{
       'carregando': (_) async {},
       'no sucesso': (tester) async {
         repository.completeDetails(complete);
+        await tester.pump();
+      },
+      'com a série assistida': (tester) async {
+        auth.emit(SignedIn(AppUser(uid: 'ana123', displayName: 'Ana')));
+        repository.completeDetails(complete);
+        await tester.pump();
+        await tester.pump();
+        final watchedAt = DateTime.utc(2026, 11, 10);
+        seriesShelf.emit(
+          OnShelf(
+            ShelfTitle(
+              copy: TitleCopy(titleId: 7, title: 'A Guerra dos Tronos'),
+              cachedAt: watchedAt,
+              marks: {ShelfMark.watched: watchedAt},
+            ),
+          ),
+        );
         await tester.pump();
       },
       'no fim do sucesso': (tester) async {

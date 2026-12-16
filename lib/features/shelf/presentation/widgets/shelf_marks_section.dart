@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/media/by_media_kind.dart';
+import '../../../../core/media/media_kind.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
 import '../../domain/entities/title_copy.dart';
 import '../../domain/repositories/shelf_repository.dart';
@@ -14,32 +15,35 @@ import 'shelf_marks_bar.dart';
 import 'unwatch_dialog.dart';
 import 'watched_diary_panel.dart';
 
-/// As marcas de um filme, no assistido a nota e o dia (decisão 018) e o
-/// "Adicionar à lista" (decisão 019), com os notifiers deles. Lê do contexto
-/// o [ShelfRepository], o `MovieListsRepository` e o [AuthRepository],
-/// montados no `main.dart`.
+/// As marcas de um filme ou de uma série, com a nota e o dia no que já foi
+/// assistido (decisão 018), gravadas na Estante do [kind]. Só o filme tem o
+/// "Adicionar à lista" (decisões 019 e 026). Lê do contexto o
+/// `ByMediaKind<ShelfRepository>`, o [AuthRepository] e, no filme, o
+/// `MovieListsRepository`, montados no `main.dart`.
 ///
 /// Sem cópia válida (título vazio ou id fora das regras, decisão 013), não
 /// mostra nada: a Estante recusaria a marca.
 class ShelfMarksSection extends StatelessWidget {
   const ShelfMarksSection({
-    required this.movieId,
+    required this.kind,
+    required this.titleId,
     required this.title,
     this.posterPath,
     super.key,
   });
 
-  final int movieId;
+  final MediaKind kind;
+  final int titleId;
   final String title;
   final String? posterPath;
 
   @override
   Widget build(BuildContext context) {
-    if (!TitleCopy.canCopy(titleId: movieId, title: title)) {
+    if (!TitleCopy.canCopy(titleId: titleId, title: title)) {
       return const SizedBox.shrink();
     }
     final copy = TitleCopy(
-      titleId: movieId,
+      titleId: titleId,
       title: title,
       posterPath: posterPath,
     );
@@ -47,13 +51,13 @@ class ShelfMarksSection extends StatelessWidget {
     // o diário para de ouvir antes de as marcas fecharem.
     return ChangeNotifierProvider(
       create: (context) => ShelfMarksNotifier(
-        shelf: context.read<ByMediaKind<ShelfRepository>>().movies,
+        shelf: context.read<ByMediaKind<ShelfRepository>>().of(kind),
         account: context.read<AuthRepository>().authStateChanges,
         copy: copy,
       ),
       child: ChangeNotifierProvider(
         create: (context) {
-          final shelf = context.read<ByMediaKind<ShelfRepository>>().movies;
+          final shelf = context.read<ByMediaKind<ShelfRepository>>().of(kind);
           return WatchedDiaryNotifier(
             shelf: shelf,
             chooseWatchedOn: ChooseWatchedOn(shelf: shelf, now: DateTime.now),
@@ -65,7 +69,7 @@ class ShelfMarksSection extends StatelessWidget {
           children: [
             const ShelfMarksBar(confirmUnwatch: _confirmUnwatch),
             const WatchedDiaryPanel(),
-            AddToListButton(copy: copy),
+            if (kind == MediaKind.movies) AddToListButton(copy: copy),
           ],
         ),
       ),
