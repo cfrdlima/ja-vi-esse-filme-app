@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/media/by_media_kind.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
@@ -35,7 +36,7 @@ class _ShelfTabState extends State<ShelfTab>
     super.build(context);
     return ChangeNotifierProvider(
       create: (context) {
-        final shelf = context.read<ShelfRepository>();
+        final shelf = context.read<ByMediaKind<ShelfRepository>>().movies;
         final source = context.read<TitleCopySource>();
         return ShelfTabNotifier(
           watchPage: (limit) => shelf.watchShelf(widget.mark, limit: limit),

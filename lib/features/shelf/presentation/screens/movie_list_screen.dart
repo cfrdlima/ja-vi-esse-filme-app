@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/error/retry_wait.dart';
 import '../../../../core/l10n/failure_message.dart';
+import '../../../../core/media/by_media_kind.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/action_snack_bar.dart';
@@ -141,7 +142,7 @@ class _ListMovies extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (context) {
         final lists = context.read<MovieListsRepository>();
-        final shelf = context.read<ShelfRepository>();
+        final shelf = context.read<ByMediaKind<ShelfRepository>>().movies;
         final source = context.read<TitleCopySource>();
         return ShelfTabNotifier(
           watchPage: (limit) => lists.watchList(list, limit: limit),

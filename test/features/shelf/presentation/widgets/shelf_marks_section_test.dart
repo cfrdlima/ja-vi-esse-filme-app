@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
+import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_spacing.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
@@ -46,7 +47,9 @@ void main() {
     await tester.pumpWidget(
       MultiProvider(
         providers: [
-          Provider<ShelfRepository>.value(value: shelf),
+          Provider<ByMediaKind<ShelfRepository>>.value(
+            value: onlyMovies(shelf),
+          ),
           Provider<MovieListsRepository>.value(
             value: FakeMovieListsRepository(),
           ),

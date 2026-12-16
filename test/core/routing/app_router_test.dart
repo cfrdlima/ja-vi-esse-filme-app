@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
+import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/core/routing/app_router.dart';
 import 'package:ja_vi_esse_filme/core/routing/app_routes.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_sizes.dart';
@@ -59,7 +60,7 @@ Future<GoRouter> pumpAppRouter(
   await tester.pumpWidget(
     MultiProvider(
       providers: [
-        Provider<ShelfRepository>.value(value: shelf),
+        Provider<ByMediaKind<ShelfRepository>>.value(value: onlyMovies(shelf)),
         Provider<MovieListsRepository>.value(value: FakeMovieListsRepository()),
         Provider<AuthRepository>.value(value: account),
         ChangeNotifierProvider(

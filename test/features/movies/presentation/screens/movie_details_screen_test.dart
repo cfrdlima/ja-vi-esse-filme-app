@@ -9,6 +9,7 @@ import 'package:ja_vi_esse_filme/core/details/trailer_list.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/links/external_link_opener.dart';
+import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_sizes.dart';
 import 'package:ja_vi_esse_filme/core/widgets/poster_skeleton.dart';
 import 'package:ja_vi_esse_filme/core/widgets/retry_button.dart';
@@ -87,7 +88,7 @@ void main() {
   // Acima do `MaterialApp`, como no `main.dart`.
   Widget shelfProviders(Widget app) => MultiProvider(
     providers: [
-      Provider<ShelfRepository>.value(value: shelf),
+      Provider<ByMediaKind<ShelfRepository>>.value(value: onlyMovies(shelf)),
       Provider<AuthRepository>.value(value: auth),
       ChangeNotifierProvider(create: (_) => SessionNotifier(repository: auth)),
     ],

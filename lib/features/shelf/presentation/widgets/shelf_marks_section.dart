@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/media/by_media_kind.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
 import '../../domain/entities/title_copy.dart';
 import '../../domain/repositories/shelf_repository.dart';
@@ -46,13 +47,13 @@ class ShelfMarksSection extends StatelessWidget {
     // o diário para de ouvir antes de as marcas fecharem.
     return ChangeNotifierProvider(
       create: (context) => ShelfMarksNotifier(
-        shelf: context.read<ShelfRepository>(),
+        shelf: context.read<ByMediaKind<ShelfRepository>>().movies,
         account: context.read<AuthRepository>().authStateChanges,
         copy: copy,
       ),
       child: ChangeNotifierProvider(
         create: (context) {
-          final shelf = context.read<ShelfRepository>();
+          final shelf = context.read<ByMediaKind<ShelfRepository>>().movies;
           return WatchedDiaryNotifier(
             shelf: shelf,
             chooseWatchedOn: ChooseWatchedOn(shelf: shelf, now: DateTime.now),

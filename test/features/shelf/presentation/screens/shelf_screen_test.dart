@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
+import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/account_deletion_outcome.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
@@ -102,7 +103,7 @@ void main() {
     return MultiProvider(
       providers: [
         Provider<AuthRepository>.value(value: auth),
-        Provider<ShelfRepository>.value(value: shelf),
+        Provider<ByMediaKind<ShelfRepository>>.value(value: onlyMovies(shelf)),
         Provider<MovieListsRepository>.value(value: lists),
         Provider<TitleCopySource>.value(value: source),
         ChangeNotifierProvider(
