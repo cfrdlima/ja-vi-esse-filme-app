@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**039 — Fase 5: séries na Buscar** (fechada em 2026-12-15) · [log](sessoes/039-series-na-buscar.md)
-A Buscar ganhou o seletor "Filmes | Séries", com um campo só: trocar busca o mesmo termo do outro lado, e o toque na série abre os Detalhes dentro da aba. A busca virou a feature `search`, e o `SearchQuery` e o `MediaKind` ficaram em `core/`.
-**Próximo passo:** sessão 040: Estante das séries, dados (coleção `users/{uid}/series`, regras, domínio, exclusão da conta e limpeza mensal) (Fase 5).
+**040 — Fase 5: Estante das séries, dados** (fechada em 2026-12-15) · [log](sessoes/040-estante-das-series-dados.md)
+As marcas, a nota e o dia das séries têm coleção própria (`users/{uid}/series`), com as regras publicadas, a camada `data`, a exclusão da conta e a limpeza mensal. O que filmes e séries usam igual na Estante ganhou nomes neutros (`ShelfTitle`, `TitleCopy`). Nenhuma tela grava séries ainda.
+**Próximo passo:** sessão 041: Estante das séries, telas (marcar, nota e dia nos Detalhes, o seletor na Estante e a política de privacidade) (Fase 5).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -90,7 +90,7 @@ Filmes e séries separados por um seletor "Filmes | Séries" no topo das telas. 
 - [x] App só na vertical: não deixar a tela virar na horizontal (pedido do usuário, sessão 038)
 - [x] Detalhes da série (sessão 038): sinopse, gêneros, número de temporadas, nota, elenco (`aggregate_credits`) e trailers
 - [x] Séries na Buscar (sessão 039), com o mesmo seletor (`/search/tv`, `include_adult=false`). Um campo só: trocar o seletor busca o mesmo termo do outro lado
-- [ ] Estante das séries, dados: coleção `users/{uid}/series`, com as regras e os testes no emulador, o domínio, a camada `data`, a exclusão da conta e a limpeza mensal
+- [x] Estante das séries, dados (sessão 040): coleção `users/{uid}/series`, com as regras e os testes no emulador, o domínio, a camada `data`, a exclusão da conta e a limpeza mensal
 - [ ] Estante das séries, telas: marcar, nota e dia nos Detalhes, e o seletor na Estante, com as abas revistas para ficarem simples. Na mesma entrega (`/revisar` da 040):
   - montar o `ShelfRepository` e o `TmdbSeriesCopySource` das séries, e fechar os streams delas no logout (`closeUserDataStreams`), com teste;
   - conferir no emulador um filme e uma série com o mesmo id;

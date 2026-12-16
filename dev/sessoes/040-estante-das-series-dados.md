@@ -1,6 +1,6 @@
 # Sessão 040 — Fase 5: Estante das séries, dados
 
-**Data**: 2026-12-15 · **Branch**: `feature/040-estante-das-series-dados` · **Status**: aberta
+**Data**: 2026-12-15 · **Branch**: `feature/040-estante-das-series-dados` · **Status**: fechada
 
 ## Objetivo
 Guardar as marcas, a nota e o dia das séries em `users/{uid}/series/{seriesId}`: regras, domínio, camada `data`, exclusão da conta e limpeza mensal. Sem UI: as telas e a montagem no `main.dart` ficam para a próxima sessão.
@@ -40,11 +40,23 @@ Guardar as marcas, a nota e o dia das séries em `users/{uid}/series/{seriesId}`
 Segue as decisões [013](../decisoes/013-documento-do-filme-no-firestore.md), [017](../decisoes/017-limpeza-mensal-com-admin-sdk.md), [018](../decisoes/018-nota-e-data-em-que-assistiu.md) e [026](../decisoes/026-series-separadas-dos-filmes.md). Nenhuma decisão nova.
 
 ## Commits
+- `1089af5` docs: abre sessão 040
+- `8ab7831` refactor: nomes neutros na Estante para filmes e séries
+- `4d9f9ee` add: regras da coleção series, e series na exclusão da conta
+- `d2b60ae` add: Estante das séries nos dados e cópia da série pelo TMDB
+- `27ac20e` add: limpeza mensal renova as cópias das séries
+- `d10697b` docs: log da sessão 040
+- `22f392e` fix: limpeza mensal conta os 404 seguidos por coleção
+- `7b274ef` test: cada chamada do gateway da Estante abre a coleção do tipo dela
+- `ca5a5f4` refactor: textos da Estante valem para filmes e séries
+- `7b2a2b7` docs: achados do /revisar da 040 e pendências das telas no plano
+- `e28174b` docs: regras da coleção series publicadas
 
 ## Notas
 - O repositório não mudou para as séries: cada instância do gateway fica presa à coleção do `MediaKind` dela.
 - Os testes das regras do documento do filme rodam agora em `movies` e em `series` (`describeShelf`), com as mesmas asserções.
 - A limpeza mensal recusa uma coleção sem endereço no TMDB, para nunca buscar um filme com o id de uma série.
 - O emulador pede o JDK 21, e o `java` padrão da máquina é o 17: `JAVA_HOME=/usr/lib/jvm/java-21-openjdk` no comando.
-- Para a próxima sessão: montar o `ShelfRepository` e o `TmdbSeriesCopySource` das séries, e fechar os streams das séries no logout (`closeUserDataStreams`).
+- Pendente, detalhado no item das telas do `PLANO.md`: montar o `ShelfRepository` e o `TmdbSeriesCopySource` das séries, e fechar os streams das séries no logout (`closeUserDataStreams`).
 - Regras publicadas com `firebase deploy --only firestore:rules --project ja-vi-esse-filme --account` da conta dona: a conta padrão da CLI dá 403, como na 017 e na 029.
+- Sem UI nova, não houve verificação em aparelho. As séries ainda não são gravadas por nenhuma tela.
