@@ -29,7 +29,12 @@ void main() {
 
     for (final (text, rating) in [
       ('AL', AgeRating.everyone),
+      ('A6', AgeRating.from6),
+      ('A10', AgeRating.from10),
       ('A12', AgeRating.from12),
+      ('A14', AgeRating.from14),
+      ('A16', AgeRating.from16),
+      ('A18', AgeRating.from18),
       (' 16 ', AgeRating.from16),
     ]) {
       test('deve tratar "$text" como a classificação oficial', () {
