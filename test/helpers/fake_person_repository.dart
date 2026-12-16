@@ -6,7 +6,8 @@ import 'package:ja_vi_esse_filme/features/people/domain/entities/person_summary.
 import 'package:ja_vi_esse_filme/features/people/domain/repositories/person_repository.dart';
 
 /// Cada pessoa pedida fica pendente até o [complete] ou o [fail]. As
-/// buscas ficam pendentes até o [completeSearch] ou o [failSearch].
+/// buscas não acham ninguém, a não ser com [holdSearches]: aí ficam pendentes
+/// até o [completeSearch] ou o [failSearch].
 class FakePersonRepository implements PersonRepository {
   final requestedIds = <int>[];
   Completer<Person>? _pending;
@@ -21,12 +22,14 @@ class FakePersonRepository implements PersonRepository {
 
   void fail(Object error) => _pending!.completeError(error);
 
+  bool holdSearches = false;
   final requestedQueries = <SearchQuery>[];
   final _searches = <Completer<List<PersonSummary>>>[];
 
   @override
   Future<List<PersonSummary>> search(SearchQuery query) {
     requestedQueries.add(query);
+    if (!holdSearches) return Future.value(const []);
     final completer = Completer<List<PersonSummary>>();
     _searches.add(completer);
     return completer.future;

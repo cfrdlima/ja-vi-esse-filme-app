@@ -827,6 +827,8 @@ void main() {
       ),
     ];
 
+    setUp(() => personRepository.holdSearches = true);
+
     Future<void> search(WidgetTester tester, {int count = 2}) async {
       await pumpScreen(tester);
       await typeAndWait(tester, 'tom');
@@ -864,6 +866,20 @@ void main() {
       await search(tester);
 
       await expectAccessible(tester);
+    });
+
+    testWidgets('arrastar o vazio com a faixa deve fechar o teclado', (
+      tester,
+    ) async {
+      await search(tester, count: 0);
+
+      await tester.drag(find.text(l10n.searchOnlyPeople), const Offset(0, -60));
+      await tester.pump();
+
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).focusNode!.hasFocus,
+        isFalse,
+      );
     });
   });
 }

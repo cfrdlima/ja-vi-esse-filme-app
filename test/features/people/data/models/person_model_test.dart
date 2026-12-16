@@ -194,4 +194,43 @@ void main() {
       ],
     );
   });
+
+  test('apresentador que dirigiu um título deve manter os programas dele', () {
+    final person = parse({
+      'id': 1,
+      'combined_credits': {
+        'cast': [
+          {
+            'id': 20,
+            'name': 'Programa',
+            'character': 'Self - Host',
+            'media_type': 'tv',
+          },
+        ],
+        'crew': [
+          {
+            'id': 21,
+            'title': 'Documentário',
+            'job': 'Director',
+            'media_type': 'movie',
+          },
+        ],
+      },
+    });
+
+    expect((person.movies.length, person.series.length), (1, 1));
+  });
+
+  test('dirigir um episódio não deve trazer a série', () {
+    final person = parse({
+      'id': 1,
+      'combined_credits': {
+        'crew': [
+          {'id': 13, 'name': 'Série', 'job': 'Director', 'media_type': 'tv'},
+        ],
+      },
+    });
+
+    expect(person.series, isEmpty);
+  });
 }

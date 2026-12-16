@@ -615,21 +615,48 @@ void main() {
       ),
     );
 
+    // Relativas a hoje: com data fixa, o teste venceria.
+    final tomorrow = DateUtils.addDaysToDate(
+      DateUtils.dateOnly(DateTime.now()),
+      1,
+    );
+    final yesterday = DateUtils.addDaysToDate(tomorrow, -2);
+
     testWidgets('deve dizer a data, a temporada e o episódio', (tester) async {
       await pumpNext(
         tester,
-        next: UpcomingEpisode(
-          season: 3,
-          number: 4,
-          airDate: DateTime(2027, 1, 10),
-        ),
+        next: UpcomingEpisode(season: 3, number: 4, airDate: tomorrow),
         status: SeriesStatus.returning,
       );
 
       expect(
-        find.text('Próximo episódio: 10/01/2027 (temporada 3, episódio 4)'),
+        find.text(
+          'Próximo episódio: ${l10n.releaseDate(tomorrow)} '
+          '(temporada 3, episódio 4)',
+        ),
         findsOneWidget,
       );
+    });
+
+    testWidgets('o especial não deve aparecer como temporada 0', (
+      tester,
+    ) async {
+      await pumpNext(
+        tester,
+        next: UpcomingEpisode(season: 0, number: 4, airDate: tomorrow),
+      );
+
+      expect(find.text(l10n.seriesNextSpecial(tomorrow)), findsOneWidget);
+    });
+
+    testWidgets('um episódio que já foi ao ar não é o próximo', (tester) async {
+      await pumpNext(
+        tester,
+        next: UpcomingEpisode(season: 3, number: 4, airDate: yesterday),
+        status: SeriesStatus.returning,
+      );
+
+      expect(find.text(l10n.seriesNextUnknown), findsOneWidget);
     });
 
     testWidgets('sem data marcada, deve dizer que ainda não há', (
