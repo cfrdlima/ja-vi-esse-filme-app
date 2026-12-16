@@ -21,10 +21,23 @@ name: Sem conta
 - assertVisible: "Ou escolha um gênero"
 - assertVisible: "Faroeste"
 - tapOn: "Séries"
-- assertVisible: "Novela"
+- scrollUntilVisible:
+    element: "Novela"
 - tapOn: "Ficção e fantasia"
 - assertVisible: "Ficção e fantasia"
 - assertNotVisible: "Ou escolha um gênero"
+- tapOn: "Voltar"
+- assertVisible: "Ou escolha um gênero"
+
+# Filtros: país e nota, em todos os gêneros
+- tapOn: "Todos os gêneros"
+- tapOn: "País"
+- tapOn: "Brasil"
+- tapOn: "Nota"
+- tapOn: "Nota 7 ou mais"
+- assertVisible: "Brasil"
+- assertNotVisible: "Nenhuma série com esses filtros."
+- takeScreenshot: filtros
 - tapOn: "Voltar"
 - assertVisible: "Ou escolha um gênero"
 

@@ -879,4 +879,75 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get crashReportsSaveFailed => 'Não foi possível salvar a sua escolha.';
+
+  @override
+  String get genresAll => 'Todos os gêneros';
+
+  @override
+  String get filterCountry => 'País';
+
+  @override
+  String get filterCountryAny => 'Qualquer país';
+
+  @override
+  String get filterRating => 'Nota';
+
+  @override
+  String get filterRatingAny => 'Qualquer nota';
+
+  @override
+  String filterRatingAtLeast(int value) {
+    return 'Nota $value ou mais';
+  }
+
+  @override
+  String get filterClear => 'Limpar filtros';
+
+  @override
+  String get exploreMoviesEmpty => 'Nenhum filme com esses filtros.';
+
+  @override
+  String get exploreSeriesEmpty => 'Nenhuma série com esses filtros.';
+
+  @override
+  String get countryBrazil => 'Brasil';
+
+  @override
+  String get countryGermany => 'Alemanha';
+
+  @override
+  String get countryArgentina => 'Argentina';
+
+  @override
+  String get countrySouthKorea => 'Coreia do Sul';
+
+  @override
+  String get countrySpain => 'Espanha';
+
+  @override
+  String get countryUnitedStates => 'Estados Unidos';
+
+  @override
+  String get countryFrance => 'França';
+
+  @override
+  String get countryIndia => 'Índia';
+
+  @override
+  String get countryItaly => 'Itália';
+
+  @override
+  String get countryJapan => 'Japão';
+
+  @override
+  String get countryMexico => 'México';
+
+  @override
+  String get countryPortugal => 'Portugal';
+
+  @override
+  String get countryUnitedKingdom => 'Reino Unido';
+
+  @override
+  String get countryTurkey => 'Turquia';
 }

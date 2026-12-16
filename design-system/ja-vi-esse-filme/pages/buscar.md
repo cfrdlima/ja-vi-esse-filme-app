@@ -52,3 +52,11 @@
 - Nomes curtos ("Ficção e fantasia", "Entrevistas"), os mesmos dos Detalhes da série: o chip corta o rótulo que não cabe, e todos cabem em 320dp com a fonte 2x.
 - **Lista fixa no app:** os gêneros do TMDB quase não mudam, e em séries vários vêm em inglês. Assim não há carregamento nem erro nessa tela.
 - **A grade do gênero** é uma tela empilhada na aba, com o nome do gênero na `AppBar` e a grade, a paginação e os quatro estados do Descobrir. Sem ordenação na tela: os mais populares primeiro.
+
+## Filtros da grade (sessão 054, Fase 8)
+- **Onde:** no alto da grade de um gênero, rolando junto com ela, em todos os estados. A busca por nome não tem filtros, porque o TMDB não os aceita nela.
+- **"Todos os gêneros"** é o primeiro chip da lista de gêneros, e abre a mesma grade sem gênero.
+- Cada filtro é um `FilterChip` com a seta de lista. Sem escolha, mostra o nome ("País", "Nota"); com escolha, mostra o valor ("Brasil", "Nota 7 ou mais") e fica marcado.
+- O toque abre uma folha com as opções em `ListTile`, a primeira sendo "Qualquer país" ou "Qualquer nota". Tocar já aplica e fecha: não há botão "Aplicar". Fechar sem escolher não muda nada.
+- **País:** lista curta e fixa, o Brasil primeiro e o resto em ordem alfabética. **Nota:** 6, 7 ou 8 para cima, com pelo menos 50 votos no TMDB, para um voto sozinho não passar.
+- **Vazio com filtro:** "Nenhum filme com esses filtros." e o botão "Limpar filtros", no lugar do "Tentar de novo".

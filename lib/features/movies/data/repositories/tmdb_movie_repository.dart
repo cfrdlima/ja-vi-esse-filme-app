@@ -1,3 +1,4 @@
+import '../../../../core/explore/title_filter.dart';
 import '../../../../core/search/search_query.dart';
 import '../../domain/entities/movie_category.dart';
 import '../../domain/entities/movie_details.dart';
@@ -40,9 +41,13 @@ class TmdbMovieRepository implements MovieRepository {
   }
 
   @override
-  Future<MoviePage> byGenre(MovieGenre genre, {required int page}) {
+  Future<MoviePage> explore(
+    MovieGenre? genre,
+    TitleFilter filter, {
+    required int page,
+  }) {
     _checkPage(page);
-    return _remote.byGenre(genre, page: page);
+    return _remote.explore(genre, filter, page: page);
   }
 
   // O TMDB responderia 400 a uma página inválida; pedir isso é bug do app.

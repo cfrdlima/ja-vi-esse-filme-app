@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ja_vi_esse_filme/core/config/app_config.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
+import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/network/tmdb_client.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/series/data/datasources/series_remote_data_source.dart';
@@ -286,7 +287,7 @@ void main() {
   test('deve pedir o gênero por popularidade, sem conteúdo adulto', () async {
     await dataSourceRespondingWith(
       '{"page":2,"total_pages":3,"results":[]}',
-    ).byGenre(SeriesGenre.comedy, page: 2);
+    ).explore(SeriesGenre.comedy, const TitleFilter(), page: 2);
 
     expect(captured.url.path, '/3/discover/tv');
     expect(
@@ -306,7 +307,7 @@ void main() {
     for (final genre in SeriesGenre.values) {
       await dataSourceRespondingWith(
         '{"page":1,"total_pages":1,"results":[]}',
-      ).byGenre(genre, page: 1);
+      ).explore(genre, const TitleFilter(), page: 1);
       ids[genre] = captured.url.queryParameters['with_genres'];
     }
 
@@ -328,5 +329,28 @@ void main() {
       SeriesGenre.soap: '10766',
       SeriesGenre.reality: '10764',
     });
+  });
+
+  test('deve pedir todos os gêneros com o filtro escolhido', () async {
+    await dataSourceRespondingWith(
+      '{"page":1,"total_pages":1,"results":[]}',
+    ).explore(
+      null,
+      const TitleFilter(
+        country: OriginCountry.brazil,
+        rating: MinimumRating.seven,
+      ),
+      page: 1,
+    );
+
+    expect(
+      (
+        captured.url.path,
+        captured.url.queryParameters['with_genres'],
+        captured.url.queryParameters['with_origin_country'],
+        captured.url.queryParameters['vote_average.gte'],
+      ),
+      ('/3/discover/tv', null, 'BR', '7'),
+    );
   });
 }

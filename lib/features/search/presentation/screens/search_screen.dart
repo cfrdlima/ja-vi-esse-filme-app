@@ -222,12 +222,14 @@ class _IdleView extends StatelessWidget {
               labelOf: (genre) => movieGenreLabel(l10n, genre),
               onSelected: (genre) =>
                   context.go(AppRoutes.movieGenre(genre.name)),
+              onAllSelected: () => context.go(AppRoutes.allMovies),
             ),
             MediaKind.series => GenreChips(
               genres: SeriesGenre.values,
               labelOf: (genre) => seriesGenreLabel(l10n, genre),
               onSelected: (genre) =>
                   context.go(AppRoutes.seriesGenre(genre.name)),
+              onAllSelected: () => context.go(AppRoutes.allSeries),
             ),
           },
         ],

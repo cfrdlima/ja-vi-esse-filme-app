@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**053 — Títulos em Inter negrito** (fechada em 2026-12-16) · [log](sessoes/053-fonte-dos-titulos.md)
-Os títulos do app passaram da Playfair Display para a Inter em negrito. A Fase 8 foi aberta com os pedidos do usuário.
-**Próximo passo:** filtros por país e por nota do TMDB na Buscar (Fase 8).
+**054 — Filtros por país e por nota** (fechada em 2026-12-16) · [log](sessoes/054-filtros-pais-e-nota.md)
+A grade de um gênero ganhou filtros por país e por nota do TMDB, e a Buscar ganhou "Todos os gêneros", para filmes e séries.
+**Próximo passo:** filtro pela nota do próprio usuário na Estante (Fase 8).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -121,6 +121,18 @@ Vale para filmes e séries, com os endpoints da decisão 027. Referência só de
 ## Fase 8 — Pedidos do usuário depois da 0.2.0
 Filmes e séries seguem separados (decisão 026). Cada item é uma sessão.
 - [x] Títulos em Inter negrito no lugar da Playfair Display (sessão 053)
-- [ ] Filtros por país e por nota do TMDB na Buscar, junto do gênero e com "Todos os gêneros" (`/discover`: `with_origin_country`, `vote_average.gte` e `vote_count.gte`). A busca por nome (`/search`) não aceita esses filtros
+- [x] Filtros por país e por nota do TMDB na Buscar (sessão 054), junto do gênero e com "Todos os gêneros"
 - [ ] Filtro pela nota do próprio usuário na Estante, na aba Assistidos
+- [ ] "Nos meus streamings": escolher uma vez os serviços e ver só o que eles têm no Brasil (`with_watch_providers`, `watch_region=BR`)
+- [ ] Próximo episódio nos Detalhes da série (`next_episode_to_air`, `status`) e busca por ator ou diretor (`/search/person`)
+- [ ] "O que ver hoje?": sorteio de um título bem avaliado, com gênero e duração à escolha
+- [ ] Mais filtros: década, duração e classificação indicativa (esta só para filmes)
+- [ ] Por tema (palavras-chave) e por estúdio ou emissora
+- [ ] Atores em alta na semana (`/trending/person/week`)
+- [ ] Fotos do filme e da série (`/images`). Emenda a decisão 027, que deixava a galeria de fora
+- [ ] Política de privacidade revista com os dados novos, publicada antes do APK
 - [ ] APK release com os itens da fase
+
+## Fase 9 — Notificações push (Firebase Cloud Messaging)
+Só começa quando o usuário disser que o app está aprovado e sem mais alterações (pedido de 2026-12-16).
+- [ ] Decisão própria: o que avisa, quem envia (o plano Spark não roda Cloud Functions), permissão do Android 13, token no Firestore e nas regras, exclusão da conta e política de privacidade

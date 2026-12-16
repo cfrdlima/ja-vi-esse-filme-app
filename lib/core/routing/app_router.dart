@@ -9,10 +9,10 @@ import '../../features/discover/presentation/screens/discover_screen.dart';
 import '../../features/movies/domain/entities/movie.dart';
 import '../../features/movies/domain/entities/movie_genre.dart';
 import '../../features/movies/domain/repositories/movie_repository.dart';
+import '../../features/movies/presentation/screens/explore_movies_screen.dart';
 import '../../features/movies/presentation/screens/movie_details_screen.dart';
-import '../../features/movies/presentation/screens/movie_genre_screen.dart';
 import '../../features/movies/presentation/state/discover_notifier.dart';
-import '../../features/movies/presentation/state/genre_movies_notifier.dart';
+import '../../features/movies/presentation/state/explore_movies_notifier.dart';
 import '../../features/movies/presentation/state/movie_details_notifier.dart';
 import '../../features/people/domain/repositories/person_repository.dart';
 import '../../features/people/presentation/screens/person_screen.dart';
@@ -23,10 +23,10 @@ import '../../features/search/presentation/state/search_notifier.dart';
 import '../../features/series/domain/entities/series.dart';
 import '../../features/series/domain/entities/series_genre.dart';
 import '../../features/series/domain/repositories/series_repository.dart';
+import '../../features/series/presentation/screens/explore_series_screen.dart';
 import '../../features/series/presentation/screens/season_screen.dart';
 import '../../features/series/presentation/screens/series_details_screen.dart';
-import '../../features/series/presentation/screens/series_genre_screen.dart';
-import '../../features/series/presentation/state/genre_series_notifier.dart';
+import '../../features/series/presentation/state/explore_series_notifier.dart';
 import '../../features/series/presentation/state/season_notifier.dart';
 import '../../features/series/presentation/state/series_details_notifier.dart';
 import '../../features/series/presentation/state/series_discover_notifier.dart';
@@ -285,24 +285,27 @@ void _openPerson(BuildContext context, GoRouterState from, CastMember member) =>
       location: AppRoutes.person(_originOf(from), member.id),
     );
 
+bool _isGenre(GoRouterState state, Enum? genre) =>
+    genre != null || state.pathParameters['genre'] == AppRoutes.allGenres;
+
 /// A grade de um gênero. Um nome que não é de gênero nenhum volta à Buscar.
 GoRoute _movieGenreRoute(MovieRepository movieRepository) => GoRoute(
   path: 'genero/filmes/:genre',
   redirect: (_, state) =>
-      _movieGenreOf(state) == null ? AppRoutes.search : null,
+      _isGenre(state, _movieGenreOf(state)) ? null : AppRoutes.search,
   pageBuilder: (context, state) => MaterialPage(
     key: state.pageKey,
     child: ChangeNotifierProvider(
       key: ValueKey(state.pathParameters['genre']),
       create: (_) {
-        final notifier = GenreMoviesNotifier(
+        final notifier = ExploreMoviesNotifier(
           repository: movieRepository,
-          genre: _movieGenreOf(state)!,
+          genre: _movieGenreOf(state),
         );
         unawaited(notifier.load());
         return notifier;
       },
-      child: MovieGenreScreen(
+      child: ExploreMoviesScreen(
         onMovieTap: (movie) => _openOnTop(
           context,
           from: state,
@@ -321,20 +324,20 @@ MovieGenre? _movieGenreOf(GoRouterState state) =>
 GoRoute _seriesGenreRoute(SeriesRepository seriesRepository) => GoRoute(
   path: 'genero/series/:genre',
   redirect: (_, state) =>
-      _seriesGenreOf(state) == null ? AppRoutes.search : null,
+      _isGenre(state, _seriesGenreOf(state)) ? null : AppRoutes.search,
   pageBuilder: (context, state) => MaterialPage(
     key: state.pageKey,
     child: ChangeNotifierProvider(
       key: ValueKey(state.pathParameters['genre']),
       create: (_) {
-        final notifier = GenreSeriesNotifier(
+        final notifier = ExploreSeriesNotifier(
           repository: seriesRepository,
-          genre: _seriesGenreOf(state)!,
+          genre: _seriesGenreOf(state),
         );
         unawaited(notifier.load());
         return notifier;
       },
-      child: SeriesGenreScreen(
+      child: ExploreSeriesScreen(
         onSeriesTap: (series) => _openOnTop(
           context,
           from: state,

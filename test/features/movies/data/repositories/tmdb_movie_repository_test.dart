@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:ja_vi_esse_filme/core/config/app_config.dart';
+import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/network/tmdb_client.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/movies/data/datasources/movie_remote_data_source.dart';
@@ -129,7 +130,11 @@ void main() {
       '{"page":2,"total_pages":5,"results":[{"id":1,"title":"A"}]}',
     );
 
-    final page = await repository.byGenre(MovieGenre.comedy, page: 2);
+    final page = await repository.explore(
+      MovieGenre.comedy,
+      const TitleFilter(),
+      page: 2,
+    );
 
     expect((page.page, page.hasMore), (2, true));
   });
@@ -138,7 +143,7 @@ void main() {
     final repository = repositoryWith('{}');
 
     await expectLater(
-      () => repository.byGenre(MovieGenre.comedy, page: 0),
+      () => repository.explore(MovieGenre.comedy, const TitleFilter(), page: 0),
       throwsA(isA<RangeError>()),
     );
     expect(requests, 0);

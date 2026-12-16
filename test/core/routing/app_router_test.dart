@@ -8,6 +8,7 @@ import 'package:ja_vi_esse_filme/core/details/cast_member_card.dart';
 import 'package:ja_vi_esse_filme/core/details/recommended_card.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
+import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
 import 'package:ja_vi_esse_filme/core/routing/app_router.dart';
 import 'package:ja_vi_esse_filme/core/routing/app_routes.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_sizes.dart';
@@ -19,6 +20,7 @@ import 'package:ja_vi_esse_filme/features/diagnostics/presentation/state/crash_r
 import 'package:ja_vi_esse_filme/features/discover/presentation/screens/discover_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
+import 'package:ja_vi_esse_filme/features/movies/presentation/screens/explore_movies_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/screens/movie_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
 import 'package:ja_vi_esse_filme/features/people/presentation/screens/person_screen.dart';
@@ -27,6 +29,7 @@ import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notif
 import 'package:ja_vi_esse_filme/features/series/domain/entities/season.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.dart';
+import 'package:ja_vi_esse_filme/features/series/presentation/screens/explore_series_screen.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/screens/series_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/sources/tmdb_movie_copy_source.dart';
@@ -1367,6 +1370,32 @@ void main() {
         AppRoutes.seriesDetails(AppRoutes.search, 3),
       );
     });
+
+    final l10n = lookupAppLocalizations(AppLocale.locale);
+    for (final (kind, screen) in [
+      (MediaKind.movies, ExploreMoviesScreen),
+      (MediaKind.series, ExploreSeriesScreen),
+    ]) {
+      testWidgets('"Todos os gêneros" deve abrir a grade de $kind', (
+        tester,
+      ) async {
+        final router = await pumpAppRouter(tester);
+        router.go(AppRoutes.search);
+        await tester.pumpAndSettle();
+        if (kind == MediaKind.series) {
+          await tester.tap(find.text(l10n.mediaKindSeries).hitTestable());
+          await tester.pumpAndSettle();
+        }
+
+        await tester.tap(find.text(l10n.genresAll));
+        await tester.pumpAndSettle();
+
+        expect(
+          [find.byType(screen), find.widgetWithText(AppBar, l10n.genresAll)],
+          [findsOneWidget, findsOneWidget],
+        );
+      });
+    }
 
     for (final path in [
       AppRoutes.movieGenre('nenhum'),

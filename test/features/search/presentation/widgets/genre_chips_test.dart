@@ -57,6 +57,7 @@ void main() {
         genres: MovieGenre.values,
         labelOf: (genre) => movieGenreLabel(l10n, genre),
         onSelected: (_) {},
+        onAllSelected: () {},
       ),
     );
 
@@ -71,6 +72,7 @@ void main() {
         genres: SeriesGenre.values,
         labelOf: (genre) => seriesGenreLabel(l10n, genre),
         onSelected: (_) {},
+        onAllSelected: () {},
       ),
     );
 

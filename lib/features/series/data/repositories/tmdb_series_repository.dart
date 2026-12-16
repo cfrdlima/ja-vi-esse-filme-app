@@ -1,3 +1,4 @@
+import '../../../../core/explore/title_filter.dart';
 import '../../../../core/paging/paged_result.dart';
 import '../../../../core/search/search_query.dart';
 import '../../domain/entities/season.dart';
@@ -43,9 +44,13 @@ class TmdbSeriesRepository implements SeriesRepository {
   }
 
   @override
-  Future<PagedResult<Series>> byGenre(SeriesGenre genre, {required int page}) {
+  Future<PagedResult<Series>> explore(
+    SeriesGenre? genre,
+    TitleFilter filter, {
+    required int page,
+  }) {
     _checkPage(page);
-    return _remote.byGenre(genre, page: page);
+    return _remote.explore(genre, filter, page: page);
   }
 
   // O TMDB responderia 400 a uma página inválida; pedir isso é bug do app.

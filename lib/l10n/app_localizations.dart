@@ -1509,6 +1509,144 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Não foi possível salvar a sua escolha.'**
   String get crashReportsSaveFailed;
+
+  /// Primeiro chip da lista de gêneros e título da grade sem gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos os gêneros'**
+  String get genresAll;
+
+  /// Filtro da grade de um gênero, no chip e no alto da folha
+  ///
+  /// In pt, this message translates to:
+  /// **'País'**
+  String get filterCountry;
+
+  /// Opção que tira o filtro de país
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualquer país'**
+  String get filterCountryAny;
+
+  /// Filtro da nota do TMDB, no chip e no alto da folha
+  ///
+  /// In pt, this message translates to:
+  /// **'Nota'**
+  String get filterRating;
+
+  /// Opção que tira o filtro de nota
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualquer nota'**
+  String get filterRatingAny;
+
+  /// Opção do filtro da nota do TMDB
+  ///
+  /// In pt, this message translates to:
+  /// **'Nota {value} ou mais'**
+  String filterRatingAtLeast(int value);
+
+  /// Botão do vazio de uma grade filtrada
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar filtros'**
+  String get filterClear;
+
+  /// Vazio da grade filtrada
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum filme com esses filtros.'**
+  String get exploreMoviesEmpty;
+
+  /// Vazio da grade filtrada
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma série com esses filtros.'**
+  String get exploreSeriesEmpty;
+
+  /// País no filtro da grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Brasil'**
+  String get countryBrazil;
+
+  /// País no filtro da grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Alemanha'**
+  String get countryGermany;
+
+  /// País no filtro da grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Argentina'**
+  String get countryArgentina;
+
+  /// País no filtro da grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Coreia do Sul'**
+  String get countrySouthKorea;
+
+  /// País no filtro da grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Espanha'**
+  String get countrySpain;
+
+  /// País no filtro da grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Estados Unidos'**
+  String get countryUnitedStates;
+
+  /// País no filtro da grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'França'**
+  String get countryFrance;
+
+  /// País no filtro da grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Índia'**
+  String get countryIndia;
+
+  /// País no filtro da grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Itália'**
+  String get countryItaly;
+
+  /// País no filtro da grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Japão'**
+  String get countryJapan;
+
+  /// País no filtro da grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'México'**
+  String get countryMexico;
+
+  /// País no filtro da grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Portugal'**
+  String get countryPortugal;
+
+  /// País no filtro da grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Reino Unido'**
+  String get countryUnitedKingdom;
+
+  /// País no filtro da grade de um gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Turquia'**
+  String get countryTurkey;
 }
 
 class _AppLocalizationsDelegate

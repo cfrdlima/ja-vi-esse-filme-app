@@ -242,7 +242,7 @@ void main() {
 
       expect(
         [find.byType(ActionChip), find.text(l10n.genreRomance)],
-        [findsNWidgets(MovieGenre.values.length), findsOneWidget],
+        [findsNWidgets(MovieGenre.values.length + 1), findsOneWidget],
       );
     });
 
@@ -254,7 +254,7 @@ void main() {
 
       expect(
         [find.byType(ActionChip), find.text(l10n.genreSoap)],
-        [findsNWidgets(SeriesGenre.values.length), findsOneWidget],
+        [findsNWidgets(SeriesGenre.values.length + 1), findsOneWidget],
       );
     });
 
@@ -264,7 +264,9 @@ void main() {
         for (final chip in tester.widgetList<ActionChip>(
           find.byType(ActionChip),
         ))
-          removeDiacritics((chip.label as Text).data!),
+          if ((chip.label as Text).data case final label?
+              when label != l10n.genresAll)
+            removeDiacritics(label),
       ];
       final movies = labels();
 

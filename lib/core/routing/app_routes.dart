@@ -35,4 +35,9 @@ abstract final class AppRoutes {
 
   /// Como [movieGenre], com o nome do `SeriesGenre`.
   static String seriesGenre(String genre) => '$search/genero/series/$genre';
+
+  /// O lugar do gênero na rota da grade com todos eles.
+  static const allGenres = 'todos';
+  static const allMovies = '$search/genero/filmes/$allGenres';
+  static const allSeries = '$search/genero/series/$allGenres';
 }

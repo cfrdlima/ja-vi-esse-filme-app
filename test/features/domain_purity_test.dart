@@ -23,6 +23,7 @@ void main() {
     'core/details/trailer.dart',
     'core/details/watch_options.dart',
     'core/error/failures.dart',
+    'core/explore/title_filter.dart',
     'core/paging/paged_result.dart',
     'core/search/search_query.dart',
   };

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/paging/paged_result.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/season.dart';
@@ -37,12 +38,18 @@ class FakeSeriesRepository implements SeriesRepository {
     return _enqueue();
   }
 
-  final List<SeriesGenre> requestedGenres = [];
+  final List<SeriesGenre?> requestedGenres = [];
+  final List<TitleFilter> requestedFilters = [];
 
   @override
-  Future<PagedResult<Series>> byGenre(SeriesGenre genre, {required int page}) {
+  Future<PagedResult<Series>> explore(
+    SeriesGenre? genre,
+    TitleFilter filter, {
+    required int page,
+  }) {
     requestedPages.add(page);
     requestedGenres.add(genre);
+    requestedFilters.add(filter);
     return _enqueue();
   }
 

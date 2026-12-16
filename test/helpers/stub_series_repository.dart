@@ -1,4 +1,5 @@
 import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
+import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/paging/paged_result.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/season.dart';
@@ -56,8 +57,9 @@ class StubSeriesRepository implements SeriesRepository {
       Season(number: number, name: 'Temporada $number', episodes: const []);
 
   @override
-  Future<PagedResult<Series>> byGenre(
-    SeriesGenre genre, {
+  Future<PagedResult<Series>> explore(
+    SeriesGenre? genre,
+    TitleFilter filter, {
     required int page,
   }) async => _page;
 

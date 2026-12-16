@@ -1,0 +1,46 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../core/widgets/explore_empty_view.dart';
+import '../../../../core/widgets/title_filters_bar.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/movie.dart';
+import '../formatting/movie_genre_label.dart';
+import '../state/explore_movies_notifier.dart';
+import '../widgets/paged_movies_view.dart';
+
+/// A grade de um gênero de filmes, aberta pela Buscar (override `buscar.md`).
+class ExploreMoviesScreen extends StatelessWidget {
+  const ExploreMoviesScreen({required this.onMovieTap, super.key});
+
+  final ValueChanged<Movie> onMovieTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final notifier = context.watch<ExploreMoviesNotifier>();
+    final l10n = AppLocalizations.of(context);
+    final title = switch (notifier.genre) {
+      final genre? => movieGenreLabel(l10n, genre),
+      null => l10n.genresAll,
+    };
+    return Scaffold(
+      appBar: AppBar(title: Text(title)),
+      body: PagedMoviesView(
+        notifier: notifier,
+        onMovieTap: onMovieTap,
+        header: TitleFiltersBar(
+          // A barra muda de lugar na árvore entre um estado e outro; a chave
+          // global a mantém, com o foco no filtro recém-escolhido.
+          key: GlobalObjectKey(notifier),
+          filter: notifier.filter,
+          onChanged: notifier.applyFilter,
+        ),
+        empty: ExploreEmptyView(
+          notifier: notifier,
+          message: l10n.discoverEmpty,
+          filteredMessage: l10n.exploreMoviesEmpty,
+        ),
+      ),
+    );
+  }
+}

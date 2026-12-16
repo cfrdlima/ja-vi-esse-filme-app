@@ -1,0 +1,196 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/error/failures.dart';
+import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
+import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
+import 'package:ja_vi_esse_filme/core/widgets/poster_grid.dart';
+import 'package:ja_vi_esse_filme/core/widgets/retry_button.dart';
+import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie.dart';
+import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
+import 'package:ja_vi_esse_filme/features/movies/presentation/screens/explore_movies_screen.dart';
+import 'package:ja_vi_esse_filme/features/movies/presentation/state/explore_movies_notifier.dart';
+import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
+import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
+import 'package:provider/provider.dart';
+
+import '../../../../helpers/accessibility.dart';
+import '../../../../helpers/fake_movie_repository.dart';
+import '../../../../helpers/test_app.dart';
+
+void main() {
+  final l10n = lookupAppLocalizations(AppLocale.locale);
+  late FakeMovieRepository repository;
+  late List<Movie> tapped;
+
+  setUp(() {
+    repository = FakeMovieRepository();
+    tapped = [];
+  });
+
+  Future<void> pumpScreen(
+    WidgetTester tester, {
+    MovieGenre? genre = MovieGenre.comedy,
+  }) => tester.pumpWidget(
+    testApp(
+      home: ChangeNotifierProvider(
+        create: (_) {
+          final notifier = ExploreMoviesNotifier(
+            repository: repository,
+            genre: genre,
+          );
+          unawaited(notifier.load());
+          return notifier;
+        },
+        child: ExploreMoviesScreen(onMovieTap: tapped.add),
+      ),
+    ),
+  );
+
+  testWidgets('deve mostrar o gênero na barra e o skeleton', (tester) async {
+    await pumpScreen(tester);
+
+    expect(
+      [
+        find.widgetWithText(AppBar, l10n.genreComedy),
+        find.byType(PosterGridSkeleton),
+        repository.requestedGenres,
+      ],
+      [
+        findsOneWidget,
+        findsOneWidget,
+        [MovieGenre.comedy],
+      ],
+    );
+  });
+
+  testWidgets('deve avisar do vazio', (tester) async {
+    await pumpScreen(tester);
+    repository.complete(moviePage(page: 1, count: 0));
+    await tester.pump();
+
+    expect(find.text(l10n.discoverEmpty), findsOneWidget);
+  });
+
+  testWidgets('deve pedir de novo depois do erro', (tester) async {
+    await pumpScreen(tester);
+    repository.fail(const NetworkFailure());
+    await tester.pump();
+
+    await tester.tap(find.byType(RetryButton));
+    await tester.pump();
+
+    expect(repository.requestedPages, [1, 1]);
+  });
+
+  testWidgets('deve avisar o título tocado', (tester) async {
+    await pumpScreen(tester);
+    repository.complete(moviePage(page: 1, totalPages: 1));
+    await tester.pump();
+
+    await tester.tap(find.byType(MoviePoster).first);
+
+    expect(tapped.single.id, 100);
+  });
+
+  testWidgets('deve ser acessível com a fonte 2x em 320dp', (tester) async {
+    useNarrowPhone(tester);
+    useLargeFont(tester);
+    await pumpScreen(tester);
+    repository.complete(moviePage(page: 1, totalPages: 1));
+    await tester.pump();
+
+    await expectAccessible(tester);
+  });
+
+  Future<void> choose(WidgetTester tester, String filter, String option) async {
+    await tester.tap(find.widgetWithText(FilterChip, filter));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(option));
+    await tester.tap(find.text(option));
+    // O skeleton anima sem parar: só espera a folha fechar.
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  testWidgets('sem gênero, deve mostrar "Todos os gêneros" na barra', (
+    tester,
+  ) async {
+    await pumpScreen(tester, genre: null);
+
+    expect(find.widgetWithText(AppBar, l10n.genresAll), findsOneWidget);
+  });
+
+  testWidgets('escolher o país e a nota deve pedir a lista com os dois', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+    repository.complete(moviePage(page: 1, totalPages: 1));
+    await tester.pump();
+
+    await choose(tester, l10n.filterCountry, l10n.countryBrazil);
+    repository.complete(moviePage(page: 1, totalPages: 1));
+    await tester.pump();
+    await choose(tester, l10n.filterRating, l10n.filterRatingAtLeast(7));
+
+    expect(repository.requestedFilters, const [
+      TitleFilter(),
+      TitleFilter(country: OriginCountry.brazil),
+      TitleFilter(country: OriginCountry.brazil, rating: MinimumRating.seven),
+    ]);
+  });
+
+  testWidgets('o foco deve continuar no filtro quando a lista muda de estado', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+    final chip = find.widgetWithText(FilterChip, l10n.filterCountry);
+    Focus.of(
+      tester.element(
+        find.descendant(of: chip, matching: find.byType(Row)).first,
+      ),
+    ).requestFocus();
+    await tester.pump();
+    final focused = FocusManager.instance.primaryFocus;
+
+    repository.complete(moviePage(page: 1, totalPages: 1));
+    await tester.pump();
+    await tester.pump();
+
+    expect(
+      (
+        FocusManager.instance.primaryFocus == focused,
+        find
+            .descendant(
+              of: chip,
+              matching: find.byWidget(focused!.context!.widget),
+            )
+            .evaluate()
+            .length,
+      ),
+      (true, 1),
+    );
+  });
+
+  testWidgets('o vazio de um filtro deve oferecer limpar os filtros', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+    repository.complete(moviePage(page: 1, totalPages: 1));
+    await tester.pump();
+    await choose(tester, l10n.filterCountry, l10n.countryBrazil);
+    repository.complete(moviePage(page: 1, count: 0));
+    await tester.pump();
+
+    final message = find.text(l10n.exploreMoviesEmpty).evaluate().length;
+    await tester.ensureVisible(find.text(l10n.filterClear));
+    await tester.tap(find.text(l10n.filterClear));
+    await tester.pump();
+
+    expect(
+      (message, repository.requestedFilters.last),
+      (1, const TitleFilter()),
+    );
+  });
+}
