@@ -12,6 +12,12 @@ abstract final class AppRoutes {
   static const profileStreamings = '$profile/streamings';
   static const searchStreamings = '$search/streamings';
 
+  static const discoverStreamings = '$discover/streamings';
+
+  /// "O que ver hoje?", o sorteio de um filme ou de uma série.
+  static const drawMovie = '$discover/sortear/filmes';
+  static const drawSeries = '$discover/sortear/series';
+
   /// A lista personalizada [listId], empilhada na aba Estante (decisão 019).
   static String shelfList(String listId) => '$shelf/listas/$listId';
 

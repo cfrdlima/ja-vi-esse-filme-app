@@ -1588,6 +1588,78 @@ abstract class AppLocalizations {
   /// **'Nota {value} ou mais'**
   String filterRatingAtLeast(int value);
 
+  /// Escolha do gênero no sorteio, no chip e no alto da folha
+  ///
+  /// In pt, this message translates to:
+  /// **'Gênero'**
+  String get filterGenre;
+
+  /// Opção que tira a escolha do gênero
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualquer gênero'**
+  String get filterGenreAny;
+
+  /// Filtro da duração do filme, no chip e no alto da folha
+  ///
+  /// In pt, this message translates to:
+  /// **'Duração'**
+  String get filterRuntime;
+
+  /// Opção que tira o filtro de duração
+  ///
+  /// In pt, this message translates to:
+  /// **'Qualquer duração'**
+  String get filterRuntimeAny;
+
+  /// Filmes de até 90 minutos
+  ///
+  /// In pt, this message translates to:
+  /// **'Até 1h30'**
+  String get filterRuntimeUpTo90;
+
+  /// Filmes de até 120 minutos
+  ///
+  /// In pt, this message translates to:
+  /// **'Até 2 horas'**
+  String get filterRuntimeUpTo120;
+
+  /// Filmes de mais de 120 minutos
+  ///
+  /// In pt, this message translates to:
+  /// **'Mais de 2 horas'**
+  String get filterRuntimeOver120;
+
+  /// Botão do Descobrir e título da tela que sorteia um filme ou uma série
+  ///
+  /// In pt, this message translates to:
+  /// **'O que ver hoje?'**
+  String get tonightTitle;
+
+  /// Abre os detalhes do título sorteado
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver detalhes'**
+  String get tonightOpen;
+
+  /// Sorteia outro título com as mesmas escolhas
+  ///
+  /// In pt, this message translates to:
+  /// **'Sortear outro'**
+  String get tonightAgain;
+
+  /// Leitor de tela, durante o sorteio
+  ///
+  /// In pt, this message translates to:
+  /// **'Sorteando'**
+  String get tonightLoading;
+
+  /// Sorteio sem título, ou só com títulos que a pessoa já viu
+  ///
+  /// In pt, this message translates to:
+  /// **'Nada novo com essas escolhas.'**
+  String get tonightEmpty;
+
   /// Botão do vazio de uma grade filtrada
   ///
   /// In pt, this message translates to:

@@ -128,8 +128,23 @@ void main() {
     expect(filters.length, 2);
   });
 
-  testWidgets('o vazio deve oferecer limpar os filtros', (tester) async {
+  testWidgets('o vazio sem escolhas deve oferecer tentar de novo', (
+    tester,
+  ) async {
     await pumpScreen(tester);
+    await answer(tester, const []);
+
+    expect(find.byType(RetryButton), findsOneWidget);
+  });
+
+  testWidgets('o vazio com uma escolha deve oferecer limpar', (tester) async {
+    await pumpScreen(tester);
+    await answer(tester, const []);
+    await tester.tap(find.text(l10n.filterRuntime));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.filterRuntimeUpTo90));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
     await answer(tester, const []);
 
     expect([

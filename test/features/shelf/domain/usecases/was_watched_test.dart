@@ -1,4 +1,3 @@
-import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/repositories/unavailable_shelf_repository.dart';
@@ -32,13 +31,13 @@ void main() {
 
   test('outra marca não conta como visto', () async {
     final seen = WasWatched(shelf)(7);
-    shelf.emit(marked(ShelfMark.wantToWatch));
+    shelf.emit(marked(ShelfMark.watchlist));
 
     expect(await seen, isFalse);
   });
 
   test('sem conta, nada foi visto', () async {
-    expect(await WasWatched(const UnavailableShelfRepository())(7), isFalse);
+    expect(await const WasWatched(UnavailableShelfRepository())(7), isFalse);
   });
 
   test('a falha não deve impedir a resposta', () async {
@@ -48,14 +47,9 @@ void main() {
     expect(await seen, isFalse);
   });
 
-  test('a espera deve ter um teto', () {
-    fakeAsync((async) {
-      bool? seen;
-      WasWatched(shelf)(7).then((value) => seen = value);
+  test('a espera deve ter um teto', () async {
+    final seen = WasWatched(shelf, maxWait: Duration.zero)(7);
 
-      async.elapse(WasWatched.maxWait);
-
-      expect(seen, isFalse);
-    });
+    expect(await seen, isFalse);
   });
 }

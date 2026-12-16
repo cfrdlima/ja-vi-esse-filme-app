@@ -23,6 +23,36 @@ name: Sem conta
     timeout: 20000
 - assertNotVisible: "Em cartaz"
 
+# O que ver hoje?: sorteia, filtra por duração e abre os Detalhes
+- tapOn: "Filmes"
+- tapOn: "O que ver hoje?"
+- extendedWaitUntil:
+    visible: "Sortear outro"
+    timeout: 20000
+- takeScreenshot: sorteio
+- tapOn: "Duração"
+- tapOn: "Até 1h30"
+- extendedWaitUntil:
+    visible: "Sortear outro"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Sortear outro"
+- tapOn: "Sortear outro"
+- extendedWaitUntil:
+    visible: "Ver detalhes"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Ver detalhes"
+- tapOn: "Ver detalhes"
+- extendedWaitUntil:
+    visible: "Sinopse"
+    timeout: 20000
+- tapOn: "Voltar"
+- tapOn: "Voltar"
+- extendedWaitUntil:
+    visible: "Em cartaz"
+    timeout: 20000
+
 # Buscar: gêneros antes de digitar
 - tapOn: "Buscar.*"
 - assertVisible: "Ou escolha um gênero"

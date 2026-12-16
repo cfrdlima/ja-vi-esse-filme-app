@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -9,6 +10,7 @@ import '../../features/discover/presentation/screens/discover_screen.dart';
 import '../../features/movies/domain/entities/movie.dart';
 import '../../features/movies/domain/entities/movie_genre.dart';
 import '../../features/movies/domain/repositories/movie_repository.dart';
+import '../../features/movies/presentation/formatting/movie_genre_label.dart';
 import '../../features/movies/presentation/screens/explore_movies_screen.dart';
 import '../../features/movies/presentation/screens/movie_details_screen.dart';
 import '../../features/movies/presentation/state/discover_notifier.dart';
@@ -23,6 +25,7 @@ import '../../features/search/presentation/state/search_notifier.dart';
 import '../../features/series/domain/entities/series.dart';
 import '../../features/series/domain/entities/series_genre.dart';
 import '../../features/series/domain/repositories/series_repository.dart';
+import '../../features/series/presentation/formatting/series_genre_label.dart';
 import '../../features/series/presentation/screens/explore_series_screen.dart';
 import '../../features/series/presentation/screens/season_screen.dart';
 import '../../features/series/presentation/screens/series_details_screen.dart';
@@ -33,14 +36,21 @@ import '../../features/series/presentation/state/series_discover_notifier.dart';
 import '../../features/shelf/data/sources/tmdb_movie_copy_source.dart';
 import '../../features/shelf/data/sources/tmdb_series_copy_source.dart';
 import '../../features/shelf/domain/entities/movie_list.dart';
+import '../../features/shelf/domain/repositories/shelf_repository.dart';
 import '../../features/shelf/domain/repositories/title_copy_source.dart';
+import '../../features/shelf/domain/usecases/was_watched.dart';
 import '../../features/shelf/presentation/screens/movie_list_screen.dart';
 import '../../features/shelf/presentation/screens/shelf_screen.dart';
 import '../../features/streamings/domain/repositories/streaming_services_repository.dart';
 import '../../features/streamings/presentation/screens/streamings_screen.dart';
 import '../../features/streamings/presentation/state/streaming_services_notifier.dart';
+import '../../features/tonight/domain/entities/suggestion.dart';
+import '../../features/tonight/presentation/screens/tonight_screen.dart';
+import '../../features/tonight/presentation/state/tonight_notifier.dart';
+import '../../l10n/app_localizations.dart';
 import '../details/cast_member.dart';
 import '../media/by_media_kind.dart';
+import '../paging/paged_result.dart';
 import 'app_routes.dart';
 import 'app_shell.dart';
 import 'not_found_screen.dart';
@@ -85,7 +95,12 @@ GoRouter createAppRouter({
             ],
             child: const DiscoverScreen(),
           ),
-          routes: detailsRoutes(),
+          routes: [
+            ...detailsRoutes(),
+            _drawMovieRoute(movieRepository),
+            _drawSeriesRoute(seriesRepository),
+            _streamingsRoute(streamingServicesRepository),
+          ],
         ),
         tabBranch(
           path: AppRoutes.search,
@@ -315,7 +330,8 @@ GoRoute _movieGenreRoute(MovieRepository movieRepository) => GoRoute(
         return notifier;
       },
       child: ExploreMoviesScreen(
-        onChooseStreamings: () => _chooseStreamings(context, state),
+        onChooseStreamings: () =>
+            _chooseStreamings(context, state, AppRoutes.searchStreamings),
         onMovieTap: (movie) => _openOnTop(
           context,
           from: state,
@@ -348,7 +364,8 @@ GoRoute _seriesGenreRoute(SeriesRepository seriesRepository) => GoRoute(
         return notifier;
       },
       child: ExploreSeriesScreen(
-        onChooseStreamings: () => _chooseStreamings(context, state),
+        onChooseStreamings: () =>
+            _chooseStreamings(context, state, AppRoutes.searchStreamings),
         onSeriesTap: (series) => _openOnTop(
           context,
           from: state,
@@ -362,6 +379,140 @@ GoRoute _seriesGenreRoute(SeriesRepository seriesRepository) => GoRoute(
 
 SeriesGenre? _seriesGenreOf(GoRouterState state) =>
     SeriesGenre.values.asNameMap()[state.pathParameters['genre']];
+
+/// "O que ver hoje?" dos filmes. Pula o que tem a marca Já vi na Estante.
+GoRoute _drawMovieRoute(MovieRepository movieRepository) => GoRoute(
+  path: 'sortear/filmes',
+  pageBuilder: (context, state) => MaterialPage(
+    key: state.pageKey,
+    child: ChangeNotifierProvider(
+      create: (context) {
+        final notifier = TonightNotifier<MovieGenre>(
+          explore: (genre, filter, {required page}) async {
+            final movies = await movieRepository.explore(
+              genre,
+              filter,
+              page: page,
+            );
+            return PagedResult(
+              items: [
+                for (final movie in movies.items) _movieSuggestion(movie),
+              ],
+              page: movies.page,
+              totalPages: movies.totalPages,
+            );
+          },
+          wasSeen: WasWatched(
+            context.read<ByMediaKind<ShelfRepository>>().movies,
+          ).call,
+          random: Random(),
+        );
+        unawaited(notifier.draw());
+        return notifier;
+      },
+      child: Builder(
+        builder: (context) {
+          final l10n = AppLocalizations.of(context);
+          return TonightScreen<MovieGenre>(
+            genres: MovieGenre.values,
+            genreLabelOf: (genre) => movieGenreLabel(l10n, genre),
+            withRuntime: true,
+            untitledLabel: l10n.movieUntitled,
+            placeholderIcon: Icons.movie_outlined,
+            onOpen: (drawn) => _openOnTop(
+              context,
+              from: state,
+              location: AppRoutes.movieDetails(AppRoutes.discover, drawn.id),
+              extra: Movie(
+                id: drawn.id,
+                title: drawn.title,
+                posterPath: drawn.posterPath,
+                releaseDate: drawn.date,
+                voteAverage: drawn.voteAverage,
+              ),
+            ),
+            onChooseStreamings: () =>
+                _chooseStreamings(context, state, AppRoutes.discoverStreamings),
+          );
+        },
+      ),
+    ),
+  ),
+);
+
+Suggestion _movieSuggestion(Movie movie) => Suggestion(
+  id: movie.id,
+  title: movie.title,
+  posterPath: movie.posterPath,
+  date: movie.releaseDate,
+  voteAverage: movie.voteAverage,
+);
+
+/// "O que ver hoje?" das séries, como o dos filmes.
+GoRoute _drawSeriesRoute(SeriesRepository seriesRepository) => GoRoute(
+  path: 'sortear/series',
+  pageBuilder: (context, state) => MaterialPage(
+    key: state.pageKey,
+    child: ChangeNotifierProvider(
+      create: (context) {
+        final notifier = TonightNotifier<SeriesGenre>(
+          explore: (genre, filter, {required page}) async {
+            final series = await seriesRepository.explore(
+              genre,
+              filter,
+              page: page,
+            );
+            return PagedResult(
+              items: [for (final one in series.items) _seriesSuggestion(one)],
+              page: series.page,
+              totalPages: series.totalPages,
+            );
+          },
+          wasSeen: WasWatched(
+            context.read<ByMediaKind<ShelfRepository>>().series,
+          ).call,
+          random: Random(),
+        );
+        unawaited(notifier.draw());
+        return notifier;
+      },
+      child: Builder(
+        builder: (context) {
+          final l10n = AppLocalizations.of(context);
+          return TonightScreen<SeriesGenre>(
+            genres: SeriesGenre.values,
+            genreLabelOf: (genre) => seriesGenreLabel(l10n, genre),
+            withRuntime: false,
+            untitledLabel: l10n.seriesUntitled,
+            placeholderIcon: Icons.tv_outlined,
+            onOpen: (drawn) => _openOnTop(
+              context,
+              from: state,
+              location: AppRoutes.seriesDetails(AppRoutes.discover, drawn.id),
+              extra: Series(
+                id: drawn.id,
+                name: drawn.title,
+                posterPath: drawn.posterPath,
+                firstAirDate: drawn.date,
+                voteAverage: drawn.voteAverage,
+              ),
+            ),
+            onChooseStreamings: () =>
+                _chooseStreamings(context, state, AppRoutes.discoverStreamings),
+          );
+        },
+      ),
+    ),
+  ),
+);
+
+Suggestion _seriesSuggestion(Series series) => Suggestion(
+  id: series.id,
+  title: series.name,
+  posterPath: series.posterPath,
+  date: series.firstAirDate,
+  voteAverage: series.voteAverage,
+);
 
 /// Uma lista personalizada (decisão 019), com os Detalhes empilhados nela.
 /// A renovação das cópias vencidas usa o mesmo TMDB da aba: o provider da
@@ -408,7 +559,7 @@ GoRoute _aboutRoute(String appVersion) => GoRoute(
   ),
 );
 
-/// A escolha dos serviços de streaming, no Perfil e na Buscar.
+/// A escolha dos serviços de streaming, no Perfil, na Buscar e no sorteio.
 GoRoute _streamingsRoute(StreamingServicesRepository repository) => GoRoute(
   path: 'streamings',
   pageBuilder: (_, state) => MaterialPage(
@@ -426,10 +577,14 @@ GoRoute _streamingsRoute(StreamingServicesRepository repository) => GoRoute(
 
 /// Abre a escolha dos serviços sobre a grade e termina na volta. O toque
 /// repetido é ignorado, como no [_openOnTop].
-Future<void> _chooseStreamings(BuildContext context, GoRouterState from) async {
+Future<void> _chooseStreamings(
+  BuildContext context,
+  GoRouterState from,
+  String location,
+) async {
   final router = GoRouter.of(context);
   if (router.state.pageKey != from.pageKey) return;
-  await router.push<void>(AppRoutes.searchStreamings);
+  await router.push<void>(location);
 }
 
 /// Empilha um título ou uma pessoa sobre a tela de [from]. O `go` trocaria o

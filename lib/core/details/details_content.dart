@@ -4,6 +4,7 @@ import '../../l10n/app_localizations.dart';
 import '../theme/app_sizes.dart';
 import '../theme/app_theme_tokens.dart';
 import '../widgets/section_title.dart';
+import '../widgets/tmdb_rating.dart';
 import 'age_rating.dart';
 import 'card_row.dart';
 import 'cast_member.dart';
@@ -154,7 +155,7 @@ class _Header extends StatelessWidget {
               Text(title, style: theme.textTheme.headlineSmall),
               for (final fact in facts) _Meta(text: fact),
               if (ageRating case final rating?) _AgeRating(rating: rating),
-              if (voteAverage > 0) _Rating(voteAverage: voteAverage),
+              if (voteAverage > 0) TmdbRating(voteAverage: voteAverage),
             ],
           ),
         ),
@@ -194,31 +195,6 @@ class _AgeRating extends StatelessWidget {
       label: l10n.ageRatingSemantics(rating.minimumAge),
       excludeSemantics: true,
       child: _Meta(text: l10n.ageRating(rating.minimumAge)),
-    );
-  }
-}
-
-class _Rating extends StatelessWidget {
-  const _Rating({required this.voteAverage});
-
-  final double voteAverage;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final spacing = theme.extension<AppThemeTokens>()!.spacing;
-    final l10n = AppLocalizations.of(context);
-    return Semantics(
-      label: l10n.ratingSemantics(voteAverage),
-      excludeSemantics: true,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Icons.star, color: theme.colorScheme.primary),
-          SizedBox(width: spacing.xs),
-          Text(l10n.rating(voteAverage), style: theme.textTheme.titleMedium),
-        ],
-      ),
     );
   }
 }

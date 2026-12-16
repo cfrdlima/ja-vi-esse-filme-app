@@ -1,0 +1,65 @@
+import 'dart:math';
+
+import '../../../../core/paging/paged_result.dart';
+import '../entities/suggestion.dart';
+
+/// Um saco de títulos: cada [next] tira um que a pessoa ainda não viu, sem
+/// repetir até o saco acabar. Aí ele enche de novo.
+final class TitleDraw {
+  TitleDraw({
+    required this.fetchPage,
+    required this.wasSeen,
+    required this.random,
+    this.maxSeenInARow = 20,
+  });
+
+  /// As páginas vêm da mais popular à menos: depois destas, os títulos são
+  /// desconhecidos demais para uma sugestão.
+  static const maxPages = 10;
+
+  final Future<PagedResult<Suggestion>> Function(int page) fetchPage;
+  final Future<bool> Function(int id) wasSeen;
+  final Random random;
+
+  /// Quantos já vistos pular antes de aceitar um. Quem já viu quase tudo não
+  /// pode ficar esperando.
+  final int maxSeenInARow;
+
+  int _lastPage = maxPages;
+  late List<int> _pagesLeft = _allPages();
+  List<Suggestion> _titles = [];
+  bool _foundInThisBag = false;
+
+  List<int> _allPages() => [for (var p = 1; p <= _lastPage; p++) p];
+
+  /// Nulo quando nada serve: ou não há título, ou a pessoa já viu todos.
+  Future<Suggestion?> next() async {
+    var seenInARow = 0;
+    while (true) {
+      if (_titles.isEmpty) {
+        if (_pagesLeft.isEmpty) {
+          _pagesLeft = _allPages();
+          if (!_foundInThisBag) return null;
+          _foundInThisBag = false;
+        }
+        await _openPage();
+        continue;
+      }
+      final title = _titles.removeLast();
+      if (await wasSeen(title.id) && ++seenInARow < maxSeenInARow) continue;
+      _foundInThisBag = true;
+      return title;
+    }
+  }
+
+  Future<void> _openPage() async {
+    final page = _pagesLeft[random.nextInt(_pagesLeft.length)];
+    final result = await fetchPage(page);
+    // Só depois da resposta: uma página que falhou continua no saco.
+    _pagesLeft.remove(page);
+    // Quantas páginas existem só se sabe na primeira resposta.
+    _lastPage = min(_lastPage, result.totalPages);
+    _pagesLeft.removeWhere((left) => left > _lastPage);
+    _titles = [...result.items]..shuffle(random);
+  }
+}

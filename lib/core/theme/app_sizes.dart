@@ -9,6 +9,13 @@ abstract final class AppSizes {
   /// Largura do pôster no cabeçalho dos detalhes (override `detalhes.md`).
   static const detailsPosterWidth = 120.0;
 
+  /// Largura do pôster sorteado (override `sortear.md`).
+  static const drawnPosterWidth = 180.0;
+
+  /// O que um botão flutuante cobre no fim de uma grade: os 56dp dele e a
+  /// margem de 16dp acima e abaixo.
+  static const floatingButtonSpace = 88.0;
+
   /// Largura da foto de cada pessoa do elenco (override `detalhes.md`).
   static const castPhotoWidth = 96.0;
 
