@@ -343,7 +343,7 @@ abstract class AppLocalizations {
   /// Ação que precisa de conta, como marcar um filme, sem ninguém logado
   ///
   /// In pt, this message translates to:
-  /// **'Entre com o Google para guardar seus filmes.'**
+  /// **'Entre com o Google para guardar seus filmes e séries.'**
   String get failureSignInRequired;
 
   /// Criar lista com a conta já no teto de listas (decisão 019)
@@ -505,7 +505,7 @@ abstract class AppLocalizations {
   /// Título do Perfil sem conta, acima do botão Entrar com o Google
   ///
   /// In pt, this message translates to:
-  /// **'Entre para guardar seus filmes'**
+  /// **'Entre para guardar seus filmes e séries'**
   String get profileSignedOutTitle;
 
   /// Texto de apoio do Perfil sem conta: o que a conta guarda e que o login é opcional
@@ -583,7 +583,7 @@ abstract class AppLocalizations {
   /// Resumo da política de privacidade; acompanha a versão publicada (decisão 006)
   ///
   /// In pt, this message translates to:
-  /// **'O app não tem servidor próprio, e as buscas vão direto ao TMDB. A conta é opcional e só com o Google: com ela, a sua conta e os filmes que você marca ficam no Firebase, do Google. Os relatórios de erro só vão ao Google se você ligar o envio no Perfil. Não há anúncios nem analytics.'**
+  /// **'O app não tem servidor próprio, e as buscas vão direto ao TMDB. A conta é opcional e só com o Google: com ela, a sua conta e os filmes e as séries que você marca ficam no Firebase, do Google. Os relatórios de erro só vão ao Google se você ligar o envio no Perfil. Não há anúncios nem analytics.'**
   String get aboutPrivacySummary;
 
   /// Link que abre a política publicada no GitHub Pages
@@ -625,13 +625,13 @@ abstract class AppLocalizations {
   /// Marca de filme já assistido, nos Detalhes
   ///
   /// In pt, this message translates to:
-  /// **'Assistido'**
+  /// **'Já vi'**
   String get shelfMarkWatched;
 
   /// Marca de filme que a pessoa quer assistir, nos Detalhes
   ///
   /// In pt, this message translates to:
-  /// **'Quero assistir'**
+  /// **'Quero ver'**
   String get shelfMarkWatchlist;
 
   /// Marca de filme favorito, nos Detalhes
@@ -709,7 +709,7 @@ abstract class AppLocalizations {
   /// Título da confirmação antes de desmarcar Assistido num filme com nota ou dia
   ///
   /// In pt, this message translates to:
-  /// **'Tirar dos assistidos?'**
+  /// **'Tirar de “Já vi”?'**
   String get unwatchDialogTitle;
 
   /// Texto da confirmação antes de desmarcar Assistido
@@ -733,7 +733,7 @@ abstract class AppLocalizations {
   /// Título da folha de login que abre ao marcar um filme sem conta
   ///
   /// In pt, this message translates to:
-  /// **'Entre para guardar seus filmes'**
+  /// **'Entre para guardar seus filmes e séries'**
   String get signInSheetTitle;
 
   /// Texto da folha de login que abre ao marcar um filme sem conta
@@ -757,7 +757,7 @@ abstract class AppLocalizations {
   /// Texto de apoio abaixo do Excluir conta
   ///
   /// In pt, this message translates to:
-  /// **'Apaga a conta e todos os filmes marcados.'**
+  /// **'Apaga a conta e todos os filmes e séries marcados.'**
   String get profileDeleteAccountHint;
 
   /// Botão depois de uma exclusão que falhou; exclui sem o diálogo, já confirmado
@@ -781,7 +781,7 @@ abstract class AppLocalizations {
   /// Texto do diálogo: o que é apagado, que não tem volta e que o seletor do Google abre
   ///
   /// In pt, this message translates to:
-  /// **'Vamos apagar seus assistidos, quero assistir e favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.'**
+  /// **'Vamos apagar os filmes e as séries que você marcou em Já vi, Quero ver e Favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.'**
   String get deleteAccountDialogBody;
 
   /// Fecha o diálogo da exclusão sem fazer nada
@@ -817,13 +817,13 @@ abstract class AppLocalizations {
   /// Aba da Estante com os filmes assistidos
   ///
   /// In pt, this message translates to:
-  /// **'Assistidos'**
+  /// **'Já vi'**
   String get shelfTabWatched;
 
   /// Aba da Estante com os filmes que a pessoa quer assistir
   ///
   /// In pt, this message translates to:
-  /// **'Quero assistir'**
+  /// **'Quero ver'**
   String get shelfTabWatchlist;
 
   /// Aba da Estante com os filmes favoritos
@@ -838,35 +838,65 @@ abstract class AppLocalizations {
   /// **'Carregando sua Estante'**
   String get shelfLoading;
 
-  /// Vazio da aba Assistidos
+  /// Vazio da aba Já vi, nos filmes
   ///
   /// In pt, this message translates to:
-  /// **'Nenhum filme assistido ainda.'**
-  String get shelfEmptyWatched;
+  /// **'Nenhum filme visto ainda.'**
+  String get shelfMoviesEmptyWatched;
 
-  /// Vazio da aba Quero assistir
+  /// Vazio da aba Quero ver, nos filmes
   ///
   /// In pt, this message translates to:
-  /// **'Nada na lista de quero assistir.'**
-  String get shelfEmptyWatchlist;
+  /// **'Nenhum filme para ver ainda.'**
+  String get shelfMoviesEmptyWatchlist;
 
-  /// Vazio da aba Favoritos
+  /// Vazio da aba Favoritos, nos filmes
   ///
   /// In pt, this message translates to:
-  /// **'Nenhum favorito ainda.'**
-  String get shelfEmptyFavorite;
+  /// **'Nenhum filme favorito ainda.'**
+  String get shelfMoviesEmptyFavorite;
 
-  /// Botão do vazio da Estante que leva à aba Descobrir
+  /// Vazio da aba Já vi, nas séries
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma série vista ainda.'**
+  String get shelfSeriesEmptyWatched;
+
+  /// Vazio da aba Quero ver, nas séries
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma série para ver ainda.'**
+  String get shelfSeriesEmptyWatchlist;
+
+  /// Vazio da aba Favoritos, nas séries
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma série favorita ainda.'**
+  String get shelfSeriesEmptyFavorite;
+
+  /// Botão do vazio da Estante dos filmes que leva à aba Descobrir
   ///
   /// In pt, this message translates to:
   /// **'Descobrir filmes'**
-  String get shelfDiscoverAction;
+  String get shelfDiscoverMovies;
 
-  /// Rótulo do pôster na Estante quando a cópia do TMDB venceu e está sendo renovada
+  /// Botão do vazio da Estante das séries que leva à aba Descobrir, que abre nos filmes
+  ///
+  /// In pt, this message translates to:
+  /// **'Ir para o Descobrir'**
+  String get shelfGoToDiscover;
+
+  /// Rótulo do pôster do filme na Estante quando a cópia do TMDB venceu e está sendo renovada
   ///
   /// In pt, this message translates to:
   /// **'Atualizando dados do filme'**
-  String get shelfCopyUpdating;
+  String get shelfMovieCopyUpdating;
+
+  /// Rótulo do pôster da série na Estante quando a cópia do TMDB venceu e está sendo renovada
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizando dados da série'**
+  String get shelfSeriesCopyUpdating;
 
   /// Erro no rodapé da Estante, com os filmes já na tela, ao lado do Tentar de novo
   ///
@@ -877,14 +907,20 @@ abstract class AppLocalizations {
   /// Convite para entrar na aba Estante sem conta
   ///
   /// In pt, this message translates to:
-  /// **'Entre para guardar os filmes que você viu, quer ver e mais gosta.'**
+  /// **'Entre para guardar os filmes e as séries que você viu, quer ver e mais gosta.'**
   String get shelfSignInBody;
 
-  /// Rodapé da aba da Estante quando ela chega ao teto de filmes por aba e ainda há mais
+  /// Rodapé da aba da Estante quando ela chega ao teto de filmes e ainda há mais
   ///
   /// In pt, this message translates to:
   /// **'Mostrando os {count} filmes mais recentes.'**
-  String shelfCapped(int count);
+  String shelfMoviesCapped(int count);
+
+  /// Rodapé da aba da Estante quando ela chega ao teto de séries e ainda há mais
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrando as {count} séries mais recentes.'**
+  String shelfSeriesCapped(int count);
 
   /// Aviso na Estante quando a saída da conta falhou; as abas não voltam até sair ou reiniciar
   ///
@@ -1099,7 +1135,7 @@ abstract class AppLocalizations {
   /// Texto de apoio do switch de relatórios de erro
   ///
   /// In pt, this message translates to:
-  /// **'Se o app falhar, ele envia ao Firebase Crashlytics, do Google, a mensagem do erro e dados do aparelho, como o modelo e a versão do Android, que o Google pode processar fora do Brasil. Não vão nome, e-mail nem filmes. Mais detalhes na política de privacidade, em Sobre o app.'**
+  /// **'Se o app falhar, ele envia ao Firebase Crashlytics, do Google, a mensagem do erro e dados do aparelho, como o modelo e a versão do Android, que o Google pode processar fora do Brasil. Não vão nome, e-mail nem os filmes e as séries marcados. Mais detalhes na política de privacidade, em Sobre o app.'**
   String get crashReportsDescription;
 
   /// Erro ao gravar a escolha do switch de relatórios de erro

@@ -24,20 +24,20 @@ final class ShelfTabError extends ShelfTabState {
   final Failure failure;
 }
 
-/// Nenhum filme com a marca da aba.
+/// Nada com a marca da aba.
 final class ShelfTabEmpty extends ShelfTabState {
   const ShelfTabEmpty();
 }
 
 final class ShelfTabReady extends ShelfTabState {
   ShelfTabReady({
-    required List<ShelfTitle> movies,
+    required List<ShelfTitle> titles,
     required this.hasMore,
     this.nextPage = const NextPageIdle(),
     this.capped = false,
-  }) : movies = List.unmodifiable(movies);
+  }) : titles = List.unmodifiable(titles);
 
-  final List<ShelfTitle> movies;
+  final List<ShelfTitle> titles;
   final bool hasMore;
 
   /// O rodapé: o limite maior a caminho ou o erro que chegou com os filmes

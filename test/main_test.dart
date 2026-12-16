@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/links/external_link_opener.dart';
+import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_theme_tokens.dart';
 import 'package:ja_vi_esse_filme/features/auth/data/repositories/unavailable_auth_repository.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
@@ -26,18 +27,23 @@ import 'helpers/stub_series_repository.dart';
 
 void main() {
   late FakeAuthRepository authRepository;
-  late FakeShelfRepository shelfRepository;
+  late FakeShelfRepository movieShelf;
+  late FakeShelfRepository seriesShelf;
+  late ByMediaKind<ShelfRepository> shelves;
   late FakeMovieListsRepository movieListsRepository;
   late List<String> evictedPhotos;
 
   setUp(() {
     authRepository = FakeAuthRepository();
-    shelfRepository = FakeShelfRepository();
+    movieShelf = FakeShelfRepository();
+    seriesShelf = FakeShelfRepository();
+    shelves = ByMediaKind(movies: movieShelf, series: seriesShelf);
     movieListsRepository = FakeMovieListsRepository();
     evictedPhotos = [];
   });
   tearDown(() async {
-    shelfRepository.close();
+    movieShelf.close();
+    seriesShelf.close();
     await authRepository.close();
   });
 
@@ -46,7 +52,7 @@ void main() {
         movieRepository: StubMovieRepository(),
         seriesRepository: StubSeriesRepository(),
         authRepository: authRepository,
-        shelfRepository: shelfRepository,
+        shelves: shelves,
         movieListsRepository: movieListsRepository,
         linkOpener: linkOpener ?? FakeLinkOpener(),
         appVersion: appVersion,
@@ -105,11 +111,12 @@ void main() {
     expect(MaterialLocalizations.of(context).backButtonTooltip, 'Voltar');
   });
 
-  testWidgets('o app deve entregar a Estante às telas', (tester) async {
+  testWidgets('o app deve entregar às telas as Estantes dos filmes e das '
+      'séries', (tester) async {
     await tester.pumpWidget(app());
 
     final context = tester.element(find.byType(Scaffold).first);
-    expect(context.read<ShelfRepository>(), same(shelfRepository));
+    expect(context.read<ByMediaKind<ShelfRepository>>(), same(shelves));
   });
 
   testWidgets('o app deve entregar a conta às telas', (tester) async {
@@ -234,38 +241,74 @@ void main() {
 
   // O logout fecha os streams antes de limpar o cache (decisão 010).
   group('closeUserDataStreams', () {
-    test('deve fechar os streams da Estante', () async {
-      await closeUserDataStreams(shelfRepository, movieListsRepository);
+    test('deve fechar os streams dos filmes', () async {
+      await closeUserDataStreams(shelves, movieListsRepository);
 
-      expect(shelfRepository.closeStreamsCalls, 1);
+      expect(movieShelf.closeStreamsCalls, 1);
     });
 
-    test('deve fechar as listas mesmo se a Estante falhar', () async {
-      final failing = _FailingShelfRepository();
-      addTearDown(failing.close);
+    test('deve fechar os streams das séries', () async {
+      await closeUserDataStreams(shelves, movieListsRepository);
 
-      await closeUserDataStreams(
-        failing,
-        movieListsRepository,
-      ).catchError((Object _) {});
-
-      expect(movieListsRepository.closeStreamsCalls, 1);
-    });
-
-    test('deve repassar a falha da Estante', () async {
-      final failing = _FailingShelfRepository();
-      addTearDown(failing.close);
-
-      await expectLater(
-        closeUserDataStreams(failing, movieListsRepository),
-        throwsStateError,
-      );
+      expect(seriesShelf.closeStreamsCalls, 1);
     });
 
     test('deve fechar os streams das listas', () async {
-      await closeUserDataStreams(shelfRepository, movieListsRepository);
+      await closeUserDataStreams(shelves, movieListsRepository);
 
       expect(movieListsRepository.closeStreamsCalls, 1);
+    });
+
+    group('quando a Estante dos filmes falha', () {
+      late ByMediaKind<ShelfRepository> failing;
+
+      setUp(() {
+        final movies = _FailingShelfRepository();
+        addTearDown(movies.close);
+        failing = ByMediaKind(movies: movies, series: seriesShelf);
+      });
+
+      test('deve fechar as séries', () async {
+        await closeUserDataStreams(
+          failing,
+          movieListsRepository,
+        ).catchError((Object _) {});
+
+        expect(seriesShelf.closeStreamsCalls, 1);
+      });
+
+      test('deve repassar a falha', () async {
+        await expectLater(
+          closeUserDataStreams(failing, movieListsRepository),
+          throwsStateError,
+        );
+      });
+    });
+
+    group('quando a Estante das séries falha', () {
+      late ByMediaKind<ShelfRepository> failing;
+
+      setUp(() {
+        final series = _FailingShelfRepository();
+        addTearDown(series.close);
+        failing = ByMediaKind(movies: movieShelf, series: series);
+      });
+
+      test('deve fechar as listas', () async {
+        await closeUserDataStreams(
+          failing,
+          movieListsRepository,
+        ).catchError((Object _) {});
+
+        expect(movieListsRepository.closeStreamsCalls, 1);
+      });
+
+      test('deve repassar a falha', () async {
+        await expectLater(
+          closeUserDataStreams(failing, movieListsRepository),
+          throwsStateError,
+        );
+      });
     });
   });
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
@@ -170,3 +171,8 @@ class FakeShelfRepository implements ShelfRepository {
     }
   }
 }
+
+/// As duas Estantes de um teste que só usa a dos filmes: a das séries fica
+/// vazia e parada.
+ByMediaKind<ShelfRepository> onlyMovies(ShelfRepository movies) =>
+    ByMediaKind(movies: movies, series: FakeShelfRepository());

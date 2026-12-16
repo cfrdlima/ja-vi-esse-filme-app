@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/l10n/failure_message.dart';
+import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_repository.dart';
@@ -91,9 +92,14 @@ void main() {
     return MultiProvider(
       providers: [
         Provider<AuthRepository>.value(value: auth),
-        Provider<ShelfRepository>.value(value: shelf),
+        Provider<ByMediaKind<ShelfRepository>>.value(value: onlyMovies(shelf)),
         Provider<MovieListsRepository>.value(value: lists),
-        Provider<TitleCopySource>.value(value: _SilentCopySource()),
+        Provider<ByMediaKind<TitleCopySource>>.value(
+          value: ByMediaKind(
+            movies: _SilentCopySource(),
+            series: _SilentCopySource(),
+          ),
+        ),
       ],
       child: testRouterApp(
         routerConfig: router,

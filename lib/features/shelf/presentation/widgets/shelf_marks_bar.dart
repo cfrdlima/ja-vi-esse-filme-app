@@ -11,6 +11,7 @@ import '../../../../core/widgets/skeleton_pulse.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/widgets/sign_in_sheet.dart';
 import '../../domain/entities/shelf_mark.dart';
+import '../formatting/shelf_mark_icons.dart';
 import '../state/shelf_marks_notifier.dart';
 import '../state/shelf_marks_state.dart';
 
@@ -128,26 +129,14 @@ class _MarkChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final (label, outlined, filled) = switch (mark) {
-      ShelfMark.watched => (
-        l10n.shelfMarkWatched,
-        Icons.check_circle_outline,
-        Icons.check_circle,
-      ),
-      ShelfMark.watchlist => (
-        l10n.shelfMarkWatchlist,
-        Icons.bookmark_border,
-        Icons.bookmark,
-      ),
-      ShelfMark.favorite => (
-        l10n.shelfMarkFavorite,
-        Icons.favorite_border,
-        Icons.favorite,
-      ),
+    final label = switch (mark) {
+      ShelfMark.watched => l10n.shelfMarkWatched,
+      ShelfMark.watchlist => l10n.shelfMarkWatchlist,
+      ShelfMark.favorite => l10n.shelfMarkFavorite,
     };
     // O ícone muda de forma, e não só de cor (override `detalhes.md`).
     return FilterChip(
-      avatar: Icon(selected ? filled : outlined),
+      avatar: Icon(selected ? mark.filledIcon : mark.outlinedIcon),
       label: Text(label),
       selected: selected,
       showCheckmark: false,

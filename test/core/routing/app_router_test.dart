@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
+import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/core/routing/app_router.dart';
 import 'package:ja_vi_esse_filme/core/routing/app_routes.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_sizes.dart';
@@ -21,8 +22,11 @@ import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notif
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/screens/series_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
+import 'package:ja_vi_esse_filme/features/shelf/data/sources/tmdb_movie_copy_source.dart';
+import 'package:ja_vi_esse_filme/features/shelf/data/sources/tmdb_series_copy_source.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/movie_lists_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_repository.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/title_copy_source.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/screens/movie_list_screen.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/screens/shelf_screen.dart';
 import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
@@ -59,7 +63,7 @@ Future<GoRouter> pumpAppRouter(
   await tester.pumpWidget(
     MultiProvider(
       providers: [
-        Provider<ShelfRepository>.value(value: shelf),
+        Provider<ByMediaKind<ShelfRepository>>.value(value: onlyMovies(shelf)),
         Provider<MovieListsRepository>.value(value: FakeMovieListsRepository()),
         Provider<AuthRepository>.value(value: account),
         ChangeNotifierProvider(
@@ -681,6 +685,32 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(previewOf(tester), isNull);
+    });
+
+    testWidgets('deve abrir os detalhes da série na Estante', (tester) async {
+      final router = await pumpAppRouter(tester);
+
+      router.go(AppRoutes.seriesDetails(AppRoutes.shelf, 2));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SeriesDetailsScreen), findsOneWidget);
+    });
+
+    testWidgets('a Estante deve renovar cada cópia na fonte do tipo dela', (
+      tester,
+    ) async {
+      final router = await pumpAppRouter(tester);
+
+      router.go(AppRoutes.shelf);
+      await tester.pumpAndSettle();
+
+      final sources = tester
+          .element(find.byType(ShelfScreen))
+          .read<ByMediaKind<TitleCopySource>>();
+      expect(
+        [sources.movies, sources.series],
+        [isA<TmdbMovieCopySource>(), isA<TmdbSeriesCopySource>()],
+      );
     });
 
     testWidgets('deve pôr o pôster da grade no Hero da série', (tester) async {

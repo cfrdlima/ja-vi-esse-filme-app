@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/details/details_content.dart';
+import '../../../../core/media/media_kind.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../shelf/domain/entities/title_copy.dart';
 import '../../../shelf/presentation/widgets/shelf_marks_section.dart';
@@ -39,7 +40,8 @@ class MovieDetailsContent extends StatelessWidget {
       ],
       marks: TitleCopy.canCopy(titleId: details.id, title: details.title)
           ? ShelfMarksSection(
-              movieId: details.id,
+              kind: MediaKind.movies,
+              titleId: details.id,
               title: details.title,
               posterPath: details.posterPath,
             )

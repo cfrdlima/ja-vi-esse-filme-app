@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**040 — Fase 5: Estante das séries, dados** (fechada em 2026-12-15) · [log](sessoes/040-estante-das-series-dados.md)
-As marcas, a nota e o dia das séries têm coleção própria (`users/{uid}/series`), com as regras publicadas, a camada `data`, a exclusão da conta e a limpeza mensal. O que filmes e séries usam igual na Estante ganhou nomes neutros (`ShelfTitle`, `TitleCopy`). Nenhuma tela grava séries ainda.
-**Próximo passo:** sessão 041: Estante das séries, telas (marcar, nota e dia nos Detalhes, o seletor na Estante e a política de privacidade) (Fase 5).
+**041 — Fase 5: Estante das séries, telas** (fechada em 2026-12-16) · [log](sessoes/041-estante-das-series-telas.md)
+As séries ganham marcas, nota e dia nos Detalhes e aparecem na Estante pelo seletor "Filmes | Séries", com abas de nome curto e ícone. A política 2.2 e a página de exclusão com as séries estão publicadas. A Fase 5 está completa.
+**Próximo passo:** sessão 042: Onde assistir no Brasil, nos Detalhes (Fase 6).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -91,7 +91,7 @@ Filmes e séries separados por um seletor "Filmes | Séries" no topo das telas. 
 - [x] Detalhes da série (sessão 038): sinopse, gêneros, número de temporadas, nota, elenco (`aggregate_credits`) e trailers
 - [x] Séries na Buscar (sessão 039), com o mesmo seletor (`/search/tv`, `include_adult=false`). Um campo só: trocar o seletor busca o mesmo termo do outro lado
 - [x] Estante das séries, dados (sessão 040): coleção `users/{uid}/series`, com as regras e os testes no emulador, o domínio, a camada `data`, a exclusão da conta e a limpeza mensal
-- [ ] Estante das séries, telas: marcar, nota e dia nos Detalhes, e o seletor na Estante, com as abas revistas para ficarem simples. Na mesma entrega (`/revisar` da 040):
+- [x] Estante das séries, telas (sessão 041): marcar, nota e dia nos Detalhes, e o seletor na Estante, com as abas revistas para ficarem simples. Na mesma entrega (`/revisar` da 040):
   - montar o `ShelfRepository` e o `TmdbSeriesCopySource` das séries, e fechar os streams delas no logout (`closeUserDataStreams`), com teste;
   - conferir no emulador um filme e uma série com o mesmo id;
   - o `profileDeleteAccountHint` ("Apaga a conta e todos os filmes marcados.") citando as séries;
@@ -113,5 +113,5 @@ Vale para filmes e séries, com os endpoints da decisão 027. Referência só de
 - [ ] Revisão de simplicidade: percorrer o app inteiro com a fonte grande, pensando em quem tem pouca prática com o celular (textos, número de opções por tela, abas escondidas pela rolagem)
 - [ ] Cópia do keystore e da senha fora da máquina (usuário; quanto antes, melhor)
 - [ ] Conta de distribuição limitada do Android e registro do pacote com o certificado de release (usuário)
-- [ ] Política de privacidade com as séries buscadas na Buscar, as listas abertas no Descobrir e as séries abertas nos Detalhes, também pela Buscar (seções 2, 3.1 e 4), publicada **antes de qualquer APK com séries** chegar à família (`security-auditor` da 037); se a Fase 5 já tiver publicado o texto, só conferir
-- [ ] APK release instalado e conferido num aparelho da família: login, Descobrir, Buscar, Estante, listas e atualização por cima da versão anterior
+- [x] (política 2.2, publicada em 2026-12-16, sessão 041) Política de privacidade com as séries buscadas na Buscar, as listas abertas no Descobrir e as séries abertas nos Detalhes, também pela Buscar (seções 2, 3.1 e 4), publicada **antes de qualquer APK com séries** chegar à família (`security-auditor` da 037); se a Fase 5 já tiver publicado o texto, só conferir
+- [ ] APK release instalado e conferido num aparelho da família: login, Descobrir, Buscar, Estante, listas e atualização por cima da versão anterior. Atualizar juntos todos os aparelhos da família: um APK anterior às séries não as apaga ao excluir a conta (sessão 041)

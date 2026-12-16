@@ -182,7 +182,7 @@ void main() {
 
         await emitPage(page([2, 1]));
 
-        expect(ready().movies.map((m) => m.copy.titleId), [2, 1]);
+        expect(ready().titles.map((m) => m.copy.titleId), [2, 1]);
       });
 
       test('deve ficar vazia sem filmes na marca', () async {
@@ -235,7 +235,7 @@ void main() {
 
         await emitError(const NetworkFailure());
 
-        expect(ready().movies, hasLength(1));
+        expect(ready().titles, hasLength(1));
       });
 
       test('deve guardar o erro depois da página para o rodapé', () async {
@@ -306,7 +306,7 @@ void main() {
         notifier.loadMore();
         await pumpEventQueue();
 
-        expect(ready().movies, hasLength(1));
+        expect(ready().titles, hasLength(1));
       });
 
       test('deve mostrar que carrega mais', () async {

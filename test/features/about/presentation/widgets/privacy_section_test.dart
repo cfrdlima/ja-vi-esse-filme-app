@@ -59,7 +59,9 @@ void main() {
         l10n.aboutPrivacySummary,
         allOf(
           contains('conta é opcional e só com o Google'),
-          contains('a sua conta e os filmes que você marca ficam no Firebase'),
+          contains(
+            'a sua conta e os filmes e as séries que você marca ficam no Firebase',
+          ),
         ),
       );
     },

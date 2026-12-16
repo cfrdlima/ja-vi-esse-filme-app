@@ -161,7 +161,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get failureSignInRequired =>
-      'Entre com o Google para guardar seus filmes.';
+      'Entre com o Google para guardar seus filmes e séries.';
 
   @override
   String get failureListLimit =>
@@ -282,7 +282,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get profileAccountLoading => 'Carregando a conta';
 
   @override
-  String get profileSignedOutTitle => 'Entre para guardar seus filmes';
+  String get profileSignedOutTitle => 'Entre para guardar seus filmes e séries';
 
   @override
   String get profileSignedOutBody =>
@@ -326,7 +326,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get aboutPrivacySummary =>
-      'O app não tem servidor próprio, e as buscas vão direto ao TMDB. A conta é opcional e só com o Google: com ela, a sua conta e os filmes que você marca ficam no Firebase, do Google. Os relatórios de erro só vão ao Google se você ligar o envio no Perfil. Não há anúncios nem analytics.';
+      'O app não tem servidor próprio, e as buscas vão direto ao TMDB. A conta é opcional e só com o Google: com ela, a sua conta e os filmes e as séries que você marca ficam no Firebase, do Google. Os relatórios de erro só vão ao Google se você ligar o envio no Perfil. Não há anúncios nem analytics.';
 
   @override
   String get aboutPrivacyPolicyLink => 'Política de privacidade';
@@ -349,10 +349,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get aboutLicensesEntry => 'Licenças de código aberto';
 
   @override
-  String get shelfMarkWatched => 'Assistido';
+  String get shelfMarkWatched => 'Já vi';
 
   @override
-  String get shelfMarkWatchlist => 'Quero assistir';
+  String get shelfMarkWatchlist => 'Quero ver';
 
   @override
   String get shelfMarkFavorite => 'Favorito';
@@ -407,7 +407,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get diaryClearDay => 'Tirar dia';
 
   @override
-  String get unwatchDialogTitle => 'Tirar dos assistidos?';
+  String get unwatchDialogTitle => 'Tirar de “Já vi”?';
 
   @override
   String get unwatchDialogBody =>
@@ -420,7 +420,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get unwatchDialogConfirm => 'Tirar';
 
   @override
-  String get signInSheetTitle => 'Entre para guardar seus filmes';
+  String get signInSheetTitle => 'Entre para guardar seus filmes e séries';
 
   @override
   String get signInSheetBody =>
@@ -434,7 +434,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get profileDeleteAccountHint =>
-      'Apaga a conta e todos os filmes marcados.';
+      'Apaga a conta e todos os filmes e séries marcados.';
 
   @override
   String get profileDeleteAccountRetry => 'Tentar excluir de novo';
@@ -447,7 +447,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deleteAccountDialogBody =>
-      'Vamos apagar seus assistidos, quero assistir e favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.';
+      'Vamos apagar os filmes e as séries que você marcou em Já vi, Quero ver e Favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.';
 
   @override
   String get deleteAccountDialogCancel => 'Cancelar';
@@ -466,10 +466,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get profileStaySignedIn => 'Ficar na conta';
 
   @override
-  String get shelfTabWatched => 'Assistidos';
+  String get shelfTabWatched => 'Já vi';
 
   @override
-  String get shelfTabWatchlist => 'Quero assistir';
+  String get shelfTabWatchlist => 'Quero ver';
 
   @override
   String get shelfTabFavorite => 'Favoritos';
@@ -478,30 +478,50 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shelfLoading => 'Carregando sua Estante';
 
   @override
-  String get shelfEmptyWatched => 'Nenhum filme assistido ainda.';
+  String get shelfMoviesEmptyWatched => 'Nenhum filme visto ainda.';
 
   @override
-  String get shelfEmptyWatchlist => 'Nada na lista de quero assistir.';
+  String get shelfMoviesEmptyWatchlist => 'Nenhum filme para ver ainda.';
 
   @override
-  String get shelfEmptyFavorite => 'Nenhum favorito ainda.';
+  String get shelfMoviesEmptyFavorite => 'Nenhum filme favorito ainda.';
 
   @override
-  String get shelfDiscoverAction => 'Descobrir filmes';
+  String get shelfSeriesEmptyWatched => 'Nenhuma série vista ainda.';
 
   @override
-  String get shelfCopyUpdating => 'Atualizando dados do filme';
+  String get shelfSeriesEmptyWatchlist => 'Nenhuma série para ver ainda.';
+
+  @override
+  String get shelfSeriesEmptyFavorite => 'Nenhuma série favorita ainda.';
+
+  @override
+  String get shelfDiscoverMovies => 'Descobrir filmes';
+
+  @override
+  String get shelfGoToDiscover => 'Ir para o Descobrir';
+
+  @override
+  String get shelfMovieCopyUpdating => 'Atualizando dados do filme';
+
+  @override
+  String get shelfSeriesCopyUpdating => 'Atualizando dados da série';
 
   @override
   String get shelfUpdateFailed => 'Não deu para atualizar a Estante.';
 
   @override
   String get shelfSignInBody =>
-      'Entre para guardar os filmes que você viu, quer ver e mais gosta.';
+      'Entre para guardar os filmes e as séries que você viu, quer ver e mais gosta.';
 
   @override
-  String shelfCapped(int count) {
+  String shelfMoviesCapped(int count) {
     return 'Mostrando os $count filmes mais recentes.';
+  }
+
+  @override
+  String shelfSeriesCapped(int count) {
+    return 'Mostrando as $count séries mais recentes.';
   }
 
   @override
@@ -626,7 +646,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get crashReportsDescription =>
-      'Se o app falhar, ele envia ao Firebase Crashlytics, do Google, a mensagem do erro e dados do aparelho, como o modelo e a versão do Android, que o Google pode processar fora do Brasil. Não vão nome, e-mail nem filmes. Mais detalhes na política de privacidade, em Sobre o app.';
+      'Se o app falhar, ele envia ao Firebase Crashlytics, do Google, a mensagem do erro e dados do aparelho, como o modelo e a versão do Android, que o Google pode processar fora do Brasil. Não vão nome, e-mail nem os filmes e as séries marcados. Mais detalhes na política de privacidade, em Sobre o app.';
 
   @override
   String get crashReportsSaveFailed => 'Não foi possível salvar a sua escolha.';

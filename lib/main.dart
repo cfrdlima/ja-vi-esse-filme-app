@@ -23,6 +23,7 @@ import 'core/l10n/app_locale.dart';
 import 'core/licenses/font_licenses.dart';
 import 'core/links/external_link_opener.dart';
 import 'core/links/url_launcher_link_opener.dart';
+import 'core/media/by_media_kind.dart';
 import 'core/media/media_kind.dart';
 import 'core/network/tmdb_client.dart';
 import 'core/routing/app_router.dart';
@@ -82,9 +83,13 @@ Future<void> main() async {
         ]),
       );
       final writeLock = UserDataWriteLock();
-      final shelfRepository = composeShelfRepository(
+      ShelfRepository shelfOf(MediaKind kind) => composeShelfRepository(
         firebaseAvailable: firebaseAvailable,
-        connect: () => _connectFirestoreShelf(writeLock),
+        connect: () => _connectFirestoreShelf(kind, writeLock),
+      );
+      final shelves = ByMediaKind(
+        movies: shelfOf(MediaKind.movies),
+        series: shelfOf(MediaKind.series),
       );
       final movieListsRepository = composeMovieListsRepository(
         firebaseAvailable: firebaseAvailable,
@@ -102,11 +107,11 @@ Future<void> main() async {
           authRepository: composeAuthRepository(
             firebaseAvailable: firebaseAvailable,
             connect: () => _connectFirebaseAuth(
-              () => closeUserDataStreams(shelfRepository, movieListsRepository),
+              () => closeUserDataStreams(shelves, movieListsRepository),
               writeLock,
             ),
           ),
-          shelfRepository: shelfRepository,
+          shelves: shelves,
           movieListsRepository: movieListsRepository,
           linkOpener: UrlLauncherLinkOpener(),
           appVersion: AppConfig.appVersion,
@@ -158,19 +163,22 @@ MovieListsRepository composeMovieListsRepository({
   required MovieListsRepository Function() connect,
 }) => firebaseAvailable ? connect() : const UnavailableMovieListsRepository();
 
-/// Os streams da Estante e das listas, que o logout fecha antes de limpar o
+/// Os streams das duas Estantes e das listas, que o logout fecha antes de limpar o
 /// cache do Firestore (decisão 010).
 @visibleForTesting
 Future<void> closeUserDataStreams(
-  ShelfRepository shelf,
+  ByMediaKind<ShelfRepository> shelves,
   MovieListsRepository lists,
 ) async {
-  // Uma falha na Estante não pode deixar as listas ouvindo durante o
-  // `terminate()`.
+  // A falha de um não pode deixar os outros ouvindo durante o `terminate()`.
   try {
-    await shelf.closeStreams();
+    await shelves.movies.closeStreams();
   } finally {
-    await lists.closeStreams();
+    try {
+      await shelves.series.closeStreams();
+    } finally {
+      await lists.closeStreams();
+    }
   }
 }
 
@@ -194,7 +202,7 @@ CrashReportingRepository composeCrashReportingRepository({
 // A foto da conta só fica no cache em memória (ver `AccountAvatar`).
 void _evictCachedImage(String url) => unawaited(NetworkImage(url).evict());
 
-// O logout fecha os streams da Estante e das listas antes de limpar o cache
+// O logout fecha os streams das Estantes e das listas antes de limpar o cache
 // do Firestore (decisão 010). No início, o cache de uma conta que já saiu é
 // limpo, caso a limpeza do último logout tenha falhado.
 AuthRepository _connectFirebaseAuth(
@@ -224,15 +232,17 @@ AuthRepository _connectFirebaseAuth(
 
 // O `uid` é lido a cada chamada, e não guardado: a conta pode mudar
 // (decisão 013).
-ShelfRepository _connectFirestoreShelf(UserDataWriteLock writeLock) =>
-    FirestoreShelfRepository(
-      writeLock: writeLock,
-      gateway: CloudFirestoreShelfGateway(
-        firestore: FirebaseFirestore.instance,
-        kind: MediaKind.movies,
-      ),
-      currentUid: () => FirebaseAuth.instance.currentUser?.uid,
-    );
+ShelfRepository _connectFirestoreShelf(
+  MediaKind kind,
+  UserDataWriteLock writeLock,
+) => FirestoreShelfRepository(
+  writeLock: writeLock,
+  gateway: CloudFirestoreShelfGateway(
+    firestore: FirebaseFirestore.instance,
+    kind: kind,
+  ),
+  currentUid: () => FirebaseAuth.instance.currentUser?.uid,
+);
 
 // As escritas num filme vão pelo mesmo gateway da Estante (decisão 019).
 MovieListsRepository _connectFirestoreLists(UserDataWriteLock writeLock) =>
@@ -253,7 +263,7 @@ class MainApp extends StatefulWidget {
     required this.movieRepository,
     required this.seriesRepository,
     required this.authRepository,
-    required this.shelfRepository,
+    required this.shelves,
     required this.movieListsRepository,
     required this.linkOpener,
     required this.appVersion,
@@ -265,7 +275,7 @@ class MainApp extends StatefulWidget {
   final MovieRepository movieRepository;
   final SeriesRepository seriesRepository;
   final AuthRepository authRepository;
-  final ShelfRepository shelfRepository;
+  final ByMediaKind<ShelfRepository> shelves;
   final MovieListsRepository movieListsRepository;
   final ExternalLinkOpener linkOpener;
   final String appVersion;
@@ -300,7 +310,7 @@ class _MainAppState extends State<MainApp> {
       providers: [
         Provider<ExternalLinkOpener>.value(value: widget.linkOpener),
         Provider<AuthRepository>.value(value: widget.authRepository),
-        Provider<ShelfRepository>.value(value: widget.shelfRepository),
+        Provider<ByMediaKind<ShelfRepository>>.value(value: widget.shelves),
         Provider<MovieListsRepository>.value(
           value: widget.movieListsRepository,
         ),

@@ -7,6 +7,8 @@ import 'package:provider/provider.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/error/retry_wait.dart';
 import '../../../../core/l10n/failure_message.dart';
+import '../../../../core/media/by_media_kind.dart';
+import '../../../../core/media/media_kind.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/action_snack_bar.dart';
@@ -27,12 +29,12 @@ import '../state/movie_list_state.dart';
 import '../state/shelf_tab_notifier.dart';
 import '../widgets/delete_list_dialog.dart';
 import '../widgets/list_name_dialog.dart';
-import '../widgets/shelf_movies_view.dart';
+import '../widgets/shelf_titles_view.dart';
 import '../widgets/write_notice.dart';
 
 /// Uma lista personalizada, empilhada na aba Estante (override `estante.md`,
 /// decisão 019). Lê do contexto o [MovieListsRepository], o
-/// [ShelfRepository], o [TitleCopySource] e o [AuthRepository].
+/// [ShelfRepository], as fontes das cópias e o [AuthRepository].
 class MovieListScreen extends StatelessWidget {
   const MovieListScreen({required this.listId, this.initial, super.key});
 
@@ -51,7 +53,7 @@ class MovieListScreen extends StatelessWidget {
           initial: initial?.id == listId ? initial : null,
           lists: lists,
           addMovie: AddMovieToList(lists),
-          copySource: context.read<TitleCopySource>(),
+          copySource: context.read<ByMediaKind<TitleCopySource>>().movies,
           now: () => DateTime.now().toUtc(),
           account: context.read<AuthRepository>().authStateChanges,
         );
@@ -141,8 +143,8 @@ class _ListMovies extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (context) {
         final lists = context.read<MovieListsRepository>();
-        final shelf = context.read<ShelfRepository>();
-        final source = context.read<TitleCopySource>();
+        final shelf = context.read<ByMediaKind<ShelfRepository>>().movies;
+        final source = context.read<ByMediaKind<TitleCopySource>>().movies;
         return ShelfTabNotifier(
           watchPage: (limit) => lists.watchList(list, limit: limit),
           account: context.read<AuthRepository>().authStateChanges,
@@ -153,11 +155,12 @@ class _ListMovies extends StatelessWidget {
           ),
         );
       },
-      child: ShelfMoviesView(
+      child: ShelfTitlesView(
+        kind: MediaKind.movies,
         emptyMessage: l10n.listEmpty,
         scrollKey: 'lista-${list.id}',
-        detailsPath: (movieId) =>
-            AppRoutes.movieDetails(AppRoutes.shelfList(list.id), movieId),
+        detailsPath: (titleId) =>
+            AppRoutes.movieDetails(AppRoutes.shelfList(list.id), titleId),
         onLongPress: (movie) => unawaited(_offerRemoval(context, movie)),
         longPressLabel: l10n.listRemoveMovie,
       ),
@@ -210,7 +213,7 @@ class _RemovalSheet extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     // A cópia vencida não aparece como atual (decisão 013).
     final title = movie.isCopyExpired(DateTime.now().toUtc())
-        ? l10n.shelfCopyUpdating
+        ? l10n.shelfMovieCopyUpdating
         : movie.copy.title;
     return SafeArea(
       child: SingleChildScrollView(

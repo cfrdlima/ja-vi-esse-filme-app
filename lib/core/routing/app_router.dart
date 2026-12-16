@@ -20,10 +20,12 @@ import '../../features/series/presentation/screens/series_details_screen.dart';
 import '../../features/series/presentation/state/series_details_notifier.dart';
 import '../../features/series/presentation/state/series_discover_notifier.dart';
 import '../../features/shelf/data/sources/tmdb_movie_copy_source.dart';
+import '../../features/shelf/data/sources/tmdb_series_copy_source.dart';
 import '../../features/shelf/domain/entities/movie_list.dart';
 import '../../features/shelf/domain/repositories/title_copy_source.dart';
 import '../../features/shelf/presentation/screens/movie_list_screen.dart';
 import '../../features/shelf/presentation/screens/shelf_screen.dart';
+import '../media/by_media_kind.dart';
 import 'app_routes.dart';
 import 'app_shell.dart';
 import 'not_found_screen.dart';
@@ -79,15 +81,16 @@ GoRouter createAppRouter({
       ),
       tabBranch(
         path: AppRoutes.shelf,
-        // A renovação das cópias vencidas busca o filme no mesmo TMDB dos
-        // Detalhes (decisão 013).
-        root: Provider<TitleCopySource>(
-          create: (_) => TmdbMovieCopySource(movies: movieRepository),
+        // A renovação das cópias vencidas busca no mesmo TMDB dos Detalhes
+        // (decisão 013).
+        root: Provider<ByMediaKind<TitleCopySource>>(
+          create: (_) => _copySources(movieRepository, seriesRepository),
           child: const ShelfScreen(),
         ),
         routes: [
           _movieDetailsRoute(movieRepository),
-          _movieListRoute(movieRepository),
+          _seriesDetailsRoute(seriesRepository),
+          _movieListRoute(movieRepository, seriesRepository),
         ],
       ),
       tabBranch(
@@ -167,12 +170,15 @@ GoRoute _seriesDetailsRoute(SeriesRepository seriesRepository) => GoRoute(
 /// Uma lista personalizada (decisão 019), com os Detalhes empilhados nela.
 /// A renovação das cópias vencidas usa o mesmo TMDB da aba: o provider da
 /// aba não chega às sub-rotas.
-GoRoute _movieListRoute(MovieRepository movieRepository) => GoRoute(
+GoRoute _movieListRoute(
+  MovieRepository movieRepository,
+  SeriesRepository seriesRepository,
+) => GoRoute(
   path: 'listas/:listId',
   pageBuilder: (_, state) => MaterialPage(
     key: state.pageKey,
-    child: Provider<TitleCopySource>(
-      create: (_) => TmdbMovieCopySource(movies: movieRepository),
+    child: Provider<ByMediaKind<TitleCopySource>>(
+      create: (_) => _copySources(movieRepository, seriesRepository),
       child: MovieListScreen(
         // Outra lista é outro notifier, como nos Detalhes.
         key: ValueKey(state.pathParameters['listId']),
@@ -185,6 +191,14 @@ GoRoute _movieListRoute(MovieRepository movieRepository) => GoRoute(
     ),
   ),
   routes: [_movieDetailsRoute(movieRepository)],
+);
+
+ByMediaKind<TitleCopySource> _copySources(
+  MovieRepository movieRepository,
+  SeriesRepository seriesRepository,
+) => ByMediaKind(
+  movies: TmdbMovieCopySource(movies: movieRepository),
+  series: TmdbSeriesCopySource(series: seriesRepository),
 );
 
 /// Sub-rota do Perfil. A página é explícita pelo mesmo motivo da rota de

@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/details/details_content.dart';
+import '../../../../core/media/media_kind.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../shelf/domain/entities/title_copy.dart';
+import '../../../shelf/presentation/widgets/shelf_marks_section.dart';
 import '../../domain/entities/series_details.dart';
 import 'series_poster.dart';
 import 'series_poster_hero.dart';
 
-/// Sucesso dos detalhes da série (override `detalhes.md`, seção "Série").
+/// Sucesso dos detalhes da série, com as marcas da Estante (override `detalhes.md`, seção "Série").
 class SeriesDetailsContent extends StatelessWidget {
   const SeriesDetailsContent({
     required this.details,
@@ -38,6 +41,14 @@ class SeriesDetailsContent extends StatelessWidget {
         if (details.firstAirDate case final date?) l10n.releaseDate(date),
         if (details.seasonCount case final count?) l10n.seasonCount(count),
       ],
+      marks: TitleCopy.canCopy(titleId: details.id, title: details.title)
+          ? ShelfMarksSection(
+              kind: MediaKind.series,
+              titleId: details.id,
+              title: details.title,
+              posterPath: details.posterPath,
+            )
+          : null,
     );
   }
 }

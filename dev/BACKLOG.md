@@ -137,3 +137,4 @@ Ideias que surgiram e não estão no plano imediato. Marque **[prioritário]** o
 - Marcar por temporada ou episódio (decisão 026)
 - `paged_notifier_test.dart`, em `test/core/`, testa pelo `CategoryMoviesNotifier`: usar uma subclasse mínima, e criar testes próprios do `PagedCategoriesNotifier`, do `PagedGridView` e do `TitlePoster`, hoje cobertos pelas features (`/revisar` da sessão 037)
 - Testes genéricos de `core/details` (`DetailsNotifier`, `TitleDetails`, `TmdbDetailsJson`) ainda na feature de filmes: mover para `test/core/details/` (`/revisar` da sessão 038)
+- Conferir num aparelho o TalkBack no seletor "Filmes | Séries" da Estante (o foco depois da troca) e a exclusão de uma conta de teste com séries marcadas; hoje só os testes automáticos cobrem (sessão 041)

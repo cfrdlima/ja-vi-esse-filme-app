@@ -4,8 +4,8 @@ import '../../l10n/app_localizations.dart';
 import '../media/media_kind.dart';
 import '../theme/app_theme_tokens.dart';
 
-/// "Filmes | Séries" na largura da tela, no topo do Descobrir e da Buscar
-/// (overrides `descobrir.md` e `buscar.md`).
+/// "Filmes | Séries" na largura da tela, no topo do Descobrir, da Buscar e
+/// da Estante (overrides `descobrir.md`, `buscar.md` e `estante.md`).
 class MediaKindSelector extends StatelessWidget {
   const MediaKindSelector({
     required this.selected,
