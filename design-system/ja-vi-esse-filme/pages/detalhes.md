@@ -49,7 +49,7 @@
 - **Fonte grande:** o logo não cresce, porque é marca, e o nome quebra linha ao lado dele.
 
 ## Gêneros
-- `Wrap` de rótulos não interativos (`Chip` sem ação), espaçamento `sm`, que quebram linha com fonte grande. Sem gêneros, a seção some.
+- Texto corrido, separado por vírgulas ("Ficção científica, Aventura"), em `bodyLarge` `onSurfaceVariant`. Eram `Chip` sem ação até a sessão 050: com borda, pareciam os botões das marcas logo acima e não faziam nada ao toque. Sem gêneros, a seção some.
 
 ## Sinopse
 - Título de seção "Sinopse" em `titleMedium`, marcado como cabeçalho para o leitor de tela, e o texto em `bodyLarge` com entrelinha 1,5, sem limite de linhas (o texto é o conteúdo principal; cortar e pedir "ler mais" esconderia sem ganho).
@@ -64,7 +64,7 @@
 ## Trailers
 > Consulta à `ui-ux-pro-max` (stack Flutter) na sessão 013: `ux` "Auto-Play Video" (tocar para assistir, nunca tocar sozinho), `touch-target-size` (≥ 48dp) e `press-feedback` (ripple), `icons` "arrow-square-out" (indicador de link externo: decorativo ao lado de texto visível, e o controle tem nome acessível) e stack Flutter "Use keys for stateful items". A busca por link externo na stack Flutter não trouxe resultado; o resto desta seção é padrão geral (fallback).
 
-- Título de seção "Trailers" (cabeçalho para o leitor de tela) e uma lista vertical com até **5** vídeos, depois do elenco. A ordem vem do domínio: oficiais primeiro, depois português antes dos outros idiomas, depois Brasil antes de Portugal, e por último trailer antes de teaser. Vídeos com a mesma `key` aparecem uma vez só.
+- Título de seção "Trailers" (cabeçalho para o leitor de tela) e uma lista vertical com até **3** vídeos (eram 5 até a sessão 050: opções demais, quase iguais), depois do elenco. A ordem vem do domínio: oficiais primeiro, depois português antes dos outros idiomas, depois Brasil antes de Portugal, e por último trailer antes de teaser. Vídeos com a mesma `key` aparecem uma vez só.
 - Cada vídeo é um `ListTile` com o ícone de play à esquerda, o nome em `bodyLarge` com até 2 linhas e reticências, o tipo e o site em `bodySmall` `onSurfaceVariant` ("Trailer · YouTube") e o ícone de link externo (`open_in_new`) à direita. O item tem `ValueKey` da `key` do vídeo e o ripple do Material, e a altura mínima é de 48dp, crescendo com a fonte.
 - Os ícones são decorativos. O leitor de tela lê o item como link: "<nome>, <tipo>. Abre no YouTube".
 - **Sem miniatura:** a imagem viria do `img.youtube.com`, um host a mais para validar e declarar na política. Fica para depois, se fizer falta.
@@ -131,7 +131,7 @@
 ### Estados das marcas
 - **Carregando:** três blocos no formato dos chips, no pulso do skeleton, com `Semantics` "Carregando suas marcas". Ocupam o mesmo espaço dos chips, para a tela não pular.
 - **Deslogado:** os três chips desligados. Tocar abre a folha de login; depois do login, a marca tocada entra sozinha.
-- **Erro de leitura:** "Não deu para carregar suas marcas." em `bodyMedium` e o `RetryButton.text` ao lado, como região viva.
+- **Erro de leitura:** "Não deu para carregar o que você marcou." em `bodyMedium` e o `RetryButton.text` ao lado, como região viva.
 - **Escrita recusada:** os chips voltam ao que a Estante diz, e abaixo deles aparece a mensagem da falha em `bodyMedium` com o `RetryButton.text`, como região viva. Mexer de novo numa marca tira a mensagem.
 
 ### Nota e dia em que assistiu (sessão 028, decisão 018)
@@ -140,12 +140,13 @@
 - **Onde:** logo abaixo dos chips das marcas, só com o **Assistido** ligado na tela **e** já confirmado pela Estante: sem o documento lido, não há onde gravar (o Firestore confirma no aparelho em milissegundos, mesmo offline). Desligar o Assistido some com o bloco.
 - **Nota:** rótulo "Sua nota" em `titleSmall` e uma fileira de **5 estrelas** (`star_border`, `star_half`, `star`), cada uma um `IconButton` com alvo de 48dp, na cor `primary` quando cheia ou meia, e `onSurfaceVariant` vazia. O estado vem da forma do ícone, e não só da cor.
   - **Toque:** na estrela *n*, a nota vira *n* estrelas; tocar de novo na mesma estrela com *n* cheias dá *n* − 0,5. Não há arrastar nem meio alvo de 24dp.
+  - **Valor escrito** ao lado das estrelas ("4,5 de 5 estrelas"), porque o segundo toque tira meia estrela sem outro aviso (sessão 050).
   - **Tirar a nota:** `TextButton` "Tirar nota" ao lado das estrelas, só com nota.
   - **Leitor de tela:** a fileira é um nó só, com o papel de controle deslizante (`slider`), o rótulo "Sua nota" e o valor "3,5 de 5 estrelas" (ou "Sem nota"). Deslizar para cima ou para baixo muda meia estrela (`onIncrease` / `onDecrease`), sem a ação de subir com 5 estrelas nem a de descer sem nota; as estrelas e o título "Sua nota" ficam fora da árvore de semântica (o nó já leva o rótulo).
-  - **Fonte grande:** a fileira cabe em 5 × 48dp = 240dp; o "Tirar nota" quebra para a linha de baixo (`Wrap`).
+  - **Fonte grande:** a fileira cabe em 5 × 48dp = 240dp; o valor e o "Tirar nota" quebram para a linha de baixo (`Wrap`).
 - **Dia:** rótulo "Quando assistiu" em `titleSmall` e um `TextButton.icon` (`event`) com a data no formato curto do pt-BR.
   - **Escolhido:** "10/11/2026", com o `TextButton` "Tirar dia" ao lado.
-  - **Sem dia escolhido:** a sugestão "10/11/2026 (dia da marca)" em `onSurfaceVariant`, que não é gravada (decisão 018).
+  - **Sem dia escolhido:** a sugestão "10/11/2026 (dia em que marcou)" em `onSurfaceVariant`, que não é gravada (decisão 018).
   - **Seletor:** `showDatePicker` do Material com o dia escolhido ou o sugerido aberto, de 1º/1/1888 até hoje (relógio do aparelho na hora de abrir). Cancelar não grava nada. O botão tem a dica "Escolher quando assistiu" para o leitor de tela.
 - **Otimista**, como as marcas: a nota e o dia aparecem na hora e ficam na tela até a escrita terminar; só a recusa do servidor volta o valor, com a mensagem da falha e o `RetryButton.text` abaixo do bloco, como região viva.
 - **Desmarcar o Assistido com nota ou dia:** antes, um `AlertDialog` "Tirar de “Já vi”?" com "Sua nota e o dia em que assistiu também serão apagados." e as ações "Cancelar" e "Tirar". Sem nota nem dia, desmarca na hora, como antes. Se outro aparelho tirar o Assistido com o diálogo aberto, o "Tirar" não faz nada.
@@ -155,7 +156,7 @@
 
 - **Onde:** um `OutlinedButton.icon` logo abaixo dos chips das marcas (e do bloco da nota, se ele aparecer): `playlist_add` com "Adicionar à lista" quando o filme não está em nenhuma, e `playlist_add_check` com "Nas suas listas" quando está. Sem a contagem: o filme pode guardar a chave de uma lista apagada em outro aparelho, que contaria a mais. Alvo de 48dp.
 - **Sem conta:** o toque abre a folha de login, como as marcas. Depois de entrar, abre a folha das listas.
-- **Folha:** `showModalBottomSheet` com o mesmo visual da folha de login. Título "Adicionar à lista" em `titleLarge`, com o `CloseButton` ao lado, e um `CheckboxListTile` por lista, em ordem alfabética, com o nome numa linha. A folha fica na altura padrão do Material e rola por dentro, e o "Nova lista" fica no fim.
+- **Folha:** `showModalBottomSheet` com o mesmo visual da folha de login. Título "Adicionar à lista" em `titleLarge`, com o `CloseButton` ao lado, e um `CheckboxListTile` por lista, em ordem alfabética, com o nome em até duas linhas. A folha fica na altura padrão do Material e rola por dentro, e o "Nova lista" fica no fim.
   - **Marcar e desmarcar são otimistas:** a caixa muda na hora. Se o servidor recusar, a caixa volta, e a mensagem da falha aparece abaixo da lista com o `RetryButton.text`, como região viva.
   - **Lista cheia (200 filmes):** o app só conta os filmes da lista no toque (contar todas ao abrir custaria uma leitura por lista). A caixa marca, volta, e a mensagem "Esta lista chegou ao limite de 200 filmes." aparece abaixo das caixas.
   - **Nova lista:** um `ListTile` com o ícone `add` abre o diálogo do nome do `estante.md`. Criar a lista também põe o filme nela, e a caixa nova já aparece marcada.
@@ -165,7 +166,7 @@
 
 ### Folha de login
 - `showModalBottomSheet` com fundo `surfaceContainerHigh`, raio `lg` só nos cantos de cima, scrim a 50% e alça de arrastar. Fecha com o gesto para baixo, com o toque fora e com o `CloseButton` no canto (tooltip do Material).
-- Conteúdo, com padding `lg`: título "Entre para guardar seus filmes e séries" em `titleLarge`; texto "Com a conta Google, suas marcas ficam salvas e aparecem em qualquer aparelho." em `bodyMedium` `onSurfaceVariant`; e o botão "Entrar com o Google" do Perfil (override `perfil.md`), com o mesmo estado de "entrando".
+- Conteúdo, com padding `lg`: título "Entre para guardar seus filmes e séries" em `titleLarge`; texto "Com a conta Google, o que você marcar fica guardado e aparece em qualquer aparelho." em `bodyMedium` `onSurfaceVariant`; e o botão "Entrar com o Google" do Perfil (override `perfil.md`), com o mesmo estado de "entrando".
 - **Falha no login:** a mensagem da falha acima do botão, como região viva, e o botão volta a ser "tentar de novo".
 - **Sucesso:** a folha fecha sozinha e a marca entra. **Cancelar o seletor do Google** deixa a folha aberta, sem erro.
 

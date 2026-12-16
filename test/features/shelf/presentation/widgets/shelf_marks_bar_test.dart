@@ -203,7 +203,10 @@ void main() {
       shelf.emitError(const NetworkFailure());
       await tester.pump();
 
-      expect(find.text('Não deu para carregar suas marcas.'), findsOneWidget);
+      expect(
+        find.text('Não deu para carregar o que você marcou.'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('deve assinar de novo ao tocar em tentar de novo', (

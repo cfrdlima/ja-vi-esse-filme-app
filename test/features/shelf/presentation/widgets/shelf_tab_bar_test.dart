@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
@@ -15,7 +16,7 @@ void main() {
     await inter.load();
   });
 
-  Future<bool> scrolls(
+  Future<void> pumpTabs(
     WidgetTester tester, {
     required double width,
     double fontScale = 1,
@@ -41,28 +42,62 @@ void main() {
         ),
       ),
     );
-    return tester.widget<TabBar>(find.byType(TabBar)).isScrollable;
   }
 
+  /// Os nomes que não cabem na aba, que o `TabBar` corta sem acusar overflow.
+  List<String> cutLabels(WidgetTester tester) => [
+    for (final label in tester.renderObjectList<RenderParagraph>(
+      find.descendant(
+        of: find.byType(TabBar),
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is RichText &&
+              widget.text.toPlainText().runes.every((rune) => rune < 0xE000),
+        ),
+      ),
+    ))
+      if (label.getMaxIntrinsicWidth(double.infinity) > label.size.width + 0.5)
+        label.text.toPlainText(),
+  ];
+
+  double labelHeight(WidgetTester tester) =>
+      tester.getSize(find.text('Favoritos')).height;
+
+  // Uma aba escondida pela rolagem, ou um nome cortado, passa despercebido
+  // por quem tem pouca prática (decisão 025).
   for (final width in [320.0, 360.0, 412.0]) {
-    testWidgets('deve caber sem rolar na fonte normal em $width dp', (
-      tester,
-    ) async {
-      expect(await scrolls(tester, width: width), isFalse);
-    });
+    for (final fontScale in [1.0, 1.3, 2.0]) {
+      for (final boldText in [false, true]) {
+        final bold = boldText ? ' em negrito' : '';
+        testWidgets('deve mostrar as quatro abas inteiras em $width dp com a '
+            'fonte ${fontScale}x$bold', (tester) async {
+          await pumpTabs(
+            tester,
+            width: width,
+            fontScale: fontScale,
+            boldText: boldText,
+          );
+
+          expect(
+            (
+              tester.widget<TabBar>(find.byType(TabBar)).isScrollable,
+              cutLabels(tester).join(', '),
+            ),
+            (false, ''),
+          );
+        });
+      }
+    }
   }
 
-  testWidgets('deve rolar com a fonte 2x num celular', (tester) async {
-    expect(await scrolls(tester, width: 360, fontScale: 2), isTrue);
-  });
-
-  // "Quero ver" cabe por menos de 1 dp nesta fonte, e o negrito o corta.
-  testWidgets('deve contar o texto em negrito do Android ao medir', (
+  testWidgets('o nome deve crescer com a fonte até onde couber', (
     tester,
   ) async {
-    expect(
-      await scrolls(tester, width: 360, fontScale: 1.22, boldText: true),
-      isTrue,
-    );
+    await pumpTabs(tester, width: 412);
+    final normal = labelHeight(tester);
+
+    await pumpTabs(tester, width: 412, fontScale: 2);
+
+    expect(labelHeight(tester), greaterThan(normal * 1.2));
   });
 }

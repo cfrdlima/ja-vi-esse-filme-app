@@ -110,6 +110,14 @@ void main() {
       );
     });
 
+    // Tocar de novo na mesma estrela tira meia: sem o valor escrito, a nota
+    // baixaria sem a pessoa perceber (sessão 050).
+    testWidgets('deve escrever o valor da nota', (tester) async {
+      await pumpPanel(tester, initial: watched(rating: Rating(9)));
+
+      expect(find.text('4,5 de 5 estrelas'), findsOneWidget);
+    });
+
     testWidgets('deve dar quatro estrelas ao tocar na quarta', (tester) async {
       await pumpPanel(tester, initial: watched());
 
@@ -245,7 +253,7 @@ void main() {
     testWidgets('deve sugerir o dia da marca', (tester) async {
       await pumpPanel(tester, initial: watched());
 
-      expect(find.text('10/11/2026 (dia da marca)'), findsOneWidget);
+      expect(find.text('10/11/2026 (dia em que marcou)'), findsOneWidget);
     });
 
     testWidgets('deve mostrar o dia escolhido', (tester) async {
@@ -279,7 +287,7 @@ void main() {
     testWidgets('deve gravar o dia confirmado no seletor', (tester) async {
       await pumpPanel(tester, initial: watched());
 
-      await tester.tap(find.text('10/11/2026 (dia da marca)'));
+      await tester.tap(find.text('10/11/2026 (dia em que marcou)'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('12'));
       await tester.tap(find.text('OK'));
@@ -294,7 +302,7 @@ void main() {
     testWidgets('não deve gravar nada ao cancelar o seletor', (tester) async {
       await pumpPanel(tester, initial: watched());
 
-      await tester.tap(find.text('10/11/2026 (dia da marca)'));
+      await tester.tap(find.text('10/11/2026 (dia em que marcou)'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Cancelar'));
       await tester.pumpAndSettle();
@@ -305,7 +313,7 @@ void main() {
     testWidgets('não deve deixar escolher amanhã no seletor', (tester) async {
       await pumpPanel(tester, initial: watched());
 
-      await tester.tap(find.text('10/11/2026 (dia da marca)'));
+      await tester.tap(find.text('10/11/2026 (dia em que marcou)'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('19'));
       await tester.tap(find.text('OK'));
@@ -418,7 +426,7 @@ void main() {
           'dia$font', (tester) async {
         useNarrowPhone(tester);
         await pumpPanel(tester, initial: watched(), textScaler: textScaler);
-        await tester.tap(find.text('10/11/2026 (dia da marca)'));
+        await tester.tap(find.text('10/11/2026 (dia em que marcou)'));
         await tester.pumpAndSettle();
 
         await expectAccessible(tester, except: {androidTapTargetGuideline});

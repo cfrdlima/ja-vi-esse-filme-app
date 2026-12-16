@@ -382,22 +382,18 @@ void main() {
       expect(
         (
           marksTop > tester.getBottomLeft(find.byType(PosterHero)).dy,
-          marksTop < tester.getTopLeft(find.text('Aventura')).dy,
+          marksTop <
+              tester.getTopLeft(find.text('Ficção científica, Aventura')).dy,
         ),
         (true, true),
       );
     });
 
-    testWidgets('deve mostrar os gêneros', (tester) async {
+    // Um rótulo com borda parece o botão das marcas logo acima (sessão 050).
+    testWidgets('deve mostrar os gêneros em texto corrido', (tester) async {
       await pumpWith(tester, complete);
 
-      expect(
-        [
-          'Ficção científica',
-          'Aventura',
-        ].map((genre) => find.widgetWithText(Chip, genre).evaluate().length),
-        [1, 1],
-      );
+      expect(find.text('Ficção científica, Aventura'), findsOneWidget);
     });
 
     testWidgets('deve mostrar a sinopse com o título da seção', (tester) async {

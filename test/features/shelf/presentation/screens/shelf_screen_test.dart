@@ -274,10 +274,10 @@ void main() {
         expect(tabsScroll(tester), isFalse);
       });
 
-      testWidgets('deve rolar as abas em vez de cortar o nome', (tester) async {
+      testWidgets('deve caber sem rolar as abas na fonte 2x', (tester) async {
         await pumpSignedIn(tester, textScaler: largeFont);
 
-        expect(tabsScroll(tester), isTrue);
+        expect(tabsScroll(tester), isFalse);
       });
 
       testWidgets('deve abrir a lista tocada na aba Listas', (tester) async {
@@ -312,7 +312,7 @@ void main() {
 
         await emitPage(tester, page([]));
 
-        expect(find.text('Nenhum filme visto ainda.'), findsOneWidget);
+        expect(find.textContaining('toque em “Já vi”'), findsOneWidget);
       });
 
       testWidgets('deve levar ao Descobrir pelo vazio', (tester) async {
@@ -804,7 +804,10 @@ void main() {
 
           await emitSeries(tester, []);
 
-          expect(find.text('Nenhuma série vista ainda.'), findsOneWidget);
+          expect(
+            find.textContaining('Abra uma série e toque em “Já vi”'),
+            findsOneWidget,
+          );
         });
 
         testWidgets('deve levar ao Descobrir pelo vazio', (tester) async {

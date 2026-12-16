@@ -267,7 +267,7 @@ void main() {
       expect(
         (
           find.text(complete.overview).evaluate().length,
-          find.widgetWithText(Chip, 'Drama').evaluate().length,
+          find.text('Drama').evaluate().length,
           find.byType(CastMemberCard).evaluate().length,
           find.byType(TrailerList).evaluate().length,
         ),

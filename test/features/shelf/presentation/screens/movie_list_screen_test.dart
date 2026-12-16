@@ -8,6 +8,7 @@ import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_repository.dart';
+import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/list_name.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_list.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_page.dart';
@@ -154,6 +155,17 @@ void main() {
     await emitPage(tester, []);
 
     expect(find.text(l10n.listEmpty), findsOneWidget);
+  });
+
+  testWidgets('deve ensinar a tirar um filme acima da grade', (tester) async {
+    await pumpScreen(tester);
+
+    await emitPage(tester, [movie(550)]);
+
+    expect(
+      tester.getBottomLeft(find.text(l10n.listRemoveHint)).dy,
+      lessThan(tester.getTopLeft(find.byType(MoviePoster)).dy),
+    );
   });
 
   testWidgets('deve mostrar os pôsteres da lista', (tester) async {

@@ -182,7 +182,7 @@ class _ListTile extends StatelessWidget {
         child: ListTile(
           enabled: false,
           leading: const Icon(Icons.list),
-          title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+          title: Text(name, maxLines: 2, overflow: TextOverflow.ellipsis),
           trailing: const SizedBox.square(
             dimension: kMinInteractiveDimension,
             child: Center(child: CircularProgressIndicator()),
@@ -192,7 +192,7 @@ class _ListTile extends StatelessWidget {
     }
     return ListTile(
       leading: const ExcludeSemantics(child: Icon(Icons.list)),
-      title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+      title: Text(name, maxLines: 2, overflow: TextOverflow.ellipsis),
       onTap: () => onOpen(list),
       trailing: PopupMenuButton<_ListAction>(
         tooltip: l10n.listsOptions(name),

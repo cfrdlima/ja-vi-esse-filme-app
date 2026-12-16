@@ -580,7 +580,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shelfMarksLoading => 'Carregando suas marcas';
 
   @override
-  String get shelfMarksLoadFailed => 'Não deu para carregar suas marcas.';
+  String get shelfMarksLoadFailed => 'Não deu para carregar o que você marcou.';
 
   @override
   String get diaryRatingLabel => 'Sua nota';
@@ -616,7 +616,7 @@ class AppLocalizationsPt extends AppLocalizations {
     final intl.DateFormat dateDateFormat = intl.DateFormat.yMd(localeName);
     final String dateString = dateDateFormat.format(date);
 
-    return '$dateString (dia da marca)';
+    return '$dateString (dia em que marcou)';
   }
 
   @override
@@ -643,7 +643,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get signInSheetBody =>
-      'Com a conta Google, suas marcas ficam salvas e aparecem em qualquer aparelho.';
+      'Com a conta Google, o que você marcar fica guardado e aparece em qualquer aparelho.';
 
   @override
   String get profileSigningOut => 'Saindo';
@@ -676,7 +676,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get profileUnsyncedWarning =>
-      'Algumas marcas, notas ou dias ainda não chegaram ao servidor. Se sair agora, eles serão apagados deste aparelho e não vão para a sua conta.';
+      'Parte do que você marcou ainda não foi guardada na sua conta. Se sair agora, essa parte se perde.';
 
   @override
   String get profileSignOutAnyway => 'Sair mesmo assim';
@@ -697,22 +697,28 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shelfLoading => 'Carregando sua Estante';
 
   @override
-  String get shelfMoviesEmptyWatched => 'Nenhum filme visto ainda.';
+  String get shelfMoviesEmptyWatched =>
+      'Nenhum filme visto ainda. Abra um filme e toque em “Já vi”.';
 
   @override
-  String get shelfMoviesEmptyWatchlist => 'Nenhum filme para ver ainda.';
+  String get shelfMoviesEmptyWatchlist =>
+      'Nenhum filme para ver ainda. Abra um filme e toque em “Quero ver”.';
 
   @override
-  String get shelfMoviesEmptyFavorite => 'Nenhum filme favorito ainda.';
+  String get shelfMoviesEmptyFavorite =>
+      'Nenhum filme favorito ainda. Abra um filme e toque em “Favorito”.';
 
   @override
-  String get shelfSeriesEmptyWatched => 'Nenhuma série vista ainda.';
+  String get shelfSeriesEmptyWatched =>
+      'Nenhuma série vista ainda. Abra uma série e toque em “Já vi”.';
 
   @override
-  String get shelfSeriesEmptyWatchlist => 'Nenhuma série para ver ainda.';
+  String get shelfSeriesEmptyWatchlist =>
+      'Nenhuma série para ver ainda. Abra uma série e toque em “Quero ver”.';
 
   @override
-  String get shelfSeriesEmptyFavorite => 'Nenhuma série favorita ainda.';
+  String get shelfSeriesEmptyFavorite =>
+      'Nenhuma série favorita ainda. Abra uma série e toque em “Favorito”.';
 
   @override
   String get shelfDiscoverMovies => 'Descobrir filmes';
@@ -801,7 +807,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get listsNameControl => 'Tire a quebra de linha ou o tab do nome.';
+  String get listsNameControl => 'Escreva o nome numa linha só.';
 
   @override
   String get listsCreate => 'Criar';
@@ -819,7 +825,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get listsDeleteBody =>
-      'Os filmes saem desta lista, mas continuam nas suas marcas e nas outras listas.';
+      'Só esta lista é apagada. O que você marcou em Já vi, Quero ver e Favoritos continua guardado, e as outras listas também.';
 
   @override
   String get listsDeleted => 'Lista apagada.';
@@ -830,13 +836,17 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get listEmpty => 'Nenhum filme nesta lista.';
+  String get listEmpty =>
+      'Nenhum filme nesta lista. Abra um filme e toque em “Adicionar à lista”.';
 
   @override
   String get listGone => 'Esta lista foi apagada.';
 
   @override
   String get listBackToLists => 'Voltar para as listas';
+
+  @override
+  String get listRemoveHint => 'Para tirar um filme, segure o dedo no pôster.';
 
   @override
   String get listRemoveMovie => 'Tirar da lista';

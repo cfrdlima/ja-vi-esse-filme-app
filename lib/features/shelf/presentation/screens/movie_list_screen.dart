@@ -163,6 +163,7 @@ class _ListMovies extends StatelessWidget {
             AppRoutes.movieDetails(AppRoutes.shelfList(list.id), titleId),
         onLongPress: (movie) => unawaited(_offerRemoval(context, movie)),
         longPressLabel: l10n.listRemoveMovie,
+        hint: l10n.listRemoveHint,
       ),
     );
   }

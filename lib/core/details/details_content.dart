@@ -223,7 +223,8 @@ class _Rating extends StatelessWidget {
   }
 }
 
-/// Rótulos não interativos que quebram linha com fonte grande.
+/// Texto corrido, e não rótulos com borda, que parecem os botões das marcas
+/// logo acima (override `detalhes.md`).
 class _Genres extends StatelessWidget {
   const _Genres({required this.genres});
 
@@ -231,11 +232,12 @@ class _Genres extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
-    return Wrap(
-      spacing: spacing.sm,
-      runSpacing: spacing.sm,
-      children: [for (final genre in genres) Chip(label: Text(genre))],
+    final theme = Theme.of(context);
+    return Text(
+      genres.join(', '),
+      style: theme.textTheme.bodyLarge?.copyWith(
+        color: theme.colorScheme.onSurfaceVariant,
+      ),
     );
   }
 }
