@@ -39,4 +39,31 @@ void main() {
       ),
     );
   });
+
+  test('com serviços, o filtro não deve estar vazio', () {
+    expect(const TitleFilter(streamings: {8}).isEmpty, isFalse);
+  });
+
+  test('os mesmos serviços em outra ordem são o mesmo filtro', () {
+    expect(
+      const TitleFilter(streamings: {8, 119}),
+      const TitleFilter(streamings: {119, 8}),
+    );
+  });
+
+  test('trocar os serviços deve manter o país e a nota', () {
+    const filter = TitleFilter(
+      country: OriginCountry.japan,
+      rating: MinimumRating.six,
+    );
+
+    expect(
+      filter.withStreamings(const {8}),
+      const TitleFilter(
+        country: OriginCountry.japan,
+        rating: MinimumRating.six,
+        streamings: {8},
+      ),
+    );
+  });
 }

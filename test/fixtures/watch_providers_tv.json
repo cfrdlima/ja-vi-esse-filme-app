@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "provider_id": 8,
+      "provider_name": "Netflix",
+      "logo_path": "/logo8.jpg",
+      "display_priority": 99,
+      "display_priorities": {
+        "US": 1,
+        "BR": 1
+      }
+    },
+    {
+      "provider_id": 283,
+      "provider_name": "Crunchyroll",
+      "logo_path": "/logo283.jpg",
+      "display_priority": 99,
+      "display_priorities": {
+        "US": 1,
+        "BR": 0
+      }
+    }
+  ]
+}

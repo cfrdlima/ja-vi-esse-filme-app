@@ -39,6 +39,8 @@ import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/shelf_reposi
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/title_copy_source.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/screens/movie_list_screen.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/screens/shelf_screen.dart';
+import 'package:ja_vi_esse_filme/features/streamings/presentation/screens/streamings_screen.dart';
+import 'package:ja_vi_esse_filme/features/streamings/presentation/state/my_streamings_notifier.dart';
 import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 
@@ -46,10 +48,12 @@ import '../../helpers/back_navigation.dart';
 import '../../helpers/fake_auth_repository.dart';
 import '../../helpers/fake_crash_reporting_repository.dart';
 import '../../helpers/fake_movie_lists_repository.dart';
+import '../../helpers/fake_my_streamings_repository.dart';
 import '../../helpers/fake_shelf_repository.dart';
 import '../../helpers/stub_movie_repository.dart';
 import '../../helpers/stub_person_repository.dart';
 import '../../helpers/stub_series_repository.dart';
+import '../../helpers/stub_streaming_services_repository.dart';
 import '../../helpers/test_app.dart';
 
 Future<GoRouter> pumpAppRouter(
@@ -78,6 +82,7 @@ Future<GoRouter> pumpAppRouter(
       seasons: seasons,
     ),
     personRepository: StubPersonRepository(movies: movies, series: series),
+    streamingServicesRepository: StubStreamingServicesRepository(),
     appVersion: appVersion,
   );
   addTearDown(router.dispose);
@@ -100,6 +105,10 @@ Future<GoRouter> pumpAppRouter(
           create: (_) => CrashReportingConsentNotifier(
             repository: FakeCrashReportingRepository(),
           ),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              MyStreamingsNotifier(repository: FakeMyStreamingsRepository()),
         ),
       ],
       child: testRouterApp(
@@ -1411,5 +1420,40 @@ void main() {
         expect(router.state.matchedLocation, AppRoutes.search);
       });
     }
+  });
+
+  group('meus streamings', () {
+    testWidgets('o Perfil deve abrir a escolha dos serviços', (tester) async {
+      await pumpAppRouter(tester);
+      await tapDestination(tester, 'Perfil');
+
+      await tester.tap(find.text('Meus streamings'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(StreamingsScreen), findsOneWidget);
+    });
+
+    testWidgets('o chip da grade deve abrir a escolha, e o "Pronto" voltar com '
+        'o filtro ligado', (tester) async {
+      final router = await pumpAppRouter(tester);
+      router.go(AppRoutes.allMovies);
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Meus streamings'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Netflix'));
+      await tester.pump();
+      await tester.tap(find.text('Pronto'));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester
+            .widget<FilterChip>(
+              find.widgetWithText(FilterChip, 'Meus streamings'),
+            )
+            .selected,
+        isTrue,
+      );
+    });
   });
 }

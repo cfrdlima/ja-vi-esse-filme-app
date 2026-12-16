@@ -67,4 +67,21 @@ void main() {
       },
     );
   });
+
+  test('os serviços devem pedir só assinatura ou grátis no Brasil', () {
+    final query = discoverQuery(
+      const TitleFilter(streamings: {119, 8}),
+      genreId: null,
+      page: 1,
+    );
+
+    expect(
+      (
+        query['with_watch_providers'],
+        query['watch_region'],
+        query['with_watch_monetization_types'],
+      ),
+      ('8|119', 'BR', 'flatrate|free|ads'),
+    );
+  });
 }
