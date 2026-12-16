@@ -114,4 +114,5 @@ Vale para filmes e séries, com os endpoints da decisão 027. Referência só de
 - [ ] Cópia do keystore e da senha fora da máquina (usuário; quanto antes, melhor)
 - [ ] Conta de distribuição limitada do Android e registro do pacote com o certificado de release (usuário)
 - [x] (política 2.2, publicada em 2026-12-16, sessão 041) Política de privacidade com as séries buscadas na Buscar, as listas abertas no Descobrir e as séries abertas nos Detalhes, também pela Buscar (seções 2, 3.1 e 4), publicada **antes de qualquer APK com séries** chegar à família (`security-auditor` da 037); se a Fase 5 já tiver publicado o texto, só conferir
+- [ ] Política de privacidade: citar os logos dos serviços de streaming nas imagens pedidas ao TMDB e no cache (`docs/PRIVACIDADE.md`, seções 3.1 e 4), junto com os atores, as coleções e os gêneros (decisão 027), publicada antes do próximo APK (`security-auditor` da 042)
 - [ ] APK release instalado e conferido num aparelho da família: login, Descobrir, Buscar, Estante, listas e atualização por cima da versão anterior. Atualizar juntos todos os aparelhos da família: um APK anterior às séries não as apaga ao excluir a conta (sessão 041)
