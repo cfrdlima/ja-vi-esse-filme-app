@@ -96,4 +96,10 @@ void main() {
       expect(requests, 0);
     });
   }
+
+  test('deve aceitar a temporada 0, dos especiais', () async {
+    final season = await repositoryWith('{"name":"Especiais"}').season(1399, 0);
+
+    expect((season.number, season.name, requests), (0, 'Especiais', 1));
+  });
 }

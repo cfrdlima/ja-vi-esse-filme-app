@@ -28,7 +28,10 @@ class SeasonScreen extends StatelessWidget {
       untitledLabel: '',
       notFoundMessage: l10n.seasonNotFound,
       onRetry: notifier.load,
-      skeletonBuilder: (_) => ListRowsSkeleton(label: l10n.seasonLoading),
+      skeletonBuilder: (_) => SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        child: ListRowsSkeleton(label: l10n.seasonLoading),
+      ),
       contentBuilder: (season, _) => season.episodes.isEmpty
           ? StateMessage(message: l10n.seasonNoEpisodes)
           : _Episodes(episodes: season.episodes),

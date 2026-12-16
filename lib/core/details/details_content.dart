@@ -14,8 +14,8 @@ import 'trailer_list.dart';
 import 'watch_section.dart';
 
 /// Sucesso dos detalhes: cabeçalho, marcas, onde assistir, gêneros, sinopse,
-/// elenco, trailers, saga ou temporadas e recomendados (override `detalhes.md`). O que o TMDB não
-/// mandou some, sem traço.
+/// elenco, trailers, saga ou temporadas e recomendados (override
+/// `detalhes.md`). O que o TMDB não mandou some, sem traço.
 class DetailsContent extends StatelessWidget {
   const DetailsContent({
     required this.details,
@@ -44,8 +44,8 @@ class DetailsContent extends StatelessWidget {
   /// As marcas da Estante, logo abaixo do cabeçalho.
   final Widget? marks;
 
-  /// A saga do filme ou as temporadas da série, com o próprio respiro em cima: ela pode sumir
-  /// sozinha.
+  /// A saga do filme ou as temporadas da série, com o próprio respiro em
+  /// cima: ela pode sumir sozinha.
   final Widget? parts;
 
   /// Os títulos de "Recomendados"; vazia, a seção some.

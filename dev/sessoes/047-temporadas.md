@@ -21,8 +21,15 @@ Mostrar nos Detalhes da série uma fileira com as temporadas. Tocar numa delas a
 
 ### Fechamento
 - [x] `flutter analyze` e `flutter test`
-- [ ] Emulador, com a API real
-- [ ] `/revisar` (toca rede: `security-auditor`)
+- [x] Emulador, com a API real
+- [x] `/revisar` (toca rede: `security-auditor`): nenhum bloqueante
+
+### Achados do emulador e do `/revisar` aceitos
+- [x] RED/GREEN: "Episódio 1", e não "1. Episódio 1"
+- [x] RED/GREEN: skeleton rolável em tela baixa
+- [x] RED/GREEN: sinopse aberta continua aberta ao rolar
+- [x] Testes da temporada 0 e do `SeasonNotifier`
+- [x] Política de privacidade: as temporadas, no item do `PLANO.md`
 
 ## Decisões
 

@@ -4,7 +4,8 @@ import '../theme/app_theme_tokens.dart';
 import 'skeleton_pulse.dart';
 
 /// Skeleton de linhas, para a aba Listas, a folha Adicionar à lista
-/// (override `estante.md`) e os episódios de uma temporada: o mesmo pulso dos pôsteres.
+/// (override `estante.md`) e os episódios de uma temporada: o mesmo
+/// pulso dos pôsteres.
 class ListRowsSkeleton extends StatelessWidget {
   const ListRowsSkeleton({required this.label, this.rows = 6, super.key});
 

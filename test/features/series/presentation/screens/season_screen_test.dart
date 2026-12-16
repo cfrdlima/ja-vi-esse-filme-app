@@ -161,4 +161,41 @@ void main() {
 
     await expectAccessible(tester);
   });
+
+  testWidgets('o skeleton não deve vazar numa tela baixa', (tester) async {
+    tester.view
+      ..physicalSize = const Size(960, 900)
+      ..devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+
+    await pumpScreen(tester);
+
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a sinopse aberta deve continuar aberta ao rolar e voltar', (
+    tester,
+  ) async {
+    await pumpWith(
+      tester,
+      Season(
+        number: 1,
+        name: 'Temporada 1',
+        episodes: [
+          complete.episodes.first,
+          for (var i = 2; i < 80; i++) Episode(number: i, name: ''),
+        ],
+      ),
+    );
+    await tester.tap(find.text(l10n.readMore));
+    // Até o fim do ripple, que sozinho já seguraria o item na lista.
+    await tester.pumpAndSettle();
+
+    await tester.drag(find.byType(ListView), const Offset(0, -4000));
+    await tester.pump();
+    await tester.drag(find.byType(ListView), const Offset(0, 4000));
+    await tester.pump();
+
+    expect(find.text(l10n.readLess), findsOneWidget);
+  });
 }
