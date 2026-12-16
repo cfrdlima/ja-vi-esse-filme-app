@@ -5,8 +5,10 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/l10n/failure_message.dart';
+import '../../../../core/media/media_kind.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
+import '../../../../core/widgets/media_kind_selector.dart';
 import '../../../../core/widgets/poster_grid.dart';
 import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -19,8 +21,10 @@ import '../widgets/shelf_tab.dart';
 import '../widgets/shelf_tab_bar.dart';
 
 /// A aba Estante (override `estante.md`): sem conta, o convite para entrar;
-/// com conta, as abas Já vi, Quero ver, Favoritos e Listas (decisão 019). Lê do contexto o `SessionNotifier`, o `ShelfRepository`,
-/// o `MovieListsRepository`, o `AuthRepository` e o `TitleCopySource`.
+/// com conta, o seletor de filmes ou séries e as abas Já vi, Quero ver, Favoritos e Listas
+/// (decisões 019 e 026). Lê do contexto o `SessionNotifier`, o
+/// `MovieListsRepository`, o `AuthRepository` e os pares
+/// `ByMediaKind<ShelfRepository>` e `ByMediaKind<TitleCopySource>`.
 class ShelfScreen extends StatelessWidget {
   const ShelfScreen({super.key});
 
@@ -58,38 +62,63 @@ class ShelfScreen extends StatelessWidget {
   }
 }
 
-class _ShelfTabs extends StatelessWidget {
+class _ShelfTabs extends StatefulWidget {
   const _ShelfTabs({required this.title});
 
   final Widget title;
 
   @override
-  Widget build(BuildContext context) {
-    return DefaultTabController(
-      length: ShelfMark.values.length + 1,
-      // Com o "Remover animações", a aba troca de uma vez; `null` é a
-      // duração padrão do Material.
-      animationDuration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : null,
-      child: Scaffold(
-        appBar: AppBar(title: title),
-        body: Column(
-          children: [
-            const ShelfTabBar(),
-            Expanded(
-              child: TabBarView(
-                children: [
-                  for (final (index, mark) in ShelfMark.values.indexed)
-                    ShelfTab(mark: mark, index: index),
-                  const MovieListsTab(),
-                ],
-              ),
+  State<_ShelfTabs> createState() => _ShelfTabsState();
+}
+
+class _ShelfTabsState extends State<_ShelfTabs> {
+  MediaKind _kind = MediaKind.movies;
+
+  @override
+  Widget build(BuildContext context) => DefaultTabController(
+    length: switch (_kind) {
+      MediaKind.movies => ShelfMark.values.length + 1,
+      // Sem as Listas, que são só de filmes (decisão 026).
+      MediaKind.series => ShelfMark.values.length,
+    },
+    // Com o "Remover animações", a aba troca de uma vez; `null` é a
+    // duração padrão do Material.
+    animationDuration: MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : null,
+    child: Scaffold(
+      appBar: AppBar(title: widget.title),
+      body: Column(
+        children: [
+          Builder(
+            builder: (context) => MediaKindSelector(
+              selected: _kind,
+              onSelected: (kind) =>
+                  _select(kind, DefaultTabController.of(context)),
             ),
-          ],
-        ),
+          ),
+          ShelfTabBar(kind: _kind),
+          Expanded(
+            child: TabBarView(
+              // Só um tipo vivo por vez: os streams do outro fecham.
+              key: ValueKey(_kind),
+              children: [
+                for (final (index, mark) in ShelfMark.values.indexed)
+                  ShelfTab(kind: _kind, mark: mark, index: index),
+                if (_kind == MediaKind.movies) const MovieListsTab(),
+              ],
+            ),
+          ),
+        ],
       ),
-    );
+    ),
+  );
+
+  // A aba continua a mesma na troca. Só as Listas não têm par nas séries, e
+  // aí volta à primeira, em vez de parar na última marca.
+  void _select(MediaKind kind, TabController tabs) {
+    if (tabs.index >= ShelfMark.values.length) tabs.index = 0;
+    setState(() => _kind = kind);
   }
 }
 

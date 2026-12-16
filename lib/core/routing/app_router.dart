@@ -20,10 +20,12 @@ import '../../features/series/presentation/screens/series_details_screen.dart';
 import '../../features/series/presentation/state/series_details_notifier.dart';
 import '../../features/series/presentation/state/series_discover_notifier.dart';
 import '../../features/shelf/data/sources/tmdb_movie_copy_source.dart';
+import '../../features/shelf/data/sources/tmdb_series_copy_source.dart';
 import '../../features/shelf/domain/entities/movie_list.dart';
 import '../../features/shelf/domain/repositories/title_copy_source.dart';
 import '../../features/shelf/presentation/screens/movie_list_screen.dart';
 import '../../features/shelf/presentation/screens/shelf_screen.dart';
+import '../media/by_media_kind.dart';
 import 'app_routes.dart';
 import 'app_shell.dart';
 import 'not_found_screen.dart';
@@ -79,14 +81,18 @@ GoRouter createAppRouter({
       ),
       tabBranch(
         path: AppRoutes.shelf,
-        // A renovação das cópias vencidas busca o filme no mesmo TMDB dos
-        // Detalhes (decisão 013).
-        root: Provider<TitleCopySource>(
-          create: (_) => TmdbMovieCopySource(movies: movieRepository),
+        // A renovação das cópias vencidas busca no mesmo TMDB dos Detalhes
+        // (decisão 013).
+        root: Provider<ByMediaKind<TitleCopySource>>(
+          create: (_) => ByMediaKind(
+            movies: TmdbMovieCopySource(movies: movieRepository),
+            series: TmdbSeriesCopySource(series: seriesRepository),
+          ),
           child: const ShelfScreen(),
         ),
         routes: [
           _movieDetailsRoute(movieRepository),
+          _seriesDetailsRoute(seriesRepository),
           _movieListRoute(movieRepository),
         ],
       ),

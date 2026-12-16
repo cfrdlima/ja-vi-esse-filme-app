@@ -54,7 +54,7 @@ class ShelfTabNotifier extends ChangeNotifier {
 
   /// Os últimos filmes mostrados, para manter a tela enquanto o limite
   /// maior não chega e quando um erro chega depois deles.
-  List<ShelfTitle>? _movies;
+  List<ShelfTitle>? _titles;
   bool _hasMore = false;
   bool _disposed = false;
 
@@ -99,15 +99,15 @@ class ShelfTabNotifier extends ChangeNotifier {
     _renewer = null;
     _uid = null;
     _limit = pageSize;
-    _movies = null;
+    _titles = null;
     _hasMore = false;
   }
 
   void _subscribe() {
     unawaited(_shelfSubscription?.cancel());
-    _emit(switch (_movies) {
-      final List<ShelfTitle> movies when movies.isNotEmpty => ShelfTabReady(
-        movies: movies,
+    _emit(switch (_titles) {
+      final List<ShelfTitle> titles when titles.isNotEmpty => ShelfTabReady(
+        titles: titles,
         hasMore: _hasMore,
         nextPage: const NextPageLoading(),
       ),
@@ -119,14 +119,14 @@ class ShelfTabNotifier extends ChangeNotifier {
   }
 
   void _onPage(ShelfPage page) {
-    _movies = page.titles;
+    _titles = page.titles;
     _hasMore = page.hasMore;
     _renewer?.renew(page.titles);
     _emit(
       page.titles.isEmpty && !page.hasMore
           ? const ShelfTabEmpty()
           : ShelfTabReady(
-              movies: page.titles,
+              titles: page.titles,
               hasMore: page.hasMore,
               capped: page.hasMore && _limit >= maxLimit,
             ),
@@ -138,9 +138,9 @@ class ShelfTabNotifier extends ChangeNotifier {
         ? error
         : const UnexpectedFailure('erro fora da Estante na aba');
     // Sem filmes na tela, o erro ocupa a aba, com o "tentar de novo".
-    _emit(switch (_movies) {
-      final List<ShelfTitle> movies when movies.isNotEmpty => ShelfTabReady(
-        movies: movies,
+    _emit(switch (_titles) {
+      final List<ShelfTitle> titles when titles.isNotEmpty => ShelfTabReady(
+        titles: titles,
         hasMore: _hasMore,
         nextPage: NextPageFailed(failure),
       ),
@@ -156,7 +156,7 @@ class ShelfTabNotifier extends ChangeNotifier {
     // `closeStreams()`, no cache que o logout vai limpar.
     _renewer?.dispose();
     _renewer = null;
-    _movies = null;
+    _titles = null;
     _hasMore = false;
     _emit(const ShelfTabLoading());
   }

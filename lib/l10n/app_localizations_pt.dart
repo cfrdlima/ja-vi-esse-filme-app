@@ -478,19 +478,34 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shelfLoading => 'Carregando sua Estante';
 
   @override
-  String get shelfEmptyWatched => 'Nenhum filme assistido ainda.';
+  String get shelfMoviesEmptyWatched => 'Nenhum filme visto ainda.';
 
   @override
-  String get shelfEmptyWatchlist => 'Nada na lista de quero assistir.';
+  String get shelfMoviesEmptyWatchlist => 'Nenhum filme para ver ainda.';
 
   @override
-  String get shelfEmptyFavorite => 'Nenhum favorito ainda.';
+  String get shelfMoviesEmptyFavorite => 'Nenhum filme favorito ainda.';
 
   @override
-  String get shelfDiscoverAction => 'Descobrir filmes';
+  String get shelfSeriesEmptyWatched => 'Nenhuma série vista ainda.';
 
   @override
-  String get shelfCopyUpdating => 'Atualizando dados do filme';
+  String get shelfSeriesEmptyWatchlist => 'Nenhuma série para ver ainda.';
+
+  @override
+  String get shelfSeriesEmptyFavorite => 'Nenhuma série favorita ainda.';
+
+  @override
+  String get shelfDiscoverMovies => 'Descobrir filmes';
+
+  @override
+  String get shelfGoToDiscover => 'Ir para o Descobrir';
+
+  @override
+  String get shelfMovieCopyUpdating => 'Atualizando dados do filme';
+
+  @override
+  String get shelfSeriesCopyUpdating => 'Atualizando dados da série';
 
   @override
   String get shelfUpdateFailed => 'Não deu para atualizar a Estante.';
@@ -500,8 +515,13 @@ class AppLocalizationsPt extends AppLocalizations {
       'Entre para guardar os filmes que você viu, quer ver e mais gosta.';
 
   @override
-  String shelfCapped(int count) {
+  String shelfMoviesCapped(int count) {
     return 'Mostrando os $count filmes mais recentes.';
+  }
+
+  @override
+  String shelfSeriesCapped(int count) {
+    return 'Mostrando as $count séries mais recentes.';
   }
 
   @override

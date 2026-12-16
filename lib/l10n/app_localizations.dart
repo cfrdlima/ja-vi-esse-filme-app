@@ -838,35 +838,65 @@ abstract class AppLocalizations {
   /// **'Carregando sua Estante'**
   String get shelfLoading;
 
-  /// Vazio da aba Já vi
+  /// Vazio da aba Já vi, nos filmes
   ///
   /// In pt, this message translates to:
-  /// **'Nenhum filme assistido ainda.'**
-  String get shelfEmptyWatched;
+  /// **'Nenhum filme visto ainda.'**
+  String get shelfMoviesEmptyWatched;
 
-  /// Vazio da aba Quero ver
+  /// Vazio da aba Quero ver, nos filmes
   ///
   /// In pt, this message translates to:
-  /// **'Nada na lista de quero assistir.'**
-  String get shelfEmptyWatchlist;
+  /// **'Nenhum filme para ver ainda.'**
+  String get shelfMoviesEmptyWatchlist;
 
-  /// Vazio da aba Favoritos
+  /// Vazio da aba Favoritos, nos filmes
   ///
   /// In pt, this message translates to:
-  /// **'Nenhum favorito ainda.'**
-  String get shelfEmptyFavorite;
+  /// **'Nenhum filme favorito ainda.'**
+  String get shelfMoviesEmptyFavorite;
 
-  /// Botão do vazio da Estante que leva à aba Descobrir
+  /// Vazio da aba Já vi, nas séries
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma série vista ainda.'**
+  String get shelfSeriesEmptyWatched;
+
+  /// Vazio da aba Quero ver, nas séries
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma série para ver ainda.'**
+  String get shelfSeriesEmptyWatchlist;
+
+  /// Vazio da aba Favoritos, nas séries
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma série favorita ainda.'**
+  String get shelfSeriesEmptyFavorite;
+
+  /// Botão do vazio da Estante dos filmes que leva à aba Descobrir
   ///
   /// In pt, this message translates to:
   /// **'Descobrir filmes'**
-  String get shelfDiscoverAction;
+  String get shelfDiscoverMovies;
 
-  /// Rótulo do pôster na Estante quando a cópia do TMDB venceu e está sendo renovada
+  /// Botão do vazio da Estante das séries que leva à aba Descobrir, que abre nos filmes
+  ///
+  /// In pt, this message translates to:
+  /// **'Ir para o Descobrir'**
+  String get shelfGoToDiscover;
+
+  /// Rótulo do pôster do filme na Estante quando a cópia do TMDB venceu e está sendo renovada
   ///
   /// In pt, this message translates to:
   /// **'Atualizando dados do filme'**
-  String get shelfCopyUpdating;
+  String get shelfMovieCopyUpdating;
+
+  /// Rótulo do pôster da série na Estante quando a cópia do TMDB venceu e está sendo renovada
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizando dados da série'**
+  String get shelfSeriesCopyUpdating;
 
   /// Erro no rodapé da Estante, com os filmes já na tela, ao lado do Tentar de novo
   ///
@@ -880,11 +910,17 @@ abstract class AppLocalizations {
   /// **'Entre para guardar os filmes que você viu, quer ver e mais gosta.'**
   String get shelfSignInBody;
 
-  /// Rodapé da aba da Estante quando ela chega ao teto de filmes por aba e ainda há mais
+  /// Rodapé da aba da Estante quando ela chega ao teto de filmes e ainda há mais
   ///
   /// In pt, this message translates to:
   /// **'Mostrando os {count} filmes mais recentes.'**
-  String shelfCapped(int count);
+  String shelfMoviesCapped(int count);
+
+  /// Rodapé da aba da Estante quando ela chega ao teto de séries e ainda há mais
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrando as {count} séries mais recentes.'**
+  String shelfSeriesCapped(int count);
 
   /// Aviso na Estante quando a saída da conta falhou; as abas não voltam até sair ou reiniciar
   ///

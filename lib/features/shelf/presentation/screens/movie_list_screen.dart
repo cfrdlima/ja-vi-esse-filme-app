@@ -8,6 +8,7 @@ import '../../../../core/error/failures.dart';
 import '../../../../core/error/retry_wait.dart';
 import '../../../../core/l10n/failure_message.dart';
 import '../../../../core/media/by_media_kind.dart';
+import '../../../../core/media/media_kind.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/action_snack_bar.dart';
@@ -28,7 +29,7 @@ import '../state/movie_list_state.dart';
 import '../state/shelf_tab_notifier.dart';
 import '../widgets/delete_list_dialog.dart';
 import '../widgets/list_name_dialog.dart';
-import '../widgets/shelf_movies_view.dart';
+import '../widgets/shelf_titles_view.dart';
 import '../widgets/write_notice.dart';
 
 /// Uma lista personalizada, empilhada na aba Estante (override `estante.md`,
@@ -154,11 +155,12 @@ class _ListMovies extends StatelessWidget {
           ),
         );
       },
-      child: ShelfMoviesView(
+      child: ShelfTitlesView(
+        kind: MediaKind.movies,
         emptyMessage: l10n.listEmpty,
         scrollKey: 'lista-${list.id}',
-        detailsPath: (movieId) =>
-            AppRoutes.movieDetails(AppRoutes.shelfList(list.id), movieId),
+        detailsPath: (titleId) =>
+            AppRoutes.movieDetails(AppRoutes.shelfList(list.id), titleId),
         onLongPress: (movie) => unawaited(_offerRemoval(context, movie)),
         longPressLabel: l10n.listRemoveMovie,
       ),
@@ -211,7 +213,7 @@ class _RemovalSheet extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     // A cópia vencida não aparece como atual (decisão 013).
     final title = movie.isCopyExpired(DateTime.now().toUtc())
-        ? l10n.shelfCopyUpdating
+        ? l10n.shelfMovieCopyUpdating
         : movie.copy.title;
     return SafeArea(
       child: SingleChildScrollView(

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../../../core/media/media_kind.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/shelf_mark.dart';
@@ -11,7 +12,10 @@ import '../formatting/shelf_mark_icons.dart';
 /// largura da tela, para nenhuma ficar escondida; só rolam quando a fonte do
 /// aparelho é grande demais para os nomes caberem inteiros.
 class ShelfTabBar extends StatelessWidget {
-  const ShelfTabBar({super.key});
+  const ShelfTabBar({required this.kind, super.key});
+
+  /// As listas são só de filmes (decisão 026).
+  final MediaKind kind;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +25,8 @@ class ShelfTabBar extends StatelessWidget {
     final tabs = [
       for (final mark in ShelfMark.values)
         (icon: mark.outlinedIcon, label: shelfTabLabel(l10n, mark)),
-      (icon: Icons.list, label: l10n.shelfTabLists),
+      if (kind == MediaKind.movies)
+        (icon: Icons.list, label: l10n.shelfTabLists),
     ];
     final labelStyle = theme.textTheme.titleSmall;
     final fixedPadding = EdgeInsets.symmetric(horizontal: spacing.xs);

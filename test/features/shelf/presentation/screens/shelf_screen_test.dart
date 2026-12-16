@@ -5,12 +5,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
+import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
+import 'package:ja_vi_esse_filme/core/widgets/media_kind_selector.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/account_deletion_outcome.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_repository.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_notifier.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/widgets/google_sign_in_button.dart';
+import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
+import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster_hero.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/list_name.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_list.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
@@ -42,9 +46,11 @@ class _SilentCopySource implements TitleCopySource {
 
 void main() {
   late FakeShelfRepository shelf;
+  late FakeShelfRepository seriesShelf;
   late FakeMovieListsRepository lists;
   late FakeAuthRepository auth;
   late _SilentCopySource source;
+  late _SilentCopySource seriesSource;
 
   final ana = AppUser(uid: 'ana123', displayName: 'Ana');
 
@@ -64,13 +70,16 @@ void main() {
 
   setUp(() {
     shelf = FakeShelfRepository();
+    seriesShelf = FakeShelfRepository();
     lists = FakeMovieListsRepository();
     auth = FakeAuthRepository();
     source = _SilentCopySource();
+    seriesSource = _SilentCopySource();
   });
 
   tearDown(() async {
     shelf.close();
+    seriesShelf.close();
     await auth.close();
   });
 
@@ -90,6 +99,11 @@ void main() {
                   Text('detalhes ${state.pathParameters['id']}'),
             ),
             GoRoute(
+              path: 'serie/:id',
+              builder: (_, state) =>
+                  Text('série ${state.pathParameters['id']}'),
+            ),
+            GoRoute(
               path: 'listas/:listId',
               builder: (_, state) =>
                   Text('lista ${state.pathParameters['listId']}'),
@@ -103,9 +117,13 @@ void main() {
     return MultiProvider(
       providers: [
         Provider<AuthRepository>.value(value: auth),
-        Provider<ByMediaKind<ShelfRepository>>.value(value: onlyMovies(shelf)),
+        Provider<ByMediaKind<ShelfRepository>>.value(
+          value: ByMediaKind(movies: shelf, series: seriesShelf),
+        ),
         Provider<MovieListsRepository>.value(value: lists),
-        Provider<TitleCopySource>.value(value: source),
+        Provider<ByMediaKind<TitleCopySource>>.value(
+          value: ByMediaKind(movies: source, series: seriesSource),
+        ),
         ChangeNotifierProvider(
           create: (_) => SessionNotifier(repository: auth),
         ),
@@ -293,7 +311,7 @@ void main() {
 
         await emitPage(tester, page([]));
 
-        expect(find.text('Nenhum filme assistido ainda.'), findsOneWidget);
+        expect(find.text('Nenhum filme visto ainda.'), findsOneWidget);
       });
 
       testWidgets('deve levar ao Descobrir pelo vazio', (tester) async {
@@ -612,6 +630,236 @@ void main() {
         });
       });
 
+      group('nas séries', () {
+        ShelfTitle series(int id, {DateTime? cachedAt}) => ShelfTitle(
+          copy: TitleCopy(titleId: id, title: 'Série $id'),
+          cachedAt: cachedAt ?? DateTime.now().toUtc(),
+          marks: {ShelfMark.watched: DateTime.utc(2026, 11)},
+        );
+
+        Future<void> select(WidgetTester tester, String kind) async {
+          await tester.tap(
+            find.descendant(
+              of: find.byType(MediaKindSelector),
+              matching: find.text(kind),
+            ),
+          );
+          await settleTabs(tester);
+        }
+
+        Future<void> openSeries(WidgetTester tester) async {
+          await pumpSignedIn(tester);
+          await select(tester, 'Séries');
+        }
+
+        Future<void> emitSeries(
+          WidgetTester tester,
+          List<ShelfTitle> titles, {
+          bool hasMore = false,
+        }) async {
+          seriesShelf.emitShelf(page(titles, hasMore: hasMore));
+          await tester.pump();
+          await tester.pump();
+        }
+
+        testWidgets('deve começar nos filmes', (tester) async {
+          await pumpSignedIn(tester);
+
+          expect(
+            tester
+                .widget<MediaKindSelector>(find.byType(MediaKindSelector))
+                .selected,
+            MediaKind.movies,
+          );
+        });
+
+        testWidgets('não deve ler as séries antes de a pessoa abri-las', (
+          tester,
+        ) async {
+          await pumpSignedIn(tester);
+
+          expect(seriesShelf.shelfCalls, isEmpty);
+        });
+
+        testWidgets('deve ler os assistidos na Estante das séries', (
+          tester,
+        ) async {
+          await openSeries(tester);
+
+          expect(seriesShelf.shelfCalls.single.mark, ShelfMark.watched);
+        });
+
+        testWidgets('não deve mostrar a aba Listas', (tester) async {
+          await openSeries(tester);
+
+          expect(tabLabels(tester), ['Já vi', 'Quero ver', 'Favoritos']);
+        });
+
+        testWidgets('deve parar de ouvir os filmes', (tester) async {
+          await openSeries(tester);
+
+          expect(shelf.activeShelves, 0);
+        });
+
+        testWidgets('deve ficar na mesma aba ao trocar para as séries', (
+          tester,
+        ) async {
+          await pumpSignedIn(tester);
+          await tester.tap(find.text('Quero ver'));
+          await settleTabs(tester);
+
+          await select(tester, 'Séries');
+
+          expect(seriesShelf.shelfCalls.last.mark, ShelfMark.watchlist);
+        });
+
+        testWidgets('deve ir para Já vi quando sai das Listas', (tester) async {
+          await pumpSignedIn(tester);
+          await tester.tap(find.text('Listas'));
+          await settleTabs(tester);
+
+          await select(tester, 'Séries');
+
+          expect(seriesShelf.shelfCalls.map((call) => call.mark), [
+            ShelfMark.watched,
+          ]);
+        });
+
+        testWidgets('deve voltar aos filmes com a aba Listas', (tester) async {
+          await openSeries(tester);
+
+          await select(tester, 'Filmes');
+
+          expect(tabLabels(tester).last, 'Listas');
+        });
+
+        testWidgets('deve mostrar o skeleton enquanto carrega', (tester) async {
+          await openSeries(tester);
+
+          expect(
+            find.bySemanticsLabel('Carregando sua Estante'),
+            findsOneWidget,
+          );
+        });
+
+        testWidgets('deve mostrar o vazio das séries', (tester) async {
+          await openSeries(tester);
+
+          await emitSeries(tester, []);
+
+          expect(find.text('Nenhuma série vista ainda.'), findsOneWidget);
+        });
+
+        testWidgets('deve levar ao Descobrir pelo vazio', (tester) async {
+          await openSeries(tester);
+          await emitSeries(tester, []);
+
+          await tester.tap(find.text('Ir para o Descobrir'));
+          await tester.pumpAndSettle();
+
+          expect(find.text('descobrir'), findsOneWidget);
+        });
+
+        testWidgets('deve mostrar o erro com tentar de novo', (tester) async {
+          await openSeries(tester);
+          seriesShelf.emitShelfError(const NetworkFailure());
+          await tester.pump();
+
+          await tester.tap(find.text('Tentar de novo'));
+          await tester.pump();
+
+          expect(seriesShelf.shelfCalls, hasLength(2));
+        });
+
+        testWidgets('deve mostrar o pôster com o nome da série', (
+          tester,
+        ) async {
+          await openSeries(tester);
+
+          await emitSeries(tester, [series(7)]);
+
+          expect(
+            tester.widget<SeriesPoster>(find.byType(SeriesPoster)).label,
+            'Série 7',
+          );
+        });
+
+        testWidgets('deve abrir os Detalhes da série ao tocar no pôster', (
+          tester,
+        ) async {
+          await openSeries(tester);
+          await emitSeries(tester, [series(7)]);
+
+          await tester.tap(find.bySemanticsLabel('Série 7'));
+          await tester.pumpAndSettle();
+
+          expect(find.text('série 7'), findsOneWidget);
+        });
+
+        testWidgets('deve pôr o pôster no Hero das séries', (tester) async {
+          await openSeries(tester);
+
+          await emitSeries(tester, [series(7)]);
+
+          expect(find.byType(SeriesPosterHero), findsOneWidget);
+        });
+
+        testWidgets('deve dizer que a cópia vencida está atualizando', (
+          tester,
+        ) async {
+          await openSeries(tester);
+
+          await emitSeries(tester, [series(7, cachedAt: DateTime.utc(2000))]);
+
+          expect(
+            find.bySemanticsLabel('Atualizando dados da série'),
+            findsOneWidget,
+          );
+        });
+
+        testWidgets('deve renovar a cópia vencida só pela fonte das séries', (
+          tester,
+        ) async {
+          await openSeries(tester);
+
+          await emitSeries(tester, [series(7, cachedAt: DateTime.utc(2000))]);
+
+          expect(
+            [seriesSource.requestedIds, source.requestedIds],
+            [
+              [7],
+              isEmpty,
+            ],
+          );
+        });
+
+        testWidgets('deve avisar no rodapé que chegou ao teto', (tester) async {
+          await openSeries(tester);
+
+          for (var i = 0; i < 10; i++) {
+            await emitSeries(tester, [series(7)], hasMore: true);
+          }
+
+          expect(
+            find.text('Mostrando as 200 séries mais recentes.'),
+            findsOneWidget,
+          );
+        });
+
+        testWidgets('deve parar de ouvir as séries ao começar a sair', (
+          tester,
+        ) async {
+          await openSeries(tester);
+          auth.syncGate = Completer<void>();
+
+          unawaited(sessionOf(tester).signOut());
+          await tester.pump();
+          await tester.pump();
+
+          expect(seriesShelf.activeShelves, 0);
+        });
+      });
+
       testWidgets('deve caber com a fonte grande', (tester) async {
         await pumpSignedIn(tester, textScaler: const TextScaler.linear(1.5));
 
@@ -664,6 +912,26 @@ void main() {
         await tester.pump();
         await tester.pump();
         shelf.emitShelfError(const NetworkFailure());
+        await tester.pump();
+        await tester.pump();
+      },
+      'nas séries': (tester) async {
+        auth.emit(SignedIn(ana));
+        await tester.pump();
+        await tester.pump();
+        await tester.tap(find.text('Séries'));
+        await settleTabs(tester);
+        seriesShelf.emitShelf(page([movie(7), movie(8)]));
+        await tester.pump();
+        await tester.pump();
+      },
+      'no vazio das séries': (tester) async {
+        auth.emit(SignedIn(ana));
+        await tester.pump();
+        await tester.pump();
+        await tester.tap(find.text('Séries'));
+        await settleTabs(tester);
+        seriesShelf.emitShelf(page([]));
         await tester.pump();
         await tester.pump();
       },
