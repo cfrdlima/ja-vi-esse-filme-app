@@ -54,16 +54,33 @@ class CloudFirestoreShelfGateway implements ShelfGateway {
     String uid,
     String orderField,
     int limit,
-  ) => _titles(uid)
-      .orderBy(orderField, descending: true)
-      .limit(limit)
-      .snapshots()
-      .map(
-        (query) => [
-          for (final document in query.docs)
-            (id: document.id, fields: _fieldsOf(document)),
-        ],
-      );
+  ) => _documentsOf(
+    _titles(uid).orderBy(orderField, descending: true).limit(limit),
+  );
+
+  /// A desigualdade e a ordem no mesmo campo usam o índice que o Firestore
+  /// cria sozinho: não há índice composto para publicar.
+  @override
+  Stream<List<ShelfDocument>> watchAtLeast(
+    String uid,
+    String field,
+    int minimum,
+    int limit,
+  ) => _documentsOf(
+    _titles(uid)
+        .where(field, isGreaterThanOrEqualTo: minimum)
+        .orderBy(field, descending: true)
+        .limit(limit),
+  );
+
+  static Stream<List<ShelfDocument>> _documentsOf(
+    Query<Map<String, dynamic>> query,
+  ) => query.snapshots().map(
+    (snapshot) => [
+      for (final document in snapshot.docs)
+        (id: document.id, fields: _fieldsOf(document)),
+    ],
+  );
 
   @override
   Stream<Map<String, Object?>> watchTitle(String uid, int titleId) =>

@@ -36,6 +36,8 @@ class ShelfTitlesView extends StatelessWidget {
     this.onLongPress,
     this.longPressLabel,
     this.hint,
+    this.emptyAction,
+    this.cappedMessage,
     super.key,
   });
 
@@ -60,6 +62,12 @@ class ShelfTitlesView extends StatelessWidget {
   /// Uma linha acima da grade, que rola com ela.
   final String? hint;
 
+  /// O botão do vazio; sem ele, o que leva ao Descobrir.
+  final Widget? emptyAction;
+
+  /// O rodapé do teto; sem ele, "os mais recentes".
+  final String? cappedMessage;
+
   @override
   Widget build(BuildContext context) {
     final notifier = context.watch<ShelfTabNotifier>();
@@ -71,14 +79,16 @@ class ShelfTitlesView extends StatelessWidget {
       ShelfTabSignedOut() => PosterGridSkeleton(label: l10n.shelfLoading),
       ShelfTabEmpty() => StateMessage(
         message: emptyMessage,
-        action: FilledButton(
-          onPressed: () => context.go(AppRoutes.discover),
-          child: Text(switch (kind) {
-            MediaKind.movies => l10n.shelfDiscoverMovies,
-            // O Descobrir abre nos filmes: o botão não promete as séries.
-            MediaKind.series => l10n.shelfGoToDiscover,
-          }),
-        ),
+        action:
+            emptyAction ??
+            FilledButton(
+              onPressed: () => context.go(AppRoutes.discover),
+              child: Text(switch (kind) {
+                MediaKind.movies => l10n.shelfDiscoverMovies,
+                // O Descobrir abre nos filmes: o botão não promete as séries.
+                MediaKind.series => l10n.shelfGoToDiscover,
+              }),
+            ),
       ),
       ShelfTabError(:final failure) => StateMessage(
         message: failureMessage(l10n, failure),
@@ -201,6 +211,7 @@ class _ShelfGridState extends State<_ShelfGrid> {
         SliverToBoxAdapter(
           child: _Footer(
             kind: widget.view.kind,
+            cappedMessage: widget.view.cappedMessage,
             state: widget.state,
             onRetry: widget.onRetry,
           ),
@@ -307,11 +318,13 @@ class _NeverChanges implements Listenable {
 class _Footer extends StatelessWidget {
   const _Footer({
     required this.kind,
+    required this.cappedMessage,
     required this.state,
     required this.onRetry,
   });
 
   final MediaKind kind;
+  final String? cappedMessage;
   final ShelfTabReady state;
   final VoidCallback onRetry;
 
@@ -330,10 +343,17 @@ class _Footer extends StatelessWidget {
           ],
         ),
         NextPageLoading() => const Center(child: CircularProgressIndicator()),
-        NextPageIdle() when state.capped => _FooterText(switch (kind) {
-          MediaKind.movies => l10n.shelfMoviesCapped(ShelfTabNotifier.maxLimit),
-          MediaKind.series => l10n.shelfSeriesCapped(ShelfTabNotifier.maxLimit),
-        }),
+        NextPageIdle() when state.capped => _FooterText(
+          cappedMessage ??
+              switch (kind) {
+                MediaKind.movies => l10n.shelfMoviesCapped(
+                  ShelfTabNotifier.maxLimit,
+                ),
+                MediaKind.series => l10n.shelfSeriesCapped(
+                  ShelfTabNotifier.maxLimit,
+                ),
+              },
+        ),
         NextPageIdle() => const SizedBox.shrink(),
       },
     );

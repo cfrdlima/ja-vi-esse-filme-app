@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/paging/paged_state.dart';
 import '../../../auth/domain/entities/auth_state.dart';
+import '../../domain/entities/rating.dart';
 import '../../domain/entities/shelf_page.dart';
 import '../../domain/entities/shelf_title.dart';
 import '../../domain/usecases/expired_copy_renewer.dart';
@@ -22,6 +23,7 @@ class ShelfTabNotifier extends ChangeNotifier {
     required this._watchPage,
     required Stream<AuthState> account,
     required this._newRenewer,
+    this._watchRated,
   }) {
     // O erro da conta aparece no login; sem conta lida, a aba convida a
     // entrar.
@@ -40,6 +42,19 @@ class ShelfTabNotifier extends ChangeNotifier {
 
   /// A página até o limite pedido, ao vivo.
   final Stream<ShelfPage> Function(int limit) _watchPage;
+
+  /// A página a partir de uma nota pessoal. Só a aba Já vi tem.
+  final Stream<ShelfPage> Function(Rating minimum, int limit)? _watchRated;
+
+  Rating? _minimumRating;
+
+  /// A nota do filtro; nula mostra tudo.
+  Rating? get minimumRating => _minimumRating;
+
+  /// Se a aba inteira tinha títulos na última vez que chegou: sem nenhum, não
+  /// há o que filtrar.
+  bool _hasTitlesToFilter = false;
+  bool get hasTitlesToFilter => _hasTitlesToFilter;
 
   /// Uma renovação por conta: o que uma conta já pediu não vale para outra.
   final ExpiredCopyRenewer Function() _newRenewer;
@@ -72,6 +87,17 @@ class ShelfTabNotifier extends ChangeNotifier {
     }
   }
 
+  /// Mostra só os títulos com nota de [minimum] para cima, a maior primeiro.
+  /// Nulo volta a mostrar a aba inteira.
+  void showRatedFrom(Rating? minimum) {
+    if (minimum == _minimumRating) return;
+    _minimumRating = minimum;
+    _limit = pageSize;
+    _titles = null;
+    _hasMore = false;
+    if (_uid != null) _subscribe();
+  }
+
   /// Assina de novo com o mesmo limite, depois de um erro.
   void retry() {
     if (_uid != null) _subscribe();
@@ -98,6 +124,8 @@ class ShelfTabNotifier extends ChangeNotifier {
     _renewer?.dispose();
     _renewer = null;
     _uid = null;
+    _minimumRating = null;
+    _hasTitlesToFilter = false;
     _limit = pageSize;
     _titles = null;
     _hasMore = false;
@@ -113,14 +141,21 @@ class ShelfTabNotifier extends ChangeNotifier {
       ),
       _ => const ShelfTabLoading(),
     });
-    _shelfSubscription = _watchPage(
-      _limit,
-    ).listen(_onPage, onError: _onError, onDone: _onDone);
+    final page = switch ((_minimumRating, _watchRated)) {
+      (final minimum?, final watchRated?) => watchRated(minimum, _limit),
+      _ => _watchPage(_limit),
+    };
+    _shelfSubscription = page.listen(
+      _onPage,
+      onError: _onError,
+      onDone: _onDone,
+    );
   }
 
   void _onPage(ShelfPage page) {
     _titles = page.titles;
     _hasMore = page.hasMore;
+    if (_minimumRating == null) _hasTitlesToFilter = page.titles.isNotEmpty;
     _renewer?.renew(page.titles);
     _emit(
       page.titles.isEmpty && !page.hasMore
@@ -158,6 +193,7 @@ class ShelfTabNotifier extends ChangeNotifier {
     _renewer = null;
     _titles = null;
     _hasMore = false;
+    _hasTitlesToFilter = false;
     _emit(const ShelfTabLoading());
   }
 

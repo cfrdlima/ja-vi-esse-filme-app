@@ -21,7 +21,8 @@ abstract final class ShelfTitleModel {
   /// Sem cachedAt legível, a cópia conta como vencida e é renovada.
   static final _expiredCopy = DateTime.utc(1970);
 
-  static const _rating = 'rating';
+  /// A nota pessoal, que também ordena o filtro da Estante.
+  static const ratingField = 'rating';
   static const _watchedOn = 'watchedOn';
   static const _lists = 'lists';
 
@@ -46,7 +47,7 @@ abstract final class ShelfTitleModel {
           _ => _expiredCopy,
         },
         marks: marks,
-        rating: watched ? _ratingOf(data[_rating]) : null,
+        rating: watched ? _ratingOf(data[ratingField]) : null,
         watchedOn: watched ? _watchedOnOf(data[_watchedOn]) : null,
         lists: lists,
       ),
@@ -187,11 +188,11 @@ abstract final class ShelfTitleModel {
   };
 
   static Map<String, FieldWrite> ratingFields(Rating rating) => {
-    _rating: SetField(rating.halfStars),
+    ratingField: SetField(rating.halfStars),
   };
 
   static Map<String, FieldWrite> noRatingFields() => {
-    _rating: const DeleteField(),
+    ratingField: const DeleteField(),
   };
 
   /// No formato `AAAA-MM-DD` das regras.

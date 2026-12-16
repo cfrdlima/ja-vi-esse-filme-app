@@ -1,12 +1,19 @@
+import assert from 'node:assert/strict';
 import { after, before, beforeEach, test } from 'node:test';
 import { assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
 import {
   Timestamp,
+  collection,
   deleteField,
   doc,
+  getDocs,
+  limit,
+  orderBy,
+  query,
   serverTimestamp,
   setDoc,
   updateDoc,
+  where,
 } from 'firebase/firestore';
 import {
   MOVIE_ID,
@@ -160,5 +167,31 @@ describeShelf('nota e dia em que assistiu', (shelf) => {
         watchedOn: deleteField(),
       }),
     );
+  });
+
+  // A consulta do filtro "Sua nota" da Estante (sessão 055): o documento sem
+  // nota fica de fora, e a maior nota vem primeiro.
+  test('o dono deve listar a partir de uma nota, da maior para a menor', async () => {
+    const titles = collection(
+      googleContext(testEnv, OWNER_UID).firestore(),
+      'users',
+      OWNER_UID,
+      shelf,
+    );
+    await setDoc(doc(titles, '1'), { ...validMovie(), rating: 8 });
+    await setDoc(doc(titles, '2'), { ...validMovie(), rating: 10 });
+    await setDoc(doc(titles, '3'), { ...validMovie(), rating: 7 });
+    await setDoc(doc(titles, '4'), validMovie());
+
+    const found = await getDocs(
+      query(
+        titles,
+        where('rating', '>=', 8),
+        orderBy('rating', 'desc'),
+        limit(20),
+      ),
+    );
+
+    assert.deepEqual(found.docs.map((title) => title.id), ['2', '1']);
   });
 });

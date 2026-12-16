@@ -1647,6 +1647,48 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Turquia'**
   String get countryTurkey;
+
+  /// Opção que tira o filtro da nota pessoal na Estante
+  ///
+  /// In pt, this message translates to:
+  /// **'Com ou sem nota'**
+  String get myRatingFilterOff;
+
+  /// Opção do filtro da nota pessoal
+  ///
+  /// In pt, this message translates to:
+  /// **'5 estrelas'**
+  String get myRatingFive;
+
+  /// Opção do filtro da nota pessoal
+  ///
+  /// In pt, this message translates to:
+  /// **'Só os que têm nota'**
+  String get myRatingAny;
+
+  /// Vazio do filtro da nota pessoal
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum filme com essa nota.'**
+  String get shelfMoviesEmptyRated;
+
+  /// Vazio do filtro da nota pessoal
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma série com essa nota.'**
+  String get shelfSeriesEmptyRated;
+
+  /// Opção do filtro da nota pessoal
+  ///
+  /// In pt, this message translates to:
+  /// **'{stars} estrelas ou mais'**
+  String myRatingAtLeast(int stars);
+
+  /// Rodapé do filtro da nota pessoal no teto da Estante
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrando {count}, da maior nota para a menor.'**
+  String shelfRatedCapped(int count);
 }
 
 class _AppLocalizationsDelegate

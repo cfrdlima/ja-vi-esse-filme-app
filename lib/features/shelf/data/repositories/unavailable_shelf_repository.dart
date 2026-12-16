@@ -23,6 +23,10 @@ final class UnavailableShelfRepository implements ShelfRepository {
       Stream.error(const SignInRequiredFailure());
 
   @override
+  Stream<ShelfPage> watchRated(Rating minimum, {required int limit}) =>
+      Stream.error(const SignInRequiredFailure());
+
+  @override
   Future<void> addMark(TitleCopy copy, ShelfMark mark) async =>
       throw const SignInRequiredFailure();
 
@@ -50,7 +54,7 @@ final class UnavailableShelfRepository implements ShelfRepository {
   Future<void> clearWatchedOn(ShelfTitle title) async =>
       throw const SignInRequiredFailure();
 
-  /// O [watchTitle] e o [watchShelf] daqui já nascem com erro: não há stream
+  /// Os streams daqui já nascem com erro: não há stream
   /// para fechar.
   @override
   Future<void> closeStreams() async {}

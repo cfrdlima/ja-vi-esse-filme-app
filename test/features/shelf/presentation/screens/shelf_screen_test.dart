@@ -17,6 +17,7 @@ import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_pos
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster_hero.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/list_name.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_list.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_page.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
@@ -171,6 +172,98 @@ void main() {
   }
 
   group('ShelfScreen', () {
+    group('filtro pela sua nota', () {
+      final chip = find.byType(FilterChip).hitTestable();
+
+      Future<void> choose(WidgetTester tester, String option) async {
+        await tester.tap(chip);
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        await tester.tap(find.text(option));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+      }
+
+      testWidgets('deve aparecer no Já vi quando há títulos', (tester) async {
+        await pumpSignedIn(tester);
+        await emitPage(tester, page([movie(1)]));
+
+        expect(find.widgetWithText(FilterChip, 'Sua nota'), findsOneWidget);
+      });
+
+      testWidgets('não deve aparecer com a aba vazia', (tester) async {
+        await pumpSignedIn(tester);
+        await emitPage(tester, page(const []));
+
+        expect(chip, findsNothing);
+      });
+
+      testWidgets('não deve aparecer no Quero ver', (tester) async {
+        await pumpSignedIn(tester);
+        await emitPage(tester, page([movie(1)]));
+
+        await tester.tap(find.text('Quero ver'));
+        await settleTabs(tester);
+        await emitPage(tester, page([movie(2)]));
+
+        expect(chip, findsNothing);
+      });
+
+      for (final (option, halfStars) in [
+        ('5 estrelas', 10),
+        ('4 estrelas ou mais', 8),
+        ('3 estrelas ou mais', 6),
+        ('Só os que têm nota', 1),
+      ]) {
+        testWidgets('"$option" deve pedir a partir de $halfStars meias '
+            'estrelas', (tester) async {
+          await pumpSignedIn(tester);
+          await emitPage(tester, page([movie(1)]));
+
+          await choose(tester, option);
+
+          expect(shelf.ratedCalls.single.minimum, Rating(halfStars));
+        });
+      }
+
+      testWidgets('tirar o filtro deve manter o chip enquanto a aba volta', (
+        tester,
+      ) async {
+        await pumpSignedIn(tester);
+        await emitPage(tester, page([movie(1)]));
+        await choose(tester, '5 estrelas');
+        await emitPage(tester, page([movie(1)]));
+
+        await choose(tester, 'Com ou sem nota');
+
+        expect(chip, findsOneWidget);
+      });
+
+      testWidgets('o vazio do filtro deve oferecer limpar', (tester) async {
+        await pumpSignedIn(tester);
+        await emitPage(tester, page([movie(1)]));
+        await choose(tester, '5 estrelas');
+        await emitPage(tester, page(const []));
+
+        final message = find.text('Nenhum filme com essa nota.');
+        final shown = message.evaluate().length;
+        await tester.tap(find.text('Limpar filtros'));
+        await tester.pump();
+
+        expect((shown, shelf.shelfCalls.length), (1, 2));
+      });
+
+      testWidgets('deve ser acessível com a fonte 2x em 320dp', (tester) async {
+        useNarrowPhone(tester);
+        await pumpSignedIn(tester, textScaler: const TextScaler.linear(2));
+        await emitPage(tester, page([movie(1)]));
+        await choose(tester, 'Só os que têm nota');
+        await emitPage(tester, page([movie(1)]));
+
+        await expectAccessible(tester);
+      });
+    });
+
     group('sem conta', () {
       testWidgets('deve convidar a entrar', (tester) async {
         await pumpSignedOut(tester);

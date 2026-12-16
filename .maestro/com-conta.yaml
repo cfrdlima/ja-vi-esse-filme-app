@@ -57,6 +57,20 @@ name: Com conta
 - extendedWaitUntil:
     visible: "Plano 9 do Espaço Sideral"
     timeout: 20000
+
+# O filtro pela própria nota
+- tapOn: "Sua nota"
+- tapOn: "4 estrelas ou mais"
+- extendedWaitUntil:
+    visible: "Plano 9 do Espaço Sideral"
+    timeout: 20000
+- takeScreenshot: filtro-da-nota
+- tapOn: "Sua nota: 4 estrelas ou mais"
+- tapOn: "Com ou sem nota"
+- extendedWaitUntil:
+    visible: "Plano 9 do Espaço Sideral"
+    timeout: 20000
+
 - tapOn: "Listas.*"
 - tapOn: "Teste Maestro"
 - extendedWaitUntil:

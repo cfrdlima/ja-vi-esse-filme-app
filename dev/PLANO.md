@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**054 — Filtros por país e por nota** (fechada em 2026-12-16) · [log](sessoes/054-filtros-pais-e-nota.md)
-A grade de um gênero ganhou filtros por país e por nota do TMDB, e a Buscar ganhou "Todos os gêneros", para filmes e séries.
-**Próximo passo:** filtro pela nota do próprio usuário na Estante (Fase 8).
+**055 — Filtro pela sua nota na Estante** (fechada em 2026-12-16) · [log](sessoes/055-filtro-minha-nota.md)
+A aba Já vi ganhou o filtro "Sua nota", para filmes e séries, da maior nota para a menor.
+**Próximo passo:** "Nos meus streamings" (Fase 8).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -122,7 +122,7 @@ Vale para filmes e séries, com os endpoints da decisão 027. Referência só de
 Filmes e séries seguem separados (decisão 026). Cada item é uma sessão.
 - [x] Títulos em Inter negrito no lugar da Playfair Display (sessão 053)
 - [x] Filtros por país e por nota do TMDB na Buscar (sessão 054), junto do gênero e com "Todos os gêneros"
-- [ ] Filtro pela nota do próprio usuário na Estante, na aba Assistidos
+- [x] Filtro pela nota do próprio usuário na Estante, na aba Já vi (sessão 055)
 - [ ] "Nos meus streamings": escolher uma vez os serviços e ver só o que eles têm no Brasil (`with_watch_providers`, `watch_region=BR`)
 - [ ] Próximo episódio nos Detalhes da série (`next_episode_to_air`, `status`) e busca por ator ou diretor (`/search/person`)
 - [ ] "O que ver hoje?": sorteio de um título bem avaliado, com gênero e duração à escolha

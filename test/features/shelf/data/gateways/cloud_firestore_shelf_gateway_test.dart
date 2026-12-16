@@ -16,6 +16,7 @@ void main() {
   final operations = <String, void Function(ShelfGateway)>{
     'watchTitle': (gateway) => gateway.watchTitle('alice', 550),
     'watchShelf': (gateway) => gateway.watchShelf('alice', 'watchedAt', 20),
+    'watchAtLeast': (gateway) => gateway.watchAtLeast('alice', 'rating', 8, 20),
     'mergeTitle': (gateway) => gateway.mergeTitle('alice', 550, fields),
     'updateTitle': (gateway) => gateway.updateTitle('alice', 550, fields),
     'deleteTitle': (gateway) => gateway.deleteTitle('alice', 550),

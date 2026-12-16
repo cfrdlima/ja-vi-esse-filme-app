@@ -106,6 +106,18 @@ class FakeShelfRepository implements ShelfRepository {
     return controller.stream;
   }
 
+  /// A nota mínima e o limite de cada `watchRated`, em ordem. O stream dele
+  /// entra na mesma fila do `watchShelf`.
+  final List<({Rating minimum, int limit})> ratedCalls = [];
+
+  @override
+  Stream<ShelfPage> watchRated(Rating minimum, {required int limit}) {
+    ratedCalls.add((minimum: minimum, limit: limit));
+    final controller = StreamController<ShelfPage>();
+    _shelves.add(controller);
+    return controller.stream;
+  }
+
   @override
   Future<void> addMark(TitleCopy copy, ShelfMark mark) {
     final write = FakeShelfWrite._(mark, movie: null, copy: copy);

@@ -43,6 +43,17 @@ class _FakeShelfGateway implements ShelfGateway {
   }
 
   @override
+  Stream<List<ShelfDocument>> watchAtLeast(
+    String uid,
+    String field,
+    int minimum,
+    int limit,
+  ) {
+    calls.add('at least $uid $field $minimum $limit');
+    return shelfDocuments.stream;
+  }
+
+  @override
   Future<void> mergeTitle(
     String uid,
     int movieId,
@@ -241,6 +252,48 @@ void main() {
       await pumpEventQueue();
 
       expect(repository.openStreamCount, 1);
+    });
+  });
+
+  group('watchRated', () {
+    test('deve falhar com SignInRequiredFailure sem ninguém logado', () {
+      uid = null;
+
+      expect(
+        repository.watchRated(Rating(8), limit: 20),
+        emitsError(isA<SignInRequiredFailure>()),
+      );
+    });
+
+    test('deve recusar um limite menor que 1', () {
+      expect(
+        () => repository.watchRated(Rating(8), limit: 0),
+        throwsArgumentError,
+      );
+    });
+
+    test('deve consultar pela nota em meias estrelas, com o limite', () async {
+      repository.watchRated(Rating(8), limit: 40).listen(null);
+      await pumpEventQueue();
+
+      expect(gateway.calls, ['at least alice rating 8 40']);
+    });
+
+    test('deve traduzir o erro do Firestore no stream', () {
+      expect(
+        repository.watchRated(Rating(8), limit: 20),
+        emitsError(isA<NetworkFailure>()),
+      );
+      gateway.shelfDocuments.addError(_firestoreError('unavailable'));
+    });
+
+    test('deve parar de ouvir o Firestore no closeStreams', () async {
+      repository.watchRated(Rating(8), limit: 20).listen(null);
+      await pumpEventQueue();
+
+      await repository.closeStreams();
+
+      expect(gateway.shelfDocuments.hasListener, isFalse);
     });
   });
 

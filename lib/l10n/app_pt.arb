@@ -619,5 +619,19 @@
   "countryUnitedKingdom": "Reino Unido",
   "@countryUnitedKingdom": { "description": "País no filtro da grade de um gênero" },
   "countryTurkey": "Turquia",
-  "@countryTurkey": { "description": "País no filtro da grade de um gênero" }
+  "@countryTurkey": { "description": "País no filtro da grade de um gênero" },
+  "myRatingFilterOff": "Com ou sem nota",
+  "@myRatingFilterOff": { "description": "Opção que tira o filtro da nota pessoal na Estante" },
+  "myRatingFive": "5 estrelas",
+  "@myRatingFive": { "description": "Opção do filtro da nota pessoal" },
+  "myRatingAny": "Só os que têm nota",
+  "@myRatingAny": { "description": "Opção do filtro da nota pessoal" },
+  "shelfMoviesEmptyRated": "Nenhum filme com essa nota.",
+  "@shelfMoviesEmptyRated": { "description": "Vazio do filtro da nota pessoal" },
+  "shelfSeriesEmptyRated": "Nenhuma série com essa nota.",
+  "@shelfSeriesEmptyRated": { "description": "Vazio do filtro da nota pessoal" },
+  "myRatingAtLeast": "{stars} estrelas ou mais",
+  "@myRatingAtLeast": { "description": "Opção do filtro da nota pessoal", "placeholders": { "stars": { "type": "int" } } },
+  "shelfRatedCapped": "Mostrando {count}, da maior nota para a menor.",
+  "@shelfRatedCapped": { "description": "Rodapé do filtro da nota pessoal no teto da Estante", "placeholders": { "count": { "type": "int" } } }
 }
