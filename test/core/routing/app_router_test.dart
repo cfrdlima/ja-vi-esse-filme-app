@@ -54,6 +54,7 @@ Future<GoRouter> pumpAppRouter(
   List<Movie> recommendedMovies = const [],
   List<Series> recommendedSeries = const [],
   List<CastMember> cast = const [],
+  List<Movie> sagaMovies = const [],
   String appVersion = '',
 }) async {
   final router = createAppRouter(
@@ -61,6 +62,7 @@ Future<GoRouter> pumpAppRouter(
       movies: movies,
       recommended: recommendedMovies,
       cast: cast,
+      sagaMovies: sagaMovies,
     ),
     seriesRepository: StubSeriesRepository(
       series: series,
@@ -1039,6 +1041,22 @@ void main() {
         expect(openTitle(tester), 'Filme 1');
       });
     }
+
+    testWidgets('deve abrir o filme tocado na saga, e o voltar deve devolver '
+        'o anterior', (tester) async {
+      final router = await pumpAppRouter(tester, sagaMovies: movies);
+      router.go(AppRoutes.movieDetails(AppRoutes.discover, 1));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Filme 2'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Filme 2'));
+      await tester.pumpAndSettle();
+      final opened = openTitle(tester);
+      await goBack(tester);
+
+      expect((opened, openTitle(tester)), ('Filme 2', 'Filme 1'));
+    });
 
     testWidgets('deve levar o filme tocado, para o pôster aparecer antes dos '
         'detalhes', (tester) async {

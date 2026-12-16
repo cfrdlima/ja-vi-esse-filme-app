@@ -70,6 +70,39 @@ void main() {
     });
   });
 
+  group('saga', () {
+    test('deve devolver os filmes da coleção em ordem de lançamento', () async {
+      final repository = repositoryWith(
+        '{"id":10,"parts":['
+        '{"id":2,"title":"O segundo","release_date":"1980-05-20"},'
+        '{"id":3,"name":"Com name","release_date":""},'
+        '{"id":1,"title":"O primeiro","release_date":"1977-05-25"},'
+        '{"title":"Sem id"},'
+        '{"id":4,"title":"Adulto","adult":true}]}',
+      );
+
+      final saga = await repository.saga(10);
+
+      expect(
+        [for (final movie in saga.movies) movie.title],
+        ['O primeiro', 'O segundo', 'Com name'],
+      );
+    });
+
+    test('deve aceitar a coleção sem filmes', () async {
+      final saga = await repositoryWith('{"id":10}').saga(10);
+
+      expect(saga.movies, isEmpty);
+    });
+
+    test('deve recusar id menor que 1 sem chamar o TMDB', () async {
+      final repository = repositoryWith('{}');
+
+      await expectLater(() => repository.saga(0), throwsA(isA<RangeError>()));
+      expect(requests, 0);
+    });
+  });
+
   group('detalhes', () {
     test('deve devolver os detalhes do filme pedido', () async {
       final repository = repositoryWith('{"id":7,"title":"Filme"}');

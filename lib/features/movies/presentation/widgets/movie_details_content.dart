@@ -12,19 +12,20 @@ import '../../domain/entities/movie_details.dart';
 import '../formatting/movie_format.dart';
 import 'movie_poster.dart';
 import 'poster_hero.dart';
+import 'saga_section.dart';
 
 /// Sucesso dos detalhes do filme, com as marcas da Estante.
 class MovieDetailsContent extends StatelessWidget {
   const MovieDetailsContent({
     required this.details,
-    required this.onRecommendedTap,
+    required this.onMovieTap,
     required this.onCastTap,
     this.posterKey,
     super.key,
   });
 
   final MovieDetails details;
-  final ValueChanged<Movie> onRecommendedTap;
+  final ValueChanged<Movie> onMovieTap;
   final ValueChanged<CastMember> onCastTap;
 
   /// Ver `DetailsScaffold`: é a mesma chave do skeleton.
@@ -58,13 +59,21 @@ class MovieDetailsContent extends StatelessWidget {
               posterPath: details.posterPath,
             )
           : null,
+      saga: switch (details.collectionId) {
+        final collectionId? => SagaSection(
+          collectionId: collectionId,
+          movieId: details.id,
+          onMovieTap: onMovieTap,
+        ),
+        null => null,
+      },
       recommended: [
         for (final movie in details.recommended)
           RecommendedCard(
             key: ValueKey(movie.id),
             title: movie.title.isEmpty ? l10n.movieUntitled : movie.title,
             poster: MoviePoster(movie: movie),
-            onTap: () => onRecommendedTap(movie),
+            onTap: () => onMovieTap(movie),
           ),
       ],
     );

@@ -550,6 +550,36 @@ abstract class AppLocalizations {
   /// **'Trailers'**
   String get detailsTrailersTitle;
 
+  /// Título da seção com todos os filmes da coleção, nos detalhes do filme
+  ///
+  /// In pt, this message translates to:
+  /// **'A saga completa'**
+  String get detailsSagaTitle;
+
+  /// Anúncio do leitor de tela enquanto a seção da saga carrega
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando a saga'**
+  String get sagaLoading;
+
+  /// Na saga, no lugar do ano, marca o filme que já está aberto
+  ///
+  /// In pt, this message translates to:
+  /// **'Este filme'**
+  String get sagaCurrentMovie;
+
+  /// Na saga, no lugar do ano, o filme sem data de lançamento
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem data'**
+  String get sagaNoDate;
+
+  /// O leitor de tela lê o filme da saga e o ano (ou 'Este filme') num nó só
+  ///
+  /// In pt, this message translates to:
+  /// **'{title}, {note}'**
+  String sagaMovieSemantics(String title, String note);
+
   /// Título da seção de filmes ou séries recomendados nos detalhes
   ///
   /// In pt, this message translates to:

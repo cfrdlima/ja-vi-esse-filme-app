@@ -14,7 +14,7 @@
 ## Estrutura
 - `Scaffold` com `AppBar` de voltar (seta padrão, com tooltip do Material) e o título do filme numa linha, com reticências. A barra inferior das abas continua visível, porque a tela é uma rota dentro da aba.
 - O conteúdo rola inteiro na vertical, com padding `md`, e a largura do texto fica limitada a **640dp** (`AppSizes.readableWidth`), centralizada no tablet.
-- Ordem de leitura: cabeçalho, marcas, onde assistir, gêneros, sinopse, elenco, trailers, recomendados.
+- Ordem de leitura: cabeçalho, marcas, onde assistir, gêneros, sinopse, elenco, trailers, a saga completa (só no filme), recomendados.
 
 ## Cabeçalho
 - Linha com o pôster à esquerda (**120dp** de largura, 2:3, `w342`, raio `md`) e, à direita, numa coluna que quebra linha:
@@ -70,6 +70,15 @@
 - **Sem miniatura:** a imagem viria do `img.youtube.com`, um host a mais para validar e declarar na política. Fica para depois, se fizer falta.
 - Tocar abre o YouTube fora do app (decisão 009). Se nenhum app abrir o link, aparece um `SnackBar` com "Não foi possível abrir o trailer.".
 - Sem trailer, a seção some.
+
+## A saga completa (sessão 046, decisão 027)
+> Consulta à `ui-ux-pro-max` na sessão 046: `ux` sobre indicar o item atual (a indicação é em texto, e não só em cor) e stack Flutter sobre estados de carregamento. Não há regra para fileira de coleção; o layout repete o dos recomendados.
+
+- **Onde:** só no filme, depois dos trailers e antes dos recomendados. O filme sem coleção, ou sozinho na dele, não tem a seção.
+- Título de seção "A saga completa" e uma fileira horizontal com **todos** os filmes da coleção, na ordem de lançamento; os ainda sem data ficam no fim.
+- **Cada filme:** o cartão dos recomendados (132dp, nome em até 2 linhas), com o ano em `bodySmall` `onSurfaceVariant`. Sem data, "Sem data".
+- **O filme aberto** aparece na ordem, com "Este filme" no lugar do ano, e não é tocável.
+- Vem num pedido à parte (`/collection/{id}`), para uma falha nele não derrubar os Detalhes. **Carregando:** três blocos de pôster no pulso. **Erro:** mensagem curta e "Tentar de novo" na própria seção. **Coleção que o TMDB não tem mais:** a seção some.
 
 ## Recomendados (sessão 044, decisão 027)
 > Consulta à `ui-ux-pro-max` na sessão 044: `ux` "Touch Target Size" (≥ 48dp), `ux` "Truncation" (reticências no texto longo) e stack Flutter "Use Semantics widget" e "Use keys for stateful items". As buscas por fileira horizontal só trouxeram regras de web; o layout abaixo repete o do elenco.

@@ -320,6 +320,23 @@ class AppLocalizationsPt extends AppLocalizations {
   String get detailsTrailersTitle => 'Trailers';
 
   @override
+  String get detailsSagaTitle => 'A saga completa';
+
+  @override
+  String get sagaLoading => 'Carregando a saga';
+
+  @override
+  String get sagaCurrentMovie => 'Este filme';
+
+  @override
+  String get sagaNoDate => 'Sem data';
+
+  @override
+  String sagaMovieSemantics(String title, String note) {
+    return '$title, $note';
+  }
+
+  @override
   String get detailsRecommendedTitle => 'Recomendados';
 
   @override

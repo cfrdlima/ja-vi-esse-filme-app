@@ -42,6 +42,13 @@ final class MovieDetailsModel {
     ),
     trailers: TmdbDetailsJson.trailers(_json),
     watchOptions: TmdbDetailsJson.watchOptions(_json),
+    collectionId: switch (TmdbDetailsJson.field(
+      _json['belongs_to_collection'],
+      'id',
+    )) {
+      final int id when id > 0 => id,
+      _ => null,
+    },
     recommendations: _titles('recommendations'),
     similar: _titles('similar'),
     ageRating: TmdbDetailsJson.movieAgeRating(_json),

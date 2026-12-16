@@ -2,6 +2,7 @@ import '../../../../core/search/search_query.dart';
 import '../../domain/entities/movie_category.dart';
 import '../../domain/entities/movie_details.dart';
 import '../../domain/entities/movie_page.dart';
+import '../../domain/entities/movie_saga.dart';
 import '../../domain/repositories/movie_repository.dart';
 import '../datasources/movie_remote_data_source.dart';
 
@@ -27,6 +28,14 @@ class TmdbMovieRepository implements MovieRepository {
     // Todo id do TMDB é positivo; pedir outro é bug do app.
     if (id < 1) throw RangeError.range(id, 1, null, 'id');
     return _remote.details(id);
+  }
+
+  @override
+  Future<MovieSaga> saga(int collectionId) {
+    if (collectionId < 1) {
+      throw RangeError.range(collectionId, 1, null, 'collectionId');
+    }
+    return _remote.saga(collectionId);
   }
 
   // O TMDB responderia 400 a uma página inválida; pedir isso é bug do app.
