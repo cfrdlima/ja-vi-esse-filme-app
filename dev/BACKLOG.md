@@ -142,3 +142,6 @@ Ideias que surgiram e não estão no plano imediato. Marque **[prioritário]** o
 - Pilha de Detalhes pelos Recomendados sem limite: as telas de baixo seguem montadas, com perto de 10 MB de pôsteres cada (estimativa, não medida). Medir e limitar a profundidade se houver relato de fechamento (auditoria da sessão 044)
 - Renovação das cópias vencidas da Estante com um pedido enxuto, sem `append_to_response`: hoje ela usa o `details()` e baixa elenco, vídeos, recomendados e semelhantes sem usar (auditoria da sessão 044)
 - Conferir num aparelho o TalkBack nos Recomendados e a navegação por eles a partir da Estante e de uma lista, com login; hoje só os testes automáticos cobrem (sessão 044)
+- Página da pessoa (revisão e auditoria da sessão 045):
+  - um apresentador com um único papel em filme fica só com esse filme, porque as participações só entram quando não há papel nenhum. Avaliar mostrá-las depois dos papéis quando houver poucos;
+  - pessoa com `adult: true` no elenco de um filme comum aparece com foto e biografia; avaliar esconder as duas (público 13+).

@@ -47,6 +47,9 @@ import 'features/diagnostics/presentation/state/crash_reporting_consent_notifier
 import 'features/movies/data/datasources/movie_remote_data_source.dart';
 import 'features/movies/data/repositories/tmdb_movie_repository.dart';
 import 'features/movies/domain/repositories/movie_repository.dart';
+import 'features/people/data/datasources/person_remote_data_source.dart';
+import 'features/people/data/repositories/tmdb_person_repository.dart';
+import 'features/people/domain/repositories/person_repository.dart';
 import 'features/series/data/datasources/series_remote_data_source.dart';
 import 'features/series/data/repositories/tmdb_series_repository.dart';
 import 'features/series/domain/repositories/series_repository.dart';
@@ -103,6 +106,9 @@ Future<void> main() async {
           ),
           seriesRepository: TmdbSeriesRepository(
             remote: SeriesRemoteDataSource(client: tmdb),
+          ),
+          personRepository: TmdbPersonRepository(
+            remote: PersonRemoteDataSource(client: tmdb),
           ),
           authRepository: composeAuthRepository(
             firebaseAvailable: firebaseAvailable,
@@ -262,6 +268,7 @@ class MainApp extends StatefulWidget {
   const MainApp({
     required this.movieRepository,
     required this.seriesRepository,
+    required this.personRepository,
     required this.authRepository,
     required this.shelves,
     required this.movieListsRepository,
@@ -274,6 +281,7 @@ class MainApp extends StatefulWidget {
 
   final MovieRepository movieRepository;
   final SeriesRepository seriesRepository;
+  final PersonRepository personRepository;
   final AuthRepository authRepository;
   final ByMediaKind<ShelfRepository> shelves;
   final MovieListsRepository movieListsRepository;
@@ -294,6 +302,7 @@ class _MainAppState extends State<MainApp> {
   late final GoRouter _router = createAppRouter(
     movieRepository: widget.movieRepository,
     seriesRepository: widget.seriesRepository,
+    personRepository: widget.personRepository,
     appVersion: widget.appVersion,
   );
 

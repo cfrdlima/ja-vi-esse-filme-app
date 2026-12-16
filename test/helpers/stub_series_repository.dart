@@ -1,3 +1,4 @@
+import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
 import 'package:ja_vi_esse_filme/core/paging/paged_result.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
@@ -8,12 +9,19 @@ import 'package:ja_vi_esse_filme/features/series/domain/repositories/series_repo
 /// Responde na hora com uma página única de [series], como o
 /// `StubMovieRepository`.
 class StubSeriesRepository implements SeriesRepository {
-  StubSeriesRepository({this.series = const [], this.recommended = const []});
+  StubSeriesRepository({
+    this.series = const [],
+    this.recommended = const [],
+    this.cast = const [],
+  });
 
   final List<Series> series;
 
   /// As recomendadas de toda série.
   final List<Series> recommended;
+
+  /// O elenco de todo título.
+  final List<CastMember> cast;
 
   @override
   Future<PagedResult<Series>> byCategory(
@@ -33,6 +41,7 @@ class StubSeriesRepository implements SeriesRepository {
     title: 'Série $id',
     overview: '',
     recommendations: recommended,
+    cast: cast,
   );
 
   PagedResult<Series> get _page =>

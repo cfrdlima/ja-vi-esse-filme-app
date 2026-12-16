@@ -1,0 +1,33 @@
+{
+  "adult": false,
+  "also_known_as": [],
+  "biography": "Atriz brasileira, conhecida por Aquarius e Bacurau.",
+  "birthday": "1950-06-08",
+  "deathday": null,
+  "gender": 1,
+  "homepage": null,
+  "id": 12930,
+  "imdb_id": "nm0001970",
+  "known_for_department": "Acting",
+  "name": "Sônia Braga",
+  "place_of_birth": "Maringá, Paraná, Brazil",
+  "popularity": 12.5,
+  "profile_path": "/sonia.jpg",
+  "combined_credits": {
+    "cast": [
+      { "adult": false, "id": 1, "title": "Aquarius", "original_title": "Aquarius", "poster_path": "/aquarius.jpg", "release_date": "2016-09-01", "vote_average": 7.4, "vote_count": 400, "character": "Clara", "credit_id": "a1", "order": 0, "media_type": "movie" },
+      { "adult": false, "id": 2, "title": "Bacurau", "original_title": "Bacurau", "poster_path": "/bacurau.jpg", "release_date": "2019-08-23", "vote_average": 7.3, "vote_count": 900, "character": "Domingas", "credit_id": "a2", "order": 1, "media_type": "movie" },
+      { "adult": false, "id": 3, "title": "Documentário", "poster_path": null, "release_date": "", "vote_count": 5000, "character": "Self - Guest", "credit_id": "a3", "order": 2, "media_type": "movie" },
+      { "adult": false, "id": 1, "name": "Gabriela", "original_name": "Gabriela", "poster_path": "/gabriela.jpg", "first_air_date": "1975-04-14", "genre_ids": [18], "vote_average": 8, "vote_count": 30, "character": "Gabriela", "credit_id": "b1", "episode_count": 132, "media_type": "tv" },
+      { "adult": false, "id": 5, "name": "Entrevistas da Noite", "genre_ids": [10767], "vote_count": 800, "character": "", "credit_id": "b2", "episode_count": 1, "media_type": "tv" }
+    ],
+    "crew": [
+      { "adult": false, "id": 9, "title": "Filme Que Produziu", "vote_count": 10000, "job": "Producer", "department": "Production", "credit_id": "c1", "media_type": "movie" }
+    ]
+  },
+  "translations": {
+    "translations": [
+      { "iso_3166_1": "US", "iso_639_1": "en", "name": "English", "english_name": "English", "data": { "biography": "Brazilian actress.", "name": "" } }
+    ]
+  }
+}

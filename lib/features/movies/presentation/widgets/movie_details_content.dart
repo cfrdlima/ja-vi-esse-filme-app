@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/details/cast_member.dart';
 import '../../../../core/details/details_content.dart';
 import '../../../../core/details/recommended_card.dart';
 import '../../../../core/media/media_kind.dart';
@@ -17,12 +18,14 @@ class MovieDetailsContent extends StatelessWidget {
   const MovieDetailsContent({
     required this.details,
     required this.onRecommendedTap,
+    required this.onCastTap,
     this.posterKey,
     super.key,
   });
 
   final MovieDetails details;
   final ValueChanged<Movie> onRecommendedTap;
+  final ValueChanged<CastMember> onCastTap;
 
   /// Ver `DetailsScaffold`: é a mesma chave do skeleton.
   final Key? posterKey;
@@ -34,6 +37,7 @@ class MovieDetailsContent extends StatelessWidget {
     return DetailsContent(
       details: details,
       title: title,
+      onCastTap: onCastTap,
       poster: PosterHero(
         key: posterKey,
         movieId: details.id,

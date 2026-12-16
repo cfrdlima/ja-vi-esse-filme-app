@@ -23,6 +23,7 @@ import 'helpers/fake_link_opener.dart';
 import 'helpers/fake_movie_lists_repository.dart';
 import 'helpers/fake_shelf_repository.dart';
 import 'helpers/stub_movie_repository.dart';
+import 'helpers/stub_person_repository.dart';
 import 'helpers/stub_series_repository.dart';
 
 void main() {
@@ -51,6 +52,7 @@ void main() {
       MainApp(
         movieRepository: StubMovieRepository(),
         seriesRepository: StubSeriesRepository(),
+        personRepository: StubPersonRepository(),
         authRepository: authRepository,
         shelves: shelves,
         movieListsRepository: movieListsRepository,

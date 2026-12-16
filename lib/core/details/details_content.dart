@@ -5,6 +5,7 @@ import '../theme/app_sizes.dart';
 import '../theme/app_theme_tokens.dart';
 import '../widgets/section_title.dart';
 import 'age_rating.dart';
+import 'cast_member.dart';
 import 'cast_member_card.dart';
 import 'recommended_card.dart';
 import 'title_details.dart';
@@ -20,6 +21,7 @@ class DetailsContent extends StatelessWidget {
     required this.title,
     required this.poster,
     required this.facts,
+    required this.onCastTap,
     this.marks,
     this.recommended = const [],
     super.key,
@@ -33,6 +35,9 @@ class DetailsContent extends StatelessWidget {
 
   /// Linhas curtas abaixo do título, como a data e a duração.
   final List<String> facts;
+
+  /// A pessoa tocada no elenco.
+  final ValueChanged<CastMember> onCastTap;
 
   /// As marcas da Estante, logo abaixo do cabeçalho.
   final Widget? marks;
@@ -83,7 +88,10 @@ class DetailsContent extends StatelessWidget {
                 _CardRow(
                   cards: [
                     for (final member in details.cast)
-                      CastMemberCard(member: member),
+                      CastMemberCard(
+                        member: member,
+                        onTap: () => onCastTap(member),
+                      ),
                   ],
                 ),
               ],

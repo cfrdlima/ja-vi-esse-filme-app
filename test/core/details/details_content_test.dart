@@ -15,6 +15,7 @@ void main() {
         testApp(
           home: Scaffold(
             body: DetailsContent(
+              onCastTap: (_) {},
               details: MovieDetails(
                 id: 7,
                 title: 'Duna',
@@ -88,6 +89,7 @@ void main() {
       testApp(
         home: Scaffold(
           body: DetailsContent(
+            onCastTap: (_) {},
             details: MovieDetails(
               id: 7,
               title: 'Duna',
@@ -134,6 +136,7 @@ void main() {
         testApp(
           home: Scaffold(
             body: DetailsContent(
+              onCastTap: (_) {},
               details: MovieDetails(id: 7, title: 'Duna', overview: ''),
               title: 'Duna',
               poster: const SizedBox(height: 180),

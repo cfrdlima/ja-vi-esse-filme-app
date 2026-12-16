@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../core/details/cast_member.dart';
 import '../../../../core/details/details_scaffold.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/series.dart';
@@ -13,12 +14,16 @@ import '../widgets/series_details_skeleton.dart';
 class SeriesDetailsScreen extends StatelessWidget {
   const SeriesDetailsScreen({
     required this.onRecommendedTap,
+    required this.onCastTap,
     this.preview,
     super.key,
   });
 
   /// A série tocada em "Recomendados".
   final ValueChanged<Series> onRecommendedTap;
+
+  /// A pessoa tocada no elenco.
+  final ValueChanged<CastMember> onCastTap;
 
   /// A série tocada na grade, para o pôster aparecer antes dos detalhes.
   final Series? preview;
@@ -29,6 +34,7 @@ class SeriesDetailsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return DetailsScaffold<SeriesDetails>(
       state: notifier.state,
+      titleOf: (details) => details.title,
       untitledLabel: l10n.seriesUntitled,
       notFoundMessage: l10n.seriesNotFound,
       onRetry: notifier.load,
@@ -38,6 +44,7 @@ class SeriesDetailsScreen extends StatelessWidget {
         details: details,
         posterKey: posterKey,
         onRecommendedTap: onRecommendedTap,
+        onCastTap: onCastTap,
       ),
     );
   }

@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../error/failures.dart';
 import 'details_state.dart';
 
-/// Detalhes de um filme ou de uma série, carregados uma vez por tela.
+/// Detalhes de um filme, de uma série ou de uma pessoa, carregados uma vez por tela.
 abstract class DetailsNotifier<D> extends ChangeNotifier {
   DetailsNotifier(this._id);
 

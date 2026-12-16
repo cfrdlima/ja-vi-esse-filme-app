@@ -1,0 +1,78 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:ja_vi_esse_filme/core/config/app_config.dart';
+import 'package:ja_vi_esse_filme/core/error/failures.dart';
+import 'package:ja_vi_esse_filme/core/network/tmdb_client.dart';
+import 'package:ja_vi_esse_filme/features/people/data/datasources/person_remote_data_source.dart';
+import 'package:ja_vi_esse_filme/features/people/data/repositories/tmdb_person_repository.dart';
+
+import '../../../../helpers/fixtures.dart';
+
+void main() {
+  late List<http.Request> requests;
+
+  TmdbPersonRepository repositoryWith(String body, [int status = 200]) =>
+      TmdbPersonRepository(
+        remote: PersonRemoteDataSource(
+          client: TmdbClient(
+            httpClient: MockClient((request) async {
+              requests.add(request);
+              return http.Response(
+                body,
+                status,
+                headers: {'content-type': 'application/json; charset=utf-8'},
+              );
+            }),
+            config: AppConfig(
+              tmdbReadToken: 'token-de-teste',
+              tmdbBaseUrl: Uri.parse('https://api.themoviedb.org/3'),
+            ),
+          ),
+        ),
+      );
+
+  setUp(() => requests = []);
+
+  test('deve devolver a pessoa do id pedido', () async {
+    final person = await repositoryWith(
+      readFixture('person_full.json'),
+    ).person(12930);
+
+    expect(
+      (person.name, requests.single.url.path),
+      ('Sônia Braga', '/3/person/12930'),
+    );
+  });
+
+  test('deve pedir os créditos e as traduções no mesmo pedido', () async {
+    await repositoryWith(readFixture('person_full.json')).person(12930);
+
+    expect(
+      requests.single.url.queryParameters['append_to_response'],
+      'combined_credits,translations',
+    );
+  });
+
+  test('deve recusar id menor que 1 sem chamar o TMDB', () async {
+    await expectLater(
+      () => repositoryWith('{}').person(0),
+      throwsA(isA<RangeError>()),
+    );
+    expect(requests, isEmpty);
+  });
+
+  test('deve avisar que a pessoa não existe', () {
+    expect(
+      repositoryWith(readFixture('tmdb_error_404.json'), 404).person(1),
+      throwsA(isA<NotFoundFailure>()),
+    );
+  });
+
+  test('deve tratar a resposta sem id como falha inesperada', () {
+    expect(
+      repositoryWith('{"name":"A"}').person(1),
+      throwsA(isA<UnexpectedFailure>()),
+    );
+  });
+}
