@@ -1,6 +1,6 @@
-# Override — Página da pessoa do elenco
+# Override — Página da pessoa
 
-> Vale para a tela aberta ao tocar numa pessoa do elenco (sessão 045, decisão 027). O que não está aqui segue o `MASTER.md` e o override `detalhes.md`.
+> Vale para a tela aberta ao tocar numa pessoa do elenco (sessão 045, decisão 027) ou achada na Buscar (sessão 057). O que não está aqui segue o `MASTER.md` e o override `detalhes.md`.
 > Consulta à `ui-ux-pro-max` na sessão 045: `ux` "Truncation" (texto longo cortado com reticências e opção de expandir), `ux` "Alt Text" e `ux` "Line Length". A busca por página de perfil na stack Flutter não trouxe regra; o layout repete o dos Detalhes e o da grade.
 
 ## Estrutura
@@ -19,7 +19,7 @@
 ## Filmes e séries
 - O seletor "Filmes | Séries" das outras telas (decisão 026), começando em Filmes. Com só um dos tipos, o seletor some, e um título de seção ("Filmes" ou "Séries") fica no lugar.
 - Grade de pôsteres igual à do Descobrir, com até **30** títulos de cada tipo, os mais conhecidos primeiro (mais votos no TMDB; a popularidade do TMDB premia o que está no ar, e não o que a pessoa lembra).
-- Só atuação. Entrevistas, telejornais, imagens de arquivo e aparições como a própria pessoa ficam de fora, e só aparecem quando ela não tem nenhum papel (apresentadores).
+- O que a pessoa atuou, **dirigiu ou criou** (sessão 057), tudo junto: quem procura um diretor quer ver os filmes dele. Produção e roteiro ficam de fora. Entrevistas, telejornais, imagens de arquivo e aparições como a própria pessoa ficam de fora, e só aparecem quando ela não tem nenhum papel (apresentadores).
 - Sem nenhum título: "Nenhum filme ou série para mostrar."
 
 ## Navegação

@@ -53,11 +53,11 @@ O app usa a API do **The Movie Database (TMDB)**, mas não é endossado, certifi
 Para mostrar as listas do Descobrir e para buscar e abrir filmes e séries, o aparelho se conecta diretamente aos servidores do TMDB (`api.themoviedb.org` e `image.tmdb.org`). Nessas conexões, o TMDB recebe:
 
 - o **endereço IP** e dados técnicos da conexão;
-- os **termos de busca** que você digita, as listas que você abre no Descobrir, os **gêneros que você toca na Buscar**, os **filtros de país e de nota** do TMDB que você escolhe neles, os **serviços de streaming** que você marcou, se ligar o filtro "Meus streamings", e até onde você rola cada uma dessas listas;
-- os identificadores dos **filmes e das séries que você abre**, das **pessoas do elenco que você abre** e das **temporadas das séries que você abre** (só ao tocar na temporada);
+- os **termos de busca** que você digita (usados para achar filmes, séries e pessoas), as listas que você abre no Descobrir, os **gêneros que você toca na Buscar**, os **filtros de país e de nota** do TMDB que você escolhe neles, os **serviços de streaming** que você marcou, se ligar o filtro "Meus streamings", e até onde você rola cada uma dessas listas;
+- os identificadores dos **filmes e das séries que você abre**, das **pessoas do elenco que você abre** (nos Detalhes ou na Buscar) e das **temporadas das séries que você abre** (só ao tocar na temporada);
 - o pedido da **lista de serviços de streaming** do Brasil, quando você abre "Meus streamings";
 - o identificador da **coleção do filme**: quando você abre um filme que faz parte de uma saga, o app pede sozinho os outros filmes dela;
-- os pedidos das **imagens** das telas que você abre e que ainda não estão guardadas no aparelho: pôsteres, inclusive os da sua Estante, fotos de pessoas e logos dos serviços de streaming. Ao abrir um filme ou uma série, o app baixa de uma vez as imagens dos Detalhes (logos de onde assistir, elenco, saga, temporadas e recomendados), mesmo as que ainda não rolaram para a vista;
+- os pedidos das **imagens** das telas que você abre e que ainda não estão guardadas no aparelho: pôsteres, inclusive os da sua Estante, fotos de pessoas e logos dos serviços de streaming. Ao buscar, o app baixa as fotos das pessoas encontradas. Ao abrir um filme ou uma série, o app baixa de uma vez as imagens dos Detalhes (logos de onde assistir, elenco, saga, temporadas e recomendados), mesmo as que ainda não rolaram para a vista;
 - se você tem conta, os identificadores dos filmes e das séries marcados com a cópia vencida: quando você abre a Estante, o app pede ao TMDB os dados deles, mesmo sem você abri-los (seção 3.2).
 
 As requisições se identificam com uma credencial do próprio app, e não com uma credencial sua. O app não manda ao TMDB nenhum dado da sua conta e não guarda o seu histórico de busca.

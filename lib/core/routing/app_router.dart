@@ -93,6 +93,7 @@ GoRouter createAppRouter({
             create: (_) => SearchNotifier(
               movieRepository: movieRepository,
               seriesRepository: seriesRepository,
+              personRepository: personRepository,
             ),
             child: const SearchScreen(),
           ),

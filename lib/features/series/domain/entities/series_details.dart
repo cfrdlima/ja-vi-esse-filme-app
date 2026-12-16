@@ -3,6 +3,22 @@ import '../../../../core/details/title_details.dart';
 import 'season.dart';
 import 'series.dart';
 
+/// O episódio que ainda vai ao ar.
+final class UpcomingEpisode {
+  const UpcomingEpisode({
+    required this.season,
+    required this.number,
+    required this.airDate,
+  });
+
+  final int season;
+  final int number;
+  final DateTime airDate;
+}
+
+/// A situação da série, só as que respondem "ainda vai ter mais?".
+enum SeriesStatus { returning, ended, canceled }
+
 /// Detalhes de uma série, como a tela de detalhes os mostra.
 final class SeriesDetails extends TitleDetails {
   SeriesDetails({
@@ -12,6 +28,8 @@ final class SeriesDetails extends TitleDetails {
     super.posterPath,
     this.firstAirDate,
     this.seasonCount,
+    this.nextEpisode,
+    this.status,
     super.voteAverage,
     super.ageRating,
     super.genres,
@@ -40,4 +58,10 @@ final class SeriesDetails extends TitleDetails {
 
   /// `null` quando o TMDB não informa o número de temporadas.
   final int? seasonCount;
+
+  /// `null` sem episódio marcado.
+  final UpcomingEpisode? nextEpisode;
+
+  /// `null` quando o TMDB não informa, ou informa uma que a tela não mostra.
+  final SeriesStatus? status;
 }

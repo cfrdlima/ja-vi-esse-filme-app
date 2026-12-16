@@ -18,13 +18,20 @@
 - O seletor e o campo ocupam no máximo 2/3 da altura. Num celular pequeno com a fonte grande e o teclado aberto, eles rolam nesse espaço, com o campo em foco à vista.
 
 ## Campo de busca
-- Logo abaixo do seletor, fora da rolagem da grade, com padding `md` nas laterais. É um `TextField` do tema (Material 3), com o rótulo visível "Título do filme" ou "Título da série", conforme o seletor (o título da tela já diz "Buscar") e o ícone de lupa decorativo à esquerda.
+- Logo abaixo do seletor, fora da rolagem da grade, com padding `md` nas laterais. É um `TextField` do tema (Material 3), com o rótulo visível "Filme, ator ou diretor" ou "Série, ator ou diretor", conforme o seletor (o título da tela já diz "Buscar") e o ícone de lupa decorativo à esquerda.
 - O texto tem no máximo 100 code points, sem contador visível. O campo corta na mesma unidade do domínio (`SearchQuery`), com um `TextInputFormatter`, e não com o `maxLength`, que contaria caracteres visíveis. O aviso de "longo demais" fica como defesa do estado.
 - O campo pede ao teclado que não aprenda o termo (`enableIMEPersonalizedLearning: false`). Sugestão e correção continuam ligadas, porque ajudam a digitar títulos.
 - A ação do teclado é "buscar" (`TextInputAction.search`). Ela fecha o teclado e busca na hora, sem esperar o debounce.
 - Quando há texto, aparece à direita um botão de limpar (`IconButton`, alvo ≥ 48dp, tooltip e rótulo de leitor de tela "Limpar busca"). Ele apaga o termo, volta ao estado inicial e põe o foco no campo (abrindo o teclado, se a rolagem o tinha fechado).
 - Arrastar a grade fecha o teclado (`keyboardDismissBehavior: onDrag`).
 - A aba guarda o termo e os resultados ao trocar de aba (shell vivo), mas o app não guarda histórico de busca no aparelho (política de privacidade, seção 3).
+
+## Pessoas (sessão 057)
+- Acima dos títulos, e rolando com eles, a seção "Pessoas": uma faixa de `ActionChip` com a foto e o nome, que rola para o lado. O toque abre a página da pessoa. Sem ninguém, a faixa some.
+- Usa o mesmo campo: não há aba nem seletor novo. Trocar entre Filmes e Séries mantém as mesmas pessoas, sem pedir de novo.
+- Só entra quem tem foto e algum trabalho conhecido no TMDB, para o nome de um filme não encher a faixa de homônimos.
+- As pessoas são um extra: enquanto carregam ou se falharem, a faixa não aparece, e o erro dos títulos é o único da tela.
+- Com pessoas e sem títulos: "Nenhum título com esse nome. Toque numa pessoa acima para ver os trabalhos dela."
 
 ## Debounce e validação
 - O pedido sai **400 ms** depois da última tecla. Cada tecla nova reinicia a contagem.
@@ -33,7 +40,7 @@
 - A resposta de um termo antigo que chega depois da do termo novo é descartada.
 
 ## Estados
-- **Inicial (sem termo ou termo curto):** o texto curto convidando a buscar ("Busque pelo título, em português ou no original") e, abaixo, os gêneros (ver "Gêneros"). Não é erro nem vazio.
+- **Inicial (sem termo ou termo curto):** o texto curto convidando a buscar ("Busque pelo título, em português ou no original, ou pelo nome de um ator ou diretor.") e, abaixo, os gêneros (ver "Gêneros"). Não é erro nem vazio.
 - **Carregando:** a mesma grade de skeleton da Descobrir, abaixo do campo, que continua editável. Um termo novo abre uma grade nova, que começa do topo (sem `PageStorageKey`).
 - **Vazio:** "Nenhum filme encontrado para “<termo>”. Confira a grafia ou tente o título original." Não tem "Tentar de novo", porque repetir a mesma busca daria o mesmo resultado; a ação é editar o termo.
   - Com Séries escolhido: "Nenhuma série encontrada para “<termo>”…", com a mesma sugestão.

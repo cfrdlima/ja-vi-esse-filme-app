@@ -61,7 +61,7 @@ name: Sem conta
 
 # Filme com saga
 - tapOn: "Filmes"
-- tapOn: "Título do filme"
+- tapOn: "Filme, ator ou diretor"
 - inputText: "Matrix Reloaded"
 - pressKey: Enter
 - extendedWaitUntil:
@@ -91,6 +91,25 @@ name: Sem conta
 - takeScreenshot: saga
 - tapOn: "Voltar"
 
+# Pessoa pela busca: diretora, sem filme com o nome dela no título
+- tapOn: "Limpar busca"
+- inputText: "Greta Gerwig"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "Pessoas"
+    timeout: 20000
+- takeScreenshot: pessoas
+- tapOn:
+    text: "Greta Gerwig"
+    index: 1
+- extendedWaitUntil:
+    visible: "Biografia"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Barbie"
+- takeScreenshot: diretora
+- tapOn: "Voltar"
+
 # Série com temporadas
 - tapOn: "Séries"
 - tapOn: "Limpar busca"
@@ -102,6 +121,8 @@ name: Sem conta
 - tapOn:
     text: "Breaking Bad.*"
     index: 1
+- assertVisible: "Série encerrada"
+- takeScreenshot: serie-encerrada
 - scrollUntilVisible:
     element: "Temporada 1, .*"
     centerElement: true

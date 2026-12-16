@@ -48,6 +48,13 @@ final class SeriesDetailsModel {
       final int count when count > 0 => count,
       _ => null,
     },
+    nextEpisode: _nextEpisode(),
+    status: switch (_json['status']) {
+      'Returning Series' => SeriesStatus.returning,
+      'Ended' => SeriesStatus.ended,
+      'Canceled' => SeriesStatus.canceled,
+      _ => null,
+    },
     voteAverage: TmdbJson.voteAverage(_json['vote_average']),
     genres: [
       for (final genre in TmdbDetailsJson.genres(_json))
@@ -64,6 +71,15 @@ final class SeriesDetailsModel {
     similar: _titles('similar'),
     ageRating: TmdbDetailsJson.seriesAgeRating(_json),
   );
+
+  UpcomingEpisode? _nextEpisode() {
+    final next = _json['next_episode_to_air'];
+    final airDate = TmdbJson.date(TmdbDetailsJson.field(next, 'air_date'));
+    final season = TmdbDetailsJson.field(next, 'season_number');
+    final number = TmdbDetailsJson.field(next, 'episode_number');
+    if (airDate == null || season is! int || number is! int) return null;
+    return UpcomingEpisode(season: season, number: number, airDate: airDate);
+  }
 
   List<Series> _titles(String block) => parseTmdbItems(
     TmdbDetailsJson.field(_json[block], 'results'),

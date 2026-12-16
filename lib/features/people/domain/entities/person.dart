@@ -4,7 +4,7 @@ import '../../../series/domain/entities/series.dart';
 /// Teto dos títulos de cada tipo na página da pessoa.
 const maxPersonTitles = 30;
 
-/// Um título em que a pessoa esteve.
+/// Um título em que a pessoa atuou, ou que ela dirigiu ou criou.
 final class PersonCredit<T> {
   const PersonCredit({
     required this.title,

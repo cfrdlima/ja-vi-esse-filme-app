@@ -179,5 +179,6 @@ A tela da série é a mesma do filme, com os mesmos componentes (`core/details/`
 - **Elenco:** cada pessoa aparece uma vez. Quem fez mais de um papel mostra o personagem com mais episódios. O TMDB não conta a temporada mais nova nesse elenco; se a lista vier vazia, a seção some.
 - **Marcas, nota e dia:** iguais aos do filme, para a série inteira, gravados na Estante das séries (sessão 041). Não há "Adicionar à lista": as listas são só de filmes (decisão 026).
 - **Placeholder do pôster:** o ícone de TV da grade.
+- **Próximo episódio (sessão 057):** a última linha de texto do cabeçalho. Com episódio marcado: "Próximo episódio: 10/01/2027 (temporada 3, episódio 4)". Sem ele, a situação: "Próximo episódio ainda sem data", "Série encerrada" ou "Série cancelada". Nas outras situações do TMDB, nada.
 - **Não encontrada:** "Série não encontrada."
 - **Navegação:** `/descobrir/serie/:id`. O pôster voa com `Hero(tag: 'series-poster-<id>')`, porque um filme e uma série podem ter o mesmo id.

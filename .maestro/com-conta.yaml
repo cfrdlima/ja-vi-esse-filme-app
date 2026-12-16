@@ -21,7 +21,7 @@ name: Com conta
 
 # Marcar e dar nota
 - tapOn: "Buscar.*"
-- tapOn: "Título do filme"
+- tapOn: "Filme, ator ou diretor"
 - inputText: "Plan 9 from Outer Space"
 - pressKey: Enter
 - extendedWaitUntil:

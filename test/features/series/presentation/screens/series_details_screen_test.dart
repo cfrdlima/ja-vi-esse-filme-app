@@ -600,26 +600,23 @@ void main() {
   });
 
   group('próximo episódio', () {
-    Future<void> pumpWith(
+    Future<void> pumpNext(
       WidgetTester tester, {
       UpcomingEpisode? next,
       SeriesStatus? status,
-    }) async {
-      await pumpScreen(tester);
-      repository.completeDetails(
-        SeriesDetails(
-          id: 7,
-          title: 'Série',
-          overview: '',
-          nextEpisode: next,
-          status: status,
-        ),
-      );
-      await tester.pump();
-    }
+    }) => pumpWith(
+      tester,
+      SeriesDetails(
+        id: 7,
+        title: 'Série',
+        overview: '',
+        nextEpisode: next,
+        status: status,
+      ),
+    );
 
     testWidgets('deve dizer a data, a temporada e o episódio', (tester) async {
-      await pumpWith(
+      await pumpNext(
         tester,
         next: UpcomingEpisode(
           season: 3,
@@ -638,19 +635,19 @@ void main() {
     testWidgets('sem data marcada, deve dizer que ainda não há', (
       tester,
     ) async {
-      await pumpWith(tester, status: SeriesStatus.returning);
+      await pumpNext(tester, status: SeriesStatus.returning);
 
       expect(find.text(l10n.seriesNextUnknown), findsOneWidget);
     });
 
     testWidgets('deve dizer que a série acabou', (tester) async {
-      await pumpWith(tester, status: SeriesStatus.ended);
+      await pumpNext(tester, status: SeriesStatus.ended);
 
       expect(find.text(l10n.seriesEnded), findsOneWidget);
     });
 
     testWidgets('deve dizer que a série foi cancelada', (tester) async {
-      await pumpWith(tester, status: SeriesStatus.canceled);
+      await pumpNext(tester, status: SeriesStatus.canceled);
 
       expect(find.text(l10n.seriesCanceled), findsOneWidget);
     });

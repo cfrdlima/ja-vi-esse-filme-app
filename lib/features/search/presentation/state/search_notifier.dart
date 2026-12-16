@@ -8,6 +8,8 @@ import '../../../../core/media/media_kind.dart';
 import '../../../../core/paging/paged_state.dart';
 import '../../../../core/search/search_query.dart';
 import '../../../movies/domain/repositories/movie_repository.dart';
+import '../../../people/domain/entities/person_summary.dart';
+import '../../../people/domain/repositories/person_repository.dart';
 import '../../../series/domain/repositories/series_repository.dart';
 import 'search_results_notifier.dart';
 import 'search_state.dart';
@@ -22,6 +24,7 @@ class SearchNotifier extends ChangeNotifier {
   SearchNotifier({
     required this._movieRepository,
     required this._seriesRepository,
+    required this._personRepository,
   });
 
   /// Espera depois da última tecla, para não pedir uma busca por letra.
@@ -29,6 +32,7 @@ class SearchNotifier extends ChangeNotifier {
 
   final MovieRepository _movieRepository;
   final SeriesRepository _seriesRepository;
+  final PersonRepository _personRepository;
 
   MediaKind _kind = MediaKind.movies;
   MediaKind get kind => _kind;
@@ -38,6 +42,14 @@ class SearchNotifier extends ChangeNotifier {
 
   SearchState _state = const SearchIdle();
   SearchState get state => _state;
+
+  /// As pessoas com o nome buscado, as mesmas para filmes e séries. Elas são
+  /// um extra dos títulos: enquanto carregam ou se falharem, não há ninguém.
+  List<PersonSummary> _people = const [];
+  List<PersonSummary> get people => _people;
+
+  /// O termo de [people], para a resposta de um termo antigo ser descartada.
+  SearchQuery? _peopleQuery;
 
   Timer? _debounceTimer;
 
@@ -122,11 +134,31 @@ class SearchNotifier extends ChangeNotifier {
       _show(const SearchWaiting());
       return;
     }
+    final samePeople = query == _peopleQuery;
+    if (!samePeople) _forgetPeople();
     final active = _createSearch(query);
     final results = active.results..addListener(_watchRateLimit);
     _show(active);
     // A lista guarda o resultado, inclusive a falha, no estado.
     unawaited(results.load());
+    if (!samePeople) unawaited(_searchPeople(query));
+  }
+
+  Future<void> _searchPeople(SearchQuery query) async {
+    _peopleQuery = query;
+    try {
+      final people = await _personRepository.search(query);
+      if (_peopleQuery != query) return;
+      _people = people;
+      notifyListeners();
+    } on Exception {
+      // Os títulos têm o próprio erro; dois avisos da mesma queda confundem.
+    }
+  }
+
+  void _forgetPeople() {
+    _people = const [];
+    _peopleQuery = null;
   }
 
   SearchActive _createSearch(SearchQuery query) => switch (_kind) {
@@ -180,6 +212,7 @@ class SearchNotifier extends ChangeNotifier {
     // Os estados sem lista são `const`, então repetir um deles (cada tecla de
     // um termo curto) é o mesmo objeto e não notifica de novo.
     if (identical(state, _state)) return;
+    if (state is! SearchActive) _forgetPeople();
     final previous = _state;
     _state = state;
     if (previous is SearchActive) previous.results.dispose();
@@ -190,6 +223,7 @@ class SearchNotifier extends ChangeNotifier {
   void dispose() {
     _debounceTimer?.cancel();
     _rateLimitTimer?.cancel();
+    _forgetPeople();
     if (_state case SearchActive(:final results)) results.dispose();
     super.dispose();
   }
