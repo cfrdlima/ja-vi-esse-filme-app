@@ -32,6 +32,7 @@ name: Sem conta
 - takeScreenshot: sorteio
 - tapOn: "Duração"
 - tapOn: "Até 1h30"
+- assertVisible: "Duração: Até 1h30"
 - extendedWaitUntil:
     visible: "Sortear outro"
     timeout: 20000
@@ -45,7 +46,7 @@ name: Sem conta
     element: "Ver detalhes"
 - tapOn: "Ver detalhes"
 - extendedWaitUntil:
-    visible: "Sinopse"
+    visible: "Já vi"
     timeout: 20000
 - tapOn: "Voltar"
 - tapOn: "Voltar"

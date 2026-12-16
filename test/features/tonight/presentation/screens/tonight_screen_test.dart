@@ -50,6 +50,7 @@ void main() {
                     return (response = Completer()).future;
                   },
                   wasSeen: (_) async => false,
+                  fits: (_, _) async => true,
                   random: Random(1),
                 );
                 unawaited(notifier.draw());

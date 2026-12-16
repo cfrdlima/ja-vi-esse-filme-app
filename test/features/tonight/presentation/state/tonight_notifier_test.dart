@@ -26,6 +26,7 @@ void main() {
         return completer.future;
       },
       wasSeen: (_) async => false,
+      fits: (_, _) async => true,
       random: Random(1),
     );
   });

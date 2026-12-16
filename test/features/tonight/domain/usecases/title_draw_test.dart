@@ -21,6 +21,7 @@ void main() {
   TitleDraw draw({
     int totalPages = 2,
     Set<int> seen = const {},
+    Set<int> unfit = const {},
     List<int>? requested,
     int seed = 1,
   }) => TitleDraw(
@@ -29,6 +30,7 @@ void main() {
       return pageOf(page, totalPages: totalPages);
     },
     wasSeen: (id) async => seen.contains(id),
+    fits: (id) async => !unfit.contains(id),
     random: Random(seed),
   );
 
@@ -46,6 +48,10 @@ void main() {
 
   test('deve pular o que a pessoa já viu', () async {
     expect((await take(draw(seen: {10, 20, 21}), 2)).toSet(), {11});
+  });
+
+  test('deve pular o que não serve para as escolhas', () async {
+    expect((await take(draw(unfit: {10, 20, 21}), 2)).toSet(), {11});
   });
 
   test('tudo visto ou nada encontrado não deve dar título', () async {
@@ -84,8 +90,9 @@ void main() {
         checks.add(id);
         return true;
       },
+      fits: (_) async => true,
       random: Random(1),
-      maxSeenInARow: 3,
+      maxSkips: 3,
     );
 
     final drawn = await endless.next();
