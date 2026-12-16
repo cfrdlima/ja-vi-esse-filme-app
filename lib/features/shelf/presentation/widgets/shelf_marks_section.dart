@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../auth/domain/repositories/auth_repository.dart';
-import '../../domain/entities/movie_copy.dart';
+import '../../domain/entities/title_copy.dart';
 import '../../domain/repositories/shelf_repository.dart';
 import '../../domain/usecases/choose_watched_on.dart';
 import '../state/shelf_marks_notifier.dart';
@@ -34,11 +34,11 @@ class ShelfMarksSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!MovieCopy.canCopy(movieId: movieId, title: title)) {
+    if (!TitleCopy.canCopy(titleId: movieId, title: title)) {
       return const SizedBox.shrink();
     }
-    final copy = MovieCopy(
-      movieId: movieId,
+    final copy = TitleCopy(
+      titleId: movieId,
       title: title,
       posterPath: posterPath,
     );

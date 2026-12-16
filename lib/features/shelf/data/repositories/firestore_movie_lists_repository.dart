@@ -6,16 +6,16 @@ import 'package:flutter/foundation.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/firestore/user_data_write_lock.dart';
 import '../../domain/entities/list_name.dart';
-import '../../domain/entities/movie_copy.dart';
 import '../../domain/entities/movie_list.dart';
 import '../../domain/entities/shelf_entry.dart';
-import '../../domain/entities/shelf_movie.dart';
 import '../../domain/entities/shelf_page.dart';
+import '../../domain/entities/shelf_title.dart';
+import '../../domain/entities/title_copy.dart';
 import '../../domain/repositories/movie_lists_repository.dart';
 import '../gateways/movie_lists_gateway.dart';
 import '../gateways/shelf_gateway.dart';
 import '../models/movie_list_model.dart';
-import '../models/shelf_movie_model.dart';
+import '../models/shelf_title_model.dart';
 import 'firestore_support.dart';
 
 /// As listas no Firestore (decisão 019), sempre no `uid` de quem está logado
@@ -80,11 +80,11 @@ class FirestoreMovieListsRepository implements MovieListsRepository {
     if (uid == null) return Stream.error(const SignInRequiredFailure());
     return _watches.track(
       _movies
-          .watchShelf(uid, ShelfMovieModel.listOrderField(list.id), limit)
+          .watchShelf(uid, ShelfTitleModel.listOrderField(list.id), limit)
           .transform(
             StreamTransformer<List<ShelfDocument>, ShelfPage>.fromHandlers(
               handleData: (documents, sink) =>
-                  sink.add(ShelfMovieModel.pageFrom(documents, limit: limit)),
+                  sink.add(ShelfTitleModel.pageFrom(documents, limit: limit)),
               handleError: _translateError,
             ),
           ),
@@ -113,7 +113,7 @@ class FirestoreMovieListsRepository implements MovieListsRepository {
 
   @override
   Future<int> countMovies(MovieList list) {
-    final field = ShelfMovieModel.listOrderField(list.id);
+    final field = ShelfTitleModel.listOrderField(list.id);
     return _count(
       (uid) => _lists.countMoviesOnServer(uid, field),
       (uid) => _lists.countMoviesInCache(uid, field),
@@ -158,18 +158,18 @@ class FirestoreMovieListsRepository implements MovieListsRepository {
   });
 
   @override
-  Future<void> addToList(MovieCopy copy, MovieList list) => _write(
-    (uid) => _movies.mergeMovie(
+  Future<void> addToList(TitleCopy copy, MovieList list) => _write(
+    (uid) => _movies.mergeTitle(
       uid,
-      copy.movieId,
-      ShelfMovieModel.addToListFields(copy, list.id),
+      copy.titleId,
+      ShelfTitleModel.addToListFields(copy, list.id),
     ),
   );
 
   @override
-  Future<void> removeFromList(ShelfMovie movie, MovieList list) =>
+  Future<void> removeFromList(ShelfTitle movie, MovieList list) =>
       _write((uid) {
-        final movieId = movie.copy.movieId;
+        final movieId = movie.copy.titleId;
         if (!movie.staysWithoutList(list.id)) return _delete(uid, movieId);
         return _removeKey(uid, movie, list.id);
       });
@@ -179,13 +179,13 @@ class FirestoreMovieListsRepository implements MovieListsRepository {
   /// ou mudariam duas chaves): apagar levaria as marcas, a nota e o dia. O
   /// filme é relido do servidor, e a escrita, refeita com ele (`/revisar` da
   /// sessão 029).
-  Future<void> _removeKey(String uid, ShelfMovie movie, String listId) async {
-    final movieId = movie.copy.movieId;
+  Future<void> _removeKey(String uid, ShelfTitle movie, String listId) async {
+    final movieId = movie.copy.titleId;
     try {
-      await _movies.updateMovie(
+      await _movies.updateTitle(
         uid,
         movieId,
-        ShelfMovieModel.removeFromListFields(movie, listId),
+        ShelfTitleModel.removeFromListFields(movie, listId),
       );
     } on FirebaseException catch (e) {
       switch (e.code) {
@@ -205,10 +205,10 @@ class FirestoreMovieListsRepository implements MovieListsRepository {
     String listId,
   ) async {
     final fields = await _step(_lists.fetchMovieFromServer(uid, movieId));
-    final ShelfMovie fresh;
+    final ShelfTitle fresh;
     try {
-      switch (ShelfMovieModel.fromDocument(movieId, fields)) {
-        case OnShelf(:final movie) when movie.isInList(listId):
+      switch (ShelfTitleModel.fromDocument(movieId, fields)) {
+        case OnShelf(title: final movie) when movie.isInList(listId):
           fresh = movie;
         case _:
           // O filme já saiu da lista, ou do servidor.
@@ -219,16 +219,16 @@ class FirestoreMovieListsRepository implements MovieListsRepository {
       return _delete(uid, movieId);
     }
     if (!fresh.staysWithoutList(listId)) return _delete(uid, movieId);
-    await _movies.updateMovie(
+    await _movies.updateTitle(
       uid,
       movieId,
-      ShelfMovieModel.removeFromListFields(fresh, listId),
+      ShelfTitleModel.removeFromListFields(fresh, listId),
     );
   }
 
   Future<void> _delete(String uid, int movieId) async {
     try {
-      await _movies.deleteMovie(uid, movieId);
+      await _movies.deleteTitle(uid, movieId);
     } on FirebaseException catch (e) {
       if (e.code != 'not-found') rethrow;
     }
@@ -238,7 +238,7 @@ class FirestoreMovieListsRepository implements MovieListsRepository {
   /// voltar vazia, e só então apaga a lista (decisão 019).
   @override
   Future<void> deleteList(MovieList list) => _write((uid) async {
-    final field = ShelfMovieModel.listOrderField(list.id);
+    final field = ShelfTitleModel.listOrderField(list.id);
     while (true) {
       final documents = await _step(
         _lists.fetchMoviesFromServer(uid, field, batchSize),
@@ -264,12 +264,12 @@ class FirestoreMovieListsRepository implements MovieListsRepository {
       throw const UnexpectedFailure('lista: id de filme fora das regras');
     }
     try {
-      if (ShelfMovieModel.fromDocument(movieId, document.fields) case OnShelf(
-        :final movie,
+      if (ShelfTitleModel.fromDocument(movieId, document.fields) case OnShelf(
+        title: final movie,
       ) when movie.staysWithoutList(listId)) {
         return UpdateMovieInBatch(
           movieId,
-          ShelfMovieModel.removeFromListFields(movie, listId),
+          ShelfTitleModel.removeFromListFields(movie, listId),
         );
       }
     } on FormatException {

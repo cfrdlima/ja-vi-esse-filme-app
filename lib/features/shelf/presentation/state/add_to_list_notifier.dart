@@ -4,9 +4,9 @@ import 'package:flutter/foundation.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/list_name.dart';
-import '../../domain/entities/movie_copy.dart';
 import '../../domain/entities/movie_list.dart';
 import '../../domain/entities/shelf_entry.dart';
+import '../../domain/entities/title_copy.dart';
 import '../../domain/repositories/movie_lists_repository.dart';
 import '../../domain/usecases/add_movie_to_list.dart';
 import '../../domain/usecases/create_movie_list.dart';
@@ -34,7 +34,7 @@ class AddToListNotifier extends ChangeNotifier {
   final MovieListsRepository _lists;
   final CreateMovieList _createList;
   final AddMovieToList _addMovie;
-  final MovieCopy _copy;
+  final TitleCopy _copy;
   final ValueListenable<ShelfEntry?> _entry;
   StreamSubscription<List<MovieList>>? _listsSubscription;
 
@@ -103,7 +103,9 @@ class AddToListNotifier extends ChangeNotifier {
     _optimistic.remove(list.id);
     _failure = _asFailure(error);
     _failedToggle = null;
-    if (_entry.value case OnShelf(:final movie) when movie.isInList(list.id)) {
+    if (_entry.value case OnShelf(
+      title: final movie,
+    ) when movie.isInList(list.id)) {
       unawaited(
         _lists.removeFromList(movie, list).then<void>((_) {}, onError: (_) {}),
       );
@@ -142,7 +144,9 @@ class AddToListNotifier extends ChangeNotifier {
     final Future<void> write;
     if (wanted) {
       write = _addMovie(_copy, list, current: entry);
-    } else if (entry case OnShelf(:final movie) when movie.isInList(list.id)) {
+    } else if (entry case OnShelf(
+      title: final movie,
+    ) when movie.isInList(list.id)) {
       write = _lists.removeFromList(movie, list);
     } else {
       // Tirar o que a Estante ainda não confirmou deixaria o pedido de pôr
@@ -167,7 +171,7 @@ class AddToListNotifier extends ChangeNotifier {
   }
 
   bool _isConfirmedIn(String listId) => switch (_entry.value) {
-    OnShelf(:final movie) => movie.isInList(listId),
+    OnShelf(title: final movie) => movie.isInList(listId),
     _ => false,
   };
 

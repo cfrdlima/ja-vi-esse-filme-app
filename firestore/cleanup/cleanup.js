@@ -104,7 +104,7 @@ export function formatReport({ projectId, dryRun, orphanUsers, needsConfirmation
     lines.push('Cópias vencidas: a etapa não terminou.');
   } else {
     lines.push(
-      `Cópias vencidas: ${copies.expired} (renovadas: ${copies.renewed}, filmes apagados: ${copies.removed}, ` +
+      `Cópias vencidas: ${copies.expired} (renovadas: ${copies.renewed}, filmes e séries apagados: ${copies.removed}, ` +
         `falhas: ${copies.failed}, sem título no TMDB: ${copies.noTitle}, puladas: ${copies.skipped})`,
     );
     if (copies.stopped) lines.push(STOP_MESSAGES[copies.stopped]);

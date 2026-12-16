@@ -15,7 +15,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../movies/domain/entities/movie.dart';
 import '../../../movies/presentation/widgets/movie_poster.dart';
 import '../../../movies/presentation/widgets/poster_hero.dart';
-import '../../domain/entities/shelf_movie.dart';
+import '../../domain/entities/shelf_title.dart';
 import '../state/shelf_tab_notifier.dart';
 import '../state/shelf_tab_state.dart';
 
@@ -47,7 +47,7 @@ class ShelfMoviesView extends StatelessWidget {
 
   /// O toque longo num pôster, também oferecido ao leitor de tela como a
   /// ação [longPressLabel].
-  final ValueChanged<ShelfMovie>? onLongPress;
+  final ValueChanged<ShelfTitle>? onLongPress;
   final String? longPressLabel;
 
   @override
@@ -156,7 +156,7 @@ class _ShelfGridState extends State<_ShelfGrid> {
             gridDelegate: PosterGrid.delegate(tokens),
             itemCount: movies.length,
             itemBuilder: (_, index) => ListenableBuilder(
-              key: ValueKey(movies[index].copy.movieId),
+              key: ValueKey(movies[index].copy.titleId),
               listenable: view.heroListenable ?? const _NeverChanges(),
               builder: (context, _) => _ShelfPoster(
                 movie: movies[index],
@@ -181,7 +181,7 @@ class _ShelfPoster extends StatelessWidget {
     required this.withHero,
   });
 
-  final ShelfMovie movie;
+  final ShelfTitle movie;
   final ShelfMoviesView view;
   final bool withHero;
 
@@ -193,25 +193,25 @@ class _ShelfPoster extends StatelessWidget {
     final expired = movie.isCopyExpired(DateTime.now().toUtc());
     final shown = expired
         ? Movie(
-            id: copy.movieId,
+            id: copy.titleId,
             title: AppLocalizations.of(context).shelfCopyUpdating,
           )
         : Movie(
-            id: copy.movieId,
+            id: copy.titleId,
             title: copy.title,
             posterPath: copy.posterPath,
           );
     final poster = MoviePoster(
       movie: shown,
       onTap: () => context.go(
-        view.detailsPath(copy.movieId),
+        view.detailsPath(copy.titleId),
         // Os Detalhes mostram o `extra` antes de o TMDB responder; a cópia
         // vencida não vai.
         extra: expired ? null : shown,
       ),
     );
     final shownPoster = withHero
-        ? PosterHero(movieId: copy.movieId, child: poster)
+        ? PosterHero(movieId: copy.titleId, child: poster)
         : poster;
     final onLongPress = view.onLongPress;
     if (onLongPress == null) return shownPoster;

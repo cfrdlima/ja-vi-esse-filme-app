@@ -84,7 +84,7 @@ describe('relatório da limpeza mensal', () => {
       'Limpeza mensal do Firestore — projeto meu-projeto',
       'Dados sem conta apagados: 2 users/{uid}',
       'Chaves de lista sem lista tiradas: 2, em 2 filmes (filmes apagados: 1)',
-      'Cópias vencidas: 6 (renovadas: 3, filmes apagados: 1, falhas: 1, sem título no TMDB: 1, puladas: 0)',
+      'Cópias vencidas: 6 (renovadas: 3, filmes e séries apagados: 1, falhas: 1, sem título no TMDB: 1, puladas: 0)',
     ].join('\n'));
   });
 
@@ -156,6 +156,14 @@ describe('limpeza mensal completa', () => {
       { requested, movies: await movieIds(db, 'sem-conta') },
       { requested: [], movies: [] },
     );
+  });
+
+  test('deve apagar as séries sem conta', async () => {
+    await addMovie('users/sem-conta/series/1396');
+
+    await runCleanup({ auth, db, source: { fetchCopy: async () => assert.fail() }, dryRun: false });
+
+    assert.equal((await db.doc('users/sem-conta/series/1396').get()).exists, false);
   });
 
   test('deve juntar as contagens das duas etapas', async () => {

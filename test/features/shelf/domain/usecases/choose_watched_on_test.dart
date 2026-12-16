@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/watched_on.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/usecases/choose_watched_on.dart';
 
@@ -15,8 +15,8 @@ void main() {
   final today = WatchedOn(year: 2026, month: 11, day: 18);
   final watchedAt = DateTime(2026, 11, 10, 20);
 
-  ShelfMovie watched({WatchedOn? watchedOn}) => ShelfMovie(
-    copy: MovieCopy(movieId: 550, title: 'Clube da Luta'),
+  ShelfTitle watched({WatchedOn? watchedOn}) => ShelfTitle(
+    copy: TitleCopy(titleId: 550, title: 'Clube da Luta'),
     cachedAt: watchedAt,
     marks: {ShelfMark.watched: watchedAt},
     watchedOn: watchedOn,

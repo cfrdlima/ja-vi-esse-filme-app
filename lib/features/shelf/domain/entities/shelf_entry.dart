@@ -1,12 +1,12 @@
-import 'shelf_movie.dart';
+import 'shelf_title.dart';
 
-/// Se um filme está na Estante. É estado explícito, e não `ShelfMovie?`,
+/// Se um filme ou uma série está na Estante. É estado explícito, e não `ShelfTitle?`,
 /// para a UI tratar os dois casos com `switch` exaustivo (CLAUDE.md).
 sealed class ShelfEntry {
   const ShelfEntry();
 }
 
-/// O filme não tem nenhuma marca: não há documento.
+/// Sem nenhuma marca nem lista: não há documento.
 final class NotOnShelf extends ShelfEntry {
   const NotOnShelf();
 
@@ -19,13 +19,13 @@ final class NotOnShelf extends ShelfEntry {
 }
 
 final class OnShelf extends ShelfEntry {
-  const OnShelf(this.movie);
+  const OnShelf(this.title);
 
-  final ShelfMovie movie;
-
-  @override
-  bool operator ==(Object other) => other is OnShelf && other.movie == movie;
+  final ShelfTitle title;
 
   @override
-  int get hashCode => movie.hashCode;
+  bool operator ==(Object other) => other is OnShelf && other.title == title;
+
+  @override
+  int get hashCode => title.hashCode;
 }

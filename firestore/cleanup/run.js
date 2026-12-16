@@ -25,7 +25,8 @@ const source = dryRun ? null : createTmdbCopySource({ token: tmdbToken, fetch: g
 try {
   const result = await runCleanup({ auth: getAuth(app), db: getFirestore(app), source, dryRun, confirmOrphans });
   console.log(formatReport({ projectId, dryRun, ...result }));
-  // Um filme sem título no TMDB não é falha da execução: ele volta todo mês.
+  // Um filme ou uma série sem título no TMDB não é falha da execução: volta
+  // todo mês.
   if (result.copies.failed > 0 || result.copies.stopped) process.exitCode = 1;
 } catch (error) {
   if (error.partialReport) console.log(formatReport({ projectId, dryRun, ...error.partialReport }));

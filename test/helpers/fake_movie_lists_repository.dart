@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/list_name.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_list.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_page.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/movie_lists_repository.dart';
 
 /// Uma escrita pendente, como o Firestore offline: o teste completa quando
@@ -16,10 +16,10 @@ final class FakeListWrite {
   final MovieList list;
 
   /// A cópia do `addToList`.
-  final MovieCopy? copy;
+  final TitleCopy? copy;
 
   /// O filme do `removeFromList`.
-  final ShelfMovie? movie;
+  final ShelfTitle? movie;
 
   final _completer = Completer<void>();
 
@@ -48,8 +48,8 @@ class FakeMovieListsRepository implements MovieListsRepository {
   Future<void> _write(
     ListWriteKind kind,
     MovieList list, {
-    MovieCopy? copy,
-    ShelfMovie? movie,
+    TitleCopy? copy,
+    ShelfTitle? movie,
   }) {
     final write = FakeListWrite._(kind, list: list, copy: copy, movie: movie);
     writes.add(write);
@@ -85,11 +85,11 @@ class FakeMovieListsRepository implements MovieListsRepository {
   Future<void> deleteList(MovieList list) => _write(ListWriteKind.delete, list);
 
   @override
-  Future<void> addToList(MovieCopy copy, MovieList list) =>
+  Future<void> addToList(TitleCopy copy, MovieList list) =>
       _write(ListWriteKind.add, list, copy: copy);
 
   @override
-  Future<void> removeFromList(ShelfMovie movie, MovieList list) =>
+  Future<void> removeFromList(ShelfTitle movie, MovieList list) =>
       _write(ListWriteKind.remove, list, movie: movie);
 
   final List<StreamController<List<MovieList>>> _listWatches = [];

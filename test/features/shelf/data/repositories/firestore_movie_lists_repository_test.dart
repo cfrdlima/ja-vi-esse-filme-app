@@ -8,13 +8,13 @@ import 'package:ja_vi_esse_filme/core/firestore/user_data_write_lock.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/gateways/movie_lists_gateway.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/gateways/shelf_gateway.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/models/movie_list_model.dart';
-import 'package:ja_vi_esse_filme/features/shelf/data/models/shelf_movie_model.dart';
+import 'package:ja_vi_esse_filme/features/shelf/data/models/shelf_title_model.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/repositories/firestore_movie_lists_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/list_name.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_list.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 
 const _terrorId = 'Lst0aBcDeFgHiJkLmNoP';
 const _comedyId = 'Lst1aBcDeFgHiJkLmNoP';
@@ -143,7 +143,7 @@ class _FakeMoviesGateway implements ShelfGateway {
   Object? firstUpdateFailure;
 
   @override
-  Stream<Map<String, Object?>> watchMovie(String uid, int movieId) =>
+  Stream<Map<String, Object?>> watchTitle(String uid, int movieId) =>
       const Stream.empty();
 
   @override
@@ -157,7 +157,7 @@ class _FakeMoviesGateway implements ShelfGateway {
   }
 
   @override
-  Future<void> mergeMovie(
+  Future<void> mergeTitle(
     String uid,
     int movieId,
     Map<String, FieldWrite> fields,
@@ -167,7 +167,7 @@ class _FakeMoviesGateway implements ShelfGateway {
   }
 
   @override
-  Future<void> updateMovie(
+  Future<void> updateTitle(
     String uid,
     int movieId,
     Map<String, FieldWrite> fields,
@@ -182,7 +182,7 @@ class _FakeMoviesGateway implements ShelfGateway {
   }
 
   @override
-  Future<void> deleteMovie(String uid, int movieId) async {
+  Future<void> deleteTitle(String uid, int movieId) async {
     calls.add('delete $uid $movieId');
   }
 
@@ -203,11 +203,11 @@ void main() {
   late FirestoreMovieListsRepository repository;
 
   final terror = MovieList(id: _terrorId, name: ListName('Terror'));
-  final copy = MovieCopy(movieId: 550, title: 'Clube da Luta');
+  final copy = TitleCopy(titleId: 550, title: 'Clube da Luta');
   final at = DateTime.utc(2026, 11, 2);
 
-  ShelfMovie movieIn(Set<String> listIds, {Set<ShelfMark> marks = const {}}) =>
-      ShelfMovie(
+  ShelfTitle movieIn(Set<String> listIds, {Set<ShelfMark> marks = const {}}) =>
+      ShelfTitle(
         copy: copy,
         cachedAt: at,
         marks: {for (final mark in marks) mark: at},
@@ -354,7 +354,7 @@ void main() {
       await repository.countMovies(terror);
 
       expect(listsGateway.calls, [
-        'count server ${ShelfMovieModel.listOrderField(_terrorId)}',
+        'count server ${ShelfTitleModel.listOrderField(_terrorId)}',
       ]);
     });
 
@@ -433,7 +433,7 @@ void main() {
       await pumpEventQueue();
 
       expect(moviesGateway.calls, [
-        'shelf ${ShelfMovieModel.listOrderField(_terrorId)} 20',
+        'shelf ${ShelfTitleModel.listOrderField(_terrorId)} 20',
       ]);
       await subscription.cancel();
     });
@@ -447,7 +447,7 @@ void main() {
 
       moviesGateway.shelf.add(documents);
 
-      expect(await emitted, ShelfMovieModel.pageFrom(documents, limit: 20));
+      expect(await emitted, ShelfTitleModel.pageFrom(documents, limit: 20));
     });
 
     test('deve recusar o limite menor que 1', () {
@@ -461,7 +461,7 @@ void main() {
 
       expect(
         moviesGateway.lastFields,
-        ShelfMovieModel.addToListFields(copy, _terrorId),
+        ShelfTitleModel.addToListFields(copy, _terrorId),
       );
     });
 
@@ -478,7 +478,7 @@ void main() {
 
       expect(
         moviesGateway.lastFields,
-        ShelfMovieModel.removeFromListFields(movie, _terrorId),
+        ShelfTitleModel.removeFromListFields(movie, _terrorId),
       );
     });
 
@@ -615,7 +615,7 @@ void main() {
 
       expect(
         listsGateway.calls.first,
-        'fetch ${ShelfMovieModel.listOrderField(_terrorId)} 500',
+        'fetch ${ShelfTitleModel.listOrderField(_terrorId)} 500',
       );
     });
 
@@ -633,7 +633,7 @@ void main() {
         expect(listsGateway.committed.single, [
           const UpdateMovieInBatch(550, {'lists': DeleteField()}),
           UpdateMovieInBatch(551, {
-            ShelfMovieModel.listOrderField(_terrorId): const DeleteField(),
+            ShelfTitleModel.listOrderField(_terrorId): const DeleteField(),
           }),
           const DeleteMovieInBatch(552),
         ]);
@@ -662,9 +662,9 @@ void main() {
       await repository.deleteList(terror);
 
       expect(listsGateway.calls, [
-        'fetch ${ShelfMovieModel.listOrderField(_terrorId)} 500',
+        'fetch ${ShelfTitleModel.listOrderField(_terrorId)} 500',
         'commit 1',
-        'fetch ${ShelfMovieModel.listOrderField(_terrorId)} 500',
+        'fetch ${ShelfTitleModel.listOrderField(_terrorId)} 500',
         'delete alice $_terrorId',
       ]);
     });

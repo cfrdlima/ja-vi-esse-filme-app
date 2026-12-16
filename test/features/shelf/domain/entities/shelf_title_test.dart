@@ -1,19 +1,19 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/watched_on.dart';
 
 void main() {
-  final copy = MovieCopy(movieId: 550, title: 'Clube da Luta');
+  final copy = TitleCopy(titleId: 550, title: 'Clube da Luta');
   final cachedAt = DateTime.utc(2026, 11, 1);
   final watchedAt = DateTime.utc(2026, 11, 2);
 
-  ShelfMovie movieWith(Map<ShelfMark, DateTime> marks) =>
-      ShelfMovie(copy: copy, cachedAt: cachedAt, marks: marks);
+  ShelfTitle movieWith(Map<ShelfMark, DateTime> marks) =>
+      ShelfTitle(copy: copy, cachedAt: cachedAt, marks: marks);
 
-  group('ShelfMovie', () {
+  group('ShelfTitle', () {
     test('deve recusar um filme sem nenhuma marca', () {
       expect(() => movieWith({}), throwsArgumentError);
     });
@@ -69,7 +69,7 @@ void main() {
 
     test('deve considerar a cópia vencida com 180 dias, antes dos 6 meses', () {
       final movie = movieWith({ShelfMark.watched: watchedAt});
-      final now = cachedAt.add(ShelfMovie.copyMaxAge);
+      final now = cachedAt.add(ShelfTitle.copyMaxAge);
 
       expect(movie.isCopyExpired(now), isTrue);
     });
@@ -83,7 +83,7 @@ void main() {
       });
 
       test('deve guardar a nota do filme assistido', () {
-        final movie = ShelfMovie(
+        final movie = ShelfTitle(
           copy: copy,
           cachedAt: cachedAt,
           marks: {ShelfMark.watched: watchedAt},
@@ -94,7 +94,7 @@ void main() {
       });
 
       test('deve guardar o dia em que o filme foi assistido', () {
-        final movie = ShelfMovie(
+        final movie = ShelfTitle(
           copy: copy,
           cachedAt: cachedAt,
           marks: {ShelfMark.watched: watchedAt},
@@ -106,7 +106,7 @@ void main() {
 
       test('deve recusar a nota sem a marca Assistido', () {
         expect(
-          () => ShelfMovie(
+          () => ShelfTitle(
             copy: copy,
             cachedAt: cachedAt,
             marks: {ShelfMark.favorite: watchedAt},
@@ -118,7 +118,7 @@ void main() {
 
       test('deve recusar o dia sem a marca Assistido', () {
         expect(
-          () => ShelfMovie(
+          () => ShelfTitle(
             copy: copy,
             cachedAt: cachedAt,
             marks: {ShelfMark.favorite: watchedAt},
@@ -129,7 +129,7 @@ void main() {
       });
 
       test('deve dizer que tirar o Assistido apaga a nota', () {
-        final movie = ShelfMovie(
+        final movie = ShelfTitle(
           copy: copy,
           cachedAt: cachedAt,
           marks: {ShelfMark.watched: watchedAt, ShelfMark.favorite: watchedAt},
@@ -140,7 +140,7 @@ void main() {
       });
 
       test('deve dizer que tirar o Assistido apaga o dia', () {
-        final movie = ShelfMovie(
+        final movie = ShelfTitle(
           copy: copy,
           cachedAt: cachedAt,
           marks: {ShelfMark.watched: watchedAt},
@@ -160,7 +160,7 @@ void main() {
       );
 
       test('não deve dizer que tirar o Favorito apaga a nota', () {
-        final movie = ShelfMovie(
+        final movie = ShelfTitle(
           copy: copy,
           cachedAt: cachedAt,
           marks: {ShelfMark.watched: watchedAt, ShelfMark.favorite: watchedAt},
@@ -171,7 +171,7 @@ void main() {
       });
 
       test('deve ser diferente de outro filme com outra nota', () {
-        ShelfMovie rated(Rating rating) => ShelfMovie(
+        ShelfTitle rated(Rating rating) => ShelfTitle(
           copy: copy,
           cachedAt: cachedAt,
           marks: {ShelfMark.watched: watchedAt},
@@ -182,7 +182,7 @@ void main() {
       });
 
       test('deve ser diferente de outro filme com outro dia', () {
-        ShelfMovie watchedOnDay(int day) => ShelfMovie(
+        ShelfTitle watchedOnDay(int day) => ShelfTitle(
           copy: copy,
           cachedAt: cachedAt,
           marks: {ShelfMark.watched: watchedAt},
@@ -205,10 +205,10 @@ void main() {
       const comedy = 'Lst1aBcDeFgHiJkLmNoP';
       final addedAt = DateTime.utc(2026, 11, 3);
 
-      ShelfMovie inLists(
+      ShelfTitle inLists(
         Map<String, DateTime> lists, {
         Map<ShelfMark, DateTime> marks = const {},
-      }) => ShelfMovie(
+      }) => ShelfTitle(
         copy: copy,
         cachedAt: cachedAt,
         marks: marks,

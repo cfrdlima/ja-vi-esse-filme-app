@@ -6,10 +6,10 @@ import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/sign_in_outcome.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_notifier.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/widgets/sign_in_sheet.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/state/shelf_marks_notifier.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/widgets/shelf_marks_bar.dart';
 import 'package:provider/provider.dart';
@@ -25,7 +25,7 @@ void main() {
   late ShelfMarksNotifier marks;
 
   final ana = AppUser(uid: 'ana123', displayName: 'Ana');
-  final copy = MovieCopy(movieId: 550, title: 'Clube da Luta');
+  final copy = TitleCopy(titleId: 550, title: 'Clube da Luta');
 
   setUp(() {
     shelf = FakeShelfRepository();
@@ -76,7 +76,7 @@ void main() {
       on.isEmpty
           ? const NotOnShelf()
           : OnShelf(
-              ShelfMovie(
+              ShelfTitle(
                 copy: copy,
                 cachedAt: DateTime.utc(2026, 11),
                 marks: {for (final m in on) m: DateTime.utc(2026, 11)},

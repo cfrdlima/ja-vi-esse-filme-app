@@ -20,7 +20,7 @@ import '../widgets/shelf_tab.dart';
 /// A aba Estante (override `estante.md`): sem conta, o convite para entrar;
 /// com conta, as abas Assistidos, Quero assistir, Favoritos e Listas
 /// (decisão 019). Lê do contexto o `SessionNotifier`, o `ShelfRepository`,
-/// o `MovieListsRepository`, o `AuthRepository` e o `MovieCopySource`.
+/// o `MovieListsRepository`, o `AuthRepository` e o `TitleCopySource`.
 class ShelfScreen extends StatelessWidget {
   const ShelfScreen({super.key});
 

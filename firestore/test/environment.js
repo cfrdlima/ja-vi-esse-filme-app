@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { describe } from 'node:test';
 import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import { serverTimestamp } from 'firebase/firestore';
 
@@ -44,4 +45,12 @@ export const OTHER_LIST_ID = 'Lst1aBcDeFgHiJkLmNoP';
 
 export function listIdAt(index) {
   return `Lst${String(index).padStart(17, '0')}`;
+}
+
+// Filmes e séries têm o mesmo documento, menos o campo lists, que é só dos
+// filmes (decisão 026): os mesmos testes rodam nas duas coleções.
+export function describeShelf(title, suite) {
+  for (const name of ['movies', 'series']) {
+    describe(`${name}: ${title}`, () => suite(name));
+  }
 }

@@ -5,11 +5,11 @@ import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/paging/paged_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_page.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/movie_copy_source.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/repositories/title_copy_source.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/usecases/expired_copy_renewer.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/state/shelf_tab_notifier.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/state/shelf_tab_state.dart';
@@ -17,27 +17,27 @@ import 'package:ja_vi_esse_filme/features/shelf/presentation/state/shelf_tab_sta
 import '../../../../helpers/fake_shelf_repository.dart';
 
 /// Responde na hora com uma cópia nova e grava os pedidos.
-class _CopySource implements MovieCopySource {
+class _CopySource implements TitleCopySource {
   final List<int> requestedIds = [];
 
   @override
-  Future<MovieCopy> fetchCopy(int movieId) async {
+  Future<TitleCopy> fetchCopy(int movieId) async {
     requestedIds.add(movieId);
-    return MovieCopy(movieId: movieId, title: 'Novo $movieId');
+    return TitleCopy(titleId: movieId, title: 'Novo $movieId');
   }
 }
 
 /// Fica pendente até o teste responder.
 class _PendingCopySource extends _CopySource {
-  final _answer = Completer<MovieCopy>();
+  final _answer = Completer<TitleCopy>();
 
   @override
-  Future<MovieCopy> fetchCopy(int movieId) {
+  Future<TitleCopy> fetchCopy(int movieId) {
     requestedIds.add(movieId);
     return _answer.future;
   }
 
-  void answer() => _answer.complete(MovieCopy(movieId: 7, title: 'Novo 7'));
+  void answer() => _answer.complete(TitleCopy(titleId: 7, title: 'Novo 7'));
 }
 
 void main() {
@@ -51,14 +51,14 @@ void main() {
   final ana = AppUser(uid: 'ana123', displayName: 'Ana');
   final bia = AppUser(uid: 'bia456', displayName: 'Bia');
 
-  ShelfMovie movie(int id, {DateTime? cachedAt}) => ShelfMovie(
-    copy: MovieCopy(movieId: id, title: 'Filme $id'),
+  ShelfTitle movie(int id, {DateTime? cachedAt}) => ShelfTitle(
+    copy: TitleCopy(titleId: id, title: 'Filme $id'),
     cachedAt: cachedAt ?? now,
     marks: {ShelfMark.watchlist: now},
   );
 
   ShelfPage page(List<int> ids, {bool hasMore = false}) =>
-      ShelfPage(movies: [for (final id in ids) movie(id)], hasMore: hasMore);
+      ShelfPage(titles: [for (final id in ids) movie(id)], hasMore: hasMore);
 
   ShelfTabReady ready() => switch (notifier.state) {
     final ShelfTabReady state => state,
@@ -182,7 +182,7 @@ void main() {
 
         await emitPage(page([2, 1]));
 
-        expect(ready().movies.map((m) => m.copy.movieId), [2, 1]);
+        expect(ready().movies.map((m) => m.copy.titleId), [2, 1]);
       });
 
       test('deve ficar vazia sem filmes na marca', () async {
@@ -439,12 +439,12 @@ void main() {
 
         await emitPage(
           ShelfPage(
-            movies: [movie(7, cachedAt: now.subtract(ShelfMovie.copyMaxAge))],
+            titles: [movie(7, cachedAt: now.subtract(ShelfTitle.copyMaxAge))],
             hasMore: false,
           ),
         );
 
-        expect(shelf.renewedCopies.single.movieId, 7);
+        expect(shelf.renewedCopies.single.titleId, 7);
       });
 
       test('não deve renovar a cópia dentro do prazo', () async {
@@ -463,7 +463,7 @@ void main() {
         await signInAs(ana);
         shelf.emitShelf(
           ShelfPage(
-            movies: [movie(7, cachedAt: now.subtract(ShelfMovie.copyMaxAge))],
+            titles: [movie(7, cachedAt: now.subtract(ShelfTitle.copyMaxAge))],
             hasMore: false,
           ),
         );

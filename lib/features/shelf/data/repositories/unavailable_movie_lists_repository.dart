@@ -1,9 +1,9 @@
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/list_name.dart';
-import '../../domain/entities/movie_copy.dart';
 import '../../domain/entities/movie_list.dart';
-import '../../domain/entities/shelf_movie.dart';
 import '../../domain/entities/shelf_page.dart';
+import '../../domain/entities/shelf_title.dart';
+import '../../domain/entities/title_copy.dart';
 import '../../domain/repositories/movie_lists_repository.dart';
 
 /// As listas quando o Firebase não subiu, como a
@@ -42,11 +42,11 @@ final class UnavailableMovieListsRepository implements MovieListsRepository {
       throw const SignInRequiredFailure();
 
   @override
-  Future<void> addToList(MovieCopy copy, MovieList list) async =>
+  Future<void> addToList(TitleCopy copy, MovieList list) async =>
       throw const SignInRequiredFailure();
 
   @override
-  Future<void> removeFromList(ShelfMovie movie, MovieList list) async =>
+  Future<void> removeFromList(ShelfTitle movie, MovieList list) async =>
       throw const SignInRequiredFailure();
 
   /// Os streams daqui já nascem com erro: não há o que fechar.

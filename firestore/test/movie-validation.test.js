@@ -1,4 +1,4 @@
-import { after, before, beforeEach, describe, test } from 'node:test';
+import { after, before, beforeEach, test } from 'node:test';
 import { assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
 import {
   deleteField,
@@ -11,12 +11,13 @@ import {
   MOVIE_ID,
   OWNER_UID,
   createTestEnvironment,
+  describeShelf,
   googleContext,
   validMovie,
 } from './environment.js';
 
 // Formato do documento da decisão 013.
-describe('validação do documento do filme', () => {
+describeShelf('validação do documento da Estante', (shelf) => {
   let testEnv;
 
   before(async () => {
@@ -33,7 +34,7 @@ describe('validação do documento do filme', () => {
 
   function movieRef(movieId) {
     const db = googleContext(testEnv, OWNER_UID).firestore();
-    return doc(db, 'users', OWNER_UID, 'movies', movieId);
+    return doc(db, 'users', OWNER_UID, shelf, movieId);
   }
 
   function without(movie, key) {
@@ -41,23 +42,23 @@ describe('validação do documento do filme', () => {
     return rest;
   }
 
-  test('deve negar um movieId que não é número', async () => {
+  test('deve negar um id que não é número', async () => {
     await assertFails(setDoc(movieRef('abc'), validMovie()));
   });
 
-  test('deve negar um movieId com zero à esquerda', async () => {
+  test('deve negar um id com zero à esquerda', async () => {
     await assertFails(setDoc(movieRef('0550'), validMovie()));
   });
 
-  test('deve negar um movieId com mais de 10 dígitos', async () => {
+  test('deve negar um id com mais de 10 dígitos', async () => {
     await assertFails(setDoc(movieRef('12345678901'), validMovie()));
   });
 
-  test('deve aceitar um filme com uma marca e a cópia do TMDB', async () => {
+  test('deve aceitar um título com uma marca e a cópia do TMDB', async () => {
     await assertSucceeds(setDoc(movieRef(MOVIE_ID), validMovie()));
   });
 
-  test('deve aceitar um filme com as três marcas', async () => {
+  test('deve aceitar um título com as três marcas', async () => {
     const movie = {
       ...validMovie(),
       watchlistAt: serverTimestamp(),
@@ -67,13 +68,13 @@ describe('validação do documento do filme', () => {
     await assertSucceeds(setDoc(movieRef(MOVIE_ID), movie));
   });
 
-  test('deve aceitar um filme sem posterPath', async () => {
+  test('deve aceitar um título sem posterPath', async () => {
     const movie = without(validMovie(), 'posterPath');
 
     await assertSucceeds(setDoc(movieRef(MOVIE_ID), movie));
   });
 
-  test('deve negar um filme sem nenhuma marca', async () => {
+  test('deve negar um título sem nenhuma marca', async () => {
     const movie = without(validMovie(), 'watchedAt');
 
     await assertFails(setDoc(movieRef(MOVIE_ID), movie));
@@ -91,13 +92,13 @@ describe('validação do documento do filme', () => {
     await assertFails(setDoc(movieRef(MOVIE_ID), movie));
   });
 
-  test('deve negar um filme sem title', async () => {
+  test('deve negar um título sem title', async () => {
     const movie = without(validMovie(), 'title');
 
     await assertFails(setDoc(movieRef(MOVIE_ID), movie));
   });
 
-  test('deve negar um filme sem cachedAt', async () => {
+  test('deve negar um título sem cachedAt', async () => {
     const movie = without(validMovie(), 'cachedAt');
 
     await assertFails(setDoc(movieRef(MOVIE_ID), movie));

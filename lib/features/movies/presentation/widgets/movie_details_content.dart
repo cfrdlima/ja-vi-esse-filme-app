@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/details/details_content.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../shelf/domain/entities/movie_copy.dart';
+import '../../../shelf/domain/entities/title_copy.dart';
 import '../../../shelf/presentation/widgets/shelf_marks_section.dart';
 import '../../domain/entities/movie_details.dart';
 import '../formatting/movie_format.dart';
@@ -37,7 +37,7 @@ class MovieDetailsContent extends StatelessWidget {
         if (details.releaseDate case final date?) l10n.releaseDate(date),
         if (details.runtime case final runtime?) formatRuntime(l10n, runtime),
       ],
-      marks: MovieCopy.canCopy(movieId: details.id, title: details.title)
+      marks: TitleCopy.canCopy(titleId: details.id, title: details.title)
           ? ShelfMarksSection(
               movieId: details.id,
               title: details.title,

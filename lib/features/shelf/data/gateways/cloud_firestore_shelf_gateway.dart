@@ -1,26 +1,50 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../../../core/firestore/user_collections.dart';
-
+import '../../../../core/media/media_kind.dart';
 import 'firestore_fields.dart';
 import 'shelf_gateway.dart';
 
+/// Abre a subcoleção `collection` de `users/{uid}`.
+typedef OpenUserCollection =
+    CollectionReference<Map<String, dynamic>> Function(
+      String uid,
+      String collection,
+    );
+
 /// O [ShelfGateway] sobre o `cloud_firestore`. Fino de propósito: a regra
 /// fica no model e no repositório, que são testados com fakes (decisão 013).
+/// Cada instância mexe só na coleção do [MediaKind] dela (decisão 026).
 class CloudFirestoreShelfGateway implements ShelfGateway {
-  CloudFirestoreShelfGateway({required this._firestore});
-
-  final FirebaseFirestore _firestore;
-
   // Pelo `doc(uid)`, e não por um caminho montado em texto: o `AppUser` já
   // recusa `uid` com barra (sessão 019).
-  CollectionReference<Map<String, dynamic>> _movies(String uid) => _firestore
-      .collection(UserCollections.users)
-      .doc(uid)
-      .collection(UserCollections.movies);
+  CloudFirestoreShelfGateway({
+    required FirebaseFirestore firestore,
+    required MediaKind kind,
+  }) : this.withCollections(
+         kind: kind,
+         open: (uid, collection) => firestore
+             .collection(UserCollections.users)
+             .doc(uid)
+             .collection(collection),
+       );
 
-  DocumentReference<Map<String, dynamic>> _movie(String uid, int movieId) =>
-      _movies(uid).doc('$movieId');
+  /// Para conferir no teste, sem o plugin, qual coleção cada chamada abre.
+  @visibleForTesting
+  CloudFirestoreShelfGateway.withCollections({
+    required this._kind,
+    required this._open,
+  });
+
+  final MediaKind _kind;
+  final OpenUserCollection _open;
+
+  CollectionReference<Map<String, dynamic>> _titles(String uid) =>
+      _open(uid, UserCollections.titles(_kind));
+
+  DocumentReference<Map<String, dynamic>> _title(String uid, int titleId) =>
+      _titles(uid).doc('$titleId');
 
   /// Só o `orderBy`, sem `where`: o Firestore deixa de fora o documento sem
   /// o campo ordenado, e o `isNotEqualTo: null` da 7.1.0 é ignorado em
@@ -30,7 +54,7 @@ class CloudFirestoreShelfGateway implements ShelfGateway {
     String uid,
     String orderField,
     int limit,
-  ) => _movies(uid)
+  ) => _titles(uid)
       .orderBy(orderField, descending: true)
       .limit(limit)
       .snapshots()
@@ -42,29 +66,29 @@ class CloudFirestoreShelfGateway implements ShelfGateway {
       );
 
   @override
-  Stream<Map<String, Object?>> watchMovie(String uid, int movieId) =>
-      _movie(uid, movieId).snapshots().map(_fieldsOf);
+  Stream<Map<String, Object?>> watchTitle(String uid, int titleId) =>
+      _title(uid, titleId).snapshots().map(_fieldsOf);
 
   @override
-  Future<void> mergeMovie(
+  Future<void> mergeTitle(
     String uid,
-    int movieId,
+    int titleId,
     Map<String, FieldWrite> fields,
-  ) => _movie(
+  ) => _title(
     uid,
-    movieId,
+    titleId,
   ).set(FirestoreFields.write(fields), SetOptions(merge: true));
 
   @override
-  Future<void> updateMovie(
+  Future<void> updateTitle(
     String uid,
-    int movieId,
+    int titleId,
     Map<String, FieldWrite> fields,
-  ) => _movie(uid, movieId).update(FirestoreFields.write(fields));
+  ) => _title(uid, titleId).update(FirestoreFields.write(fields));
 
   @override
-  Future<void> deleteMovie(String uid, int movieId) =>
-      _movie(uid, movieId).delete();
+  Future<void> deleteTitle(String uid, int titleId) =>
+      _title(uid, titleId).delete();
 
   static Map<String, Object?> _fieldsOf(
     DocumentSnapshot<Map<String, dynamic>> snapshot,

@@ -21,7 +21,7 @@ import '../../features/series/presentation/state/series_details_notifier.dart';
 import '../../features/series/presentation/state/series_discover_notifier.dart';
 import '../../features/shelf/data/sources/tmdb_movie_copy_source.dart';
 import '../../features/shelf/domain/entities/movie_list.dart';
-import '../../features/shelf/domain/repositories/movie_copy_source.dart';
+import '../../features/shelf/domain/repositories/title_copy_source.dart';
 import '../../features/shelf/presentation/screens/movie_list_screen.dart';
 import '../../features/shelf/presentation/screens/shelf_screen.dart';
 import 'app_routes.dart';
@@ -81,7 +81,7 @@ GoRouter createAppRouter({
         path: AppRoutes.shelf,
         // A renovação das cópias vencidas busca o filme no mesmo TMDB dos
         // Detalhes (decisão 013).
-        root: Provider<MovieCopySource>(
+        root: Provider<TitleCopySource>(
           create: (_) => TmdbMovieCopySource(movies: movieRepository),
           child: const ShelfScreen(),
         ),
@@ -171,7 +171,7 @@ GoRoute _movieListRoute(MovieRepository movieRepository) => GoRoute(
   path: 'listas/:listId',
   pageBuilder: (_, state) => MaterialPage(
     key: state.pageKey,
-    child: Provider<MovieCopySource>(
+    child: Provider<TitleCopySource>(
       create: (_) => TmdbMovieCopySource(movies: movieRepository),
       child: MovieListScreen(
         // Outra lista é outro notifier, como nos Detalhes.

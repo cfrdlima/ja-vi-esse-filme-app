@@ -1,16 +1,16 @@
-import '../../domain/entities/movie_copy.dart';
 import '../../domain/entities/rating.dart';
 import '../../domain/entities/shelf_entry.dart';
 import '../../domain/entities/shelf_mark.dart';
-import '../../domain/entities/shelf_movie.dart';
 import '../../domain/entities/shelf_page.dart';
+import '../../domain/entities/shelf_title.dart';
+import '../../domain/entities/title_copy.dart';
 import '../../domain/entities/watched_on.dart';
 import '../gateways/shelf_gateway.dart';
 import 'list_id.dart';
 
-/// Converte o documento `users/{uid}/movies/{movieId}` (decisões 013, 018
+/// Converte o documento `users/{uid}/movies/{titleId}` (decisões 013, 018
 /// e 019), já com as datas em `DateTime`, na entidade do domínio.
-abstract final class ShelfMovieModel {
+abstract final class ShelfTitleModel {
   /// O campo de data de cada marca, com o nome usado no `firestore.rules`.
   static String fieldOf(ShelfMark mark) => switch (mark) {
     ShelfMark.watched => 'watchedAt',
@@ -29,8 +29,8 @@ abstract final class ShelfMovieModel {
   /// nenhuma marca nem lista é [NotOnShelf]. A nota ou o dia ilegível, ou
   /// sem a marca Assistido, é ignorado, e também a lista com a chave fora do
   /// formato ou o valor que não é data. Lança [FormatException] sem `title`
-  /// legível, porque sem ele o filme não aparece na Estante.
-  static ShelfEntry fromDocument(int movieId, Map<String, Object?> data) {
+  /// legível, porque sem ele o título não aparece na Estante.
+  static ShelfEntry fromDocument(int titleId, Map<String, Object?> data) {
     final marks = {
       for (final mark in ShelfMark.values)
         if (data[fieldOf(mark)] case final DateTime at) mark: at,
@@ -39,8 +39,8 @@ abstract final class ShelfMovieModel {
     if (marks.isEmpty && lists.isEmpty) return const NotOnShelf();
     final watched = marks.containsKey(ShelfMark.watched);
     return OnShelf(
-      ShelfMovie(
-        copy: _copyOf(movieId, data),
+      ShelfTitle(
+        copy: _copyOf(titleId, data),
         cachedAt: switch (data['cachedAt']) {
           final DateTime at => at,
           _ => _expiredCopy,
@@ -78,22 +78,22 @@ abstract final class ShelfMovieModel {
   /// servidor e regrava a [copy], como o [markFields]. O `merge` mantém as
   /// outras listas.
   static Map<String, FieldWrite> addToListFields(
-    MovieCopy copy,
+    TitleCopy copy,
     String listId,
   ) => {
     _lists: MapFields({_checkedListId(listId): const ServerTime()}),
     ...copyFields(copy),
   };
 
-  /// Atualização que tira o [movie] da lista [listId] quando ele continua no
-  /// documento ([ShelfMovie.staysWithoutList]). Com a última lista, sai o
+  /// Atualização que tira o [title] da lista [listId] quando ele continua no
+  /// documento ([ShelfTitle.staysWithoutList]). Com a última lista, sai o
   /// mapa inteiro, porque as regras recusam o mapa vazio.
   static Map<String, FieldWrite> removeFromListFields(
-    ShelfMovie movie,
+    ShelfTitle title,
     String listId,
   ) {
     final field = listOrderField(listId);
-    if (movie.listIds.every((id) => id == listId)) {
+    if (title.listIds.every((id) => id == listId)) {
       return {_lists: const DeleteField()};
     }
     return {field: const DeleteField()};
@@ -126,15 +126,15 @@ abstract final class ShelfMovieModel {
   }
 
   /// A página de uma aba a partir da consulta com [limit]. Um documento
-  /// ilegível é pulado, para um filme estragado não derrubar a aba, mas
+  /// ilegível é pulado, para um documento estragado não derrubar a aba, mas
   /// conta para saber se há mais.
   static ShelfPage pageFrom(
     List<ShelfDocument> documents, {
     required int limit,
   }) => ShelfPage(
-    movies: [
+    titles: [
       for (final (:id, :fields) in documents)
-        if (_movieOf(id, fields) case final ShelfMovie movie) movie,
+        if (_titleOf(id, fields) case final ShelfTitle title) title,
     ],
     hasMore: documents.length >= limit,
   );
@@ -142,11 +142,11 @@ abstract final class ShelfMovieModel {
   // Igual à `isTmdbId` do `firestore.rules`.
   static final _tmdbId = RegExp(r'^[1-9][0-9]{0,9}$');
 
-  static ShelfMovie? _movieOf(String id, Map<String, Object?> fields) {
+  static ShelfTitle? _titleOf(String id, Map<String, Object?> fields) {
     if (!_tmdbId.hasMatch(id)) return null;
     try {
       return switch (fromDocument(int.parse(id), fields)) {
-        OnShelf(:final movie) => movie,
+        OnShelf(:final title) => title,
         NotOnShelf() => null,
       };
     } on FormatException {
@@ -157,14 +157,14 @@ abstract final class ShelfMovieModel {
   /// Escrita com `merge` que põe a [mark] e regrava a [copy] com o
   /// `cachedAt` do servidor. Sem pôster, apaga o que estava salvo, para a
   /// cópia não misturar o título novo com o pôster antigo.
-  static Map<String, FieldWrite> markFields(MovieCopy copy, ShelfMark mark) => {
+  static Map<String, FieldWrite> markFields(TitleCopy copy, ShelfMark mark) => {
     fieldOf(mark): const ServerTime(),
     ...copyFields(copy),
   };
 
   /// Atualização que regrava só a [copy] com o `cachedAt` do servidor, para
   /// renovar o prazo dela sem mexer nas marcas (decisão 013).
-  static Map<String, FieldWrite> copyFields(MovieCopy copy) => {
+  static Map<String, FieldWrite> copyFields(TitleCopy copy) => {
     'title': SetField(copy.title),
     'posterPath': switch (copy.posterPath) {
       final String path => SetField(path),
@@ -208,14 +208,14 @@ abstract final class ShelfMovieModel {
   static String _digits(int value, int width) =>
       value.toString().padLeft(width, '0');
 
-  static MovieCopy _copyOf(int movieId, Map<String, Object?> data) {
+  static TitleCopy _copyOf(int titleId, Map<String, Object?> data) {
     final title = data['title'];
     if (title is! String || title.trim().isEmpty) {
       // Sem o valor na mensagem: ela pode ir para o log.
-      throw const FormatException('documento do filme sem title');
+      throw const FormatException('documento da Estante sem title');
     }
-    return MovieCopy(
-      movieId: movieId,
+    return TitleCopy(
+      titleId: titleId,
       title: title,
       posterPath: switch (data['posterPath']) {
         final String path => path,

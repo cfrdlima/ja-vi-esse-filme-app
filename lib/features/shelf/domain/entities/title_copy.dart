@@ -1,49 +1,49 @@
-/// O que o documento do filme guarda do TMDB (decisão 013): o id, o título e
-/// o caminho do pôster, nunca a imagem. Já sai no formato que as regras do
-/// Firestore aceitam, para que a marca não seja recusada por um título longo
-/// ou um pôster estranho.
-final class MovieCopy {
-  /// Recusa com [ArgumentError] o [movieId] fora de 1 a [maxMovieId] e o
+/// O que o documento do filme ou da série guarda do TMDB (decisão 013): o
+/// id, o título e o caminho do pôster, nunca a imagem. Já sai no formato que
+/// as regras do Firestore aceitam, para que a marca não seja recusada por um
+/// título longo ou um pôster estranho.
+final class TitleCopy {
+  /// Recusa com [ArgumentError] o [titleId] fora de 1 a [maxTitleId] e o
   /// [title] vazio.
   /// Corta o título em [maxTitleLength] e descarta o pôster fora do formato.
-  factory MovieCopy({
-    required int movieId,
+  factory TitleCopy({
+    required int titleId,
     required String title,
     String? posterPath,
   }) {
-    if (!_isValidId(movieId)) {
-      throw ArgumentError('deve ser de 1 a $maxMovieId', 'movieId');
+    if (!_isValidId(titleId)) {
+      throw ArgumentError('deve ser de 1 a $maxTitleId', 'titleId');
     }
     final trimmed = title.trim();
     if (trimmed.isEmpty) throw ArgumentError('não pode ser vazio', 'title');
-    return MovieCopy._(
-      movieId: movieId,
+    return TitleCopy._(
+      titleId: titleId,
       title: _fitTitle(trimmed),
       posterPath: _isTmdbImagePath(posterPath) ? posterPath : null,
     );
   }
 
-  /// Se o filme pode virar uma cópia sem [ArgumentError]: os Detalhes só
+  /// Se o filme ou a série pode virar uma cópia sem [ArgumentError]: os Detalhes só
   /// mostram as marcas quando pode.
-  static bool canCopy({required int movieId, required String title}) =>
-      _isValidId(movieId) && title.trim().isNotEmpty;
+  static bool canCopy({required int titleId, required String title}) =>
+      _isValidId(titleId) && title.trim().isNotEmpty;
 
-  static bool _isValidId(int movieId) => movieId >= 1 && movieId <= maxMovieId;
+  static bool _isValidId(int titleId) => titleId >= 1 && titleId <= maxTitleId;
 
-  const MovieCopy._({
-    required this.movieId,
+  const TitleCopy._({
+    required this.titleId,
     required this.title,
     required this.posterPath,
   });
 
   /// O id do documento nas regras tem até 10 dígitos (`isTmdbId`).
-  static const maxMovieId = 9999999999;
+  static const maxTitleId = 9999999999;
 
   /// O mesmo limite das regras, que contam unidades UTF-16 como o
   /// `String.length`.
   static const maxTitleLength = 300;
 
-  final int movieId;
+  final int titleId;
   final String title;
 
   /// Nulo sem pôster: a UI desenha o placeholder.
@@ -65,11 +65,11 @@ final class MovieCopy {
 
   @override
   bool operator ==(Object other) =>
-      other is MovieCopy &&
-      other.movieId == movieId &&
+      other is TitleCopy &&
+      other.titleId == titleId &&
       other.title == title &&
       other.posterPath == posterPath;
 
   @override
-  int get hashCode => Object.hash(movieId, title, posterPath);
+  int get hashCode => Object.hash(titleId, title, posterPath);
 }

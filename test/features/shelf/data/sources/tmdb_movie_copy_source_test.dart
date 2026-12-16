@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_details.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/sources/tmdb_movie_copy_source.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 
 import '../../../../helpers/stub_movie_repository.dart';
 
@@ -47,8 +47,8 @@ void main() {
 
       expect(
         copy,
-        MovieCopy(
-          movieId: 550,
+        TitleCopy(
+          titleId: 550,
           title: 'Clube da Luta',
           posterPath: '/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg',
         ),

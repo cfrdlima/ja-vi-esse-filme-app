@@ -5,8 +5,8 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
 import '../../domain/entities/shelf_mark.dart';
-import '../../domain/repositories/movie_copy_source.dart';
 import '../../domain/repositories/shelf_repository.dart';
+import '../../domain/repositories/title_copy_source.dart';
 import '../../domain/usecases/expired_copy_renewer.dart';
 import '../state/shelf_tab_notifier.dart';
 import 'shelf_movies_view.dart';
@@ -36,7 +36,7 @@ class _ShelfTabState extends State<ShelfTab>
     return ChangeNotifierProvider(
       create: (context) {
         final shelf = context.read<ShelfRepository>();
-        final source = context.read<MovieCopySource>();
+        final source = context.read<TitleCopySource>();
         return ShelfTabNotifier(
           watchPage: (limit) => shelf.watchShelf(widget.mark, limit: limit),
           account: context.read<AuthRepository>().authStateChanges,

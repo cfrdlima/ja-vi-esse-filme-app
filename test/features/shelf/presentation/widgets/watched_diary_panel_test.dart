@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_spacing.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/watched_on.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/usecases/choose_watched_on.dart';
 import 'package:ja_vi_esse_filme/features/shelf/presentation/state/watched_diary_notifier.dart';
@@ -20,8 +20,8 @@ void main() {
   final now = DateTime(2026, 11, 18, 12);
   final watchedAt = DateTime(2026, 11, 10, 20);
 
-  ShelfMovie watched({Rating? rating, WatchedOn? watchedOn}) => ShelfMovie(
-    copy: MovieCopy(movieId: 550, title: 'Clube da Luta'),
+  ShelfTitle watched({Rating? rating, WatchedOn? watchedOn}) => ShelfTitle(
+    copy: TitleCopy(titleId: 550, title: 'Clube da Luta'),
     cachedAt: watchedAt,
     marks: {ShelfMark.watched: watchedAt},
     rating: rating,
@@ -29,7 +29,7 @@ void main() {
   );
 
   late FakeShelfRepository shelf;
-  late ValueNotifier<ShelfMovie?> movie;
+  late ValueNotifier<ShelfTitle?> movie;
   late WatchedDiaryNotifier diary;
 
   setUp(() {
@@ -44,7 +44,7 @@ void main() {
 
   Future<void> pumpPanel(
     WidgetTester tester, {
-    ShelfMovie? initial,
+    ShelfTitle? initial,
     TextScaler textScaler = TextScaler.noScaling,
   }) async {
     movie.value = initial;

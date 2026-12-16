@@ -5,16 +5,16 @@ import 'package:flutter/foundation.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/firestore/user_data_write_lock.dart';
-import '../../domain/entities/movie_copy.dart';
 import '../../domain/entities/rating.dart';
 import '../../domain/entities/shelf_entry.dart';
 import '../../domain/entities/shelf_mark.dart';
-import '../../domain/entities/shelf_movie.dart';
 import '../../domain/entities/shelf_page.dart';
+import '../../domain/entities/shelf_title.dart';
+import '../../domain/entities/title_copy.dart';
 import '../../domain/entities/watched_on.dart';
 import '../../domain/repositories/shelf_repository.dart';
 import '../gateways/shelf_gateway.dart';
-import '../models/shelf_movie_model.dart';
+import '../models/shelf_title_model.dart';
 import 'firestore_support.dart';
 
 /// A Estante no Firestore, sempre no `uid` de quem está logado na hora da
@@ -35,25 +35,25 @@ class FirestoreShelfRepository implements ShelfRepository {
   final String? Function() _currentUid;
 
   @override
-  Stream<ShelfEntry> watchMovie(int movieId) {
+  Stream<ShelfEntry> watchTitle(int titleId) {
     final uid = _currentUid();
     if (uid == null) return Stream.error(const SignInRequiredFailure());
-    // O model monta um `MovieCopy`, que lançaria `ArgumentError` cru no
+    // O model monta um `TitleCopy`, que lançaria `ArgumentError` cru no
     // stream; um id fora das regras nunca tem documento.
-    if (movieId < 1 || movieId > MovieCopy.maxMovieId) {
-      return Stream.error(const UnexpectedFailure('movieId fora das regras'));
+    if (titleId < 1 || titleId > TitleCopy.maxTitleId) {
+      return Stream.error(const UnexpectedFailure('titleId fora das regras'));
     }
     return _track(
       _gateway
-          .watchMovie(uid, movieId)
+          .watchTitle(uid, titleId)
           .transform(
             StreamTransformer<Map<String, Object?>, ShelfEntry>.fromHandlers(
               handleData: (data, sink) {
                 try {
-                  sink.add(ShelfMovieModel.fromDocument(movieId, data));
+                  sink.add(ShelfTitleModel.fromDocument(titleId, data));
                 } on FormatException {
                   sink.addError(
-                    const UnexpectedFailure('documento do filme ilegível'),
+                    const UnexpectedFailure('documento da Estante ilegível'),
                   );
                 }
               },
@@ -70,11 +70,11 @@ class FirestoreShelfRepository implements ShelfRepository {
     if (uid == null) return Stream.error(const SignInRequiredFailure());
     return _track(
       _gateway
-          .watchShelf(uid, ShelfMovieModel.fieldOf(mark), limit)
+          .watchShelf(uid, ShelfTitleModel.fieldOf(mark), limit)
           .transform(
             StreamTransformer<List<ShelfDocument>, ShelfPage>.fromHandlers(
               handleData: (documents, sink) =>
-                  sink.add(ShelfMovieModel.pageFrom(documents, limit: limit)),
+                  sink.add(ShelfTitleModel.pageFrom(documents, limit: limit)),
               handleError: _translateError,
             ),
           ),
@@ -100,38 +100,38 @@ class FirestoreShelfRepository implements ShelfRepository {
   Future<void> closeStreams() => _watches.closeAll();
 
   @override
-  Future<void> addMark(MovieCopy copy, ShelfMark mark) => _write(
-    (uid) => _gateway.mergeMovie(
+  Future<void> addMark(TitleCopy copy, ShelfMark mark) => _write(
+    (uid) => _gateway.mergeTitle(
       uid,
-      copy.movieId,
-      ShelfMovieModel.markFields(copy, mark),
+      copy.titleId,
+      ShelfTitleModel.markFields(copy, mark),
     ),
   );
 
   @override
-  Future<void> removeMark(ShelfMovie movie, ShelfMark mark) => _write((uid) {
-    final movieId = movie.copy.movieId;
-    if (!movie.staysWithoutMark(mark)) return _delete(uid, movieId);
-    return _unmark(uid, movieId, mark);
+  Future<void> removeMark(ShelfTitle title, ShelfMark mark) => _write((uid) {
+    final titleId = title.copy.titleId;
+    if (!title.staysWithoutMark(mark)) return _delete(uid, titleId);
+    return _unmark(uid, titleId, mark);
   });
 
-  /// O [movie] do aparelho pode estar velho (decisão 013, corrida aceita).
+  /// O [title] do aparelho pode estar velho (decisão 013, corrida aceita).
   /// Se no servidor a [mark] já era o único motivo do documento (sem outra
   /// marca nem lista, decisão 019), as regras o negam, e o delete termina o
   /// que o desmarcar queria.
-  Future<void> _unmark(String uid, int movieId, ShelfMark mark) async {
+  Future<void> _unmark(String uid, int titleId, ShelfMark mark) async {
     try {
-      await _gateway.updateMovie(
+      await _gateway.updateTitle(
         uid,
-        movieId,
-        ShelfMovieModel.unmarkFields(mark),
+        titleId,
+        ShelfTitleModel.unmarkFields(mark),
       );
     } on FirebaseException catch (e) {
       switch (e.code) {
         case 'not-found':
           return;
         case 'permission-denied':
-          return _delete(uid, movieId);
+          return _delete(uid, titleId);
         default:
           rethrow;
       }
@@ -140,56 +140,56 @@ class FirestoreShelfRepository implements ShelfRepository {
 
   /// Um documento que já sumiu (outro aparelho tirou a última marca) é o
   /// que o desmarcar queria.
-  Future<void> _delete(String uid, int movieId) async {
+  Future<void> _delete(String uid, int titleId) async {
     try {
-      await _gateway.deleteMovie(uid, movieId);
+      await _gateway.deleteTitle(uid, titleId);
     } on FirebaseException catch (e) {
       if (e.code != 'not-found') rethrow;
     }
   }
 
   @override
-  Future<void> renewCopy(MovieCopy copy) => _write(
-    // O filme saiu da Estante enquanto a cópia nova vinha do TMDB.
+  Future<void> renewCopy(TitleCopy copy) => _write(
+    // O título saiu da Estante enquanto a cópia nova vinha do TMDB.
     (uid) =>
-        _updateIfPresent(uid, copy.movieId, ShelfMovieModel.copyFields(copy)),
+        _updateIfPresent(uid, copy.titleId, ShelfTitleModel.copyFields(copy)),
   );
 
   @override
-  Future<void> rate(ShelfMovie movie, Rating rating) =>
-      _writePersonal(movie, ShelfMovieModel.ratingFields(rating));
+  Future<void> rate(ShelfTitle title, Rating rating) =>
+      _writePersonal(title, ShelfTitleModel.ratingFields(rating));
 
   @override
-  Future<void> clearRating(ShelfMovie movie) =>
-      _writePersonal(movie, ShelfMovieModel.noRatingFields());
+  Future<void> clearRating(ShelfTitle title) =>
+      _writePersonal(title, ShelfTitleModel.noRatingFields());
 
   @override
-  Future<void> setWatchedOn(ShelfMovie movie, WatchedOn day) =>
-      _writePersonal(movie, ShelfMovieModel.watchedOnFields(day));
+  Future<void> setWatchedOn(ShelfTitle title, WatchedOn day) =>
+      _writePersonal(title, ShelfTitleModel.watchedOnFields(day));
 
   @override
-  Future<void> clearWatchedOn(ShelfMovie movie) =>
-      _writePersonal(movie, ShelfMovieModel.noWatchedOnFields());
+  Future<void> clearWatchedOn(ShelfTitle title) =>
+      _writePersonal(title, ShelfTitleModel.noWatchedOnFields());
 
   /// A nota e o dia só existem com o Assistido (decisão 018). O `update`
-  /// não recria o documento de um filme que saiu da Estante.
+  /// não recria o documento de um título que saiu da Estante.
   Future<void> _writePersonal(
-    ShelfMovie movie,
+    ShelfTitle title,
     Map<String, FieldWrite> fields,
   ) {
-    if (!movie.isMarked(ShelfMark.watched)) {
-      throw ArgumentError('nota e dia só no filme assistido', 'movie');
+    if (!title.isMarked(ShelfMark.watched)) {
+      throw ArgumentError('nota e dia só no título assistido', 'title');
     }
-    return _write((uid) => _updateIfPresent(uid, movie.copy.movieId, fields));
+    return _write((uid) => _updateIfPresent(uid, title.copy.titleId, fields));
   }
 
   Future<void> _updateIfPresent(
     String uid,
-    int movieId,
+    int titleId,
     Map<String, FieldWrite> fields,
   ) async {
     try {
-      await _gateway.updateMovie(uid, movieId, fields);
+      await _gateway.updateTitle(uid, titleId, fields);
     } on FirebaseException catch (e) {
       if (e.code != 'not-found') rethrow;
     }

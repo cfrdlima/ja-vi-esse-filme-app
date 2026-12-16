@@ -2,15 +2,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/repositories/unavailable_movie_lists_repository.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/list_name.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_copy.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/movie_list.dart';
-import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_movie.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/title_copy.dart';
 
 void main() {
   const repository = UnavailableMovieListsRepository();
   final list = MovieList(id: 'Lst0aBcDeFgHiJkLmNoP', name: ListName('Terror'));
-  final copy = MovieCopy(movieId: 550, title: 'Clube da Luta');
-  final movie = ShelfMovie(
+  final copy = TitleCopy(titleId: 550, title: 'Clube da Luta');
+  final movie = ShelfTitle(
     copy: copy,
     cachedAt: DateTime.utc(2026, 11, 1),
     marks: const {},

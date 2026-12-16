@@ -16,10 +16,10 @@ import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
 import '../../domain/entities/movie_list.dart';
-import '../../domain/entities/shelf_movie.dart';
-import '../../domain/repositories/movie_copy_source.dart';
+import '../../domain/entities/shelf_title.dart';
 import '../../domain/repositories/movie_lists_repository.dart';
 import '../../domain/repositories/shelf_repository.dart';
+import '../../domain/repositories/title_copy_source.dart';
 import '../../domain/usecases/add_movie_to_list.dart';
 import '../../domain/usecases/expired_copy_renewer.dart';
 import '../state/movie_list_notifier.dart';
@@ -32,7 +32,7 @@ import '../widgets/write_notice.dart';
 
 /// Uma lista personalizada, empilhada na aba Estante (override `estante.md`,
 /// decisão 019). Lê do contexto o [MovieListsRepository], o
-/// [ShelfRepository], o [MovieCopySource] e o [AuthRepository].
+/// [ShelfRepository], o [TitleCopySource] e o [AuthRepository].
 class MovieListScreen extends StatelessWidget {
   const MovieListScreen({required this.listId, this.initial, super.key});
 
@@ -51,7 +51,7 @@ class MovieListScreen extends StatelessWidget {
           initial: initial?.id == listId ? initial : null,
           lists: lists,
           addMovie: AddMovieToList(lists),
-          copySource: context.read<MovieCopySource>(),
+          copySource: context.read<TitleCopySource>(),
           now: () => DateTime.now().toUtc(),
           account: context.read<AuthRepository>().authStateChanges,
         );
@@ -142,7 +142,7 @@ class _ListMovies extends StatelessWidget {
       create: (context) {
         final lists = context.read<MovieListsRepository>();
         final shelf = context.read<ShelfRepository>();
-        final source = context.read<MovieCopySource>();
+        final source = context.read<TitleCopySource>();
         return ShelfTabNotifier(
           watchPage: (limit) => lists.watchList(list, limit: limit),
           account: context.read<AuthRepository>().authStateChanges,
@@ -165,7 +165,7 @@ class _ListMovies extends StatelessWidget {
   }
 
   /// A folha do toque longo, com o título do filme e o "Tirar da lista".
-  Future<void> _offerRemoval(BuildContext context, ShelfMovie movie) async {
+  Future<void> _offerRemoval(BuildContext context, ShelfTitle movie) async {
     final remove = await showModalBottomSheet<bool>(
       context: context,
       showDragHandle: true,
@@ -201,7 +201,7 @@ class _ListMovies extends StatelessWidget {
 class _RemovalSheet extends StatelessWidget {
   const _RemovalSheet({required this.movie});
 
-  final ShelfMovie movie;
+  final ShelfTitle movie;
 
   @override
   Widget build(BuildContext context) {

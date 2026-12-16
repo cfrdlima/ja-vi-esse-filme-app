@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**039 — Fase 5: séries na Buscar** (fechada em 2026-12-15) · [log](sessoes/039-series-na-buscar.md)
-A Buscar ganhou o seletor "Filmes | Séries", com um campo só: trocar busca o mesmo termo do outro lado, e o toque na série abre os Detalhes dentro da aba. A busca virou a feature `search`, e o `SearchQuery` e o `MediaKind` ficaram em `core/`.
-**Próximo passo:** sessão 040: Estante das séries, dados (coleção `users/{uid}/series`, regras, domínio, exclusão da conta e limpeza mensal) (Fase 5).
+**040 — Fase 5: Estante das séries, dados** (fechada em 2026-12-15) · [log](sessoes/040-estante-das-series-dados.md)
+As marcas, a nota e o dia das séries têm coleção própria (`users/{uid}/series`), com as regras publicadas, a camada `data`, a exclusão da conta e a limpeza mensal. O que filmes e séries usam igual na Estante ganhou nomes neutros (`ShelfTitle`, `TitleCopy`). Nenhuma tela grava séries ainda.
+**Próximo passo:** sessão 041: Estante das séries, telas (marcar, nota e dia nos Detalhes, o seletor na Estante e a política de privacidade) (Fase 5).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -90,8 +90,14 @@ Filmes e séries separados por um seletor "Filmes | Séries" no topo das telas. 
 - [x] App só na vertical: não deixar a tela virar na horizontal (pedido do usuário, sessão 038)
 - [x] Detalhes da série (sessão 038): sinopse, gêneros, número de temporadas, nota, elenco (`aggregate_credits`) e trailers
 - [x] Séries na Buscar (sessão 039), com o mesmo seletor (`/search/tv`, `include_adult=false`). Um campo só: trocar o seletor busca o mesmo termo do outro lado
-- [ ] Estante das séries, dados: coleção `users/{uid}/series`, com as regras e os testes no emulador, o domínio, a camada `data`, a exclusão da conta e a limpeza mensal
-- [ ] Estante das séries, telas: marcar, nota e dia nos Detalhes, e o seletor na Estante, com as abas revistas para ficarem simples. Política de privacidade e página de exclusão novas antes de o APK sair
+- [x] Estante das séries, dados (sessão 040): coleção `users/{uid}/series`, com as regras e os testes no emulador, o domínio, a camada `data`, a exclusão da conta e a limpeza mensal
+- [ ] Estante das séries, telas: marcar, nota e dia nos Detalhes, e o seletor na Estante, com as abas revistas para ficarem simples. Na mesma entrega (`/revisar` da 040):
+  - montar o `ShelfRepository` e o `TmdbSeriesCopySource` das séries, e fechar os streams delas no logout (`closeUserDataStreams`), com teste;
+  - conferir no emulador um filme e uma série com o mesmo id;
+  - o `profileDeleteAccountHint` ("Apaga a conta e todos os filmes marcados.") citando as séries;
+  - a política de privacidade nova, publicada antes de o APK sair: seções 3.1 e 4 (o TMDB recebe os ids das séries com a cópia vencida ao abrir a Estante), 3.2 (o registro por série, as listas só com filmes, a limpeza mensal com as séries e a série que some do TMDB), 3.3, 3.4, 3.5, 6, 7, 8 e 9 (onde diz "filmes marcados") e 12 (versão e vigência);
+  - a página de exclusão (`docs/EXCLUSAO-DA-CONTA.md`) com as marcas, a nota, o dia e a cópia das séries;
+  - todos os aparelhos da família atualizados juntos: um APK antigo não apaga `series` ao excluir a conta, e o resto só sai na limpeza mensal
 
 ## Fase 6 — Mais para descobrir (decisão 027)
 Vale para filmes e séries, com os endpoints da decisão 027. Referência só de produto: o projeto web (`cfrdlima/Ja-vi-esse-filme`), sem portar código. Cada item é uma sessão.
