@@ -23,6 +23,7 @@ Opção 1.
 
 - **Distribuição:** o usuário instala o APK release nos aparelhos da família. O APK nunca vai para o repositório nem para as releases do GitHub, que são públicos (decisão 016).
 - **Registro:** o usuário cria a conta de distribuição limitada e registra o pacote com o certificado de release antes da entrega. Como o console autoriza cada aparelho é conferido na hora.
+  **Emenda (2026-12-16):** o usuário já tem uma conta de desenvolvedor paga no Play. O [guia do Google](https://developer.android.com/developer-verification/guides/google-play-console) diz que o Play Console também registra apps distribuídos fora da loja, então a conta de distribuição limitada não é criada. O registro é feito na página "Android developer verification", e não criando um app na loja. O teto de 50 aparelhos e a autorização de cada um são da conta limitada, e deixam de valer. A distribuição continua por APK direto.
 - **Chave (emenda na 024):** sem o Play App Signing, a chave de upload é a **chave definitiva do app**. Ninguém a repõe. Perdê-la obriga a desinstalar o app em todos os aparelhos e a trocar os SHA no Google. As marcas sincronizadas continuam no Firebase. A cópia do keystore e da senha fora da máquina é condição para a entrega.
 - **Proxy do TMDB (emenda na 001):** não entra. O token continua extraível do APK, mas o APK só chega à família. Se o app virar público, a 001 volta a ser revista antes.
 - **Prova de rede com conta:** deixa de ser portão e vai para o BACKLOG.
