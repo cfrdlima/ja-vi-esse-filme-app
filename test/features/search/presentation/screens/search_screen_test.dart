@@ -9,7 +9,6 @@ import 'package:ja_vi_esse_filme/core/widgets/poster_skeleton.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/screens/search_screen.dart';
-import 'package:ja_vi_esse_filme/features/search/presentation/widgets/genre_chips.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
@@ -298,13 +297,13 @@ void main() {
       await pumpScreen(tester);
       await tester.showKeyboard(find.byType(TextField));
 
-      await tester.drag(
-        find.byType(GenreChips<MovieGenre>),
-        const Offset(0, -100),
-      );
+      await tester.drag(find.text(l10n.genresTitle), const Offset(0, -100));
       await tester.pump();
 
-      expect(tester.testTextInput.isVisible, isFalse);
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).focusNode!.hasFocus,
+        isFalse,
+      );
     });
 
     testWidgets('não deve pedir nada antes do fim da espera', (tester) async {
