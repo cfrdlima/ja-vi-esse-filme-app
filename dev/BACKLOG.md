@@ -141,3 +141,4 @@ Ideias que surgiram e não estão no plano imediato. Marque **[prioritário]** o
 - Conferir num aparelho o TalkBack em "Onde assistir" e um título com o grupo "De graça"; hoje só os testes automáticos cobrem (sessão 042)
 - Pilha de Detalhes pelos Recomendados sem limite: as telas de baixo seguem montadas, com perto de 10 MB de pôsteres cada (estimativa, não medida). Medir e limitar a profundidade se houver relato de fechamento (auditoria da sessão 044)
 - Renovação das cópias vencidas da Estante com um pedido enxuto, sem `append_to_response`: hoje ela usa o `details()` e baixa elenco, vídeos, recomendados e semelhantes sem usar (auditoria da sessão 044)
+- Conferir num aparelho o TalkBack nos Recomendados e a navegação por eles a partir da Estante e de uma lista, com login; hoje só os testes automáticos cobrem (sessão 044)

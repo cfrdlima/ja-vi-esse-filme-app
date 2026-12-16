@@ -1,6 +1,6 @@
 # Sessão 044 — Fase 6: Recomendados nos Detalhes
 
-**Data**: 2026-12-16 · **Branch**: `feature/044-recomendados` · **Status**: aberta
+**Data**: 2026-12-16 · **Branch**: `feature/044-recomendados` · **Status**: fechada em 2026-12-16
 
 ## Objetivo
 Mostrar no fim dos Detalhes uma fileira de pôsteres "Recomendados": filmes no filme, séries na série. Os Semelhantes do TMDB servem de reserva quando ela vem vazia. Tocar num pôster abre os Detalhes dele, e o voltar devolve o título anterior.
@@ -38,10 +38,22 @@ Mostrar no fim dos Detalhes uma fileira de pôsteres "Recomendados": filmes no f
 - [x] Memória da pilha e renovação da Estante no `BACKLOG.md`
 
 ## Decisões
+Segue as decisões [001](../decisoes/001-chave-tmdb-e-sessao.md), [026](../decisoes/026-series-separadas-dos-filmes.md) e [027](../decisoes/027-recursos-do-tmdb.md). Aprovado pelo usuário: a fileira depois dos trailers, com o nome abaixo do pôster, e o título "Recomendados" também para a reserva. Mudou durante a sessão: sem voo do pôster entre dois Detalhes e pôster de 132dp. Nenhuma decisão nova.
 
 ## Commits
+- `0bb74cd` docs: abre sessão 044
+- `30c50af` add: regra dos recomendados com os semelhantes de reserva
+- `209f3ea` add: recomendados e semelhantes no pedido dos detalhes
+- `46ca143` docs: override dos Detalhes com os recomendados
+- `a233c67` add: fileira de recomendados nos Detalhes, com o voltar passo a passo
+- `d0ece66` fix: recomendado cortado na borda, para a fileira parecer rolável
+- `b5bc5b0` docs: teste dos recomendados no emulador
+- `4bb6546` test: leitor de tela, pôster levado e origem nos recomendados
+- `618749b` docs: achados do /revisar da 044 tratados
 
 ## Notas
 - **Emulador (16/12, sem conta, API real, Api34_Phone):** o `append_to_response` com `recommendations` e `similar` funciona no filme e na série. Quarteto Fantástico, Eternos e Vingadores empilhados voltam um a um; a pilha sobrevive à troca de aba; tocar na aba aberta volta à raiz; o toque duplo abre uma tela só. Fonte 2x sem corte.
 - **Não conferido no emulador:** a reserva dos Semelhantes na API real (a tela não diz de onde veio a lista; coberta só por teste), TalkBack e a navegação a partir da Estante e de uma lista com login (cobertas por teste do router).
 - **Contrato:** a documentação do TMDB descreve os campos de `/tv/{id}/similar`, mas não os de `/movie/{id}/recommendations`. O parse é o mesmo das outras listas, defensivo.
+- **Pendente:** a política de privacidade com o texto das imagens baixadas antes de rolar, antes do próximo APK (Fase 7 do plano).
+- **Fechamento:** lockfile, l10n, format, analyze, 2531 testes do Flutter, 414 das regras e da limpeza no emulador e gitleaks (8.30.0) conferidos localmente, porque o GitHub Actions continua travado.
