@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**049 — Fase 7: Política de privacidade 2.3** (fechada em 2026-12-16) · [log](sessoes/049-politica-2-3.md)
-A política de privacidade 2.3 declara o que os recursos da Fase 6 pedem ao TMDB e guardam no cache. O texto está pronto, mas ainda não foi publicado.
-**Próximo passo:** sessão 050: revisão de simplicidade (Fase 7). Publicar a política 2.3 espera a confirmação do usuário.
+**050 — Fase 7: Revisão de simplicidade** (fechada em 2026-12-16) · [log](sessoes/050-simplicidade.md)
+Revisão de simplicidade: gêneros em texto corrido, no máximo três trailers, abas da Estante sempre à vista, dicas nos vazios e na lista, nota escrita por extenso e textos sem jargão.
+**Próximo passo:** o que falta depende do usuário (Fase 7): publicar a política 2.3, cópia do keystore e da senha, conta de distribuição limitada do Android e APK release no aparelho da família.
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -110,7 +110,7 @@ Vale para filmes e séries, com os endpoints da decisão 027. Referência só de
 - [x] Explorar por gênero (sessão 048), na Buscar (`include_adult=false`)
 
 ## Fase 7 — Entrega para a família (decisão 025)
-- [ ] Revisão de simplicidade: percorrer o app inteiro com a fonte grande, pensando em quem tem pouca prática com o celular (textos, número de opções por tela, abas escondidas pela rolagem)
+- [x] Revisão de simplicidade (sessão 050): percorrer o app inteiro com a fonte grande, pensando em quem tem pouca prática com o celular (textos, número de opções por tela, abas escondidas pela rolagem). As telas com conta foram revistas só por código e teste: olhar no aparelho da família
 - [ ] Cópia do keystore e da senha fora da máquina (usuário; quanto antes, melhor)
 - [ ] Conta de distribuição limitada do Android e registro do pacote com o certificado de release (usuário)
 - [x] (política 2.2, publicada em 2026-12-16, sessão 041) Política de privacidade com as séries buscadas na Buscar, as listas abertas no Descobrir e as séries abertas nos Detalhes, também pela Buscar (seções 2, 3.1 e 4), publicada **antes de qualquer APK com séries** chegar à família (`security-auditor` da 037); se a Fase 5 já tiver publicado o texto, só conferir
