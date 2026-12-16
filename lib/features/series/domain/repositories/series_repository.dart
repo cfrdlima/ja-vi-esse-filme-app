@@ -1,5 +1,6 @@
 import '../../../../core/paging/paged_result.dart';
 import '../../../../core/search/search_query.dart';
+import '../entities/season.dart';
 import '../entities/series.dart';
 import '../entities/series_category.dart';
 import '../entities/series_details.dart';
@@ -20,4 +21,8 @@ abstract interface class SeriesRepository {
   /// Detalhes da série [id], que é positivo. Série que o TMDB não tem é
   /// `NotFoundFailure`.
   Future<SeriesDetails> details(int id);
+
+  /// A temporada [number] (a partir de 0, que são os especiais) da série
+  /// [seriesId], com os episódios.
+  Future<Season> season(int seriesId, int number);
 }

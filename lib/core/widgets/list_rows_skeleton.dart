@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_theme_tokens.dart';
-import '../../../../core/widgets/skeleton_pulse.dart';
+import '../theme/app_theme_tokens.dart';
+import 'skeleton_pulse.dart';
 
-/// Skeleton de linhas, para a aba Listas e a folha Adicionar à lista
-/// (override `estante.md`): o mesmo pulso dos pôsteres.
+/// Skeleton de linhas, para a aba Listas, a folha Adicionar à lista
+/// (override `estante.md`) e os episódios de uma temporada: o mesmo
+/// pulso dos pôsteres.
 class ListRowsSkeleton extends StatelessWidget {
   const ListRowsSkeleton({required this.label, this.rows = 6, super.key});
 

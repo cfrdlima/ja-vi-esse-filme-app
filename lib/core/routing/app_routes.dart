@@ -24,4 +24,8 @@ abstract final class AppRoutes {
 
   /// Página da pessoa [id] do elenco sobre [originPath], como nos Detalhes.
   static String person(String originPath, int id) => '$originPath/pessoa/$id';
+
+  /// Os episódios da temporada [number] da série [seriesId].
+  static String season(String originPath, int seriesId, int number) =>
+      '${seriesDetails(originPath, seriesId)}/temporada/$number';
 }

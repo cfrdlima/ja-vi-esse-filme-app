@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../l10n/app_localizations.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Texto longo recolhido, com "Ler mais" e "Ler menos". O texto que cabe
 /// recolhido aparece sem botão.
@@ -13,17 +13,27 @@ class ExpandableText extends StatefulWidget {
   State<ExpandableText> createState() => _ExpandableTextState();
 }
 
-class _ExpandableTextState extends State<ExpandableText> {
+class _ExpandableTextState extends State<ExpandableText>
+    with AutomaticKeepAliveClientMixin {
   static const _collapsedLines = 5;
 
   var _expanded = false;
+
+  // Numa lista preguiçosa, o texto aberto não pode se recolher ao sair da tela.
+  @override
+  bool get wantKeepAlive => _expanded;
+
+  void _toggle() {
+    setState(() => _expanded = !_expanded);
+    updateKeepAlive();
+  }
 
   bool _overflows(BuildContext context, TextStyle? style, double maxWidth) {
     final painter = TextPainter(
       text: TextSpan(
         text: widget.text,
         // O `Text` engrossa a letra sozinho com o "texto em negrito" do
-        // Android; medida sem isso, a biografia seria cortada sem botão.
+        // Android; medida sem isso, o texto seria cortado sem botão.
         style: MediaQuery.boldTextOf(context)
             ? (style ?? const TextStyle()).copyWith(fontWeight: FontWeight.bold)
             : style,
@@ -39,6 +49,7 @@ class _ExpandableTextState extends State<ExpandableText> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final l10n = AppLocalizations.of(context);
     // O estilo com que o `Text` desenha, para a medida bater com a tela.
     final style = DefaultTextStyle.of(
@@ -56,7 +67,7 @@ class _ExpandableTextState extends State<ExpandableText> {
           ),
           if (_overflows(context, style, constraints.maxWidth))
             TextButton(
-              onPressed: () => setState(() => _expanded = !_expanded),
+              onPressed: _toggle,
               child: Text(_expanded ? l10n.readLess : l10n.readMore),
             ),
         ],

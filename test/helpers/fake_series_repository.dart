@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:ja_vi_esse_filme/core/paging/paged_result.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
+import 'package:ja_vi_esse_filme/features/series/domain/entities/season.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_category.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_details.dart';
@@ -53,6 +54,23 @@ class FakeSeriesRepository implements SeriesRepository {
     _pendingDetails.add(completer);
     return completer.future;
   }
+
+  final List<(int, int)> requestedSeasons = [];
+  final List<Completer<Season>> _pendingSeasons = [];
+
+  @override
+  Future<Season> season(int seriesId, int number) {
+    requestedSeasons.add((seriesId, number));
+    final completer = Completer<Season>();
+    _pendingSeasons.add(completer);
+    return completer.future;
+  }
+
+  void completeSeason(Season season) =>
+      _pendingSeasons.removeAt(0).complete(season);
+
+  void failSeason(Object error) =>
+      _pendingSeasons.removeAt(0).completeError(error);
 
   void completeDetails(SeriesDetails details) =>
       _pendingDetails.removeAt(0).complete(details);

@@ -3,6 +3,7 @@ import '../../../../core/network/tmdb_json.dart';
 import '../../../../core/network/tmdb_page.dart';
 import '../../domain/entities/series.dart';
 import '../../domain/entities/series_details.dart';
+import 'season_model.dart';
 import 'series_model.dart';
 
 /// Resposta de `/tv/{id}` com o `append_to_response`
@@ -58,6 +59,7 @@ final class SeriesDetailsModel {
     ),
     trailers: TmdbDetailsJson.trailers(_json),
     watchOptions: TmdbDetailsJson.watchOptions(_json),
+    seasons: SeasonModel.summaries(_json['seasons']),
     recommendations: _titles('recommendations'),
     similar: _titles('similar'),
     ageRating: TmdbDetailsJson.seriesAgeRating(_json),

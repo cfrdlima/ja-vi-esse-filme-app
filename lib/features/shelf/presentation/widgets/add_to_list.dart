@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/l10n/failure_message.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
+import '../../../../core/widgets/list_rows_skeleton.dart';
 import '../../../../core/widgets/retry_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/presentation/widgets/sign_in_sheet.dart';
@@ -18,7 +19,6 @@ import '../state/add_to_list_state.dart';
 import '../state/shelf_marks_notifier.dart';
 import '../state/shelf_marks_state.dart';
 import 'list_name_dialog.dart';
-import 'list_rows_skeleton.dart';
 
 /// O "Adicionar à lista" dos Detalhes (override `detalhes.md`, decisão
 /// 019). Lê o [ShelfMarksNotifier] do contexto, que diz se há conta e em

@@ -320,6 +320,52 @@ class AppLocalizationsPt extends AppLocalizations {
   String get detailsTrailersTitle => 'Trailers';
 
   @override
+  String get detailsSeasonsTitle => 'Temporadas';
+
+  @override
+  String seasonName(int number) {
+    return 'Temporada $number';
+  }
+
+  @override
+  String get seasonSpecials => 'Especiais';
+
+  @override
+  String episodeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count episódios',
+      one: '1 episódio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonSemantics(String name, String episodes) {
+    return '$name, $episodes';
+  }
+
+  @override
+  String get seasonLoading => 'Carregando os episódios';
+
+  @override
+  String get seasonNotFound => 'Temporada não encontrada.';
+
+  @override
+  String get seasonNoEpisodes => 'Nenhum episódio para mostrar.';
+
+  @override
+  String episodeTitle(int number, String name) {
+    return '$number. $name';
+  }
+
+  @override
+  String episodeUnnamed(int number) {
+    return 'Episódio $number';
+  }
+
+  @override
   String get detailsSagaTitle => 'A saga completa';
 
   @override

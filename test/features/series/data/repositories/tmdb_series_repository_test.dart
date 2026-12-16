@@ -83,4 +83,23 @@ void main() {
     await expectLater(() => repository.details(0), throwsA(isA<RangeError>()));
     expect(requests, 0);
   });
+
+  for (final (seriesId, number) in [(0, 1), (1, -1)]) {
+    test('deve recusar a temporada $number da série $seriesId sem chamar o '
+        'TMDB', () async {
+      final repository = repositoryWith('{}');
+
+      await expectLater(
+        () => repository.season(seriesId, number),
+        throwsA(isA<RangeError>()),
+      );
+      expect(requests, 0);
+    });
+  }
+
+  test('deve aceitar a temporada 0, dos especiais', () async {
+    final season = await repositoryWith('{"name":"Especiais"}').season(1399, 0);
+
+    expect((season.number, season.name, requests), (0, 'Especiais', 1));
+  });
 }

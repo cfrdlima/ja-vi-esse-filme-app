@@ -7,6 +7,7 @@ import '../../../../core/details/card_button.dart';
 import '../../../../core/details/card_row.dart';
 import '../../../../core/details/details_state.dart';
 import '../../../../core/details/text_scaled_width.dart';
+import '../../../../core/details/titled_section.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/error/retry_wait.dart';
 import '../../../../core/l10n/failure_message.dart';
@@ -14,7 +15,6 @@ import '../../../../core/theme/app_sizes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/poster_skeleton.dart';
 import '../../../../core/widgets/retry_button.dart';
-import '../../../../core/widgets/section_title.dart';
 import '../../../../core/widgets/skeleton_pulse.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/movie.dart';
@@ -50,15 +50,20 @@ class SagaSection extends StatelessWidget {
       return notifier;
     },
     child: Consumer<SagaNotifier>(
-      builder: (_, notifier, _) => switch (notifier.state) {
-        DetailsLoading() => const _Titled(child: _Loading()),
+      builder: (context, notifier, _) => switch (notifier.state) {
+        DetailsLoading() => TitledSection(
+          title: AppLocalizations.of(context).detailsSagaTitle,
+          child: const _Loading(),
+        ),
         DetailsNotFound() => const SizedBox.shrink(),
-        DetailsError(:final failure) => _Titled(
+        DetailsError(:final failure) => TitledSection(
+          title: AppLocalizations.of(context).detailsSagaTitle,
           child: _Error(failure: failure, onRetry: notifier.load),
         ),
         DetailsLoaded(:final details) when details.movies.length < 2 =>
           const SizedBox.shrink(),
-        DetailsLoaded(:final details) => _Titled(
+        DetailsLoaded(:final details) => TitledSection(
+          title: AppLocalizations.of(context).detailsSagaTitle,
           child: _SagaRow(
             movies: details.movies,
             openMovieId: movieId,
@@ -99,29 +104,6 @@ class _SagaRow extends StatelessWidget {
             onTap: movie.id == openMovieId ? null : () => onMovieTap(movie),
           ),
       ],
-    );
-  }
-}
-
-/// O respiro de cima vem junto: sem a seção, ele não pode sobrar.
-class _Titled extends StatelessWidget {
-  const _Titled({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
-    return Padding(
-      padding: EdgeInsets.only(top: spacing.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SectionTitle(text: AppLocalizations.of(context).detailsSagaTitle),
-          SizedBox(height: spacing.sm),
-          child,
-        ],
-      ),
     );
   }
 }

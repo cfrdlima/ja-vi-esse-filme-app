@@ -550,6 +550,66 @@ abstract class AppLocalizations {
   /// **'Trailers'**
   String get detailsTrailersTitle;
 
+  /// Título da seção com as temporadas, nos detalhes da série
+  ///
+  /// In pt, this message translates to:
+  /// **'Temporadas'**
+  String get detailsSeasonsTitle;
+
+  /// Nome da temporada quando o TMDB não manda nenhum
+  ///
+  /// In pt, this message translates to:
+  /// **'Temporada {number}'**
+  String seasonName(int number);
+
+  /// Nome da temporada 0 do TMDB quando ele não manda nenhum
+  ///
+  /// In pt, this message translates to:
+  /// **'Especiais'**
+  String get seasonSpecials;
+
+  /// Número de episódios, abaixo do nome da temporada
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 episódio} other{{count} episódios}}'**
+  String episodeCount(int count);
+
+  /// O leitor de tela lê a temporada e o número de episódios num nó só
+  ///
+  /// In pt, this message translates to:
+  /// **'{name}, {episodes}'**
+  String seasonSemantics(String name, String episodes);
+
+  /// Anúncio do leitor de tela enquanto a temporada carrega
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando os episódios'**
+  String get seasonLoading;
+
+  /// Temporada que o TMDB não tem (404) ou endereço inválido
+  ///
+  /// In pt, this message translates to:
+  /// **'Temporada não encontrada.'**
+  String get seasonNotFound;
+
+  /// Temporada sem episódios no TMDB
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum episódio para mostrar.'**
+  String get seasonNoEpisodes;
+
+  /// Número e nome do episódio, na lista da temporada
+  ///
+  /// In pt, this message translates to:
+  /// **'{number}. {name}'**
+  String episodeTitle(int number, String name);
+
+  /// Episódio sem nome próprio. É igual ao nome genérico que o TMDB manda em português
+  ///
+  /// In pt, this message translates to:
+  /// **'Episódio {number}'**
+  String episodeUnnamed(int number);
+
   /// Título da seção com todos os filmes da coleção, nos detalhes do filme
   ///
   /// In pt, this message translates to:

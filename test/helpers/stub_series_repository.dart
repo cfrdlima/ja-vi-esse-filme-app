@@ -1,6 +1,7 @@
 import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
 import 'package:ja_vi_esse_filme/core/paging/paged_result.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
+import 'package:ja_vi_esse_filme/features/series/domain/entities/season.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_category.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_details.dart';
@@ -13,6 +14,7 @@ class StubSeriesRepository implements SeriesRepository {
     this.series = const [],
     this.recommended = const [],
     this.cast = const [],
+    this.seasons = const [],
   });
 
   final List<Series> series;
@@ -22,6 +24,9 @@ class StubSeriesRepository implements SeriesRepository {
 
   /// O elenco de todo título.
   final List<CastMember> cast;
+
+  /// As temporadas de toda série.
+  final List<SeasonSummary> seasons;
 
   @override
   Future<PagedResult<Series>> byCategory(
@@ -42,7 +47,12 @@ class StubSeriesRepository implements SeriesRepository {
     overview: '',
     recommendations: recommended,
     cast: cast,
+    seasons: seasons,
   );
+
+  @override
+  Future<Season> season(int seriesId, int number) async =>
+      Season(number: number, name: 'Temporada $number', episodes: const []);
 
   PagedResult<Series> get _page =>
       PagedResult(items: series, page: 1, totalPages: 1);

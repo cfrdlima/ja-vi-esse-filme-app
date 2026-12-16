@@ -23,6 +23,7 @@ import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_post
 import 'package:ja_vi_esse_filme/features/people/presentation/screens/person_screen.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/screens/search_screen.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
+import 'package:ja_vi_esse_filme/features/series/domain/entities/season.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/screens/series_details_screen.dart';
 import 'package:ja_vi_esse_filme/features/series/presentation/widgets/series_poster.dart';
@@ -55,6 +56,7 @@ Future<GoRouter> pumpAppRouter(
   List<Series> recommendedSeries = const [],
   List<CastMember> cast = const [],
   List<Movie> sagaMovies = const [],
+  List<SeasonSummary> seasons = const [],
   String appVersion = '',
 }) async {
   final router = createAppRouter(
@@ -68,6 +70,7 @@ Future<GoRouter> pumpAppRouter(
       series: series,
       recommended: recommendedSeries,
       cast: cast,
+      seasons: seasons,
     ),
     personRepository: StubPersonRepository(movies: movies, series: series),
     appVersion: appVersion,
@@ -1264,6 +1267,52 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Pessoa não encontrada.'), findsOneWidget);
+    });
+  });
+
+  group('temporada', () {
+    for (final (origin, path) in [
+      ('da Descobrir', AppRoutes.discover),
+      ('da Buscar', AppRoutes.search),
+      ('da Estante', AppRoutes.shelf),
+      ('de uma lista', AppRoutes.shelfList('Lst0aBcDeFgHiJkLmNoP')),
+    ]) {
+      testWidgets('deve abrir a temporada tocada e voltar à série $origin', (
+        tester,
+      ) async {
+        final router = await pumpAppRouter(
+          tester,
+          seasons: const [
+            SeasonSummary(number: 2, name: 'Temporada 2', episodeCount: 8),
+          ],
+        );
+        router.go(AppRoutes.seriesDetails(path, 7));
+        await tester.pumpAndSettle();
+        final card = find.text('Temporada 2');
+        await tester.ensureVisible(card);
+        await tester.pumpAndSettle();
+
+        await tester.tap(card);
+        await tester.pumpAndSettle();
+        final opened = router.state.matchedLocation;
+        await tester.tap(find.byType(BackButton));
+        await tester.pumpAndSettle();
+
+        expect(
+          (opened, router.state.matchedLocation),
+          (AppRoutes.season(path, 7, 2), AppRoutes.seriesDetails(path, 7)),
+        );
+      });
+    }
+
+    testWidgets('deve mostrar não encontrada com o número inválido', (
+      tester,
+    ) async {
+      final router = await pumpAppRouter(tester);
+      router.go('${AppRoutes.discover}/serie/7/temporada/abc');
+      await tester.pumpAndSettle();
+
+      expect(find.text('Temporada não encontrada.'), findsOneWidget);
     });
   });
 }

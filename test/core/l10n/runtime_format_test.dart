@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
-import 'package:ja_vi_esse_filme/features/movies/presentation/formatting/movie_format.dart';
+import 'package:ja_vi_esse_filme/core/l10n/runtime_format.dart';
 import 'package:ja_vi_esse_filme/l10n/app_localizations.dart';
 
 void main() {

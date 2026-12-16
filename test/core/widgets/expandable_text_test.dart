@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ja_vi_esse_filme/features/people/presentation/widgets/expandable_text.dart';
+import 'package:ja_vi_esse_filme/core/widgets/expandable_text.dart';
 
-import '../../../../helpers/test_app.dart';
+import '../../helpers/test_app.dart';
 
 void main() {
   setUpAll(() async {

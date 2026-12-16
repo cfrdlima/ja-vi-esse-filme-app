@@ -8,6 +8,7 @@ import '../../../../core/error/retry_wait.dart';
 import '../../../../core/l10n/failure_message.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
+import '../../../../core/widgets/list_rows_skeleton.dart';
 import '../../../../core/widgets/retry_button.dart';
 import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -19,7 +20,6 @@ import '../state/movie_lists_notifier.dart';
 import '../state/movie_lists_state.dart';
 import 'delete_list_dialog.dart';
 import 'list_name_dialog.dart';
-import 'list_rows_skeleton.dart';
 import 'write_notice.dart';
 
 /// A aba Listas da Estante com o notifier dela (decisão 019). Fica viva no

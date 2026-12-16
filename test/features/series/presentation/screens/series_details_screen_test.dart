@@ -123,6 +123,7 @@ void main() {
         preview: preview,
         onRecommendedTap: tapped.add,
         onCastTap: (_) {},
+        onSeasonTap: (_) {},
       ),
     ),
   );

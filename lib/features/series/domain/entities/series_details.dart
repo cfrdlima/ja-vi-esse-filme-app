@@ -1,5 +1,6 @@
 import '../../../../core/details/recommended_titles.dart';
 import '../../../../core/details/title_details.dart';
+import 'season.dart';
 import 'series.dart';
 
 /// Detalhes de uma série, como a tela de detalhes os mostra.
@@ -17,9 +18,11 @@ final class SeriesDetails extends TitleDetails {
     super.cast,
     super.trailers,
     super.watchOptions,
+    List<SeasonSummary> seasons = const [],
     List<Series> recommendations = const [],
     List<Series> similar = const [],
-  }) : recommended = recommendedTitles(
+  }) : seasons = SeasonSummary.inViewingOrder(seasons),
+       recommended = recommendedTitles(
          ownId: id,
          recommendations: recommendations,
          similar: similar,
@@ -28,6 +31,9 @@ final class SeriesDetails extends TitleDetails {
 
   /// As séries de "Recomendados"; vazio quando o TMDB não tem nem semelhantes.
   final List<Series> recommended;
+
+  /// Na ordem em que se assiste, só as que já têm episódios.
+  final List<SeasonSummary> seasons;
 
   /// Estreia do primeiro episódio; nula quando o TMDB não informa.
   final DateTime? firstAirDate;

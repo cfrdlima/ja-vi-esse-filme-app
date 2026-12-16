@@ -3,9 +3,11 @@ import '../../../../core/network/tmdb_client.dart';
 import '../../../../core/network/tmdb_page.dart';
 import '../../../../core/paging/paged_result.dart';
 import '../../../../core/search/search_query.dart';
+import '../../domain/entities/season.dart';
 import '../../domain/entities/series.dart';
 import '../../domain/entities/series_category.dart';
 import '../../domain/entities/series_details.dart';
+import '../models/season_model.dart';
 import '../models/series_details_model.dart';
 import '../models/series_model.dart';
 
@@ -59,6 +61,11 @@ class SeriesRemoteDataSource {
       throw const UnexpectedFailure('detalhes da série sem id');
     }
   }
+
+  Future<Season> season(int seriesId, int number) async => SeasonModel.season(
+    await _client.get('tv/$seriesId/season/$number'),
+    number: number,
+  );
 
   String _pathOf(SeriesCategory category) => switch (category) {
     SeriesCategory.trending => 'trending/tv/week',
