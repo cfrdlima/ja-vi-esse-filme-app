@@ -51,6 +51,11 @@ class ShelfTabNotifier extends ChangeNotifier {
   /// A nota do filtro; nula mostra tudo.
   Rating? get minimumRating => _minimumRating;
 
+  /// Se a aba inteira tinha títulos na última vez que chegou: sem nenhum, não
+  /// há o que filtrar.
+  bool _hasTitlesToFilter = false;
+  bool get hasTitlesToFilter => _hasTitlesToFilter;
+
   /// Uma renovação por conta: o que uma conta já pediu não vale para outra.
   final ExpiredCopyRenewer Function() _newRenewer;
   ExpiredCopyRenewer? _renewer;
@@ -120,6 +125,7 @@ class ShelfTabNotifier extends ChangeNotifier {
     _renewer = null;
     _uid = null;
     _minimumRating = null;
+    _hasTitlesToFilter = false;
     _limit = pageSize;
     _titles = null;
     _hasMore = false;
@@ -149,6 +155,7 @@ class ShelfTabNotifier extends ChangeNotifier {
   void _onPage(ShelfPage page) {
     _titles = page.titles;
     _hasMore = page.hasMore;
+    if (_minimumRating == null) _hasTitlesToFilter = page.titles.isNotEmpty;
     _renewer?.renew(page.titles);
     _emit(
       page.titles.isEmpty && !page.hasMore
@@ -186,6 +193,7 @@ class ShelfTabNotifier extends ChangeNotifier {
     _renewer = null;
     _titles = null;
     _hasMore = false;
+    _hasTitlesToFilter = false;
     _emit(const ShelfTabLoading());
   }
 

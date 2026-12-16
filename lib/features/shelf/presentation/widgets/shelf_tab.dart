@@ -14,7 +14,6 @@ import '../../domain/repositories/shelf_repository.dart';
 import '../../domain/repositories/title_copy_source.dart';
 import '../../domain/usecases/expired_copy_renewer.dart';
 import '../state/shelf_tab_notifier.dart';
-import '../state/shelf_tab_state.dart';
 import 'shelf_titles_view.dart';
 
 /// Uma aba da Estante com o notifier dela. Fica viva no `TabBarView`, com os
@@ -124,7 +123,7 @@ class ShelfTabView extends StatelessWidget {
     );
     if (mark != ShelfMark.watched) return grid;
     // Sem nada para filtrar, o chip só atrapalharia.
-    final showsFilter = minimum != null || notifier.state is ShelfTabReady;
+    final showsFilter = minimum != null || notifier.hasTitlesToFilter;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

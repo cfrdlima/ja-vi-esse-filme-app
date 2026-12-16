@@ -226,6 +226,19 @@ void main() {
         });
       }
 
+      testWidgets('tirar o filtro deve manter o chip enquanto a aba volta', (
+        tester,
+      ) async {
+        await pumpSignedIn(tester);
+        await emitPage(tester, page([movie(1)]));
+        await choose(tester, '5 estrelas');
+        await emitPage(tester, page([movie(1)]));
+
+        await choose(tester, 'Com ou sem nota');
+
+        expect(chip, findsOneWidget);
+      });
+
       testWidgets('o vazio do filtro deve oferecer limpar', (tester) async {
         await pumpSignedIn(tester);
         await emitPage(tester, page([movie(1)]));
