@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**062 — Fotos** (fechada em 2026-12-16) · [log](sessoes/062-fotos.md)
-Os Detalhes mostram fotos do filme e da série, que abrem em tela cheia.
-**Próximo passo:** publicar a política 2.4 (pede o ok do usuário) e gerar o APK da Fase 8.
+**063 — APK release 0.3.0** (fechada em 2026-12-16) · [log](sessoes/063-apk-0-3-0.md)
+A política 2.4 está no ar e o APK 0.3.0 está pronto, com os recursos da Fase 8.
+**Próximo passo:** o usuário confere a 0.3.0 no aparelho. Com o app aprovado, abrir a Fase 9 (notificações push).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -130,8 +130,9 @@ Filmes e séries seguem separados (decisão 026). Cada item é uma sessão.
 - [x] Por tema e por estúdio (filmes) ou emissora (séries) (sessão 060)
 - [x] Atores em alta na semana (`/trending/person/week`), no inicial da Buscar (sessão 061)
 - [x] Fotos do filme e da série (`images`), na faixa dos Detalhes e em tela cheia. Emenda a decisão 027, que deixava a galeria de fora (sessão 062)
-- [ ] Política de privacidade revista com os dados novos, publicada antes do APK
-- [ ] APK release com os itens da fase
+- [x] Política de privacidade revista com os dados novos, publicada antes do APK (2.4, sessão 063)
+- [x] APK release com os itens da fase: 0.3.0 (sessão 063)
+- [ ] APK 0.3.0 conferido num aparelho da família: login, Estante, "O que ver hoje?" pulando o que já foi visto, e atualização por cima da 0.2.0
 
 ## Fase 9 — Notificações push (Firebase Cloud Messaging)
 Só começa quando o usuário disser que o app está aprovado e sem mais alterações (pedido de 2026-12-16).
