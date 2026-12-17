@@ -130,7 +130,7 @@ Filmes e séries seguem separados (decisão 026). Cada item é uma sessão.
 - [x] Por tema e por estúdio (filmes) ou emissora (séries) (sessão 060)
 - [x] Atores em alta na semana (`/trending/person/week`), no inicial da Buscar (sessão 061)
 - [x] Fotos do filme e da série (`images`), na faixa dos Detalhes e em tela cheia. Emenda a decisão 027, que deixava a galeria de fora (sessão 062)
-- [ ] Política de privacidade revista com os dados novos, publicada antes do APK
+- [x] Política de privacidade revista com os dados novos, publicada antes do APK (2.4, sessão 063)
 - [ ] APK release com os itens da fase
 
 ## Fase 9 — Notificações push (Firebase Cloud Messaging)
