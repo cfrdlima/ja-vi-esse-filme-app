@@ -110,4 +110,33 @@ void main() {
       [false, false],
     );
   });
+
+  test('trocar tema, estúdio e emissora deve manter o resto', () {
+    expect(
+      const TitleFilter(decade: Decade.eighties)
+          .withTheme(TitleTheme.christmas)
+          .withStudio(Studio.disney)
+          .withNetwork(Network.hbo),
+      const TitleFilter(
+        decade: Decade.eighties,
+        theme: TitleTheme.christmas,
+        studio: Studio.disney,
+        network: Network.hbo,
+      ),
+    );
+  });
+
+  test('filtros que diferem só num dos novos devem ser diferentes', () {
+    const filters = [
+      TitleFilter(),
+      TitleFilter(theme: TitleTheme.christmas),
+      TitleFilter(theme: TitleTheme.zombies),
+      TitleFilter(studio: Studio.pixar),
+      TitleFilter(studio: Studio.disney),
+      TitleFilter(network: Network.hbo),
+      TitleFilter(network: Network.globo),
+    ];
+
+    expect(filters.toSet().length, filters.length);
+  });
 }

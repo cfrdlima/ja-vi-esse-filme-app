@@ -32,6 +32,8 @@ Para caber numa interface simples:
 
 - **Emenda (sessão 057):** a Buscar também acha atores e diretores (`/search/person`), com o mesmo termo do campo. A página da pessoa passa a incluir o que ela dirigiu ou criou. Os Detalhes da série dizem quando sai o próximo episódio (`next_episode_to_air`) ou se ela acabou (`status`), sem pedido novo.
 
+- **Emenda (sessão 060):** a grade de um gênero filtra por tema (`with_keywords`), estúdio (`with_companies`) e emissora (`with_networks`), em listas fixas e traduzidas. As palavras-chave e as emissoras de cada título continuam fora dos Detalhes.
+
 Ficam de fora: avaliações de usuários (texto livre, quase sempre em inglês), galeria de imagens, palavras-chave, bilheteria e orçamento, emissoras, e tudo da conta do TMDB (decisão 010).
 
 ## Consequências

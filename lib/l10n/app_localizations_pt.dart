@@ -1006,6 +1006,87 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get filterTheme => 'Tema';
+
+  @override
+  String get filterThemeAny => 'Qualquer tema';
+
+  @override
+  String get filterStudio => 'Estúdio';
+
+  @override
+  String get filterStudioAny => 'Qualquer estúdio';
+
+  @override
+  String get filterNetwork => 'Emissora';
+
+  @override
+  String get filterNetworkAny => 'Qualquer emissora';
+
+  @override
+  String get themeAnime => 'Anime';
+
+  @override
+  String get themeTrueStory => 'Fatos reais';
+
+  @override
+  String get themeBook => 'Baseado em livro';
+
+  @override
+  String get themeBiography => 'Biografia';
+
+  @override
+  String get themeWedding => 'Casamento';
+
+  @override
+  String get themeDinosaurs => 'Dinossauros';
+
+  @override
+  String get themeHighSchool => 'Escola';
+
+  @override
+  String get themeSpace => 'Espaço';
+
+  @override
+  String get themeSports => 'Esporte';
+
+  @override
+  String get themeDystopia => 'Futuro sombrio';
+
+  @override
+  String get themeMagic => 'Magia';
+
+  @override
+  String get themeMusical => 'Musical';
+
+  @override
+  String get themeChristmas => 'Natal';
+
+  @override
+  String get themePirates => 'Piratas';
+
+  @override
+  String get themeRobots => 'Robôs';
+
+  @override
+  String get themeHeist => 'Roubos e golpes';
+
+  @override
+  String get themeSerialKiller => 'Serial killer';
+
+  @override
+  String get themeSuperheroes => 'Super-heróis';
+
+  @override
+  String get themeVampires => 'Vampiros';
+
+  @override
+  String get themeTimeTravel => 'Viagem no tempo';
+
+  @override
+  String get themeZombies => 'Zumbis';
+
+  @override
   String get filterClear => 'Limpar filtros';
 
   @override
