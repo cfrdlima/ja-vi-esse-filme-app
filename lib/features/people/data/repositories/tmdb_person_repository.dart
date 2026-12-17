@@ -19,4 +19,7 @@ class TmdbPersonRepository implements PersonRepository {
   @override
   Future<List<PersonSummary>> search(SearchQuery query) =>
       _remote.search(query);
+
+  @override
+  Future<List<PersonSummary>> trending() => _remote.trending();
 }

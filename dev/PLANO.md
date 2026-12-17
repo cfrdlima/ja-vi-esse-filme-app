@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**060 — Temas e estúdios** (fechada em 2026-12-16) · [log](sessoes/060-temas-e-estudios.md)
-A grade de um gênero filtra por tema, por estúdio e por emissora.
-**Próximo passo:** Atores em alta na semana (Fase 8).
+**061 — Atores em alta** (fechada em 2026-12-16) · [log](sessoes/061-atores-em-alta.md)
+O inicial da Buscar mostra os atores em alta na semana.
+**Próximo passo:** Fotos do filme e da série (Fase 8).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -128,7 +128,7 @@ Filmes e séries seguem separados (decisão 026). Cada item é uma sessão.
 - [x] "O que ver hoje?": sorteio de um título bem avaliado, com gênero e duração à escolha (sessão 058)
 - [x] Mais filtros: década (filmes e séries), duração e classificação indicativa (só filmes) (sessão 059)
 - [x] Por tema e por estúdio (filmes) ou emissora (séries) (sessão 060)
-- [ ] Atores em alta na semana (`/trending/person/week`)
+- [x] Atores em alta na semana (`/trending/person/week`), no inicial da Buscar (sessão 061)
 - [ ] Fotos do filme e da série (`/images`). Emenda a decisão 027, que deixava a galeria de fora
 - [ ] Política de privacidade revista com os dados novos, publicada antes do APK
 - [ ] APK release com os itens da fase

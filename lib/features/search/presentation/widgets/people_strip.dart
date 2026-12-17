@@ -4,14 +4,19 @@ import 'package:flutter/material.dart';
 import '../../../../core/network/tmdb_image_url.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/section_title.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../../people/domain/entities/person_summary.dart';
 
-/// As pessoas com o nome buscado, numa faixa que rola para o lado acima dos
-/// títulos (override `buscar.md`).
+/// Pessoas numa faixa que rola para o lado, com o [title] acima (override
+/// `buscar.md`).
 class PeopleStrip extends StatelessWidget {
-  const PeopleStrip({required this.people, required this.onTap, super.key});
+  const PeopleStrip({
+    required this.title,
+    required this.people,
+    required this.onTap,
+    super.key,
+  });
 
+  final String title;
   final List<PersonSummary> people;
   final ValueChanged<PersonSummary> onTap;
 
@@ -28,9 +33,7 @@ class PeopleStrip extends StatelessWidget {
             spacing.md,
             spacing.sm,
           ),
-          child: SectionTitle(
-            text: AppLocalizations.of(context).searchPeopleTitle,
-          ),
+          child: SectionTitle(text: title),
         ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,

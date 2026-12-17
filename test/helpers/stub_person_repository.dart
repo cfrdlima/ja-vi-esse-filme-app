@@ -27,4 +27,7 @@ class StubPersonRepository implements PersonRepository {
 
   @override
   Future<List<PersonSummary>> search(SearchQuery query) async => people;
+
+  @override
+  Future<List<PersonSummary>> trending() async => people;
 }

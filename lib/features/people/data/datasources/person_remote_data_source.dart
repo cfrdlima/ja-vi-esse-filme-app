@@ -35,9 +35,35 @@ class PersonRemoteDataSource {
       'search/person',
       query: {'query': query.text, 'include_adult': 'false'},
     );
+    return _distinct(parseTmdbItems(json['results'], _summary));
+  }
+
+  static const _maxTrending = 10;
+  static final _foreignLetter = RegExp(
+    r'(?!\p{Script=Latin})\p{L}',
+    unicode: true,
+  );
+
+  Future<List<PersonSummary>> trending() async {
+    final json = await _client.get('trending/person/week');
+    final actors = parseTmdbItems(json['results'], (person) {
+      if (person['known_for_department'] != 'Acting') {
+        throw const FormatException('fora dos atores em alta');
+      }
+      final actor = _summary(person);
+      // O `pt-BR` não traduz nomes: um ator coreano pode vir só em hangul.
+      if (_foreignLetter.hasMatch(actor.name)) {
+        throw const FormatException('nome em outro alfabeto');
+      }
+      return actor;
+    });
+    return _distinct(actors).take(_maxTrending).toList();
+  }
+
+  static List<PersonSummary> _distinct(List<PersonSummary> people) {
     final seen = <int>{};
     return [
-      for (final person in parseTmdbItems(json['results'], _summary))
+      for (final person in people)
         if (seen.add(person.id)) person,
     ];
   }

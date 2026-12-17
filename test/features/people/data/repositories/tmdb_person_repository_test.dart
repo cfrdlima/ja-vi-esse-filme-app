@@ -119,4 +119,53 @@ void main() {
       );
     });
   });
+
+  group('trending', () {
+    String item(int id, {String more = ''}) =>
+        '{"id":$id,"name":"P$id","profile_path":"/p$id.jpg",'
+        '"known_for_department":"Acting","known_for":[{"id":1}]$more}';
+
+    test('deve pedir os da semana', () async {
+      await repositoryWith('{"results":[]}').trending();
+
+      expect(requests.single.url.path, '/3/trending/person/week');
+    });
+
+    test('deve trazer só atores com foto e trabalhos, sem adulto', () async {
+      final people = await repositoryWith(
+        '{"results":[${item(1)},'
+        '${item(2, more: ',"known_for_department":"Directing"')},'
+        '${item(3, more: ',"adult":true')},'
+        '${item(4, more: ',"profile_path":null')},'
+        '${item(5, more: ',"known_for":[]')},${item(6)},${item(1)}]}',
+      ).trending();
+
+      expect([for (final person in people) person.id], [1, 6]);
+    });
+
+    test('deve pular o nome que não está no nosso alfabeto', () async {
+      final people = await repositoryWith(
+        '{"results":[${item(1, more: ',"name":"윤율"')},'
+        '${item(3, more: ',"name":"윤율 B"')},'
+        '${item(2, more: ',"name":"Sônia Braga"')}]}',
+      ).trending();
+
+      expect([for (final person in people) person.id], [2]);
+    });
+
+    test('deve trazer no máximo dez', () async {
+      final people = await repositoryWith(
+        '{"results":[${[for (var i = 1; i <= 20; i++) item(i)].join(',')}]}',
+      ).trending();
+
+      expect(people.length, 10);
+    });
+
+    test('a falha deve subir tipada', () async {
+      await expectLater(
+        repositoryWith('{}', 429).trending(),
+        throwsA(isA<RateLimitFailure>()),
+      );
+    });
+  });
 }

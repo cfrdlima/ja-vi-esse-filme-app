@@ -34,6 +34,8 @@ Para caber numa interface simples:
 
 - **Emenda (sessão 060):** a grade de um gênero filtra por tema (`with_keywords`), estúdio (`with_companies`) e emissora (`with_networks`), em listas fixas e traduzidas. As palavras-chave e as emissoras de cada título continuam fora dos Detalhes.
 
+- **Emenda (sessão 061):** o inicial da Buscar mostra os atores em alta na semana (`/trending/person/week`).
+
 Ficam de fora: avaliações de usuários (texto livre, quase sempre em inglês), galeria de imagens, palavras-chave, bilheteria e orçamento, emissoras, e tudo da conta do TMDB (decisão 010).
 
 ## Consequências

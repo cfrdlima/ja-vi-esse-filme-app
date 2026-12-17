@@ -39,4 +39,17 @@ class FakePersonRepository implements PersonRepository {
       _searches.removeAt(0).complete(people);
 
   void failSearch(Object error) => _searches.removeAt(0).completeError(error);
+
+  /// A resposta do [trending]: uma lista ou um erro, na hora.
+  Object trendingAnswer = const <PersonSummary>[];
+  int trendingCalls = 0;
+
+  @override
+  Future<List<PersonSummary>> trending() async {
+    trendingCalls++;
+    return switch (trendingAnswer) {
+      final List<PersonSummary> people => people,
+      final answer => throw answer,
+    };
+  }
 }
