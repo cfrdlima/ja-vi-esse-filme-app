@@ -6,9 +6,9 @@
 Os Detalhes do filme e da série mostram fotos, que abrem em tela cheia.
 
 ## Checklist
-- [ ] `images` no pedido dos detalhes e no parse, sem texto e com teto: RED / GREEN
-- [ ] Faixa "Fotos" e tela cheia: RED / GREEN
-- [ ] Overrides, emenda na 027, política 2.4 e Maestro
+- [x] `images` no pedido dos detalhes e no parse, sem texto e com teto: RED / GREEN
+- [x] Faixa "Fotos" e tela cheia: RED / GREEN
+- [x] Overrides, emenda na 027, política 2.4 e Maestro
 
 ## Decisões
 

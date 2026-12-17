@@ -24,6 +24,11 @@ abstract final class AppSizes {
   /// `detalhes.md`).
   static const recommendedPosterWidth = 132.0;
 
+  /// Foto na faixa dos detalhes, na proporção das imagens do TMDB. Deixa
+  /// sempre uma cortada na borda (override `detalhes.md`).
+  static const photoWidth = 220.0;
+  static const photoAspectRatio = 16 / 9;
+
   /// Logo de serviço em "Onde assistir" (override `detalhes.md`).
   static const providerLogo = 32.0;
 

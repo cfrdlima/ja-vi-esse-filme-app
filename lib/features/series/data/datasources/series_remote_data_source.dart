@@ -53,10 +53,12 @@ class SeriesRemoteDataSource {
       query: {
         'append_to_response':
             'aggregate_credits,translations,videos,watch/providers,'
-            'content_ratings,recommendations,similar',
+            'content_ratings,recommendations,similar,images',
         // O mesmo filtro dos filmes: só o `language=pt-BR` deixaria a maioria
         // das séries sem trailer.
         'include_video_language': 'pt-BR,pt,en',
+        // `null` aqui é o das imagens sem idioma, as que não têm texto.
+        'include_image_language': 'null',
       },
     );
     try {

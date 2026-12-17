@@ -35,6 +35,7 @@ final class SeriesDetails extends TitleDetails {
     super.genres,
     super.cast,
     super.trailers,
+    super.photos,
     super.watchOptions,
     List<SeasonSummary> seasons = const [],
     List<Series> recommendations = const [],

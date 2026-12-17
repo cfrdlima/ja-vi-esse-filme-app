@@ -36,7 +36,9 @@ Para caber numa interface simples:
 
 - **Emenda (sessão 061):** o inicial da Buscar mostra os atores em alta na semana (`/trending/person/week`).
 
-Ficam de fora: avaliações de usuários (texto livre, quase sempre em inglês), galeria de imagens, palavras-chave, bilheteria e orçamento, emissoras, e tudo da conta do TMDB (decisão 010).
+- **Emenda (sessão 062):** a galeria entra, a pedido do usuário: até dez fotos sem texto nos Detalhes (`images`, no mesmo pedido).
+
+Ficam de fora: avaliações de usuários (texto livre, quase sempre em inglês), palavras-chave, bilheteria e orçamento, emissoras, e tudo da conta do TMDB (decisão 010).
 
 ## Consequências
 - O que aceita `append_to_response` (até 20 itens) vai no mesmo pedido dos detalhes, para não multiplicar chamadas nem 429.

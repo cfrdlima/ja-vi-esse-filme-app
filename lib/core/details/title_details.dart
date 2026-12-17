@@ -16,12 +16,14 @@ abstract base class TitleDetails {
     List<String> genres = const [],
     List<CastMember> cast = const [],
     List<Trailer> trailers = const [],
+    List<String> photos = const [],
     WatchOptions? watchOptions,
   }) : genres = List.unmodifiable(genres),
        cast = List.unmodifiable(cast.take(maxCast)),
        trailers = List.unmodifiable(
          _distinctKeys(_byRelevance(trailers)).take(maxTrailers),
        ),
+       photos = List.unmodifiable(photos.take(maxPhotos)),
        watchOptions = watchOptions ?? WatchOptions();
 
   /// Teto do elenco mostrado, na ordem de crédito.
@@ -29,6 +31,9 @@ abstract base class TitleDetails {
 
   /// Teto dos trailers mostrados, já na ordem de relevância.
   static const maxTrailers = 3;
+
+  /// Teto das fotos: os filmes famosos têm centenas.
+  static const maxPhotos = 10;
 
   static const _preferredLanguage = 'pt';
   static const _preferredCountry = 'BR';
@@ -49,6 +54,9 @@ abstract base class TitleDetails {
   /// Oficiais primeiro, depois os em português, depois os do Brasil, depois
   /// trailer antes de teaser.
   final List<Trailer> trailers;
+
+  /// Os caminhos das fotos no TMDB.
+  final List<String> photos;
 
   /// Vazio quando o título não está em nenhum serviço no Brasil.
   final WatchOptions watchOptions;

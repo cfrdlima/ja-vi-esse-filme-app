@@ -503,6 +503,20 @@ class AppLocalizationsPt extends AppLocalizations {
   String get detailsRecommendedTitle => 'Recomendados';
 
   @override
+  String get detailsPhotosTitle => 'Fotos';
+
+  @override
+  String photoOf(int number, int count) {
+    return 'Foto $number de $count';
+  }
+
+  @override
+  String get photoPrevious => 'Foto anterior';
+
+  @override
+  String get photoNext => 'Próxima foto';
+
+  @override
   String get trailerKindTrailer => 'Trailer';
 
   @override

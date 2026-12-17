@@ -336,6 +336,17 @@
   },
   "detailsRecommendedTitle": "Recomendados",
   "@detailsRecommendedTitle": { "description": "Título da seção de filmes ou séries recomendados nos detalhes" },
+  "detailsPhotosTitle": "Fotos",
+  "@detailsPhotosTitle": { "description": "Seção com as fotos do filme ou da série" },
+  "photoOf": "Foto {number} de {count}",
+  "@photoOf": {
+    "description": "Título da foto em tela cheia e rótulo dela no leitor de tela",
+    "placeholders": { "number": { "type": "int" }, "count": { "type": "int" } }
+  },
+  "photoPrevious": "Foto anterior",
+  "@photoPrevious": { "description": "Botão da foto em tela cheia" },
+  "photoNext": "Próxima foto",
+  "@photoNext": { "description": "Botão da foto em tela cheia" },
   "trailerKindTrailer": "Trailer",
   "@trailerKindTrailer": { "description": "Tipo de vídeo: trailer completo" },
   "trailerKindTeaser": "Teaser",

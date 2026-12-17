@@ -20,6 +20,13 @@ abstract final class TmdbDetailsJson {
       ?_trailer(video),
   ];
 
+  /// As fotos de divulgação, as mais votadas primeiro, como o TMDB manda. As
+  /// que têm texto são capas em algum idioma, e ficam de fora.
+  static List<String> photos(Map<String, Object?> json) => {
+    for (final image in objects(field(json['images'], 'backdrops')))
+      if (image['iso_639_1'] == null) ?TmdbJson.imagePath(image['file_path']),
+  }.toList();
+
   /// Os serviços no Brasil. O TMDB os recebe do JustWatch, e a tela precisa
   /// dar o crédito (decisão 027).
   static WatchOptions watchOptions(Map<String, Object?> json) {
