@@ -1,5 +1,9 @@
+import 'dart:async';
+
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
+import 'package:ja_vi_esse_filme/core/error/retry_wait.dart';
 import 'package:ja_vi_esse_filme/features/people/domain/entities/person_summary.dart';
 import 'package:ja_vi_esse_filme/features/people/presentation/state/trending_people_notifier.dart';
 
@@ -58,5 +62,40 @@ void main() {
     notifier.dispose();
 
     await expectLater(loading, completes);
+  });
+
+  for (final (name, failure, wait) in const [
+    (
+      'com o prazo do TMDB',
+      RateLimitFailure(retryAfter: Duration(seconds: 20)),
+      Duration(seconds: 20),
+    ),
+    ('sem prazo', RateLimitFailure(), maxRetryWait),
+  ]) {
+    test('depois de um 429 $name, só deve pedir no fim da espera', () {
+      fakeAsync((async) {
+        repository.trendingAnswer = failure;
+        unawaited(notifier.loadIfNeeded());
+        async.elapse(wait - const Duration(seconds: 1));
+        unawaited(notifier.loadIfNeeded());
+        async.flushMicrotasks();
+        final during = repository.trendingCalls;
+
+        async.elapse(const Duration(seconds: 1));
+        unawaited(notifier.loadIfNeeded());
+        async.flushMicrotasks();
+
+        expect((during, repository.trendingCalls), (1, 2));
+        notifier.dispose();
+      });
+    });
+  }
+
+  test('uma lista vazia também é resposta: não deve pedir de novo', () async {
+    repository.trendingAnswer = const <PersonSummary>[];
+    await notifier.loadIfNeeded();
+    await notifier.loadIfNeeded();
+
+    expect(repository.trendingCalls, 1);
   });
 }

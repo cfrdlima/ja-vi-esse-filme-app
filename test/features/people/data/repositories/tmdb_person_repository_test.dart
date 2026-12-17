@@ -146,6 +146,7 @@ void main() {
     test('deve pular o nome que não está no nosso alfabeto', () async {
       final people = await repositoryWith(
         '{"results":[${item(1, more: ',"name":"윤율"')},'
+        '${item(3, more: ',"name":"윤율 B"')},'
         '${item(2, more: ',"name":"Sônia Braga"')}]}',
       ).trending();
 
