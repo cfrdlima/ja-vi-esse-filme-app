@@ -8,6 +8,7 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../core/search/search_query.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/media_kind_selector.dart';
+import '../../../../core/widgets/state_fade_in.dart';
 import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../movies/domain/entities/movie_genre.dart';
@@ -163,11 +164,13 @@ class _SearchBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return switch (state) {
-      SearchIdle() => _IdleView(kind: kind),
-      SearchTooLong() => StateMessage(
-        message: l10n.searchTooLong(SearchQuery.maxLength),
+      SearchIdle() => StateFadeIn(child: _IdleView(kind: kind)),
+      SearchTooLong() => StateFadeIn(
+        child: StateMessage(message: l10n.searchTooLong(SearchQuery.maxLength)),
       ),
-      SearchWaiting() => StateMessage(message: l10n.searchWaiting),
+      SearchWaiting() => StateFadeIn(
+        child: StateMessage(message: l10n.searchWaiting),
+      ),
       SeriesSearchActive(:final results) => ListenableBuilder(
         listenable: results,
         builder: (_, _) => PagedSeriesView(
