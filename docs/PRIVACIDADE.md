@@ -21,7 +21,7 @@ buscadas, abertas e marcadas. A 2.2 foi publicada em 16 de dezembro de 2026.
 A 2.3 (sessão 049, decisão 027) acrescenta o que os Detalhes e os gêneros pedem
 ao TMDB, e corrige quais imagens são baixadas. A 2.3 foi
 publicada em 16 de dezembro de 2026.
-A 2.4 (sessões 055 a 062, Fase 8) acrescenta os filtros, o sorteio, "Meus
+A 2.4 (sessões 054 a 062, Fase 8) acrescenta os filtros, o sorteio, "Meus
 streamings", a busca de pessoas, os atores em alta e as fotos. A 2.4 foi
 publicada em 16 de dezembro de 2026.
 -->
