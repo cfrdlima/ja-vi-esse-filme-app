@@ -14,6 +14,7 @@ import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/action_snack_bar.dart';
 import '../../../../core/widgets/poster_grid.dart';
 import '../../../../core/widgets/retry_button.dart';
+import '../../../../core/widgets/state_fade_in.dart';
 import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
@@ -88,11 +89,13 @@ class _MovieListScaffold extends StatelessWidget {
       ),
       body: switch (state) {
         MovieListLoading() => PosterGridSkeleton(label: l10n.shelfLoading),
-        MovieListError(:final failure) => StateMessage(
-          message: failureMessage(l10n, failure),
-          action: RetryButton.filled(
-            onPressed: notifier.retry,
-            wait: retryWaitOf(failure),
+        MovieListError(:final failure) => StateFadeIn(
+          child: StateMessage(
+            message: failureMessage(l10n, failure),
+            action: RetryButton.filled(
+              onPressed: notifier.retry,
+              wait: retryWaitOf(failure),
+            ),
           ),
         ),
         MovieListGone() => _BackToLists(message: l10n.listGone),
@@ -123,11 +126,13 @@ class _BackToLists extends StatelessWidget {
   final String message;
 
   @override
-  Widget build(BuildContext context) => StateMessage(
-    message: message,
-    action: FilledButton(
-      onPressed: () => context.go(AppRoutes.shelf),
-      child: Text(AppLocalizations.of(context).listBackToLists),
+  Widget build(BuildContext context) => StateFadeIn(
+    child: StateMessage(
+      message: message,
+      action: FilledButton(
+        onPressed: () => context.go(AppRoutes.shelf),
+        child: Text(AppLocalizations.of(context).listBackToLists),
+      ),
     ),
   );
 }

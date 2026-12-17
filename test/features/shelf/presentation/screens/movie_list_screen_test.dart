@@ -5,6 +5,7 @@ import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/l10n/failure_message.dart';
 import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
+import 'package:ja_vi_esse_filme/core/widgets/state_fade_in.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_repository.dart';
@@ -337,6 +338,41 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('estante'), findsOneWidget);
+  });
+
+  group('transição entre estados', () {
+    Finder entering(Finder content) =>
+        find.ancestor(of: content, matching: find.byType(StateFadeIn));
+
+    testWidgets('deve entrar o erro com transição', (tester) async {
+      await pumpScreen(tester);
+
+      lists.emitListsError(const NetworkFailure());
+      await tester.pump();
+
+      expect(
+        entering(find.text(failureMessage(l10n, const NetworkFailure()))),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('deve entrar a lista apagada com transição', (tester) async {
+      await pumpScreen(tester);
+
+      lists.emitLists([]);
+      await tester.pump();
+
+      expect(entering(find.text(l10n.listGone)), findsOneWidget);
+    });
+
+    testWidgets('deve entrar a conta que saiu com transição', (tester) async {
+      await pumpScreen(tester);
+
+      auth.emit(const SignedOut());
+      await tester.pump();
+
+      expect(entering(find.text(l10n.listSignedOut)), findsOneWidget);
+    });
   });
 
   testWidgets('deve caber com a fonte grande', (tester) async {
