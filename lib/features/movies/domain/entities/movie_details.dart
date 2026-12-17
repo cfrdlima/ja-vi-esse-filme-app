@@ -17,6 +17,7 @@ final class MovieDetails extends TitleDetails {
     super.genres,
     super.cast,
     super.trailers,
+    super.photos,
     super.watchOptions,
     List<Movie> recommendations = const [],
     List<Movie> similar = const [],

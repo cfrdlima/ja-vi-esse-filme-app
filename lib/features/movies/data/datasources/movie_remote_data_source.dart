@@ -62,12 +62,14 @@ class MovieRemoteDataSource {
       query: {
         'append_to_response':
             'credits,translations,videos,watch/providers,release_dates,'
-            'recommendations,similar',
+            'recommendations,similar,images',
         // Sem este filtro, o `language=pt-BR` deixa só os vídeos em
         // português, e a maioria dos filmes ficaria sem trailer. O `pt`
         // sozinho só traz os de Portugal: os do Brasil pedem o `pt-BR`
         // (conferido no emulador, sessão 013).
         'include_video_language': 'pt-BR,pt,en',
+        // `null` aqui é o das imagens sem idioma, as que não têm texto.
+        'include_image_language': 'null',
       },
     );
     try {

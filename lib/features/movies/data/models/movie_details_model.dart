@@ -41,6 +41,7 @@ final class MovieDetailsModel {
       characterOf: (person) => person['character'],
     ),
     trailers: TmdbDetailsJson.trailers(_json),
+    photos: TmdbDetailsJson.photos(_json),
     watchOptions: TmdbDetailsJson.watchOptions(_json),
     collectionId: switch (TmdbDetailsJson.field(
       _json['belongs_to_collection'],

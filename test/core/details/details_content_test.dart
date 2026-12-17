@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/details/age_rating.dart';
 import 'package:ja_vi_esse_filme/core/details/details_content.dart';
+import 'package:ja_vi_esse_filme/core/details/photo_strip.dart';
 import 'package:ja_vi_esse_filme/core/details/recommended_card.dart';
 import 'package:ja_vi_esse_filme/core/details/trailer.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_details.dart';
@@ -10,26 +11,30 @@ import '../../helpers/accessibility.dart';
 import '../../helpers/test_app.dart';
 
 void main() {
-  Future<void> pumpContent(WidgetTester tester, AgeRating? ageRating) =>
-      tester.pumpWidget(
-        testApp(
-          home: Scaffold(
-            body: DetailsContent(
-              onCastTap: (_) {},
-              details: MovieDetails(
-                id: 7,
-                title: 'Duna',
-                overview: '',
-                voteAverage: 8.1,
-                ageRating: ageRating,
-              ),
-              title: 'Duna',
-              poster: const SizedBox(height: 180),
-              facts: const ['2 h 46 min'],
-            ),
+  Future<void> pumpContent(
+    WidgetTester tester,
+    AgeRating? ageRating, {
+    List<String> photos = const [],
+  }) => tester.pumpWidget(
+    testApp(
+      home: Scaffold(
+        body: DetailsContent(
+          onCastTap: (_) {},
+          details: MovieDetails(
+            id: 7,
+            title: 'Duna',
+            overview: '',
+            voteAverage: 8.1,
+            ageRating: ageRating,
+            photos: photos,
           ),
+          title: 'Duna',
+          poster: const SizedBox(height: 180),
+          facts: const ['2 h 46 min'],
         ),
-      );
+      ),
+    ),
+  );
 
   testWidgets('deve mostrar a idade mínima por extenso', (tester) async {
     await pumpContent(tester, AgeRating.from12);
@@ -176,4 +181,19 @@ void main() {
       );
     });
   }
+
+  testWidgets('sem fotos, a seção não deve aparecer', (tester) async {
+    await pumpContent(tester, null);
+
+    expect(find.byType(PhotoStrip), findsNothing);
+  });
+
+  testWidgets('com fotos, a seção deve vir com o título', (tester) async {
+    await pumpContent(tester, null, photos: const ['/a.jpg']);
+
+    expect([
+      find.text('Fotos'),
+      find.byType(PhotoStrip),
+    ], everyElement(findsOneWidget));
+  });
 }

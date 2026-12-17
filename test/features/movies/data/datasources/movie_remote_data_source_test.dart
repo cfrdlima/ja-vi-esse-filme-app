@@ -322,7 +322,7 @@ void main() {
         expect(
           captured.url.queryParameters['append_to_response'],
           'credits,translations,videos,watch/providers,release_dates,'
-          'recommendations,similar',
+          'recommendations,similar,images',
         );
       },
     );
@@ -338,6 +338,14 @@ void main() {
         captured.url.queryParameters['include_video_language'],
         'pt-BR,pt,en',
       );
+    });
+
+    test('deve pedir só as imagens sem texto', () async {
+      await dataSourceRespondingWith(
+        readFixture('movie_details_full.json'),
+      ).details(693134);
+
+      expect(captured.url.queryParameters['include_image_language'], 'null');
     });
 
     test('deve devolver os detalhes do filme', () async {

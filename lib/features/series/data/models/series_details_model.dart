@@ -65,6 +65,7 @@ final class SeriesDetailsModel {
       characterOf: _mainCharacter,
     ),
     trailers: TmdbDetailsJson.trailers(_json),
+    photos: TmdbDetailsJson.photos(_json),
     watchOptions: TmdbDetailsJson.watchOptions(_json),
     seasons: SeasonModel.summaries(_json['seasons']),
     recommendations: _titles('recommendations'),

@@ -9,13 +9,14 @@ import 'age_rating.dart';
 import 'card_row.dart';
 import 'cast_member.dart';
 import 'cast_member_card.dart';
+import 'photo_strip.dart';
 import 'recommended_card.dart';
 import 'title_details.dart';
 import 'trailer_list.dart';
 import 'watch_section.dart';
 
 /// Sucesso dos detalhes: cabeçalho, marcas, onde assistir, gêneros, sinopse,
-/// elenco, trailers, saga ou temporadas e recomendados (override
+/// elenco, trailers, fotos, saga ou temporadas e recomendados (override
 /// `detalhes.md`). O que o TMDB não mandou some, sem traço.
 class DetailsContent extends StatelessWidget {
   const DetailsContent({
@@ -107,6 +108,12 @@ class DetailsContent extends StatelessWidget {
                 SectionTitle(text: l10n.detailsTrailersTitle),
                 SizedBox(height: spacing.sm),
                 TrailerList(trailers: details.trailers),
+              ],
+              if (details.photos.isNotEmpty) ...[
+                SizedBox(height: spacing.lg),
+                SectionTitle(text: l10n.detailsPhotosTitle),
+                SizedBox(height: spacing.sm),
+                PhotoStrip(photos: details.photos),
               ],
               ?parts,
               if (recommended.isNotEmpty) ...[

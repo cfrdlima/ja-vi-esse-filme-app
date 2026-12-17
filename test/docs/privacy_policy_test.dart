@@ -28,6 +28,8 @@ void main() {
     'atores em alta na semana',
     'coleção do filme',
     'logos dos serviços de streaming',
+    'as primeiras fotos',
+    'filmes que o app confere no sorteio',
   ]) {
     test('deve declarar ao TMDB: $disclosed', () {
       expect(policy, contains(disclosed));

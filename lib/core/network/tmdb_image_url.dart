@@ -14,6 +14,10 @@ abstract final class TmdbImageUrl {
   /// `pessoa.md`).
   static Uri largeProfile(String path) => _build('h632', path);
 
+  /// Foto do título, na faixa e em tela cheia: o mesmo arquivo serve às
+  /// duas, e a tela cheia abre na hora.
+  static Uri backdrop(String path) => _build('w780', path);
+
   /// Logo quadrado de serviço de streaming, com 32dp (override `detalhes.md`).
   static Uri providerLogo(String path) => _build('w92', path);
 

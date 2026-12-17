@@ -135,7 +135,17 @@ name: Sem conta
     timeout: 20000
 - takeScreenshot: detalhes-do-filme
 - scrollUntilVisible:
+    element: "Foto 1 de 10"
+    centerElement: true
+- takeScreenshot: fotos
+- tapOn: "Foto 1 de 10"
+- tapOn: "Próxima foto"
+- assertVisible: "Foto 2 de 10"
+- takeScreenshot: foto-cheia
+- tapOn: "Fechar"
+- scrollUntilVisible:
     element: "Keanu Reeves.*"
+    direction: UP
     centerElement: true
 - tapOn: "Keanu Reeves.*"
 - extendedWaitUntil:
@@ -182,6 +192,10 @@ name: Sem conta
     text: "Breaking Bad.*"
     index: 1
 - assertVisible: "Série encerrada"
+- scrollUntilVisible:
+    element: "Foto 1 de .*"
+    centerElement: true
+- takeScreenshot: fotos-serie
 - takeScreenshot: serie-encerrada
 - scrollUntilVisible:
     element: "Temporada 1, .*"

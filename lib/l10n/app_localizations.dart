@@ -856,6 +856,30 @@ abstract class AppLocalizations {
   /// **'Recomendados'**
   String get detailsRecommendedTitle;
 
+  /// Seção com as fotos do filme ou da série
+  ///
+  /// In pt, this message translates to:
+  /// **'Fotos'**
+  String get detailsPhotosTitle;
+
+  /// Título da foto em tela cheia e rótulo dela no leitor de tela
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto {number} de {count}'**
+  String photoOf(int number, int count);
+
+  /// Botão da foto em tela cheia
+  ///
+  /// In pt, this message translates to:
+  /// **'Foto anterior'**
+  String get photoPrevious;
+
+  /// Botão da foto em tela cheia
+  ///
+  /// In pt, this message translates to:
+  /// **'Próxima foto'**
+  String get photoNext;
+
   /// Tipo de vídeo: trailer completo
   ///
   /// In pt, this message translates to:
