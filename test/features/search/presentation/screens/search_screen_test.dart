@@ -9,6 +9,7 @@ import 'package:ja_vi_esse_filme/core/widgets/poster_skeleton.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
 import 'package:ja_vi_esse_filme/features/people/domain/entities/person_summary.dart';
+import 'package:ja_vi_esse_filme/features/people/presentation/state/trending_people_notifier.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/screens/search_screen.dart';
 import 'package:ja_vi_esse_filme/features/search/presentation/state/search_notifier.dart';
 import 'package:ja_vi_esse_filme/features/series/domain/entities/series_genre.dart';
@@ -56,12 +57,19 @@ void main() {
   // O provider cria e descarta o notifier com a árvore, como no app: o
   // debounce pendente é cancelado antes da checagem de timers do teste.
   Widget screen() => testApp(
-    home: ChangeNotifierProvider(
-      create: (_) => SearchNotifier(
-        movieRepository: repository,
-        seriesRepository: seriesRepository,
-        personRepository: personRepository,
-      ),
+    home: MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => SearchNotifier(
+            movieRepository: repository,
+            seriesRepository: seriesRepository,
+            personRepository: personRepository,
+          ),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => TrendingPeopleNotifier(repository: personRepository),
+        ),
+      ],
       child: const SearchScreen(),
     ),
   );
@@ -880,6 +888,41 @@ void main() {
         tester.widget<TextField>(find.byType(TextField)).focusNode!.hasFocus,
         isFalse,
       );
+    });
+  });
+
+  group('atores em alta', () {
+    const fernanda = PersonSummary(id: 9, name: 'Fernanda Torres');
+
+    testWidgets('devem aparecer abaixo dos gêneros', (tester) async {
+      personRepository.trendingAnswer = const [fernanda];
+      await pumpScreen(tester);
+      await tester.pump();
+
+      expect(
+        tester.getTopLeft(find.text(l10n.trendingPeopleTitle)).dy,
+        greaterThan(tester.getTopLeft(find.text(l10n.genresTitle)).dy),
+      );
+    });
+
+    testWidgets('sem resposta, a faixa não deve aparecer', (tester) async {
+      personRepository.trendingAnswer = const NetworkFailure();
+      await pumpScreen(tester);
+      await tester.pump();
+
+      expect(find.text(l10n.trendingPeopleTitle), findsNothing);
+    });
+
+    testWidgets('devem caber com a fonte 2x em 320dp', (tester) async {
+      useNarrowPhone(tester);
+      useLargeFont(tester);
+      personRepository.trendingAnswer = const [fernanda];
+      await pumpScreen(tester);
+      await tester.pump();
+      await tester.ensureVisible(find.text(fernanda.name));
+      await tester.pumpAndSettle();
+
+      await expectAccessible(tester);
     });
   });
 }

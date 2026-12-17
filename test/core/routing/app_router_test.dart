@@ -1574,4 +1574,22 @@ void main() {
       );
     });
   });
+
+  testWidgets('tocar num ator em alta deve abrir a página dele na Buscar', (
+    tester,
+  ) async {
+    final router = await pumpAppRouter(
+      tester,
+      people: const [PersonSummary(id: 9, name: 'Fernanda Torres')],
+    );
+    await tester.tap(find.text('Buscar').last);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Fernanda Torres'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Fernanda Torres'));
+    await tester.pumpAndSettle();
+
+    expect(router.state.matchedLocation, AppRoutes.person(AppRoutes.search, 9));
+  });
 }
