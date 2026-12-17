@@ -61,7 +61,7 @@
 - **A grade do gênero** é uma tela empilhada na aba, com o nome do gênero na `AppBar` e a grade, a paginação e os quatro estados do Descobrir. Sem ordenação na tela: os mais populares primeiro.
 
 ## Atores em alta (sessão 061)
-- Última faixa do inicial, abaixo dos gêneros, igual em Filmes e Séries: chega depois deles e não empurra nada. Até dez atores da semana no TMDB, com os mesmos chips de "Pessoas"; o toque abre a página da pessoa.
+- Última faixa do inicial, abaixo dos gêneros, igual em Filmes e Séries: chega depois deles e não empurra nada. Até dez atores da semana no TMDB, só os de nome no nosso alfabeto (um nome em hangul não diz nada à família), com os mesmos chips de "Pessoas"; o toque abre a página da pessoa.
 - É um extra: enquanto carrega ou se falhar, não aparece nada. Voltar ao inicial tenta de novo.
 
 ## Filtros da grade (sessão 054, Fase 8)

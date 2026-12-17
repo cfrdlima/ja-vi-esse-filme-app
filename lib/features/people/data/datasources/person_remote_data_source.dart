@@ -39,6 +39,7 @@ class PersonRemoteDataSource {
   }
 
   static const _maxTrending = 10;
+  static final _latinLetter = RegExp(r'\p{Script=Latin}', unicode: true);
 
   Future<List<PersonSummary>> trending() async {
     final json = await _client.get('trending/person/week');
@@ -48,7 +49,12 @@ class PersonRemoteDataSource {
           person['known_for_department'] != 'Acting') {
         throw const FormatException('fora dos atores em alta');
       }
-      return _summary(person);
+      final actor = _summary(person);
+      // O `pt-BR` não traduz nomes: um ator coreano pode vir só em hangul.
+      if (!_latinLetter.hasMatch(actor.name)) {
+        throw const FormatException('nome em outro alfabeto');
+      }
+      return actor;
     });
     return _distinct(actors).take(_maxTrending).toList();
   }

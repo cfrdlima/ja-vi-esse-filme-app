@@ -62,7 +62,6 @@ name: Sem conta
 - scrollUntilVisible:
     element: "Ou escolha um gênero"
     direction: UP
-- assertVisible: "Ou escolha um gênero"
 - assertVisible: "Faroeste"
 - tapOn: "Séries"
 - scrollUntilVisible:
@@ -71,7 +70,10 @@ name: Sem conta
 - assertVisible: "Ficção e fantasia"
 - assertNotVisible: "Ou escolha um gênero"
 - tapOn: "Voltar"
-- assertVisible: "Ou escolha um gênero"
+# A rolagem do inicial continua onde estava.
+- scrollUntilVisible:
+    element: "Ou escolha um gênero"
+    direction: UP
 
 # Filtros: país e nota, em todos os gêneros
 - tapOn: "Todos os gêneros"
@@ -96,7 +98,10 @@ name: Sem conta
     selected: true
 - takeScreenshot: filtro-streamings
 - tapOn: "Voltar"
-- assertVisible: "Ou escolha um gênero"
+# A rolagem do inicial continua onde estava.
+- scrollUntilVisible:
+    element: "Ou escolha um gênero"
+    direction: UP
 
 # Mais filtros, só nos filmes
 - tapOn: "Filmes"

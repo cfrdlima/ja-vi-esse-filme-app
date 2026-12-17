@@ -57,7 +57,12 @@ class SearchScreen extends StatelessWidget {
       child: _SearchBody(kind: search.kind, state: search.state),
     );
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.searchTitle)),
+      appBar: AppBar(
+        title: Text(l10n.searchTitle),
+        // O seletor e o campo ficam entre ela e a rolagem: só a barra mudaria
+        // de cor.
+        scrolledUnderElevation: 0,
+      ),
       body: LayoutBuilder(
         builder: (_, constraints) => Column(
           children: [
