@@ -125,6 +125,9 @@ Regras:
 - **Feedback de toque:** todo elemento clicável usa `InkWell`/ripple do Material (sem hover), alvo mínimo **48×48dp** e 8dp entre alvos.
 - **Durações:** curta 150 ms (estado de botão, seleção) · média 250 ms (entrada de conteúdo) · Hero/rotas 300 ms. Saída mais rápida que entrada. Curva `Curves.easeOutCubic`.
 - Mudança de estado nunca é instantânea, mas animação é sutil (fade + deslocamento ≤ 12dp).
+  - **Como (sessão 064):** o estado novo entra pelo `StateFadeIn` (`core/widgets/`), com fade e subida de 8dp (`AppMotion.stateShift`) em 250 ms. O estado anterior sai na hora: os dois juntos repetiriam o cabeçalho (filtros, seletor) ou a `GlobalKey` do pôster. Na grade carregada, só o fade (`StateFadeIn.sliver`), e o cabeçalho fica parado.
+  - **Exceção:** do skeleton ao conteúdo dos Detalhes não há entrada, porque o pôster passa de um ao outro sem sair do lugar.
+  - O leitor de tela lê o estado desde o primeiro quadro, e o `expectAccessible` mede o contraste com a entrada já terminada.
 - **Movimento reduzido:** se `MediaQuery.disableAnimationsOf(context)` for `true`, pular animações não essenciais. A troca de tela já respeita isso pelo tema (`ReducedMotionPageTransitions`, que leva a zero os cerca de 40ms a que o Flutter já encurta a rota; o voltar perde a prévia animada); `TabController` e animações próprias precisam checar.
 
 ## 8. Anti-padrões (não usar)

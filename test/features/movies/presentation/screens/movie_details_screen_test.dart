@@ -344,10 +344,7 @@ void main() {
     testWidgets('não deve animar o pôster quando os detalhes chegam', (
       tester,
     ) async {
-      await pumpWith(
-        tester,
-        MovieDetails(id: 7, title: 'Duna', overview: ''),
-      );
+      await pumpWith(tester, MovieDetails(id: 7, title: 'Duna', overview: ''));
 
       expect(entering(find.byType(MoviePoster)), findsNothing);
     });
