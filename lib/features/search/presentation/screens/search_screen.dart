@@ -61,7 +61,7 @@ class SearchScreen extends StatelessWidget {
         title: Text(l10n.searchTitle),
         // O seletor e o campo ficam entre ela e a rolagem: só a barra mudaria
         // de cor.
-        scrolledUnderElevation: 0,
+        notificationPredicate: (_) => false,
       ),
       body: LayoutBuilder(
         builder: (_, constraints) => Column(
