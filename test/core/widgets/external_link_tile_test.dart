@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/links/external_link_opener.dart';
@@ -34,6 +36,49 @@ void main() {
     await tester.pump();
 
     expect(opener.opened, [url]);
+  });
+
+  testWidgets('deve abrir uma vez só com dois toques seguidos', (tester) async {
+    final opener = FakeLinkOpener(pending: Completer<void>());
+    await tester.pumpWidget(tile(opener));
+
+    await tester.tap(find.text('Título'));
+    await tester.pump();
+    await tester.tap(find.text('Título'));
+    await tester.pump();
+
+    expect(opener.opened, [url]);
+  });
+
+  testWidgets('deve abrir de novo depois que a abertura termina', (
+    tester,
+  ) async {
+    final pending = Completer<void>();
+    final opener = FakeLinkOpener(pending: pending);
+    await tester.pumpWidget(tile(opener));
+    await tester.tap(find.text('Título'));
+    await tester.pump();
+    pending.complete();
+    await tester.pump();
+
+    await tester.tap(find.text('Título'));
+    await tester.pump();
+
+    expect(opener.opened, [url, url]);
+  });
+
+  testWidgets('deve abrir de novo depois que a abertura falha', (tester) async {
+    final opener = FakeLinkOpener(
+      failure: const LinkNotOpened(LinkNotOpenedReason.noApp),
+    );
+    await tester.pumpWidget(tile(opener));
+    await tester.tap(find.text('Título'));
+    await tester.pump();
+
+    await tester.tap(find.text('Título'));
+    await tester.pump();
+
+    expect(opener.opened, [url, url]);
   });
 
   testWidgets('deve avisar quando nenhum app abre a URL', (tester) async {
