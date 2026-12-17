@@ -26,7 +26,14 @@ Fechar três pendências de interface do backlog: um toque duplo no trailer abre
 - [x] Piso de acessibilidade (decisão 020) nos widgets tocados: os testes existentes de 2x em 320dp continuam verdes
 - [x] Tríade: `flutter analyze` sem issues, `flutter test` com 2960+ testes verdes, emulador (Detalhes, Buscar, Estante, trailer com toque duplo, `.maestro/sem-conta.yaml`)
 - [x] Item do backlog de cada pendência resolvida removido
-- [ ] `/revisar`
+- [x] `/revisar`: `security-auditor` sem achados; `code-reviewer` com os itens abaixo
+- [ ] **Achados do `code-reviewer`** (aceitos)
+  - [ ] Bloqueante 1: troca entre dois estados com `StateFadeIn` no mesmo lugar não anima (o elemento é reaproveitado). Chave por estado em `PagedGridView`, `ShelfTitlesView`, Buscar e `MovieListScreen`
+  - [ ] Importante 2: testes que partem de um estado já na tela e medem a opacidade do novo no primeiro quadro
+  - [ ] Importante 4: carregando da `MovieListScreen` sem entrada, com o motivo num comentário
+  - [ ] Sugestão 6: ligar o movimento reduzido no meio da entrada a termina na hora
+  - Importante 3 (trava solta antes do segundo toque no aparelho): conferido no emulador, uma abertura só; sem mudança
+  - Sugestão 5 (duas classes no lugar dos dois construtores): para o backlog
 
 ## Decisões
 Segue as decisões [009](../decisoes/009-url-launcher-e-links-externos.md) e [020](../decisoes/020-piso-de-acessibilidade-nos-testes.md). Nenhuma decisão nova: a forma da transição ficou registrada no `MASTER.md` §7.

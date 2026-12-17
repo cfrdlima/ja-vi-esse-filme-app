@@ -164,11 +164,16 @@ class _SearchBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return switch (state) {
-      SearchIdle() => StateFadeIn(child: _IdleView(kind: kind)),
+      SearchIdle() => StateFadeIn(
+        key: const ValueKey('idle'),
+        child: _IdleView(kind: kind),
+      ),
       SearchTooLong() => StateFadeIn(
+        key: const ValueKey('tooLong'),
         child: StateMessage(message: l10n.searchTooLong(SearchQuery.maxLength)),
       ),
       SearchWaiting() => StateFadeIn(
+        key: const ValueKey('waiting'),
         child: StateMessage(message: l10n.searchWaiting),
       ),
       SeriesSearchActive(:final results) => ListenableBuilder(

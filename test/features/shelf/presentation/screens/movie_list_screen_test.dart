@@ -5,6 +5,7 @@ import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/l10n/failure_message.dart';
 import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
+import 'package:ja_vi_esse_filme/core/theme/app_motion.dart';
 import 'package:ja_vi_esse_filme/core/widgets/state_fade_in.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
@@ -26,6 +27,7 @@ import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/fake_auth_repository.dart';
 import '../../../../helpers/fake_movie_lists_repository.dart';
 import '../../../../helpers/fake_shelf_repository.dart';
+import '../../../../helpers/state_entrance.dart';
 import '../../../../helpers/test_app.dart';
 
 class _SilentCopySource implements TitleCopySource {
@@ -343,6 +345,23 @@ void main() {
   group('transição entre estados', () {
     Finder entering(Finder content) =>
         find.ancestor(of: content, matching: find.byType(StateFadeIn));
+
+    testWidgets('deve animar a troca da lista apagada para a conta que saiu', (
+      tester,
+    ) async {
+      await pumpScreen(tester);
+      lists.emitLists([]);
+      await tester.pump();
+      await tester.pump(AppMotion.medium);
+
+      auth.emit(const SignedOut());
+      await tester.pump();
+
+      expect(
+        entranceOpacity(tester, find.text(l10n.listSignedOut)),
+        lessThan(1),
+      );
+    });
 
     testWidgets('deve entrar o erro com transição', (tester) async {
       await pumpScreen(tester);

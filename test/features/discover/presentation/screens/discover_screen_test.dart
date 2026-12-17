@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
+import 'package:ja_vi_esse_filme/core/theme/app_motion.dart';
 import 'package:ja_vi_esse_filme/core/widgets/media_kind_selector.dart';
 import 'package:ja_vi_esse_filme/core/widgets/poster_skeleton.dart';
 import 'package:ja_vi_esse_filme/core/widgets/state_fade_in.dart';
@@ -25,6 +26,7 @@ import 'package:provider/provider.dart';
 import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/fake_movie_repository.dart';
 import '../../../../helpers/fake_series_repository.dart';
+import '../../../../helpers/state_entrance.dart';
 import '../../../../helpers/test_app.dart';
 
 void main() {
@@ -388,6 +390,21 @@ void main() {
   group('transição entre estados', () {
     Finder entering(Finder content) =>
         find.ancestor(of: content, matching: find.byType(StateFadeIn));
+
+    testWidgets('deve animar a troca do carregando para o erro', (
+      tester,
+    ) async {
+      await pumpScreen(tester);
+      await tester.pump(AppMotion.medium);
+
+      repository.fail(const NetworkFailure());
+      await tester.pump();
+
+      expect(
+        entranceOpacity(tester, find.text(l10n.failureNetwork)),
+        lessThan(1),
+      );
+    });
 
     testWidgets('deve entrar o skeleton com transição', (tester) async {
       await pumpScreen(tester);

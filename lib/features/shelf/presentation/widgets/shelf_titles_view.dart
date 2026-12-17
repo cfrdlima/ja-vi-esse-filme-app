@@ -77,9 +77,11 @@ class ShelfTitlesView extends StatelessWidget {
       // Sem conta, a tela inteira já é o convite; o deslogado só aparece
       // aqui no instante em que a conta sai.
       ShelfTabLoading() || ShelfTabSignedOut() => StateFadeIn(
+        key: const ValueKey('loading'),
         child: PosterGridSkeleton(label: l10n.shelfLoading),
       ),
       ShelfTabEmpty() => StateFadeIn(
+        key: const ValueKey('empty'),
         child: StateMessage(
           message: emptyMessage,
           action:
@@ -95,6 +97,7 @@ class ShelfTitlesView extends StatelessWidget {
         ),
       ),
       ShelfTabError(:final failure) => StateFadeIn(
+        key: const ValueKey('error'),
         child: StateMessage(
           message: failureMessage(l10n, failure),
           action: RetryButton.filled(

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
+import 'package:ja_vi_esse_filme/core/theme/app_motion.dart';
 import 'package:ja_vi_esse_filme/core/widgets/media_kind_selector.dart';
 import 'package:ja_vi_esse_filme/core/widgets/poster_grid.dart';
 import 'package:ja_vi_esse_filme/core/widgets/state_fade_in.dart';
@@ -34,6 +35,7 @@ import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/fake_auth_repository.dart';
 import '../../../../helpers/fake_movie_lists_repository.dart';
 import '../../../../helpers/fake_shelf_repository.dart';
+import '../../../../helpers/state_entrance.dart';
 import '../../../../helpers/test_app.dart';
 
 /// Falha na hora sem rede: a renovação para e não mexe na tela.
@@ -446,6 +448,20 @@ void main() {
       group('transição entre estados', () {
         Finder entering(Finder content) =>
             find.ancestor(of: content, matching: find.byType(StateFadeIn));
+
+        testWidgets('deve animar a troca do carregando para o vazio', (
+          tester,
+        ) async {
+          await pumpSignedIn(tester);
+          await tester.pump(AppMotion.medium);
+
+          await emitPage(tester, page([]));
+
+          expect(
+            entranceOpacity(tester, find.textContaining('toque em “Já vi”')),
+            lessThan(1),
+          );
+        });
 
         testWidgets('deve entrar o skeleton com transição', (tester) async {
           await pumpSignedIn(tester);

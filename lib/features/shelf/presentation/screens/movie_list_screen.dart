@@ -98,8 +98,14 @@ class _MovieListScaffold extends StatelessWidget {
             ),
           ),
         ),
-        MovieListGone() => _BackToLists(message: l10n.listGone),
-        MovieListSignedOut() => _BackToLists(message: l10n.listSignedOut),
+        MovieListGone() => _BackToLists(
+          key: const ValueKey('gone'),
+          message: l10n.listGone,
+        ),
+        MovieListSignedOut() => _BackToLists(
+          key: const ValueKey('signedOut'),
+          message: l10n.listSignedOut,
+        ),
         MovieListFound(:final list, :final deleting) => Column(
           children: [
             if (deleting)
@@ -121,7 +127,7 @@ class _MovieListScaffold extends StatelessWidget {
 }
 
 class _BackToLists extends StatelessWidget {
-  const _BackToLists({required this.message});
+  const _BackToLists({required this.message, super.key});
 
   final String message;
 
