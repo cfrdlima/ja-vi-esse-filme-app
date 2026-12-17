@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/l10n/failure_message.dart';
+import 'package:ja_vi_esse_filme/core/widgets/list_rows_skeleton.dart';
+import 'package:ja_vi_esse_filme/core/widgets/state_fade_in.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/list_name.dart';
@@ -119,6 +121,45 @@ void main() {
       find.text('Terror'),
       find.text('Ação'),
     ], everyElement(findsOneWidget));
+  });
+
+  group('transição entre estados', () {
+    Finder entering(Finder content) =>
+        find.ancestor(of: content, matching: find.byType(StateFadeIn));
+
+    testWidgets('deve entrar o skeleton com transição', (tester) async {
+      await pumpTab(tester);
+
+      expect(entering(find.byType(ListRowsSkeleton)), findsOneWidget);
+    });
+
+    testWidgets('deve entrar o vazio com transição', (tester) async {
+      await pumpTab(tester);
+
+      await emit(tester, []);
+
+      expect(entering(find.text(l10n.listsEmpty)), findsOneWidget);
+    });
+
+    testWidgets('deve entrar o erro com transição', (tester) async {
+      await pumpTab(tester);
+
+      lists.emitListsError(const NetworkFailure());
+      await tester.pump();
+
+      expect(
+        entering(find.text(failureMessage(l10n, const NetworkFailure()))),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('deve entrar as listas com transição', (tester) async {
+      await pumpTab(tester);
+
+      await emit(tester, [terror]);
+
+      expect(entering(find.text('Terror')), findsOneWidget);
+    });
   });
 
   testWidgets('deve abrir a lista tocada', (tester) async {
