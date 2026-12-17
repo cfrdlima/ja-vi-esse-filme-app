@@ -6,29 +6,47 @@
 Fechar três pendências de interface do backlog: um toque duplo no trailer abre o YouTube duas vezes, a troca entre carregando, erro e sucesso é instantânea (o `MASTER.md` §7 pede transição sutil), e há um vão grande entre a fileira do elenco e o título "Trailers" nos Detalhes.
 
 ## Checklist
-- [ ] **Toque duplo no link externo** (`ExternalLinkTile`, que serve trailers e a tela "Sobre")
-  - [ ] RED: dois toques seguidos chamam o `ExternalLinkOpener` uma vez só
-  - [ ] RED: depois que o `open` termina (sucesso ou `LinkNotOpened`), o toque volta a abrir
-  - [ ] GREEN: trava o tile enquanto o `open` está em andamento, com checagem de `mounted`
-  - [ ] REFACTOR
-- [ ] **Transição entre estados** (widget comum em `core/widgets/`)
-  - [ ] Consultar a `ui-ux-pro-max` (stack Flutter e `ux`, movimento e estado)
-  - [ ] RED: a troca de estado mostra o filho antigo e o novo durante a transição (fade + deslocamento ≤ 12dp, `AppMotion.medium`, `easeOutCubic`)
-  - [ ] RED: com `disableAnimations`, a troca é imediata
-  - [ ] GREEN: widget de transição
-  - [ ] RED/GREEN: aplicar no `DetailsScaffold` (filmes e séries) sem quebrar o Hero do pôster
-  - [ ] RED/GREEN: aplicar nas grades paginadas (`PagedGridView`, `ShelfTitlesView`) e na Buscar, onde a troca é do corpo inteiro
-  - [ ] REFACTOR e registro no `MASTER.md` §7
-- [ ] **Vão entre o elenco e "Trailers"**
-  - [ ] Reproduzir no emulador e medir a causa (altura do cartão mais alto da fileira, padding do `ListTile` ou outra)
-  - [ ] RED: teste da distância entre a fileira e o título seguinte
-  - [ ] GREEN e REFACTOR
-- [ ] Piso de acessibilidade (decisão 020) nos widgets tocados
-- [ ] Tríade: `flutter analyze`, `flutter test` e emulador (Detalhes de filme e de série, Descobrir, Buscar, "Sobre")
-- [ ] Item do backlog de cada pendência resolvida removido
+- [x] **Toque duplo no link externo** (`ExternalLinkTile`, que serve trailers e a tela "Sobre")
+  - [x] RED: dois toques seguidos chamam o `ExternalLinkOpener` uma vez só
+  - [x] Guarda: depois que o `open` termina (sucesso ou `LinkNotOpened`), o toque volta a abrir (já passavam; protegem o GREEN)
+  - [x] GREEN: trava o tile enquanto o `open` está em andamento
+  - [x] REFACTOR
+- [x] **Transição entre estados** (`StateFadeIn` em `core/widgets/`)
+  - [x] Consultar a `ui-ux-pro-max` (`ux` "Reduced Motion", "Excessive Motion", "Content Jumping"; stack Flutter "Use implicit animations")
+  - [x] RED/GREEN: fade de 0 a 1 em `AppMotion.medium`, subida de 8dp, movimento reduzido, leitor de tela desde o primeiro quadro; versão sliver só com fade
+  - [x] RED/GREEN: `PagedGridView` (Descobrir, Explorar e Buscar), com o cabeçalho parado
+  - [x] RED/GREEN: `ShelfTitlesView`, `MovieListScreen` e `MovieListsTabView` (Estante)
+  - [x] RED/GREEN: Buscar (inicial, termo longo demais, espera do limite)
+  - [x] RED/GREEN: `DetailsScaffold`, só no erro e no não encontrado (filmes, séries, pessoa e temporada)
+  - [x] Registro no `MASTER.md` §7
+- [x] **Vão entre o elenco e "Trailers"**
+  - [x] Reproduzido no emulador: a fileira tinha a altura do cartão mais alto, fora da tela (nome e personagem em 2 linhas cada)
+  - [x] RED: personagem numa linha só; o leitor de tela lê o personagem inteiro
+  - [x] GREEN e override `detalhes.md`
+- [x] Piso de acessibilidade (decisão 020) nos widgets tocados: os testes existentes de 2x em 320dp continuam verdes
+- [x] Tríade: `flutter analyze` sem issues, `flutter test` com 2960+ testes verdes, emulador (Detalhes, Buscar, Estante, trailer com toque duplo, `.maestro/sem-conta.yaml`)
+- [x] Item do backlog de cada pendência resolvida removido
+- [ ] `/revisar`
 
 ## Decisões
+Segue as decisões [009](../decisoes/009-url-launcher-e-links-externos.md) e [020](../decisoes/020-piso-de-acessibilidade-nos-testes.md). Nenhuma decisão nova: a forma da transição ficou registrada no `MASTER.md` §7.
+
+- **Entrada, e não troca cruzada.** O `AnimatedSwitcher` deixaria o estado antigo e o novo juntos na tela. Isso duplicaria o cabeçalho com filtros, e o chip antigo piscaria, e duplicaria a `GlobalKey` do pôster nos Detalhes, o que dá erro. O `StateFadeIn` anima só a entrada do estado novo.
+- **Detalhes sem entrada do skeleton ao conteúdo:** o pôster passa de um ao outro pela `_posterKey`, sem sair do lugar.
+- **`expectAccessible` espera `AppMotion.medium`** antes de medir: o contraste vale para o estado já na tela, e não para o primeiro quadro do fade.
 
 ## Commits
+- `f109d18` fix: link externo abre uma vez só com toque duplo
+- `d250b84` add: entrada animada dos estados da tela
+- `a6fc3e0` add: estados da grade paginada entram com transição
+- `e3037c3` add: estados da grade da Estante entram com transição
+- `d1dff47` add: estados da tela da lista entram com transição
+- `d494c16` add: estados da Buscar entram com transição
+- `d63ceed` add: erro e não encontrado dos Detalhes entram com transição
+- `d6682ca` add: estados da aba de listas entram com transição
+- `a57e493` fix: personagem do elenco numa linha só, sem vão abaixo da fileira
 
 ## Notas
+- **Emulador (`Pixel_9_Pro`):** em Duna: Parte Três, o vão entre o elenco e "Trailers" caiu de cerca de 46dp para os mesmos 24dp das outras seções. Com dois toques no trailer, o logcat mostra uma só abertura vinda do app (o segundo `START` é o YouTube indo para a própria tela principal).
+- **Sem conta no emulador:** a grade da Estante com conta foi coberta só pelos widget tests, porque o `com-conta.yaml` escreve no Firebase real.
+- **Fora do escopo:** o voltar do erro para o carregando, nos Detalhes, mostra o skeleton sem entrada, porque o skeleton leva a `_posterKey`.
