@@ -27,11 +27,11 @@ Fechar três pendências de interface do backlog: um toque duplo no trailer abre
 - [x] Tríade: `flutter analyze` sem issues, `flutter test` com 2960+ testes verdes, emulador (Detalhes, Buscar, Estante, trailer com toque duplo, `.maestro/sem-conta.yaml`)
 - [x] Item do backlog de cada pendência resolvida removido
 - [x] `/revisar`: `security-auditor` sem achados; `code-reviewer` com os itens abaixo
-- [ ] **Achados do `code-reviewer`** (aceitos)
-  - [ ] Bloqueante 1: troca entre dois estados com `StateFadeIn` no mesmo lugar não anima (o elemento é reaproveitado). Chave por estado em `PagedGridView`, `ShelfTitlesView`, Buscar e `MovieListScreen`
-  - [ ] Importante 2: testes que partem de um estado já na tela e medem a opacidade do novo no primeiro quadro
-  - [ ] Importante 4: carregando da `MovieListScreen` sem entrada, com o motivo num comentário
-  - [ ] Sugestão 6: ligar o movimento reduzido no meio da entrada a termina na hora
+- [x] **Achados do `code-reviewer`** (aceitos)
+  - [x] Bloqueante 1: troca entre dois estados com `StateFadeIn` no mesmo lugar não anima (o elemento é reaproveitado). Chave por estado em `PagedGridView`, `ShelfTitlesView`, Buscar e `MovieListScreen`
+  - [x] Importante 2: testes que partem de um estado já na tela e medem a opacidade do novo no primeiro quadro
+  - [x] Importante 4: carregando da `MovieListScreen` sem entrada, com o motivo num comentário
+  - [x] Sugestão 6: ligar o movimento reduzido no meio da entrada a termina na hora
   - Importante 3 (trava solta antes do segundo toque no aparelho): conferido no emulador, uma abertura só; sem mudança
   - Sugestão 5 (duas classes no lugar dos dois construtores): para o backlog
 
@@ -52,6 +52,9 @@ Segue as decisões [009](../decisoes/009-url-launcher-e-links-externos.md) e [02
 - `d63ceed` add: erro e não encontrado dos Detalhes entram com transição
 - `d6682ca` add: estados da aba de listas entram com transição
 - `a57e493` fix: personagem do elenco numa linha só, sem vão abaixo da fileira
+- docs: log da sessão 064 e backlog sem os itens resolvidos
+- fix: troca entre estados vizinhos também entra animada
+- fix: movimento reduzido ligado no meio termina a entrada
 
 ## Notas
 - **Emulador (`Pixel_9_Pro`):** em Duna: Parte Três, o vão entre o elenco e "Trailers" caiu de cerca de 46dp para os mesmos 24dp das outras seções. Com dois toques no trailer, o logcat mostra uma só abertura vinda do app (o segundo `START` é o YouTube indo para a própria tela principal).

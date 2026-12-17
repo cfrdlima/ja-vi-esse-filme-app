@@ -88,6 +88,8 @@ class _MovieListScaffold extends StatelessWidget {
         ],
       ),
       body: switch (state) {
+        // Sem entrada aqui: a lista encontrada abre a grade, que já entra com
+        // o seu próprio skeleton, e os dois em sequência piscariam.
         MovieListLoading() => PosterGridSkeleton(label: l10n.shelfLoading),
         MovieListError(:final failure) => StateFadeIn(
           child: StateMessage(

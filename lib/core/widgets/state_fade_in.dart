@@ -39,13 +39,13 @@ class _StateFadeInState extends State<StateFadeIn>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_started) return;
-    _started = true;
+    // Ligado no meio da entrada, o movimento reduzido a termina na hora.
     if (MediaQuery.disableAnimationsOf(context)) {
       _controller.value = 1;
-    } else {
+    } else if (!_started) {
       _controller.forward();
     }
+    _started = true;
   }
 
   @override

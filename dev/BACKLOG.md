@@ -141,3 +141,4 @@ Ideias que surgiram e não estão no plano imediato. Marque **[prioritário]** o
 - Página da pessoa (revisão e auditoria da sessão 045):
   - um apresentador com um único papel em filme fica só com esse filme, porque as participações só entram quando não há papel nenhum. Avaliar mostrá-las depois dos papéis quando houver poucos;
   - pessoa com `adult: true` no elenco de um filme comum aparece com foto e biografia; avaliar esconder as duas (público 13+).
+- `StateFadeIn` com dois construtores (`child` e `sliver`) e um desvio no `build`, que funciona como flag de modo. Trocar por duas classes pequenas (`StateFadeIn` e `SliverStateFadeIn`) com o controller num mixin (revisão da sessão 064, S5)

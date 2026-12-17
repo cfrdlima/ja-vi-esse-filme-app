@@ -101,6 +101,17 @@ void main() {
       expect(shiftOf(tester), 0);
     });
 
+    testWidgets('deve terminar a entrada quando o movimento reduzido liga', (
+      tester,
+    ) async {
+      await tester.pumpWidget(box());
+      await tester.pump(AppMotion.short);
+
+      await tester.pumpWidget(box(reduceMotion: true));
+
+      expect(boxOpacity(tester), 1);
+    });
+
     testWidgets('deve ser lido pelo leitor de tela desde o primeiro quadro', (
       tester,
     ) async {
