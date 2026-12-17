@@ -93,6 +93,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get searchPeopleTitle => 'Pessoas';
 
   @override
+  String get trendingPeopleTitle => 'Atores em alta';
+
+  @override
   String get searchOnlyPeople =>
       'Nenhum título com esse nome. Toque numa pessoa acima para ver os trabalhos dela.';
 

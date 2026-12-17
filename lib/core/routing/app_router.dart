@@ -20,6 +20,7 @@ import '../../features/movies/presentation/state/movie_details_notifier.dart';
 import '../../features/people/domain/repositories/person_repository.dart';
 import '../../features/people/presentation/screens/person_screen.dart';
 import '../../features/people/presentation/state/person_notifier.dart';
+import '../../features/people/presentation/state/trending_people_notifier.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/search/presentation/screens/search_screen.dart';
 import '../../features/search/presentation/state/search_notifier.dart';
@@ -107,12 +108,20 @@ GoRouter createAppRouter({
         ),
         tabBranch(
           path: AppRoutes.search,
-          root: ChangeNotifierProvider(
-            create: (_) => SearchNotifier(
-              movieRepository: movieRepository,
-              seriesRepository: seriesRepository,
-              personRepository: personRepository,
-            ),
+          root: MultiProvider(
+            providers: [
+              ChangeNotifierProvider(
+                create: (_) => SearchNotifier(
+                  movieRepository: movieRepository,
+                  seriesRepository: seriesRepository,
+                  personRepository: personRepository,
+                ),
+              ),
+              ChangeNotifierProvider(
+                create: (_) =>
+                    TrendingPeopleNotifier(repository: personRepository),
+              ),
+            ],
             child: const SearchScreen(),
           ),
           routes: [

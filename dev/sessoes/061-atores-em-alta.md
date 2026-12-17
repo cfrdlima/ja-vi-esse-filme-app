@@ -6,9 +6,9 @@
 A tela inicial da Buscar mostra os atores em alta na semana, para quem quer explorar sem digitar.
 
 ## Checklist
-- [ ] `/trending/person/week` no repositório de pessoas: RED / GREEN
-- [ ] Estado e faixa no inicial da Buscar: RED / GREEN
-- [ ] Overrides, emenda na 027, política 2.4 e Maestro
+- [x] `/trending/person/week` no repositório de pessoas: RED / GREEN
+- [x] Estado e faixa no inicial da Buscar: RED / GREEN
+- [x] Overrides, emenda na 027, política 2.4 e Maestro
 
 ## Decisões
 

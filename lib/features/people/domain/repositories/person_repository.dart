@@ -10,4 +10,7 @@ abstract interface class PersonRepository {
 
   /// As pessoas com o nome buscado, as mais conhecidas primeiro.
   Future<List<PersonSummary>> search(SearchQuery query);
+
+  /// Os atores mais procurados da semana, até dez.
+  Future<List<PersonSummary>> trending();
 }

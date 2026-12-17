@@ -53,6 +53,8 @@
   "@searchIdle": { "description": "Estado inicial da Buscar, sem termo ou com termo curto demais" },
   "searchPeopleTitle": "Pessoas",
   "@searchPeopleTitle": { "description": "Faixa de atores e diretores acima dos títulos da busca" },
+  "trendingPeopleTitle": "Atores em alta",
+  "@trendingPeopleTitle": { "description": "Faixa no inicial da Buscar com os atores mais procurados da semana" },
   "searchOnlyPeople": "Nenhum título com esse nome. Toque numa pessoa acima para ver os trabalhos dela.",
   "@searchOnlyPeople": { "description": "Busca sem títulos, mas com pessoas" },
   "seriesNextEpisode": "Próximo episódio: {date} (temporada {season}, episódio {number})",

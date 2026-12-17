@@ -56,6 +56,12 @@ name: Sem conta
 
 # Buscar: gêneros antes de digitar
 - tapOn: "Buscar.*"
+- scrollUntilVisible:
+    element: "Atores em alta"
+- takeScreenshot: atores
+- scrollUntilVisible:
+    element: "Ou escolha um gênero"
+    direction: UP
 - assertVisible: "Ou escolha um gênero"
 - assertVisible: "Faroeste"
 - tapOn: "Séries"

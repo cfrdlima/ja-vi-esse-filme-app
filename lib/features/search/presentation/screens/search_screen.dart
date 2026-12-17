@@ -20,6 +20,7 @@ import '../../../series/presentation/widgets/paged_series_view.dart';
 import '../state/search_notifier.dart';
 import '../widgets/genre_chips.dart';
 import '../widgets/people_strip.dart';
+import '../widgets/trending_people.dart';
 
 /// Aba Buscar: o seletor "Filmes | Séries", o campo de busca e a grade do
 /// termo digitado, com paginação infinita.
@@ -206,6 +207,7 @@ Widget? _peopleStrip(BuildContext context, List<PersonSummary> people) =>
     people.isEmpty
     ? null
     : PeopleStrip(
+        title: AppLocalizations.of(context).searchPeopleTitle,
         people: people,
         onTap: (person) =>
             context.go(AppRoutes.person(AppRoutes.search, person.id)),
@@ -223,34 +225,44 @@ class _IdleView extends StatelessWidget {
     final spacing = theme.extension<AppThemeTokens>()!.spacing;
     final l10n = AppLocalizations.of(context);
     return SingleChildScrollView(
-      padding: EdgeInsets.all(spacing.md),
+      padding: EdgeInsets.symmetric(vertical: spacing.md),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            l10n.searchIdle,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: spacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.searchIdle,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                SizedBox(height: spacing.lg),
+                switch (kind) {
+                  MediaKind.movies => GenreChips(
+                    genres: MovieGenre.values,
+                    labelOf: (genre) => movieGenreLabel(l10n, genre),
+                    onSelected: (genre) =>
+                        context.go(AppRoutes.movieGenre(genre.name)),
+                    onAllSelected: () => context.go(AppRoutes.allMovies),
+                  ),
+                  MediaKind.series => GenreChips(
+                    genres: SeriesGenre.values,
+                    labelOf: (genre) => seriesGenreLabel(l10n, genre),
+                    onSelected: (genre) =>
+                        context.go(AppRoutes.seriesGenre(genre.name)),
+                    onAllSelected: () => context.go(AppRoutes.allSeries),
+                  ),
+                },
+              ],
             ),
           ),
-          SizedBox(height: spacing.lg),
-          switch (kind) {
-            MediaKind.movies => GenreChips(
-              genres: MovieGenre.values,
-              labelOf: (genre) => movieGenreLabel(l10n, genre),
-              onSelected: (genre) =>
-                  context.go(AppRoutes.movieGenre(genre.name)),
-              onAllSelected: () => context.go(AppRoutes.allMovies),
-            ),
-            MediaKind.series => GenreChips(
-              genres: SeriesGenre.values,
-              labelOf: (genre) => seriesGenreLabel(l10n, genre),
-              onSelected: (genre) =>
-                  context.go(AppRoutes.seriesGenre(genre.name)),
-              onAllSelected: () => context.go(AppRoutes.allSeries),
-            ),
-          },
+          // Por último: chega depois dos gêneros e não os empurra.
+          const TrendingPeople(),
         ],
       ),
     );

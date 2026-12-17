@@ -244,6 +244,12 @@ abstract class AppLocalizations {
   /// **'Pessoas'**
   String get searchPeopleTitle;
 
+  /// Faixa no inicial da Buscar com os atores mais procurados da semana
+  ///
+  /// In pt, this message translates to:
+  /// **'Atores em alta'**
+  String get trendingPeopleTitle;
+
   /// Busca sem títulos, mas com pessoas
   ///
   /// In pt, this message translates to:

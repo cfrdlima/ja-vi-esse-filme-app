@@ -25,6 +25,7 @@ void main() {
     'serviços de streaming** que você marcou',
     'pessoas do elenco que você abre',
     'temporadas das séries que você abre',
+    'atores em alta na semana',
     'coleção do filme',
     'logos dos serviços de streaming',
   ]) {

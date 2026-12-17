@@ -60,6 +60,10 @@
 - **Lista fixa no app:** os gêneros do TMDB quase não mudam, e em séries vários vêm em inglês. Assim não há carregamento nem erro nessa tela.
 - **A grade do gênero** é uma tela empilhada na aba, com o nome do gênero na `AppBar` e a grade, a paginação e os quatro estados do Descobrir. Sem ordenação na tela: os mais populares primeiro.
 
+## Atores em alta (sessão 061)
+- Última faixa do inicial, abaixo dos gêneros, igual em Filmes e Séries: chega depois deles e não empurra nada. Até dez atores da semana no TMDB, com os mesmos chips de "Pessoas"; o toque abre a página da pessoa.
+- É um extra: enquanto carrega ou se falhar, não aparece nada. Voltar ao inicial tenta de novo.
+
 ## Filtros da grade (sessão 054, Fase 8)
 - **Onde:** no alto da grade de um gênero, rolando junto com ela, em todos os estados. A busca por nome não tem filtros, porque o TMDB não os aceita nela.
 - **"Todos os gêneros"** é o primeiro chip da lista de gêneros, e abre a mesma grade sem gênero.
