@@ -9,6 +9,7 @@ import '../paging/paged_state.dart';
 import '../theme/app_theme_tokens.dart';
 import 'poster_grid.dart';
 import 'retry_button.dart';
+import 'state_fade_in.dart';
 import 'state_message.dart';
 
 /// Os 4 estados de uma lista paginada em grade, com paginação infinita. O
@@ -77,6 +78,8 @@ class _UnderHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final header = this.header;
+    // O cabeçalho continua parado: só o estado abaixo dele entra.
+    final child = StateFadeIn(child: this.child);
     if (header == null) return child;
     return LayoutBuilder(
       builder: (_, constraints) => SingleChildScrollView(
@@ -180,12 +183,14 @@ class _PagedGridState<T> extends State<_PagedGrid<T>> {
       controller: _controller,
       slivers: [
         if (widget.header case final header?) SliverToBoxAdapter(child: header),
-        SliverPadding(
-          padding: PosterGrid.padding(tokens),
-          sliver: SliverGrid.builder(
-            gridDelegate: PosterGrid.delegate(tokens),
-            itemCount: items.length,
-            itemBuilder: (_, index) => widget.itemBuilder(items[index]),
+        StateFadeIn.sliver(
+          sliver: SliverPadding(
+            padding: PosterGrid.padding(tokens),
+            sliver: SliverGrid.builder(
+              gridDelegate: PosterGrid.delegate(tokens),
+              itemCount: items.length,
+              itemBuilder: (_, index) => widget.itemBuilder(items[index]),
+            ),
           ),
         ),
         SliverToBoxAdapter(

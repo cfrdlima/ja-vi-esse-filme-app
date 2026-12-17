@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/core/theme/app_motion.dart';
 
 /// A maior fonte das configurações do Android, o piso da decisão 020.
 const largeFont = TextScaler.linear(2);
@@ -34,7 +35,9 @@ Future<void> expectAccessible(
 }) async {
   expect(tester.takeException(), isNull, reason: 'o layout não pode vazar');
   final semantics = tester.ensureSemantics();
-  await tester.pump();
+  // O contraste vale para o estado já na tela: no meio da entrada animada
+  // (`StateFadeIn`), o texto ainda está transparente.
+  await tester.pump(AppMotion.medium);
   try {
     // `evaluate` + `fail`, e não `expectLater(meetsGuideline)`: o matcher
     // registra a falha direto no teste, e o próprio teste do ajudante não
