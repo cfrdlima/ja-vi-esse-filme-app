@@ -102,4 +102,57 @@ void main() {
 
     await expectAccessible(tester);
   });
+
+  testWidgets('o leitor de tela deve conseguir abrir a foto', (tester) async {
+    await pumpStrip(tester);
+
+    tester.semantics.tap(find.semantics.byLabel(l10n.photoOf(1, 10)));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.byType(PhotoViewerScreen), findsOneWidget);
+  });
+
+  testWidgets('o leitor de tela deve ouvir a troca de foto', (tester) async {
+    await openSecond(tester);
+
+    expect(
+      tester.getSemantics(find.text(l10n.photoOf(2, 10))),
+      isSemantics(isLiveRegion: true),
+    );
+  });
+
+  testWidgets('na última foto, não deve haver próxima', (tester) async {
+    await tester.pumpWidget(
+      testApp(home: PhotoViewerScreen(photos: photos, initialIndex: 9)),
+    );
+
+    expect(
+      tester
+          .widget<IconButton>(
+            find.widgetWithIcon(IconButton, Icons.chevron_right),
+          )
+          .onPressed,
+      isNull,
+    );
+  });
+
+  testWidgets('a faixa deve ser acessível com a fonte 2x em 320dp', (
+    tester,
+  ) async {
+    useNarrowPhone(tester);
+    useLargeFont(tester);
+    await tester.pumpWidget(
+      testApp(
+        home: Scaffold(
+          body: Padding(
+            padding: const EdgeInsets.all(16),
+            child: PhotoStrip(photos: photos),
+          ),
+        ),
+      ),
+    );
+
+    await expectAccessible(tester);
+  });
 }

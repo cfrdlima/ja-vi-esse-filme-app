@@ -33,8 +33,9 @@ class PhotoStrip extends StatelessWidget {
     final radius = BorderRadius.circular(tokens.radii.md);
     return SizedBox(
       height: AppSizes.photoWidth / AppSizes.photoAspectRatio,
-      // Preguiçosa, ao contrário das outras fileiras: as fotos são pesadas, e
-      // só as que chegam perto da vista são baixadas.
+      // Preguiçosa, ao contrário das outras fileiras: as fotos são pesadas. Ao
+      // abrir os Detalhes só baixam as primeiras, e as outras conforme a faixa
+      // anda.
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: photos.length,

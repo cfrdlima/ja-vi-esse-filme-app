@@ -73,8 +73,8 @@
 
 ## Fotos (sessão 062)
 - Depois dos trailers, com o título "Fotos": uma faixa de até **10** fotos 16:9 de 220dp, sempre com uma cortada na borda. Só imagens sem texto, as mais votadas primeiro. Sem foto, a seção some.
-- A faixa é preguiçosa: só baixa as fotos perto da vista.
-- O toque abre a foto em tela cheia, sobre a barra das abas. Passa arrastando ou pelos botões "Foto anterior" e "Próxima foto"; o título diz "Foto 2 de 10". Sem zoom: virar o celular já a aumenta.
+- A faixa é preguiçosa para o lado: ao abrir os Detalhes, baixa só as primeiras fotos, e as outras conforme ela anda.
+- O toque abre a foto em tela cheia, sobre a barra das abas. Passa arrastando ou pelos botões "Foto anterior" e "Próxima foto"; o título diz "Foto 2 de 10". Sem zoom: o gesto brigaria com o de passar a foto.
 
 ## A saga completa (sessão 046, decisão 027)
 > Consulta à `ui-ux-pro-max` na sessão 046: `ux` sobre indicar o item atual (a indicação é em texto, e não só em cor) e stack Flutter sobre estados de carregamento. Não há regra para fileira de coleção; o layout repete o dos recomendados.
