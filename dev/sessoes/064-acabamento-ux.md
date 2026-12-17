@@ -1,6 +1,6 @@
 # Sessão 064 — Acabamento de UX: trailer, transição entre estados e vão do elenco
 
-**Data**: 2026-12-17 · **Branch**: `feature/064-acabamento-ux` · **Status**: aberta
+**Data**: 2026-12-17 · **Branch**: `feature/064-acabamento-ux` · **Status**: fechada em 2026-12-17
 
 ## Objetivo
 Fechar três pendências de interface do backlog: um toque duplo no trailer abre o YouTube duas vezes, a troca entre carregando, erro e sucesso é instantânea (o `MASTER.md` §7 pede transição sutil), e há um vão grande entre a fileira do elenco e o título "Trailers" nos Detalhes.
@@ -52,11 +52,13 @@ Segue as decisões [009](../decisoes/009-url-launcher-e-links-externos.md) e [02
 - `d63ceed` add: erro e não encontrado dos Detalhes entram com transição
 - `d6682ca` add: estados da aba de listas entram com transição
 - `a57e493` fix: personagem do elenco numa linha só, sem vão abaixo da fileira
-- docs: log da sessão 064 e backlog sem os itens resolvidos
-- fix: troca entre estados vizinhos também entra animada
-- fix: movimento reduzido ligado no meio termina a entrada
+- `e30f3db` docs: log da sessão 064 e backlog sem os itens resolvidos
+- `f8cd4cb` fix: troca entre estados vizinhos também entra animada
+- `21e6758` fix: movimento reduzido ligado no meio termina a entrada
 
 ## Notas
 - **Emulador (`Pixel_9_Pro`):** em Duna: Parte Três, o vão entre o elenco e "Trailers" caiu de cerca de 46dp para os mesmos 24dp das outras seções. Com dois toques no trailer, o logcat mostra uma só abertura vinda do app (o segundo `START` é o YouTube indo para a própria tela principal).
 - **Sem conta no emulador:** a grade da Estante com conta foi coberta só pelos widget tests, porque o `com-conta.yaml` escreve no Firebase real.
 - **Fora do escopo:** o voltar do erro para o carregando, nos Detalhes, mostra o skeleton sem entrada, porque o skeleton leva a `_posterKey`.
+- **Checagens do fechamento:** `dart format` sem mudança, `flutter analyze --fatal-infos` sem issues, 2971 testes verdes, regras do Firestore 416/416 e `gitleaks` sem vazamento.
+- **Pendente:** a sugestão 5 da revisão (duas classes no lugar dos dois construtores do `StateFadeIn`) foi para o backlog.
