@@ -10,6 +10,7 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/list_rows_skeleton.dart';
 import '../../../../core/widgets/retry_button.dart';
+import '../../../../core/widgets/state_fade_in.dart';
 import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
@@ -66,27 +67,31 @@ class MovieListsTabView extends StatelessWidget {
   Widget build(BuildContext context) {
     final notifier = context.watch<MovieListsNotifier>();
     final l10n = AppLocalizations.of(context);
-    return switch (notifier.state) {
-      // Sem conta, a Estante inteira já é o convite.
-      MovieListsLoading() || MovieListsSignedOut() => SingleChildScrollView(
-        child: ListRowsSkeleton(label: l10n.listsLoading),
-      ),
-      MovieListsEmpty() => StateMessage(
-        message: l10n.listsEmpty,
-        action: FilledButton(
-          onPressed: () => unawaited(createList(context)),
-          child: Text(l10n.listsCreateAction),
+    return StateFadeIn(
+      // Um estado novo é uma entrada nova; as mudanças dentro das listas não.
+      key: ValueKey(notifier.state.runtimeType),
+      child: switch (notifier.state) {
+        // Sem conta, a Estante inteira já é o convite.
+        MovieListsLoading() || MovieListsSignedOut() => SingleChildScrollView(
+          child: ListRowsSkeleton(label: l10n.listsLoading),
         ),
-      ),
-      MovieListsError(:final failure) => StateMessage(
-        message: failureMessage(l10n, failure),
-        action: RetryButton.filled(
-          onPressed: notifier.retry,
-          wait: retryWaitOf(failure),
+        MovieListsEmpty() => StateMessage(
+          message: l10n.listsEmpty,
+          action: FilledButton(
+            onPressed: () => unawaited(createList(context)),
+            child: Text(l10n.listsCreateAction),
+          ),
         ),
-      ),
-      final MovieListsReady state => _ListsView(state: state, onOpen: onOpen),
-    };
+        MovieListsError(:final failure) => StateMessage(
+          message: failureMessage(l10n, failure),
+          action: RetryButton.filled(
+            onPressed: notifier.retry,
+            wait: retryWaitOf(failure),
+          ),
+        ),
+        final MovieListsReady state => _ListsView(state: state, onOpen: onOpen),
+      },
+    );
   }
 }
 

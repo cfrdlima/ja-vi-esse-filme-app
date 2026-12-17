@@ -4,6 +4,7 @@ import '../../l10n/app_localizations.dart';
 import '../error/retry_wait.dart';
 import '../l10n/failure_message.dart';
 import '../widgets/retry_button.dart';
+import '../widgets/state_fade_in.dart';
 import '../widgets/state_message.dart';
 import 'details_state.dart';
 
@@ -63,15 +64,21 @@ class _DetailsScaffoldState<D> extends State<DetailsScaffold<D>> {
           overflow: TextOverflow.ellipsis,
         ),
       ),
+      // Do skeleton ao conteúdo não há entrada animada: o pôster passa de um
+      // ao outro pela `_posterKey` sem sair do lugar, e um fade o apagaria.
       body: switch (state) {
         DetailsLoading() => widget.skeletonBuilder(_posterKey),
         // Repetir daria o mesmo resultado: a saída é o voltar da barra.
-        DetailsNotFound() => StateMessage(message: widget.notFoundMessage),
-        DetailsError(:final failure) => StateMessage(
-          message: failureMessage(AppLocalizations.of(context), failure),
-          action: RetryButton.filled(
-            onPressed: widget.onRetry,
-            wait: retryWaitOf(failure),
+        DetailsNotFound() => StateFadeIn(
+          child: StateMessage(message: widget.notFoundMessage),
+        ),
+        DetailsError(:final failure) => StateFadeIn(
+          child: StateMessage(
+            message: failureMessage(AppLocalizations.of(context), failure),
+            action: RetryButton.filled(
+              onPressed: widget.onRetry,
+              wait: retryWaitOf(failure),
+            ),
           ),
         ),
         DetailsLoaded(:final details) => widget.contentBuilder(

@@ -11,6 +11,7 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/poster_grid.dart';
 import '../../../../core/widgets/retry_button.dart';
+import '../../../../core/widgets/state_fade_in.dart';
 import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../movies/domain/entities/movie.dart';
@@ -75,26 +76,34 @@ class ShelfTitlesView extends StatelessWidget {
     return switch (notifier.state) {
       // Sem conta, a tela inteira já é o convite; o deslogado só aparece
       // aqui no instante em que a conta sai.
-      ShelfTabLoading() ||
-      ShelfTabSignedOut() => PosterGridSkeleton(label: l10n.shelfLoading),
-      ShelfTabEmpty() => StateMessage(
-        message: emptyMessage,
-        action:
-            emptyAction ??
-            FilledButton(
-              onPressed: () => context.go(AppRoutes.discover),
-              child: Text(switch (kind) {
-                MediaKind.movies => l10n.shelfDiscoverMovies,
-                // O Descobrir abre nos filmes: o botão não promete as séries.
-                MediaKind.series => l10n.shelfGoToDiscover,
-              }),
-            ),
+      ShelfTabLoading() || ShelfTabSignedOut() => StateFadeIn(
+        key: const ValueKey('loading'),
+        child: PosterGridSkeleton(label: l10n.shelfLoading),
       ),
-      ShelfTabError(:final failure) => StateMessage(
-        message: failureMessage(l10n, failure),
-        action: RetryButton.filled(
-          onPressed: notifier.retry,
-          wait: retryWaitOf(failure),
+      ShelfTabEmpty() => StateFadeIn(
+        key: const ValueKey('empty'),
+        child: StateMessage(
+          message: emptyMessage,
+          action:
+              emptyAction ??
+              FilledButton(
+                onPressed: () => context.go(AppRoutes.discover),
+                child: Text(switch (kind) {
+                  MediaKind.movies => l10n.shelfDiscoverMovies,
+                  // O Descobrir abre nos filmes: o botão não promete as séries.
+                  MediaKind.series => l10n.shelfGoToDiscover,
+                }),
+              ),
+        ),
+      ),
+      ShelfTabError(:final failure) => StateFadeIn(
+        key: const ValueKey('error'),
+        child: StateMessage(
+          message: failureMessage(l10n, failure),
+          action: RetryButton.filled(
+            onPressed: notifier.retry,
+            wait: retryWaitOf(failure),
+          ),
         ),
       ),
       final ShelfTabReady state => PosterGridWidthGuard(
@@ -192,18 +201,20 @@ class _ShelfGridState extends State<_ShelfGrid> {
               ),
             ),
           ),
-        SliverPadding(
-          padding: PosterGrid.padding(tokens),
-          sliver: SliverGrid.builder(
-            gridDelegate: PosterGrid.delegate(tokens),
-            itemCount: titles.length,
-            itemBuilder: (_, index) => ListenableBuilder(
-              key: ValueKey(titles[index].copy.titleId),
-              listenable: view.heroListenable ?? const _NeverChanges(),
-              builder: (context, _) => _ShelfPoster(
-                title: titles[index],
-                view: view,
-                withHero: view.withHero?.call() ?? true,
+        StateFadeIn.sliver(
+          sliver: SliverPadding(
+            padding: PosterGrid.padding(tokens),
+            sliver: SliverGrid.builder(
+              gridDelegate: PosterGrid.delegate(tokens),
+              itemCount: titles.length,
+              itemBuilder: (_, index) => ListenableBuilder(
+                key: ValueKey(titles[index].copy.titleId),
+                listenable: view.heroListenable ?? const _NeverChanges(),
+                builder: (context, _) => _ShelfPoster(
+                  title: titles[index],
+                  view: view,
+                  withHero: view.withHero?.call() ?? true,
+                ),
               ),
             ),
           ),

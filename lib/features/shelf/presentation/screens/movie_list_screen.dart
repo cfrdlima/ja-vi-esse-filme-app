@@ -14,6 +14,7 @@ import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/action_snack_bar.dart';
 import '../../../../core/widgets/poster_grid.dart';
 import '../../../../core/widgets/retry_button.dart';
+import '../../../../core/widgets/state_fade_in.dart';
 import '../../../../core/widgets/state_message.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
@@ -87,16 +88,26 @@ class _MovieListScaffold extends StatelessWidget {
         ],
       ),
       body: switch (state) {
+        // Sem entrada aqui: a lista encontrada abre a grade, que já entra com
+        // o seu próprio skeleton, e os dois em sequência piscariam.
         MovieListLoading() => PosterGridSkeleton(label: l10n.shelfLoading),
-        MovieListError(:final failure) => StateMessage(
-          message: failureMessage(l10n, failure),
-          action: RetryButton.filled(
-            onPressed: notifier.retry,
-            wait: retryWaitOf(failure),
+        MovieListError(:final failure) => StateFadeIn(
+          child: StateMessage(
+            message: failureMessage(l10n, failure),
+            action: RetryButton.filled(
+              onPressed: notifier.retry,
+              wait: retryWaitOf(failure),
+            ),
           ),
         ),
-        MovieListGone() => _BackToLists(message: l10n.listGone),
-        MovieListSignedOut() => _BackToLists(message: l10n.listSignedOut),
+        MovieListGone() => _BackToLists(
+          key: const ValueKey('gone'),
+          message: l10n.listGone,
+        ),
+        MovieListSignedOut() => _BackToLists(
+          key: const ValueKey('signedOut'),
+          message: l10n.listSignedOut,
+        ),
         MovieListFound(:final list, :final deleting) => Column(
           children: [
             if (deleting)
@@ -118,16 +129,18 @@ class _MovieListScaffold extends StatelessWidget {
 }
 
 class _BackToLists extends StatelessWidget {
-  const _BackToLists({required this.message});
+  const _BackToLists({required this.message, super.key});
 
   final String message;
 
   @override
-  Widget build(BuildContext context) => StateMessage(
-    message: message,
-    action: FilledButton(
-      onPressed: () => context.go(AppRoutes.shelf),
-      child: Text(AppLocalizations.of(context).listBackToLists),
+  Widget build(BuildContext context) => StateFadeIn(
+    child: StateMessage(
+      message: message,
+      action: FilledButton(
+        onPressed: () => context.go(AppRoutes.shelf),
+        child: Text(AppLocalizations.of(context).listBackToLists),
+      ),
     ),
   );
 }

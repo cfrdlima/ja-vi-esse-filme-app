@@ -55,6 +55,37 @@ void main() {
     semantics.dispose();
   });
 
+  // O cartão mais alto dita a altura da fileira inteira: um personagem
+  // em duas linhas abre um vão embaixo de todos os outros (sessão 064).
+  testWidgets('deve mostrar o personagem numa linha só', (tester) async {
+    const long = 'Gurney Halleck (voz) e o narrador da história';
+    await pumpCard(tester, onTap: () {}, character: 'Clara');
+    final oneLine = tester.getSize(find.text('Clara')).height;
+
+    await pumpCard(tester, onTap: () {}, character: long);
+
+    expect(tester.getSize(find.text(long)).height, oneLine);
+  });
+
+  testWidgets('deve ler o personagem inteiro no leitor de tela', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    await pumpCard(
+      tester,
+      onTap: () {},
+      character: 'Gurney Halleck (voz) e o narrador da história',
+    );
+
+    expect(
+      find.semantics.byLabel(
+        'Sônia Braga, Gurney Halleck (voz) e o narrador da história',
+      ),
+      findsOne,
+    );
+    semantics.dispose();
+  });
+
   testWidgets('deve ser acessível com a fonte 2x em 320dp', (tester) async {
     useNarrowPhone(tester);
     useLargeFont(tester);

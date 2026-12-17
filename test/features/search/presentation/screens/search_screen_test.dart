@@ -4,8 +4,10 @@ import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
 import 'package:ja_vi_esse_filme/core/search/search_query.dart';
+import 'package:ja_vi_esse_filme/core/theme/app_motion.dart';
 import 'package:ja_vi_esse_filme/core/widgets/media_kind_selector.dart';
 import 'package:ja_vi_esse_filme/core/widgets/poster_skeleton.dart';
+import 'package:ja_vi_esse_filme/core/widgets/state_fade_in.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
 import 'package:ja_vi_esse_filme/features/movies/presentation/widgets/movie_poster.dart';
 import 'package:ja_vi_esse_filme/features/people/domain/entities/person_summary.dart';
@@ -21,6 +23,7 @@ import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/fake_movie_repository.dart';
 import '../../../../helpers/fake_person_repository.dart';
 import '../../../../helpers/fake_series_repository.dart';
+import '../../../../helpers/state_entrance.dart';
 import '../../../../helpers/test_app.dart';
 
 /// Só os acentos que os nomes dos gêneros usam.
@@ -508,6 +511,55 @@ void main() {
     });
   });
 
+  group('transição entre estados', () {
+    Finder entering(Finder content) =>
+        find.ancestor(of: content, matching: find.byType(StateFadeIn));
+
+    testWidgets('deve animar a troca do inicial para o termo longo demais', (
+      tester,
+    ) async {
+      await pumpScreen(tester);
+      await tester.pump(AppMotion.medium);
+
+      tester
+          .element(find.byType(SearchScreen))
+          .read<SearchNotifier>()
+          .onQueryChanged('a' * (SearchQuery.maxLength + 1));
+      await tester.pump();
+
+      expect(
+        entranceOpacity(
+          tester,
+          find.text(l10n.searchTooLong(SearchQuery.maxLength)),
+        ),
+        lessThan(1),
+      );
+    });
+
+    testWidgets('deve entrar o inicial com transição', (tester) async {
+      await pumpScreen(tester);
+
+      expect(entering(find.text(l10n.searchIdle)), findsOneWidget);
+    });
+
+    testWidgets('deve entrar o termo longo demais com transição', (
+      tester,
+    ) async {
+      await pumpScreen(tester);
+
+      tester
+          .element(find.byType(SearchScreen))
+          .read<SearchNotifier>()
+          .onQueryChanged('a' * (SearchQuery.maxLength + 1));
+      await tester.pump();
+
+      expect(
+        entering(find.text(l10n.searchTooLong(SearchQuery.maxLength))),
+        findsOneWidget,
+      );
+    });
+  });
+
   group('fonte grande', () {
     Future<void> pumpLarge(WidgetTester tester) async {
       tester.view
@@ -681,6 +733,26 @@ void main() {
         SearchQuery('dark'),
         SearchQuery('dark'),
       ]);
+    });
+
+    group('transição entre estados', () {
+      Finder entering(Finder content) =>
+          find.ancestor(of: content, matching: find.byType(StateFadeIn));
+
+      testWidgets('deve entrar a espera do limite com transição', (
+        tester,
+      ) async {
+        await pumpScreen(tester);
+        await typeAndWait(tester, 'dark');
+        repository.fail(
+          const RateLimitFailure(retryAfter: Duration(seconds: 10)),
+        );
+        await tester.pump();
+
+        await openSeries(tester);
+
+        expect(entering(find.text(l10n.searchWaiting)), findsOneWidget);
+      });
     });
 
     testWidgets('deve avisar que a busca espera o limite do TMDB', (

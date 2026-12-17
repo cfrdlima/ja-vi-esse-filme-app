@@ -6,7 +6,10 @@ import 'package:go_router/go_router.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
+import 'package:ja_vi_esse_filme/core/theme/app_motion.dart';
 import 'package:ja_vi_esse_filme/core/widgets/media_kind_selector.dart';
+import 'package:ja_vi_esse_filme/core/widgets/poster_grid.dart';
+import 'package:ja_vi_esse_filme/core/widgets/state_fade_in.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/account_deletion_outcome.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
@@ -32,6 +35,7 @@ import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/fake_auth_repository.dart';
 import '../../../../helpers/fake_movie_lists_repository.dart';
 import '../../../../helpers/fake_shelf_repository.dart';
+import '../../../../helpers/state_entrance.dart';
 import '../../../../helpers/test_app.dart';
 
 /// Falha na hora sem rede: a renovação para e não mexe na tela.
@@ -439,6 +443,64 @@ void main() {
         await tester.pump();
 
         expect(shelf.shelfCalls, hasLength(2));
+      });
+
+      group('transição entre estados', () {
+        Finder entering(Finder content) =>
+            find.ancestor(of: content, matching: find.byType(StateFadeIn));
+
+        testWidgets('deve animar a troca do carregando para o vazio', (
+          tester,
+        ) async {
+          await pumpSignedIn(tester);
+          await tester.pump(AppMotion.medium);
+
+          await emitPage(tester, page([]));
+
+          expect(
+            entranceOpacity(tester, find.textContaining('toque em “Já vi”')),
+            lessThan(1),
+          );
+        });
+
+        testWidgets('deve entrar o skeleton com transição', (tester) async {
+          await pumpSignedIn(tester);
+
+          expect(entering(find.byType(PosterGridSkeleton)), findsOneWidget);
+        });
+
+        testWidgets('deve entrar o vazio com transição', (tester) async {
+          await pumpSignedIn(tester);
+
+          await emitPage(tester, page([]));
+
+          expect(
+            entering(find.textContaining('toque em “Já vi”')),
+            findsOneWidget,
+          );
+        });
+
+        testWidgets('deve entrar o erro com transição', (tester) async {
+          await pumpSignedIn(tester);
+
+          shelf.emitShelfError(const NetworkFailure());
+          await tester.pump();
+
+          expect(
+            entering(
+              find.text('Sem conexão com a internet. Confira sua rede.'),
+            ),
+            findsOneWidget,
+          );
+        });
+
+        testWidgets('deve entrar a grade com transição', (tester) async {
+          await pumpSignedIn(tester);
+
+          await emitPage(tester, page([movie(7)]));
+
+          expect(entering(find.bySemanticsLabel('Filme 7')), findsOneWidget);
+        });
       });
 
       testWidgets('deve mostrar o pôster com o título do filme', (

@@ -46,10 +46,13 @@ class CastMemberCard extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
           style: theme.textTheme.bodyMedium,
         ),
+        // Uma linha só: o cartão mais alto dita a altura da fileira, e um
+        // personagem em duas abriria um vão embaixo dos outros. O leitor de
+        // tela lê o personagem inteiro pelo rótulo do cartão.
         if (character.isNotEmpty)
           Text(
             character,
-            maxLines: 2,
+            maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,

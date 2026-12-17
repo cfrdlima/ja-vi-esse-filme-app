@@ -9,6 +9,7 @@ import '../paging/paged_state.dart';
 import '../theme/app_theme_tokens.dart';
 import 'poster_grid.dart';
 import 'retry_button.dart';
+import 'state_fade_in.dart';
 import 'state_message.dart';
 
 /// Os 4 estados de uma lista paginada em grade, com paginação infinita. O
@@ -46,11 +47,17 @@ class PagedGridView<T> extends StatelessWidget {
   Widget build(BuildContext context) => switch (notifier.state) {
     PagedLoading() => _UnderHeader(
       header: header,
+      state: _GridlessState.loading,
       child: PosterGridSkeleton(label: loadingLabel),
     ),
-    PagedEmpty() => _UnderHeader(header: header, child: empty),
+    PagedEmpty() => _UnderHeader(
+      header: header,
+      state: _GridlessState.empty,
+      child: empty,
+    ),
     PagedError(:final failure) => _UnderHeader(
       header: header,
+      state: _GridlessState.error,
       child: _ErrorView(failure: failure, onRetry: notifier.load),
     ),
     final PagedLoaded<T> state => PosterGridWidthGuard(
@@ -66,17 +73,29 @@ class PagedGridView<T> extends StatelessWidget {
   };
 }
 
+enum _GridlessState { loading, empty, error }
+
 /// Um estado sem grade abaixo do [header], que rola junto. O [child] ocupa a
 /// altura da tela inteira, para nunca ficar espremido.
 class _UnderHeader extends StatelessWidget {
-  const _UnderHeader({required this.header, required this.child});
+  const _UnderHeader({
+    required this.header,
+    required this.state,
+    required this.child,
+  });
 
   final Widget? header;
+
+  /// Dá a cada estado a sua entrada: sem ela, a troca de um para outro
+  /// reaproveitaria a entrada já terminada do anterior.
+  final _GridlessState state;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final header = this.header;
+    // O cabeçalho continua parado: só o estado abaixo dele entra.
+    final child = StateFadeIn(key: ValueKey(state), child: this.child);
     if (header == null) return child;
     return LayoutBuilder(
       builder: (_, constraints) => SingleChildScrollView(
@@ -180,12 +199,14 @@ class _PagedGridState<T> extends State<_PagedGrid<T>> {
       controller: _controller,
       slivers: [
         if (widget.header case final header?) SliverToBoxAdapter(child: header),
-        SliverPadding(
-          padding: PosterGrid.padding(tokens),
-          sliver: SliverGrid.builder(
-            gridDelegate: PosterGrid.delegate(tokens),
-            itemCount: items.length,
-            itemBuilder: (_, index) => widget.itemBuilder(items[index]),
+        StateFadeIn.sliver(
+          sliver: SliverPadding(
+            padding: PosterGrid.padding(tokens),
+            sliver: SliverGrid.builder(
+              gridDelegate: PosterGrid.delegate(tokens),
+              itemCount: items.length,
+              itemBuilder: (_, index) => widget.itemBuilder(items[index]),
+            ),
           ),
         ),
         SliverToBoxAdapter(

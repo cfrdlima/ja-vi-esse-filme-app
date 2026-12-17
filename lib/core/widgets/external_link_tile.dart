@@ -5,7 +5,7 @@ import '../links/external_link_opener.dart';
 
 /// Item de lista que abre [url] fora do app pelo [ExternalLinkOpener], e
 /// avisa com [failureMessage] quando nenhum app abre o link.
-class ExternalLinkTile extends StatelessWidget {
+class ExternalLinkTile extends StatefulWidget {
   const ExternalLinkTile({
     required this.url,
     required this.icon,
@@ -26,6 +26,15 @@ class ExternalLinkTile extends StatelessWidget {
   final String failureMessage;
 
   @override
+  State<ExternalLinkTile> createState() => _ExternalLinkTileState();
+}
+
+class _ExternalLinkTileState extends State<ExternalLinkTile> {
+  /// Trava o toque enquanto o app externo abre: o segundo toque de quem toca
+  /// duas vezes abriria o link de novo por cima.
+  bool _opening = false;
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     void open() => _open(context);
@@ -33,20 +42,20 @@ class ExternalLinkTile extends StatelessWidget {
     // app. Por isso o toque fica também no `Semantics`.
     return Semantics(
       link: true,
-      label: semanticsLabel,
+      label: widget.semanticsLabel,
       excludeSemantics: true,
       onTap: open,
       child: ListTile(
         contentPadding: EdgeInsets.zero,
-        leading: Icon(icon),
+        leading: Icon(widget.icon),
         title: Text(
-          title,
+          widget.title,
           style: theme.textTheme.bodyLarge,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
         ),
         subtitle: Text(
-          subtitle,
+          widget.subtitle,
           style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
@@ -58,11 +67,15 @@ class ExternalLinkTile extends StatelessWidget {
   }
 
   Future<void> _open(BuildContext context) async {
+    if (_opening) return;
+    _opening = true;
     final messenger = ScaffoldMessenger.of(context);
     try {
-      await context.read<ExternalLinkOpener>().open(url);
+      await context.read<ExternalLinkOpener>().open(widget.url);
     } on LinkNotOpened {
-      messenger.showSnackBar(SnackBar(content: Text(failureMessage)));
+      messenger.showSnackBar(SnackBar(content: Text(widget.failureMessage)));
+    } finally {
+      _opening = false;
     }
   }
 }

@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**063 — APK release 0.3.0** (fechada em 2026-12-16) · [log](sessoes/063-apk-0-3-0.md)
-A política 2.4 está no ar e o APK 0.3.0 está pronto, com os recursos da Fase 8.
-**Próximo passo:** o usuário confere a 0.3.0 no aparelho. Com o app aprovado, abrir a Fase 9 (notificações push).
+**064 — Acabamento de UX: trailer, transição entre estados e vão do elenco** (fechada em 2026-12-17) · [log](sessoes/064-acabamento-ux.md)
+O trailer abre uma vez só com toque duplo, os estados das telas entram com fade e subida curta (`StateFadeIn`), e o personagem do elenco ocupa uma linha, sem vão abaixo da fileira.
+**Próximo passo:** o usuário confere a 0.3.0 no aparelho; estas melhorias entram no próximo APK. Com o app aprovado, abrir a Fase 9 (notificações push).
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
