@@ -17,6 +17,7 @@ import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_sizes.dart';
 import 'package:ja_vi_esse_filme/core/widgets/poster_skeleton.dart';
 import 'package:ja_vi_esse_filme/core/widgets/retry_button.dart';
+import 'package:ja_vi_esse_filme/core/widgets/state_fade_in.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_repository.dart';
 import 'package:ja_vi_esse_filme/features/auth/presentation/state/session_notifier.dart';
@@ -315,6 +316,40 @@ void main() {
       await tester.pump();
 
       expect(tester.takeException(), isNull);
+    });
+  });
+
+  group('transição entre estados', () {
+    Finder entering(Finder content) =>
+        find.ancestor(of: content, matching: find.byType(StateFadeIn));
+
+    testWidgets('deve entrar o não encontrado com transição', (tester) async {
+      await tester.pumpWidget(screen());
+      repository.failDetails(const NotFoundFailure());
+      await tester.pump();
+
+      expect(entering(find.text(l10n.movieNotFound)), findsOneWidget);
+    });
+
+    testWidgets('deve entrar o erro com transição', (tester) async {
+      await tester.pumpWidget(screen());
+      repository.failDetails(const NetworkFailure());
+      await tester.pump();
+
+      expect(entering(find.text(l10n.failureNetwork)), findsOneWidget);
+    });
+
+    // O pôster passa do skeleton ao conteúdo sem sair do lugar: um fade o
+    // apagaria e acenderia de novo.
+    testWidgets('não deve animar o pôster quando os detalhes chegam', (
+      tester,
+    ) async {
+      await pumpWith(
+        tester,
+        MovieDetails(id: 7, title: 'Duna', overview: ''),
+      );
+
+      expect(entering(find.byType(MoviePoster)), findsNothing);
     });
   });
 
