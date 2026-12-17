@@ -143,6 +143,15 @@ void main() {
       expect([for (final person in people) person.id], [1, 6]);
     });
 
+    test('deve pular o nome que não está no nosso alfabeto', () async {
+      final people = await repositoryWith(
+        '{"results":[${item(1, more: ',"name":"윤율"')},'
+        '${item(2, more: ',"name":"Sônia Braga"')}]}',
+      ).trending();
+
+      expect([for (final person in people) person.id], [2]);
+    });
+
     test('deve trazer no máximo dez', () async {
       final people = await repositoryWith(
         '{"results":[${[for (var i = 1; i <= 20; i++) item(i)].join(',')}]}',

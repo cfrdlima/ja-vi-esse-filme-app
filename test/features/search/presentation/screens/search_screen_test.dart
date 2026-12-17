@@ -927,4 +927,27 @@ void main() {
       expect(find.text(fernanda.name).hitTestable(), findsOneWidget);
     });
   });
+
+  testWidgets('a barra não deve mudar de cor com a rolagem do inicial', (
+    tester,
+  ) async {
+    useNarrowPhone(tester);
+    await pumpScreen(tester);
+    Color? barColor() => tester
+        .widget<Material>(
+          find
+              .descendant(
+                of: find.byType(AppBar),
+                matching: find.byType(Material),
+              )
+              .first,
+        )
+        .color;
+    final before = barColor();
+
+    await tester.drag(find.text(l10n.genresTitle), const Offset(0, -200));
+    await tester.pumpAndSettle();
+
+    expect(barColor(), before);
+  });
 }
