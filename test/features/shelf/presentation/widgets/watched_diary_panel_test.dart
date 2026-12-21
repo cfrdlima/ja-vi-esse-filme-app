@@ -464,6 +464,36 @@ void main() {
       expect(shelf.personalWrites, isEmpty);
     });
 
+    testWidgets('sem comentário, o botão deve ter contorno', (tester) async {
+      await pumpPanel(tester, initial: watched());
+
+      expect(
+        find.widgetWithText(OutlinedButton, 'Escrever comentário'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('com comentário, deve mostrar um cartão na largura da tela, '
+        'com o título e o texto grande', (tester) async {
+      await pumpPanel(tester, initial: watched(comment: Comment('Bom')));
+
+      final card = find.widgetWithText(Card, 'Meu comentário');
+      final text = tester.widget<Text>(find.text('Bom'));
+      final theme = Theme.of(tester.element(find.text('Bom')));
+      expect(
+        [
+          find.descendant(of: card, matching: find.text('Bom')),
+          tester.getSize(card).width,
+          text.style?.fontSize,
+        ],
+        [
+          findsOneWidget,
+          tester.getSize(find.byType(WatchedDiaryPanel)).width,
+          theme.textTheme.bodyLarge?.fontSize,
+        ],
+      );
+    });
+
     testWidgets('deve dizer ao leitor de tela que o toque edita', (
       tester,
     ) async {
@@ -471,8 +501,13 @@ void main() {
       await pumpPanel(tester, initial: watched(comment: Comment('Bom')));
 
       expect(
-        tester.getSemantics(find.widgetWithText(TextButton, 'Bom')),
-        isSemantics(label: 'Bom', tooltip: 'Editar comentário', isButton: true),
+        tester.getSemantics(find.text('Bom')),
+        isSemantics(
+          label: 'Meu comentário\nBom',
+          tooltip: 'Editar comentário',
+          isButton: true,
+          hasTapAction: true,
+        ),
       );
       semantics.dispose();
     });
