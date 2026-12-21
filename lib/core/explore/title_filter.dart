@@ -152,6 +152,7 @@ final class TitleFilter {
     this.studio,
     this.network,
     this.streamings = const {},
+    this.knownOnly = false,
   });
 
   final OriginCountry? country;
@@ -175,6 +176,10 @@ final class TitleFilter {
 
   /// Os ids dos serviços de streaming; vazio é "em qualquer lugar".
   final Set<int> streamings;
+
+  /// Só o que já tem votos bastantes no TMDB, com qualquer nota. Sem chip na
+  /// tela: o sorteio liga, para "Qualquer nota" não dar um título sem votos.
+  final bool knownOnly;
 
   bool get isEmpty => this == const TitleFilter();
 
@@ -222,6 +227,7 @@ final class TitleFilter {
     studio: studio == null ? this.studio : studio.$1,
     network: network == null ? this.network : network.$1,
     streamings: streamings ?? this.streamings,
+    knownOnly: knownOnly,
   );
 
   @override
@@ -235,6 +241,7 @@ final class TitleFilter {
       other.theme == theme &&
       other.studio == studio &&
       other.network == network &&
+      other.knownOnly == knownOnly &&
       other.streamings.length == streamings.length &&
       other.streamings.containsAll(streamings);
 
@@ -248,6 +255,7 @@ final class TitleFilter {
     theme,
     studio,
     network,
+    knownOnly,
     Object.hashAllUnordered(streamings),
   );
 }

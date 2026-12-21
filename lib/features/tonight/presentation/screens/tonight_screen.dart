@@ -24,7 +24,7 @@ import '../state/tonight_state.dart';
 
 /// "O que ver hoje?": um título sorteado e as escolhas do sorteio (override
 /// `sortear.md`).
-class TonightScreen<G extends Object> extends StatelessWidget {
+class TonightScreen<G extends Object> extends StatefulWidget {
   const TonightScreen({
     required this.genres,
     required this.genreLabelOf,
@@ -51,7 +51,42 @@ class TonightScreen<G extends Object> extends StatelessWidget {
   final Future<void> Function() onChooseStreamings;
 
   @override
+  State<TonightScreen<G>> createState() => _TonightScreenState<G>();
+}
+
+class _TonightScreenState<G extends Object> extends State<TonightScreen<G>> {
+  final _resultKey = GlobalKey();
+
+  /// Com os filtros abertos ou a fonte grande, o resultado fica abaixo da
+  /// dobra, e o toque pareceria não ter feito nada. Quem troca um filtro
+  /// continua onde está, para escolher outro.
+  Future<void> _drawAgain(TonightNotifier<G> notifier) async {
+    await notifier.draw();
+    if (!mounted || notifier.state is TonightLoading) return;
+    // O resultado só tem o tamanho certo depois de desenhado.
+    await WidgetsBinding.instance.endOfFrame;
+    final result = _resultKey.currentContext;
+    if (result == null || !result.mounted) return;
+    await Scrollable.ensureVisible(
+      result,
+      duration: MediaQuery.disableAnimationsOf(result)
+          ? Duration.zero
+          : kThemeAnimationDuration,
+      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final TonightScreen(
+      :genres,
+      :genreLabelOf,
+      :kind,
+      :untitledLabel,
+      :placeholderIcon,
+      :onOpen,
+      :onChooseStreamings,
+    ) = widget;
     final notifier = context.watch<TonightNotifier<G>>();
     final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
     final l10n = AppLocalizations.of(context);
@@ -64,7 +99,7 @@ class TonightScreen<G extends Object> extends StatelessWidget {
             TonightDrawn(:final suggestion) => () => onOpen(suggestion),
             _ => null,
           },
-          onAgain: () => unawaited(notifier.draw()),
+          onAgain: () => unawaited(_drawAgain(notifier)),
         ),
         TonightEmpty() || TonightError() => null,
       },
@@ -97,6 +132,7 @@ class TonightScreen<G extends Object> extends StatelessWidget {
               ),
             ),
             Padding(
+              key: _resultKey,
               padding: EdgeInsets.all(spacing.md),
               child: switch (notifier.state) {
                 TonightLoading() => const _DrawSkeleton(),

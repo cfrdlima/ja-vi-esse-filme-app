@@ -18,10 +18,15 @@ class TonightNotifier<G extends Object> extends ChangeNotifier {
     required this._wasSeen,
     required this._fits,
     required this._random,
+    required this._now,
   });
 
-  /// Uma sugestão ruim queima o sorteio: só os bem avaliados entram.
-  static const _noChoice = TitleFilter(rating: MinimumRating.seven);
+  /// Uma sugestão ruim queima o sorteio: só os bem avaliados entram. A pessoa
+  /// pode trocar a nota, mas os desconhecidos ficam sempre de fora.
+  static const _noChoice = TitleFilter(
+    rating: MinimumRating.seven,
+    knownOnly: true,
+  );
 
   final Future<PagedResult<Suggestion>> Function(
     G? genre,
@@ -32,6 +37,7 @@ class TonightNotifier<G extends Object> extends ChangeNotifier {
   final Future<bool> Function(int id) _wasSeen;
   final Future<bool> Function(int id, TitleFilter filter) _fits;
   final Random _random;
+  final DateTime Function() _now;
 
   G? _genre;
   G? get genre => _genre;
@@ -100,6 +106,7 @@ class TonightNotifier<G extends Object> extends ChangeNotifier {
       wasSeen: _wasSeen,
       fits: (id) => _fits(id, filter),
       random: _random,
+      now: _now,
     );
   }
 

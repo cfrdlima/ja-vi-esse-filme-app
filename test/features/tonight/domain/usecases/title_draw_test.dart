@@ -12,7 +12,11 @@ void main() {
         items: [
           if (page <= totalPages)
             for (var i = 0; i < 2; i++)
-              Suggestion(id: page * 10 + i, title: 'T$page$i'),
+              Suggestion(
+                id: page * 10 + i,
+                title: 'T$page$i',
+                date: DateTime(2000),
+              ),
         ],
         page: page,
         totalPages: totalPages,
@@ -32,6 +36,7 @@ void main() {
     wasSeen: (id) async => seen.contains(id),
     fits: (id) async => !unfit.contains(id),
     random: Random(seed),
+    now: () => DateTime(2026, 12, 21),
   );
 
   Future<List<int?>> take(TitleDraw draw, int count) async => [
@@ -92,6 +97,7 @@ void main() {
       },
       fits: (_) async => true,
       random: Random(1),
+      now: () => DateTime(2026, 12, 21),
       maxSkips: 3,
     );
 
@@ -119,6 +125,7 @@ void main() {
       wasSeen: (_) async => false,
       fits: (_) async => true,
       random: Random(1),
+      now: () => DateTime(2026, 12, 21),
     );
     await take(shrinking, 2);
     totalPages = 0;
@@ -138,8 +145,46 @@ void main() {
       },
       fits: (_) async => true,
       random: Random(1),
+      now: () => DateTime(2026, 12, 21),
     );
 
     expect([await cancelled.next(), checks.length], [null, 1]);
+  });
+
+  test('quem já viu quase tudo não deve receber o que não serve', () async {
+    final checks = <int>[];
+    final strict = TitleDraw(
+      fetchPage: (page) async => pageOf(page, totalPages: 500),
+      wasSeen: (_) async => true,
+      fits: (id) async {
+        checks.add(id);
+        return false;
+      },
+      random: Random(1),
+      now: () => DateTime(2026, 12, 21),
+      maxSkips: 3,
+    );
+
+    expect((await strict.next(), checks.length), (null, 3));
+  });
+
+  test('não deve sortear o que ainda não estreou ou não tem data', () async {
+    final upcoming = TitleDraw(
+      fetchPage: (page) async => PagedResult(
+        items: [
+          Suggestion(id: 1, title: 'Futuro', date: DateTime(2026, 12, 22)),
+          const Suggestion(id: 2, title: 'Sem data'),
+          Suggestion(id: 3, title: 'De hoje', date: DateTime(2026, 12, 21)),
+        ],
+        page: page,
+        totalPages: 1,
+      ),
+      wasSeen: (_) async => false,
+      fits: (_) async => true,
+      random: Random(1),
+      now: () => DateTime(2026, 12, 21, 10),
+    );
+
+    expect((await take(upcoming, 3)).toSet(), {3});
   });
 }

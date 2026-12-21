@@ -28,6 +28,7 @@ void main() {
       wasSeen: (_) async => false,
       fits: (_, _) async => true,
       random: Random(1),
+      now: () => DateTime(2026, 12, 21),
     );
   });
 
@@ -38,7 +39,7 @@ void main() {
         .removeAt(0)
         .complete(
           PagedResult(
-            items: [Suggestion(id: 1, title: title)],
+            items: [Suggestion(id: 1, title: title, date: DateTime(2000))],
             page: 1,
             totalPages: 1,
           ),
@@ -58,7 +59,12 @@ void main() {
     expect(
       [requests, drawnTitle()],
       [
-        [(null, const TitleFilter(rating: MinimumRating.seven))],
+        [
+          (
+            null,
+            const TitleFilter(rating: MinimumRating.seven, knownOnly: true),
+          ),
+        ],
         'Filme',
       ],
     );
@@ -88,6 +94,7 @@ void main() {
       const TitleFilter(
         rating: MinimumRating.seven,
         runtime: MovieRuntime.upTo90,
+        knownOnly: true,
       ),
     );
   });
@@ -129,7 +136,27 @@ void main() {
       [empty, requests.last],
       [
         isA<TonightEmpty>(),
-        (null, const TitleFilter(rating: MinimumRating.seven)),
+        (null, const TitleFilter(rating: MinimumRating.seven, knownOnly: true)),
+      ],
+    );
+  });
+
+  test('limpar deve voltar para a nota 7 e tirar as outras escolhas', () {
+    notifier.applyFilter(
+      notifier.filter
+          .withRating(MinimumRating.eight)
+          .withCountry(OriginCountry.brazil),
+    );
+    final before = notifier.hasChoices;
+
+    notifier.clearFilters();
+
+    expect(
+      [before, notifier.hasChoices, requests.last.$2],
+      [
+        true,
+        false,
+        const TitleFilter(rating: MinimumRating.seven, knownOnly: true),
       ],
     );
   });

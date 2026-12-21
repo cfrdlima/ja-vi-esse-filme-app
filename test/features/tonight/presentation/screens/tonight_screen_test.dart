@@ -54,6 +54,7 @@ void main() {
               wasSeen: (_) async => false,
               fits: (_, _) async => true,
               random: Random(1),
+              now: () => DateTime(2026, 12, 21),
             );
             unawaited(notifier.draw());
             return notifier;
@@ -238,7 +239,7 @@ void main() {
     await tester.tap(find.text(l10n.filterRatingAny));
     await tester.pump();
 
-    expect(filters.last, const TitleFilter());
+    expect(filters.last, const TitleFilter(knownOnly: true));
   });
 
   testWidgets('deve ser acessível com a fonte 2x em 320dp', (tester) async {
@@ -267,5 +268,50 @@ void main() {
     await tester.pump();
 
     expect(tester.getCenter(find.text(l10n.tonightAgain)), before);
+  });
+
+  group('com "Mais filtros" aberto e a fonte 2x em 320dp', () {
+    const title = 'O Auto da Compadecida de Nome Bem Comprido';
+
+    Future<void> openAllFilters(WidgetTester tester) async {
+      useNarrowPhone(tester);
+      useLargeFont(tester);
+      await pumpScreen(tester);
+      await answer(tester);
+      await tester.ensureVisible(find.text(l10n.filterMore));
+      await tester.tap(find.text(l10n.filterMore));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('"Sortear outro" deve rolar até o título sorteado', (
+      tester,
+    ) async {
+      await openAllFilters(tester);
+
+      await tester.tap(find.text(l10n.tonightAgain));
+      await answer(tester);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getBottomLeft(find.text(title)).dy,
+        lessThanOrEqualTo(tester.getTopLeft(find.byType(FilledButton)).dy),
+      );
+    });
+
+    testWidgets('trocar um filtro não deve rolar', (tester) async {
+      await openAllFilters(tester);
+      final before = tester.getTopLeft(find.text(l10n.streamingsTitle));
+
+      await tester.tap(find.text(l10n.filterGenre));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.genreAction).last);
+      await tester.pump(const Duration(seconds: 1));
+      await answer(tester);
+      await tester.pumpAndSettle();
+
+      expect(tester.getTopLeft(find.text(l10n.streamingsTitle)), before);
+    });
   });
 }

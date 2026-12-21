@@ -84,6 +84,17 @@ void main() {
     );
   });
 
+  test('só conhecidos, sem nota, deve pedir o mínimo de votos', () {
+    final query = discoverQuery(
+      const TitleFilter(knownOnly: true),
+      kind: MediaKind.movies,
+      genreId: null,
+      page: 1,
+    );
+
+    expect((query['vote_average.gte'], query['vote_count.gte']), (null, '50'));
+  });
+
   test('os serviços devem pedir só assinatura ou grátis no Brasil', () {
     final query = discoverQuery(
       const TitleFilter(streamings: {119, 8}),

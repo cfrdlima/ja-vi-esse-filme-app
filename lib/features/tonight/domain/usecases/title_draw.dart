@@ -11,6 +11,7 @@ final class TitleDraw {
     required this.wasSeen,
     required this.fits,
     required this.random,
+    required this.now,
     this.maxSkips = 20,
   });
 
@@ -24,9 +25,11 @@ final class TitleDraw {
   /// Confere no título o que a lista do TMDB não garante.
   final Future<bool> Function(int id) fits;
   final Random random;
+  final DateTime Function() now;
 
-  /// Quantos títulos pular antes de aceitar um. Quem já viu quase tudo não
-  /// pode ficar esperando.
+  /// Quantos títulos pular antes de parar de procurar. Quem já viu quase tudo
+  /// não pode ficar esperando: depois disso, vale um já visto. O que não serve
+  /// para as escolhas nunca vale, e o sorteio termina sem título.
   final int maxSkips;
 
   int _lastPage = maxPages;
@@ -42,9 +45,11 @@ final class TitleDraw {
   /// vez de seguir lendo a Estante.
   void cancel() => _cancelled = true;
 
-  /// Nulo quando nada serve: ou não há título, ou a pessoa já viu todos.
+  /// Nulo quando nada serve: não há título, a pessoa já viu todos, ou os
+  /// tentados não cabem nas escolhas.
   Future<Suggestion?> next() async {
-    var skipped = 0;
+    var seen = 0;
+    var unfit = 0;
     while (!_cancelled) {
       if (_titles.isEmpty) {
         if (_pagesLeft.isEmpty) {
@@ -56,8 +61,13 @@ final class TitleDraw {
         continue;
       }
       final title = _titles.removeLast();
-      final skip = await wasSeen(title.id) || !await fits(title.id);
-      if (skip && ++skipped < maxSkips) continue;
+      if (seen < maxSkips && await wasSeen(title.id) && ++seen < maxSkips) {
+        continue;
+      }
+      if (!await fits(title.id)) {
+        if (++unfit < maxSkips) continue;
+        return null;
+      }
       _foundInThisBag = true;
       _lastId = title.id;
       return title;
@@ -73,7 +83,11 @@ final class TitleDraw {
     // Quantas páginas existem só se sabe na primeira resposta.
     _lastPage = min(_lastPage, result.totalPages);
     _pagesLeft.removeWhere((left) => left > _lastPage);
-    _titles = [...result.items]..shuffle(random);
+    final today = now();
+    _titles = [
+      for (final title in result.items)
+        if (title.isReleasedBy(today)) title,
+    ]..shuffle(random);
     // O saco recomeçou com o título que acabou de sair: ele vai para o fundo,
     // senão "Sortear outro" pareceria não funcionar.
     if (_titles.length > 1 && _titles.last.id == _lastId) {
