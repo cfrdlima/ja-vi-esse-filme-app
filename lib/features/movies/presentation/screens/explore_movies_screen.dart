@@ -44,11 +44,11 @@ class ExploreMoviesScreen extends StatelessWidget {
           filter: notifier.filter,
           onChanged: notifier.applyFilter,
           onChoose: onChooseStreamings,
-          builder: (chips) => TitleFiltersBar(
+          builder: (chip) => TitleFiltersBar(
             kind: MediaKind.movies,
             filter: notifier.filter,
             onChanged: notifier.applyFilter,
-            leading: chips,
+            leading: [chip],
           ),
         ),
         empty: ExploreEmptyView(

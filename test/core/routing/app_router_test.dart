@@ -1489,7 +1489,7 @@ void main() {
       await chooseNetflix(tester);
       movies.exploredFilters.clear();
 
-      await tester.tap(find.text('Trocar serviços'));
+      await tester.tap(find.text('Meus streamings'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Amazon Prime Video'));
       await tester.pumpAndSettle();
@@ -1634,7 +1634,7 @@ void main() {
       );
     });
 
-    testWidgets('voltar de "Trocar serviços" sem mudar nada não deve sortear '
+    testWidgets('voltar de "Meus streamings" sem mudar nada não deve sortear '
         'de novo', (tester) async {
       final movies = StubMovieRepository(
         movies: [Movie(id: 1, title: 'Filme 1', releaseDate: DateTime(2000))],
@@ -1645,7 +1645,7 @@ void main() {
       await chooseNetflix(tester);
       movies.exploredFilters.clear();
 
-      await tester.tap(find.text('Trocar serviços'));
+      await tester.tap(find.text('Meus streamings'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Pronto'));
       await tester.pumpAndSettle();
@@ -1653,7 +1653,7 @@ void main() {
       expect(movies.exploredFilters, isEmpty);
     });
 
-    testWidgets('o toque duplo em "Trocar serviços" deve abrir uma tela só', (
+    testWidgets('o toque duplo em "Meus streamings" deve abrir uma tela só', (
       tester,
     ) async {
       final router = await pumpAppRouter(
@@ -1665,7 +1665,7 @@ void main() {
       await tester.pumpAndSettle();
       await chooseNetflix(tester);
 
-      final button = find.text('Trocar serviços');
+      final button = find.text('Meus streamings');
       await tester.tap(button);
       await tester.tap(button);
       await tester.pumpAndSettle();

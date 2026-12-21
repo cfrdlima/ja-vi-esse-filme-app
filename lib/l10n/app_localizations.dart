@@ -1138,10 +1138,10 @@ abstract class AppLocalizations {
   /// **'Tirar dia'**
   String get diaryClearDay;
 
-  /// Rótulo do campo do comentário da pessoa, no diálogo
+  /// Título do comentário nos Detalhes e rótulo do campo no diálogo
   ///
   /// In pt, this message translates to:
-  /// **'Seu comentário'**
+  /// **'Meu comentário'**
   String get commentLabel;
 
   /// Botão que abre o diálogo do comentário, sem comentário; também é o título dele
@@ -1966,11 +1966,11 @@ abstract class AppLocalizations {
   /// **'Meus streamings'**
   String get streamingsTitle;
 
-  /// Botão ao lado do filtro ligado, que abre a escolha dos serviços
+  /// Dica do x do filtro ligado, que o desliga
   ///
   /// In pt, this message translates to:
-  /// **'Trocar serviços'**
-  String get streamingsChange;
+  /// **'Desligar “Meus streamings”'**
+  String get streamingsTurnOff;
 
   /// Explicação no alto da escolha dos serviços
   ///

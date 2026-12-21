@@ -676,7 +676,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get diaryClearDay => 'Tirar dia';
 
   @override
-  String get commentLabel => 'Seu comentário';
+  String get commentLabel => 'Meu comentário';
 
   @override
   String get commentWrite => 'Escrever comentário';
@@ -1141,7 +1141,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get streamingsTitle => 'Meus streamings';
 
   @override
-  String get streamingsChange => 'Trocar serviços';
+  String get streamingsTurnOff => 'Desligar “Meus streamings”';
 
   @override
   String get streamingsIntro =>

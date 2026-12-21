@@ -114,12 +114,12 @@ class _TonightScreenState<G extends Object> extends State<TonightScreen<G>> {
               filter: notifier.filter,
               onChanged: notifier.applyFilter,
               onChoose: onChooseStreamings,
-              builder: (chips) => TitleFiltersBar(
+              builder: (chip) => TitleFiltersBar(
                 kind: kind,
                 filter: notifier.filter,
                 onChanged: notifier.applyFilter,
                 leading: [
-                  ...chips,
+                  chip,
                   FilterChipMenu<G>(
                     title: l10n.filterGenre,
                     anyLabel: l10n.filterGenreAny,
