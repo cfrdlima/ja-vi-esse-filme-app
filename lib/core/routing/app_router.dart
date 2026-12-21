@@ -410,7 +410,7 @@ GoRoute _drawMovieRoute(MovieRepository movies) =>
           TonightScreen<MovieGenre>(
             genres: MovieGenre.values,
             genreLabelOf: (genre) => movieGenreLabel(l10n, genre),
-            withRuntime: true,
+            kind: MediaKind.movies,
             untitledLabel: l10n.movieUntitled,
             placeholderIcon: Icons.movie_outlined,
             onOpen: (drawn) => onOpen(
@@ -445,7 +445,7 @@ GoRoute _drawSeriesRoute(SeriesRepository series) =>
           TonightScreen<SeriesGenre>(
             genres: SeriesGenre.values,
             genreLabelOf: (genre) => seriesGenreLabel(l10n, genre),
-            withRuntime: false,
+            kind: MediaKind.series,
             untitledLabel: l10n.seriesUntitled,
             placeholderIcon: Icons.tv_outlined,
             onOpen: (drawn) => onOpen(

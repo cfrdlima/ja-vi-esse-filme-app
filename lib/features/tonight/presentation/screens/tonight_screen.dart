@@ -5,14 +5,15 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/error/retry_wait.dart';
 import '../../../../core/l10n/failure_message.dart';
+import '../../../../core/media/media_kind.dart';
 import '../../../../core/theme/app_sizes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/filter_chip_menu.dart';
 import '../../../../core/widgets/poster_skeleton.dart';
 import '../../../../core/widgets/retry_button.dart';
-import '../../../../core/widgets/runtime_filter_chip.dart';
 import '../../../../core/widgets/skeleton_pulse.dart';
 import '../../../../core/widgets/state_message.dart';
+import '../../../../core/widgets/title_filters_bar.dart';
 import '../../../../core/widgets/title_poster.dart';
 import '../../../../core/widgets/tmdb_rating.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -27,7 +28,7 @@ class TonightScreen<G extends Object> extends StatelessWidget {
   const TonightScreen({
     required this.genres,
     required this.genreLabelOf,
-    required this.withRuntime,
+    required this.kind,
     required this.untitledLabel,
     required this.placeholderIcon,
     required this.onOpen,
@@ -38,8 +39,8 @@ class TonightScreen<G extends Object> extends StatelessWidget {
   final List<G> genres;
   final String Function(G genre) genreLabelOf;
 
-  /// Só os filmes: nas séries, a duração do TMDB é a de um episódio.
-  final bool withRuntime;
+  /// Cada tipo tem os filtros que o TMDB aceita nele.
+  final MediaKind kind;
 
   /// O nome de um título que o TMDB manda sem nome.
   final String untitledLabel;
@@ -67,62 +68,65 @@ class TonightScreen<G extends Object> extends StatelessWidget {
         ),
         TonightEmpty() || TonightError() => null,
       },
-      body: ListView(
-        padding: EdgeInsets.all(spacing.md),
-        children: [
-          MyStreamingsFilter(
-            filter: notifier.filter,
-            onChanged: notifier.applyFilter,
-            onChoose: onChooseStreamings,
-            builder: (chips) => Wrap(
-              spacing: spacing.sm,
-              runSpacing: spacing.sm,
-              children: [
-                ...chips,
-                FilterChipMenu<G>(
-                  title: l10n.filterGenre,
-                  anyLabel: l10n.filterGenreAny,
-                  options: genres,
-                  selected: notifier.genre,
-                  labelOf: genreLabelOf,
-                  onSelected: notifier.selectGenre,
-                ),
-                if (withRuntime)
-                  RuntimeFilterChip(
-                    filter: notifier.filter,
-                    onChanged: notifier.applyFilter,
+      // Tudo montado, e não uma lista preguiçosa: rolar para longe da barra
+      // fecharia o "Mais filtros".
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(vertical: spacing.sm),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            MyStreamingsFilter(
+              filter: notifier.filter,
+              onChanged: notifier.applyFilter,
+              onChoose: onChooseStreamings,
+              builder: (chips) => TitleFiltersBar(
+                kind: kind,
+                filter: notifier.filter,
+                onChanged: notifier.applyFilter,
+                leading: [
+                  ...chips,
+                  FilterChipMenu<G>(
+                    title: l10n.filterGenre,
+                    anyLabel: l10n.filterGenreAny,
+                    options: genres,
+                    selected: notifier.genre,
+                    labelOf: genreLabelOf,
+                    onSelected: notifier.selectGenre,
                   ),
-              ],
-            ),
-          ),
-          SizedBox(height: spacing.md),
-          switch (notifier.state) {
-            TonightLoading() => const _DrawSkeleton(),
-            TonightDrawn(:final suggestion) => _Drawn(
-              suggestion: suggestion,
-              untitledLabel: untitledLabel,
-              placeholderIcon: placeholderIcon,
-              onOpen: () => onOpen(suggestion),
-            ),
-            TonightEmpty() => StateMessage(
-              message: l10n.tonightEmpty,
-              // Sem escolha nenhuma para limpar, resta sortear de novo.
-              action: notifier.hasChoices
-                  ? FilledButton(
-                      onPressed: notifier.clearFilters,
-                      child: Text(l10n.filterClear),
-                    )
-                  : RetryButton.filled(onPressed: notifier.draw),
-            ),
-            TonightError(:final failure) => StateMessage(
-              message: failureMessage(l10n, failure),
-              action: RetryButton.filled(
-                onPressed: notifier.draw,
-                wait: retryWaitOf(failure),
+                ],
               ),
             ),
-          },
-        ],
+            Padding(
+              padding: EdgeInsets.all(spacing.md),
+              child: switch (notifier.state) {
+                TonightLoading() => const _DrawSkeleton(),
+                TonightDrawn(:final suggestion) => _Drawn(
+                  suggestion: suggestion,
+                  untitledLabel: untitledLabel,
+                  placeholderIcon: placeholderIcon,
+                  onOpen: () => onOpen(suggestion),
+                ),
+                TonightEmpty() => StateMessage(
+                  message: l10n.tonightEmpty,
+                  // Sem escolha nenhuma para limpar, resta sortear de novo.
+                  action: notifier.hasChoices
+                      ? FilledButton(
+                          onPressed: notifier.clearFilters,
+                          child: Text(l10n.filterClear),
+                        )
+                      : RetryButton.filled(onPressed: notifier.draw),
+                ),
+                TonightError(:final failure) => StateMessage(
+                  message: failureMessage(l10n, failure),
+                  action: RetryButton.filled(
+                    onPressed: notifier.draw,
+                    wait: retryWaitOf(failure),
+                  ),
+                ),
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
