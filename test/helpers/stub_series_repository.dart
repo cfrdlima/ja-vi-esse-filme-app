@@ -30,6 +30,9 @@ class StubSeriesRepository implements SeriesRepository {
   /// As temporadas de toda série.
   final List<SeasonSummary> seasons;
 
+  /// O filtro de cada pedido ao [explore], na ordem.
+  final exploredFilters = <TitleFilter>[];
+
   @override
   Future<PagedResult<Series>> byCategory(
     SeriesCategory category, {
@@ -61,7 +64,10 @@ class StubSeriesRepository implements SeriesRepository {
     SeriesGenre? genre,
     TitleFilter filter, {
     required int page,
-  }) async => _page;
+  }) async {
+    exploredFilters.add(filter);
+    return _page;
+  }
 
   PagedResult<Series> get _page =>
       PagedResult(items: series, page: 1, totalPages: 1);

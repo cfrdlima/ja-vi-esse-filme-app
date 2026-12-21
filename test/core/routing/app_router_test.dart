@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member_card.dart';
 import 'package:ja_vi_esse_filme/core/details/recommended_card.dart';
+import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
@@ -73,6 +74,7 @@ Future<GoRouter> pumpAppRouter(
   String appVersion = '',
   ByMediaKind<ShelfRepository>? shelves,
   StubMovieRepository? movieRepository,
+  StubSeriesRepository? seriesRepository,
 }) async {
   final router = createAppRouter(
     movieRepository:
@@ -83,12 +85,14 @@ Future<GoRouter> pumpAppRouter(
           cast: cast,
           sagaMovies: sagaMovies,
         ),
-    seriesRepository: StubSeriesRepository(
-      series: series,
-      recommended: recommendedSeries,
-      cast: cast,
-      seasons: seasons,
-    ),
+    seriesRepository:
+        seriesRepository ??
+        StubSeriesRepository(
+          series: series,
+          recommended: recommendedSeries,
+          cast: cast,
+          seasons: seasons,
+        ),
     personRepository: StubPersonRepository(
       movies: movies,
       series: series,
@@ -1609,6 +1613,91 @@ void main() {
           [1],
         ],
       );
+    });
+
+    group('com o seletor Filmes | Séries', () {
+      Future<(StubMovieRepository, StubSeriesRepository)> openDraw(
+        WidgetTester tester,
+      ) async {
+        final movies = StubMovieRepository(
+          movies: [Movie(id: 1, title: 'Filme 1', releaseDate: DateTime(2000))],
+        );
+        final series = StubSeriesRepository(
+          series: [
+            Series(id: 1, name: 'Série 1', firstAirDate: DateTime(2000)),
+          ],
+        );
+        await pumpAppRouter(
+          tester,
+          movieRepository: movies,
+          seriesRepository: series,
+          shelves: noShelf,
+        );
+        await tester.tap(find.byType(FloatingActionButton));
+        await tester.pumpAndSettle();
+        return (movies, series);
+      }
+
+      testWidgets('tocar em Séries deve sortear uma série na hora', (
+        tester,
+      ) async {
+        await openDraw(tester);
+
+        await tester.tap(find.text('Séries'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Ver detalhes'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(SeriesDetailsScreen), findsOneWidget);
+      });
+
+      testWidgets('voltar a Filmes deve sortear um filme', (tester) async {
+        await openDraw(tester);
+        await tester.tap(find.text('Séries'));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Filmes'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Ver detalhes'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(MovieDetailsScreen), findsOneWidget);
+      });
+
+      testWidgets('a troca deve manter só "Meus streamings", num sorteio só', (
+        tester,
+      ) async {
+        final (_, series) = await openDraw(tester);
+        await chooseNetflix(tester);
+        await tester.tap(find.text('País'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Brasil'));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Séries'));
+        await tester.pumpAndSettle();
+
+        expect(series.exploredFilters, const [
+          TitleFilter(
+            rating: MinimumRating.seven,
+            streamings: {8},
+            knownOnly: true,
+          ),
+        ]);
+      });
+
+      testWidgets('o voltar depois da troca deve sair do sorteio', (
+        tester,
+      ) async {
+        await openDraw(tester);
+        await tester.tap(find.text('Séries'));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byType(BackButton));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(DiscoverScreen), findsOneWidget);
+      });
     });
 
     testWidgets('"Meus streamings" deve abrir na aba Descobrir e voltar', (
