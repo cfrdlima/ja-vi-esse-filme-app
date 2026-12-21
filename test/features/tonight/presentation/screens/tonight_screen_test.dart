@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
@@ -25,6 +26,13 @@ import '../../../../helpers/fake_my_streamings_repository.dart';
 import '../../../../helpers/test_app.dart';
 
 void main() {
+  // Com a fonte de verdade: a dos testes é bem mais larga.
+  setUpAll(() async {
+    final inter = FontLoader('Inter')
+      ..addFont(rootBundle.load('assets/fonts/Inter-Variable.ttf'));
+    await inter.load();
+  });
+
   final l10n = lookupAppLocalizations(AppLocale.locale);
   late Completer<PagedResult<Suggestion>> response;
   late List<TitleFilter> filters;
@@ -95,7 +103,7 @@ void main() {
               ),
             ],
         page: 1,
-        totalPages: items == null ? 1 : 0,
+        totalPages: items?.isEmpty ?? false ? 0 : 1,
       ),
     );
     await tester.pump();
@@ -291,6 +299,61 @@ void main() {
 
     expect(tester.getCenter(find.text(l10n.tonightAgain)), before);
   });
+
+  // O celular do usuário (412 × 893dp), sem a barra de status, a dos botões do
+  // Android e a das abas, que ficam fora desta tela.
+  for (final (choices, genre, country) in [
+    ('sem escolha', null, null),
+    // Os nomes compridos quebram os filtros em quatro linhas.
+    (
+      'com escolhas de nome comprido',
+      MovieGenre.scienceFiction,
+      OriginCountry.unitedStates,
+    ),
+  ]) {
+    testWidgets('com todos os filtros à vista, $choices, o título, o ano e a '
+        'nota devem caber sem rolar', (tester) async {
+      const statusBar = 40.0, androidButtons = 48.0, tabs = 80.0;
+      tester.view
+        ..devicePixelRatio = 1
+        ..physicalSize = const Size(
+          412,
+          893 - statusBar - androidButtons - tabs,
+        );
+      addTearDown(tester.view.reset);
+      final gatola = [
+        Suggestion(
+          id: 7,
+          title: 'O Gatola da Cartola',
+          date: DateTime(2000, 9, 15),
+          voteAverage: 7.1,
+        ),
+      ];
+      await pumpScreen(tester);
+      await answer(tester, gatola);
+      if (genre != null) {
+        tester
+            .element(find.byType(MediaKindSelector))
+            .read<TonightNotifier<MovieGenre>>()
+          ..selectGenre(genre)
+          ..applyFilter(
+            TitleFilter(
+              rating: MinimumRating.seven,
+              country: country,
+              knownOnly: true,
+            ),
+          );
+        await answer(tester, gatola);
+      }
+      await tester.tap(find.text(l10n.filterMore));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getBottomLeft(find.text('2000')).dy,
+        lessThan(tester.getTopLeft(find.byType(FilledButton)).dy - 16),
+      );
+    });
+  }
 
   group('com "Mais filtros" aberto e a fonte 2x em 320dp', () {
     const title = 'O Auto da Compadecida de Nome Bem Comprido';

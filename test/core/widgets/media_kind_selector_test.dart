@@ -77,6 +77,34 @@ void main() {
   });
 
   for (final large in [false, true]) {
+    testWidgets('o compacto deve ser mais baixo, com 48dp ou mais, e acessível'
+        '${large ? ' com a fonte 2x' : ''}', (tester) async {
+      useNarrowPhone(tester);
+      if (large) useLargeFont(tester);
+      await pumpSelector(tester);
+      final regular = tester.getSize(find.byType(SegmentedButton<MediaKind>));
+      await tester.pumpWidget(
+        testApp(
+          home: Scaffold(
+            body: Column(
+              children: [
+                MediaKindSelector.compact(
+                  selected: MediaKind.movies,
+                  onSelected: (_) {},
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      expect(
+        tester.getSize(find.byType(SegmentedButton<MediaKind>)).height,
+        allOf(greaterThanOrEqualTo(48), regular.height - 8),
+      );
+      await expectAccessible(tester);
+    });
+
     testWidgets(
       'deve ser acessível num celular estreito${large ? ' com a fonte 2x' : ''}',
       (tester) async {

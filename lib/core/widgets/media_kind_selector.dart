@@ -11,10 +11,18 @@ class MediaKindSelector extends StatelessWidget {
     required this.selected,
     required this.onSelected,
     super.key,
-  });
+  }) : _isCompact = false;
+
+  /// Mais baixo, para a tela que precisa da altura (override `sortear.md`).
+  const MediaKindSelector.compact({
+    required this.selected,
+    required this.onSelected,
+    super.key,
+  }) : _isCompact = true;
 
   final MediaKind selected;
   final ValueChanged<MediaKind> onSelected;
+  final bool _isCompact;
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +33,14 @@ class MediaKindSelector extends StatelessWidget {
       child: SegmentedButton<MediaKind>(
         expandedInsets: EdgeInsets.zero,
         showSelectedIcon: false,
+        // Com a linha de texto de 24dp, dá os 48dp de toque.
+        style: _isCompact
+            ? ButtonStyle(
+                padding: WidgetStatePropertyAll(
+                  EdgeInsets.symmetric(vertical: spacing.sm + spacing.xs),
+                ),
+              )
+            : null,
         segments: [
           ButtonSegment(
             value: MediaKind.movies,
