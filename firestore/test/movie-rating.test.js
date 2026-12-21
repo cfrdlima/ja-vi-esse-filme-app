@@ -6,6 +6,7 @@ import {
   collection,
   deleteField,
   doc,
+  getDoc,
   getDocs,
   limit,
   orderBy,
@@ -25,7 +26,8 @@ import {
 } from './environment.js';
 
 // Nota de meia em meia estrela (rating, 1 a 10) e dia em que assistiu
-// (watchedOn, AAAA-MM-DD), só com a marca Assistido (decisão 018).
+// (watchedOn, AAAA-MM-DD), só com a marca Assistido (decisão 018), e o
+// comentário, também só com ela (decisão 029).
 describeShelf('nota e dia em que assistiu', (shelf) => {
   let testEnv;
 
@@ -142,6 +144,68 @@ describeShelf('nota e dia em que assistiu', (shelf) => {
     await assertSucceeds(updateDoc(movieRef(), { rating: deleteField() }));
   });
 
+  // Comentário da pessoa (comment), de 1 a 200 caracteres (decisão 029).
+  for (const [label, comment] of [
+    ['com 1 caractere', 'a'],
+    ['com 200 caracteres', 'a'.repeat(200)],
+    ['com acento, emoji e pontuação', 'Ação! "Chorei" 😀 <b>&'],
+  ]) {
+    test(`deve aceitar o comentário ${label}`, async () => {
+      await setDoc(movieRef(), validMovie());
+
+      await assertSucceeds(updateDoc(movieRef(), { comment }));
+    });
+  }
+
+  for (const [label, comment] of [
+    ['vazio', ''],
+    ['só com espaços', '   '],
+    ['com 201 caracteres', 'a'.repeat(201)],
+    ['com quebra de linha', 'a\nb'],
+    ['com o caractere nulo', 'a\u0000b'],
+    ['numérico', 7],
+    ['nulo', null],
+    ['em lista', ['a']],
+    ['em mapa', { a: 'a' }],
+  ]) {
+    test(`deve negar o comentário ${label}`, async () => {
+      await setDoc(movieRef(), validMovie());
+
+      await assertFails(updateDoc(movieRef(), { comment }));
+    });
+  }
+
+  test('deve negar o comentário sem a marca Assistido', async () => {
+    await setDoc(movieRef(), unwatchedMovie());
+
+    await assertFails(updateDoc(movieRef(), { comment: 'Bom' }));
+  });
+
+  test('deve deixar apagar o comentário', async () => {
+    await setDoc(movieRef(), { ...validMovie(), comment: 'Bom' });
+
+    await assertSucceeds(updateDoc(movieRef(), { comment: deleteField() }));
+  });
+
+  test('deve negar tirar o Assistido e manter o comentário', async () => {
+    await setDoc(movieRef(), {
+      ...validMovie(),
+      favoriteAt: serverTimestamp(),
+      comment: 'Bom',
+    });
+
+    await assertFails(updateDoc(movieRef(), { watchedAt: deleteField() }));
+  });
+
+  test('outra conta não deve ler nem escrever o comentário', async () => {
+    await setDoc(movieRef(), { ...validMovie(), comment: 'Bom' });
+    const db = googleContext(testEnv, 'outra-conta').firestore();
+    const other = doc(db, 'users', OWNER_UID, shelf, MOVIE_ID);
+
+    await assertFails(getDoc(other));
+    await assertFails(updateDoc(other, { comment: 'Ruim' }));
+  });
+
   test('deve negar tirar o Assistido e manter a nota', async () => {
     await setDoc(movieRef(), {
       ...validMovie(),
@@ -152,12 +216,13 @@ describeShelf('nota e dia em que assistiu', (shelf) => {
     await assertFails(updateDoc(movieRef(), { watchedAt: deleteField() }));
   });
 
-  test('deve deixar tirar o Assistido junto com a nota e o dia', async () => {
+  test('deve deixar tirar o Assistido junto com a nota, o dia e o comentário', async () => {
     await setDoc(movieRef(), {
       ...validMovie(),
       favoriteAt: serverTimestamp(),
       rating: 9,
       watchedOn: '2026-11-17',
+      comment: 'Bom',
     });
 
     await assertSucceeds(
@@ -165,6 +230,7 @@ describeShelf('nota e dia em que assistiu', (shelf) => {
         watchedAt: deleteField(),
         rating: deleteField(),
         watchedOn: deleteField(),
+        comment: deleteField(),
       }),
     );
   });
