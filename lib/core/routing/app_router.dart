@@ -10,7 +10,7 @@ import '../../features/discover/presentation/screens/discover_screen.dart';
 import '../../features/movies/domain/entities/movie.dart';
 import '../../features/movies/domain/entities/movie_genre.dart';
 import '../../features/movies/domain/repositories/movie_repository.dart';
-import '../../features/movies/domain/usecases/fits_runtime.dart';
+import '../../features/movies/domain/usecases/fits_details.dart';
 import '../../features/movies/presentation/formatting/movie_genre_label.dart';
 import '../../features/movies/presentation/screens/explore_movies_screen.dart';
 import '../../features/movies/presentation/screens/movie_details_screen.dart';
@@ -405,12 +405,12 @@ GoRoute _drawMovieRoute(MovieRepository movies) =>
         date: movie.releaseDate,
         voteAverage: movie.voteAverage,
       ),
-      fits: (id, filter) => FitsRuntime(movies)(id, filter.runtime),
+      fits: (id, filter) => FitsDetails(movies)(id, filter),
       screen: (l10n, {required onOpen, required onChooseStreamings}) =>
           TonightScreen<MovieGenre>(
             genres: MovieGenre.values,
             genreLabelOf: (genre) => movieGenreLabel(l10n, genre),
-            withRuntime: true,
+            kind: MediaKind.movies,
             untitledLabel: l10n.movieUntitled,
             placeholderIcon: Icons.movie_outlined,
             onOpen: (drawn) => onOpen(
@@ -445,7 +445,7 @@ GoRoute _drawSeriesRoute(SeriesRepository series) =>
           TonightScreen<SeriesGenre>(
             genres: SeriesGenre.values,
             genreLabelOf: (genre) => seriesGenreLabel(l10n, genre),
-            withRuntime: false,
+            kind: MediaKind.series,
             untitledLabel: l10n.seriesUntitled,
             placeholderIcon: Icons.tv_outlined,
             onOpen: (drawn) => onOpen(
@@ -501,6 +501,7 @@ GoRoute _drawRoute<T, G extends Object>({
           ).call,
           fits: fits,
           random: Random(),
+          now: DateTime.now,
         );
         unawaited(notifier.draw());
         return notifier;

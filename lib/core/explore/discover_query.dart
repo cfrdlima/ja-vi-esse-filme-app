@@ -16,10 +16,9 @@ Map<String, String> discoverQuery(
   if (genreId != null) 'with_genres': '$genreId',
   if (filter.country case final country?)
     'with_origin_country': _codeOf(country),
-  if (filter.rating case final rating?) ...{
-    'vote_average.gte': '${rating.value}',
+  if (filter.rating case final rating?) 'vote_average.gte': '${rating.value}',
+  if (filter.rating != null || filter.knownOnly)
     'vote_count.gte': '$_minimumVotes',
-  },
   if (filter.runtime case final runtime?) ...{
     'with_runtime.gte': '${runtime.atLeast}',
     if (runtime.atMost case final atMost?) 'with_runtime.lte': '$atMost',

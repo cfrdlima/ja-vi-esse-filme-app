@@ -30,6 +30,9 @@ name: Sem conta
     visible: "Sortear outro"
     timeout: 20000
 - takeScreenshot: sorteio
+- assertVisible: "Nota: Nota 7 ou mais"
+- tapOn: "Mais filtros"
+- assertVisible: "Década"
 - tapOn: "Duração"
 - tapOn: "Até 1h30"
 - assertVisible: "Duração: Até 1h30"

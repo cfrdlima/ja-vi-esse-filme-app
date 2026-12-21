@@ -18,4 +18,10 @@ final class Suggestion {
 
   /// Nota média de 0 a 10.
   final double voteAverage;
+
+  /// Sem data não dá para saber, e quem sorteia não quer arriscar.
+  bool isReleasedBy(DateTime now) => switch (date) {
+    final date? => !date.isAfter(now),
+    null => false,
+  };
 }

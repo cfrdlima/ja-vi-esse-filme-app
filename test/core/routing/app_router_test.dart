@@ -1531,7 +1531,7 @@ void main() {
     testWidgets('o botão do Descobrir deve sortear um filme', (tester) async {
       await pumpAppRouter(
         tester,
-        movies: const [Movie(id: 1, title: 'Filme 1')],
+        movies: [Movie(id: 1, title: 'Filme 1', releaseDate: DateTime(2000))],
         shelves: noShelf,
       );
 
@@ -1546,7 +1546,7 @@ void main() {
     testWidgets('com Séries escolhido, deve sortear uma série', (tester) async {
       await pumpAppRouter(
         tester,
-        series: const [Series(id: 1, name: 'Série 1')],
+        series: [Series(id: 1, name: 'Série 1', firstAirDate: DateTime(2000))],
         shelves: noShelf,
       );
       await tester.tap(find.text('Séries'));
@@ -1560,6 +1560,29 @@ void main() {
       expect(find.byType(SeriesDetailsScreen), findsOneWidget);
     });
 
+    for (final (tab, own, other) in [
+      ('Filmes', 'Duração', 'Emissora'),
+      ('Séries', 'Emissora', 'Duração'),
+    ]) {
+      testWidgets('o sorteio de $tab deve ter $own, e não $other', (
+        tester,
+      ) async {
+        await pumpAppRouter(tester, shelves: noShelf);
+        await tester.tap(find.text(tab));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byType(FloatingActionButton));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Mais filtros'));
+        await tester.pumpAndSettle();
+
+        expect(
+          [find.text(own), find.text(other)],
+          [findsOneWidget, findsNothing],
+        );
+      });
+    }
+
     testWidgets('o sorteio das séries deve consultar a Estante das séries', (
       tester,
     ) async {
@@ -1567,7 +1590,7 @@ void main() {
       final seriesShelf = FakeShelfRepository();
       await pumpAppRouter(
         tester,
-        series: const [Series(id: 1, name: 'Série 1')],
+        series: [Series(id: 1, name: 'Série 1', firstAirDate: DateTime(2000))],
         shelves: ByMediaKind(movies: moviesShelf, series: seriesShelf),
       );
       await tester.tap(find.text('Séries'));
@@ -1593,7 +1616,7 @@ void main() {
     ) async {
       final router = await pumpAppRouter(
         tester,
-        movies: const [Movie(id: 1, title: 'Filme 1')],
+        movies: [Movie(id: 1, title: 'Filme 1', releaseDate: DateTime(2000))],
         shelves: noShelf,
       );
       await tester.tap(find.byType(FloatingActionButton));
@@ -1614,7 +1637,7 @@ void main() {
     testWidgets('voltar de "Trocar serviços" sem mudar nada não deve sortear '
         'de novo', (tester) async {
       final movies = StubMovieRepository(
-        movies: const [Movie(id: 1, title: 'Filme 1')],
+        movies: [Movie(id: 1, title: 'Filme 1', releaseDate: DateTime(2000))],
       );
       await pumpAppRouter(tester, movieRepository: movies, shelves: noShelf);
       await tester.tap(find.byType(FloatingActionButton));
@@ -1635,7 +1658,7 @@ void main() {
     ) async {
       final router = await pumpAppRouter(
         tester,
-        movies: const [Movie(id: 1, title: 'Filme 1')],
+        movies: [Movie(id: 1, title: 'Filme 1', releaseDate: DateTime(2000))],
         shelves: noShelf,
       );
       await tester.tap(find.byType(FloatingActionButton));

@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
+import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
 import 'package:ja_vi_esse_filme/core/paging/paged_result.dart';
 import 'package:ja_vi_esse_filme/core/widgets/poster_skeleton.dart';
 import 'package:ja_vi_esse_filme/core/widgets/retry_button.dart';
@@ -33,44 +34,46 @@ void main() {
     opened = [];
   });
 
-  Future<void> pumpScreen(WidgetTester tester, {bool withRuntime = true}) =>
-      tester.pumpWidget(
-        MultiProvider(
-          providers: [
-            ChangeNotifierProvider(
-              create: (_) => MyStreamingsNotifier(
-                repository: FakeMyStreamingsRepository(),
-              ),
-            ),
-            ChangeNotifierProvider(
-              create: (_) {
-                final notifier = TonightNotifier<MovieGenre>(
-                  explore: (_, filter, {required page}) {
-                    filters.add(filter);
-                    return (response = Completer()).future;
-                  },
-                  wasSeen: (_) async => false,
-                  fits: (_, _) async => true,
-                  random: Random(1),
-                );
-                unawaited(notifier.draw());
-                return notifier;
-              },
-            ),
-          ],
-          child: testApp(
-            home: TonightScreen<MovieGenre>(
-              genres: MovieGenre.values,
-              genreLabelOf: (genre) => movieGenreLabel(l10n, genre),
-              withRuntime: withRuntime,
-              untitledLabel: l10n.movieUntitled,
-              placeholderIcon: Icons.movie_outlined,
-              onOpen: opened.add,
-              onChooseStreamings: () async {},
-            ),
-          ),
+  Future<void> pumpScreen(
+    WidgetTester tester, {
+    MediaKind kind = MediaKind.movies,
+  }) => tester.pumpWidget(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) =>
+              MyStreamingsNotifier(repository: FakeMyStreamingsRepository()),
         ),
-      );
+        ChangeNotifierProvider(
+          create: (_) {
+            final notifier = TonightNotifier<MovieGenre>(
+              explore: (_, filter, {required page}) {
+                filters.add(filter);
+                return (response = Completer()).future;
+              },
+              wasSeen: (_) async => false,
+              fits: (_, _) async => true,
+              random: Random(1),
+              now: () => DateTime(2026, 12, 21),
+            );
+            unawaited(notifier.draw());
+            return notifier;
+          },
+        ),
+      ],
+      child: testApp(
+        home: TonightScreen<MovieGenre>(
+          genres: MovieGenre.values,
+          genreLabelOf: (genre) => movieGenreLabel(l10n, genre),
+          kind: kind,
+          untitledLabel: l10n.movieUntitled,
+          placeholderIcon: Icons.movie_outlined,
+          onOpen: opened.add,
+          onChooseStreamings: () async {},
+        ),
+      ),
+    ),
+  );
 
   Future<void> answer(WidgetTester tester, [List<Suggestion>? items]) async {
     response.complete(
@@ -141,6 +144,8 @@ void main() {
   testWidgets('o vazio com uma escolha deve oferecer limpar', (tester) async {
     await pumpScreen(tester);
     await answer(tester, const []);
+    await tester.tap(find.text(l10n.filterMore));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(l10n.filterRuntime));
     await tester.pumpAndSettle();
     await tester.tap(find.text(l10n.filterRuntimeUpTo90));
@@ -163,10 +168,78 @@ void main() {
     expect(find.byType(RetryButton), findsOneWidget);
   });
 
-  testWidgets('só os filmes devem ter a duração', (tester) async {
-    await pumpScreen(tester, withRuntime: false);
+  testWidgets('deve abrir com a nota mínima à vista e os menos usados em '
+      '"Mais filtros"', (tester) async {
+    await pumpScreen(tester);
 
-    expect(find.text(l10n.filterRuntime), findsNothing);
+    expect(
+      [
+        l10n.streamingsTitle,
+        l10n.filterGenre,
+        l10n.filterCountry,
+        l10n.filterRatingAtLeast(7),
+        l10n.filterMore,
+        l10n.filterDecade,
+      ].map((label) => find.text(label).evaluate().length),
+      [1, 1, 1, 1, 1, 0],
+    );
+  });
+
+  for (final (kind, only, other) in [
+    (
+      MediaKind.movies,
+      [l10n.filterRuntime, l10n.filterAge, l10n.filterStudio],
+      l10n.filterNetwork,
+    ),
+    (MediaKind.series, [l10n.filterNetwork], l10n.filterRuntime),
+  ]) {
+    testWidgets('"Mais filtros" deve ter os da Buscar em ${kind.name}', (
+      tester,
+    ) async {
+      await pumpScreen(tester, kind: kind);
+      await answer(tester);
+
+      await tester.tap(find.text(l10n.filterMore));
+      await tester.pumpAndSettle();
+
+      expect(
+        [l10n.filterDecade, l10n.filterTheme, ...only].map(find.text),
+        everyElement(findsOneWidget),
+      );
+      expect(find.text(other), findsNothing);
+    });
+  }
+
+  testWidgets('"Mais filtros" aberto deve continuar aberto depois de rolar até '
+      'o fim e voltar', (tester) async {
+    useNarrowPhone(tester);
+    useLargeFont(tester);
+    await pumpScreen(tester);
+    await answer(tester);
+    await tester.ensureVisible(find.text(l10n.filterMore));
+    await tester.tap(find.text(l10n.filterMore));
+    await tester.pumpAndSettle();
+
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -3000));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+    await tester.pumpAndSettle();
+
+    expect(find.text(l10n.filterDecade), findsOneWidget);
+  });
+
+  testWidgets('tirar a nota mínima deve sortear com qualquer nota', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+    await answer(tester);
+
+    await tester.tap(find.text(l10n.filterRatingAtLeast(7)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.filterRatingAny));
+    await tester.pump();
+
+    expect(filters.last, const TitleFilter(knownOnly: true));
   });
 
   testWidgets('deve ser acessível com a fonte 2x em 320dp', (tester) async {
@@ -174,6 +247,7 @@ void main() {
     useLargeFont(tester);
     await pumpScreen(tester);
     await answer(tester);
+    await tester.tap(find.text(l10n.filterMore));
 
     // O "Ver detalhes" acende com animação.
     await tester.pumpAndSettle();
@@ -194,5 +268,50 @@ void main() {
     await tester.pump();
 
     expect(tester.getCenter(find.text(l10n.tonightAgain)), before);
+  });
+
+  group('com "Mais filtros" aberto e a fonte 2x em 320dp', () {
+    const title = 'O Auto da Compadecida de Nome Bem Comprido';
+
+    Future<void> openAllFilters(WidgetTester tester) async {
+      useNarrowPhone(tester);
+      useLargeFont(tester);
+      await pumpScreen(tester);
+      await answer(tester);
+      await tester.ensureVisible(find.text(l10n.filterMore));
+      await tester.tap(find.text(l10n.filterMore));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('"Sortear outro" deve rolar até o título sorteado', (
+      tester,
+    ) async {
+      await openAllFilters(tester);
+
+      await tester.tap(find.text(l10n.tonightAgain));
+      await answer(tester);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getBottomLeft(find.text(title)).dy,
+        lessThanOrEqualTo(tester.getTopLeft(find.byType(FilledButton)).dy),
+      );
+    });
+
+    testWidgets('trocar um filtro não deve rolar', (tester) async {
+      await openAllFilters(tester);
+      final before = tester.getTopLeft(find.text(l10n.streamingsTitle));
+
+      await tester.tap(find.text(l10n.filterGenre));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10n.genreAction).last);
+      await tester.pump(const Duration(seconds: 1));
+      await answer(tester);
+      await tester.pumpAndSettle();
+
+      expect(tester.getTopLeft(find.text(l10n.streamingsTitle)), before);
+    });
   });
 }
