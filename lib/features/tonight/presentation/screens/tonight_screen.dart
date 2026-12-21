@@ -119,11 +119,11 @@ class _TonightScreenState<G extends Object> extends State<TonightScreen<G>> {
       // Tudo montado, e não uma lista preguiçosa: rolar para longe da barra
       // fecharia o "Mais filtros".
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(vertical: spacing.sm),
+        padding: EdgeInsets.only(bottom: spacing.sm),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            MediaKindSelector(
+            MediaKindSelector.compact(
               key: selectorKey,
               selected: kind,
               onSelected: (kind) =>
@@ -152,7 +152,12 @@ class _TonightScreenState<G extends Object> extends State<TonightScreen<G>> {
             ),
             Padding(
               key: _resultKey,
-              padding: EdgeInsets.all(spacing.md),
+              padding: EdgeInsets.fromLTRB(
+                spacing.md,
+                spacing.sm,
+                spacing.md,
+                spacing.md,
+              ),
               child: switch (notifier.state) {
                 TonightLoading() => const _DrawSkeleton(),
                 TonightDrawn(:final suggestion) => _Drawn(
