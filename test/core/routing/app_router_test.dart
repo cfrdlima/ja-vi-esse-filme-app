@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
@@ -1684,6 +1685,36 @@ void main() {
             knownOnly: true,
           ),
         ]);
+      });
+
+      testWidgets('"Meus streamings" desligado em Séries deve continuar '
+          'desligado em Filmes', (tester) async {
+        final (movies, _) = await openDraw(tester);
+        await chooseNetflix(tester);
+        await tester.tap(find.text('Séries'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Desligar “Meus streamings”'));
+        await tester.pumpAndSettle();
+        movies.exploredFilters.clear();
+
+        await tester.tap(find.text('Filmes'));
+        await tester.pumpAndSettle();
+
+        expect(movies.exploredFilters.single.streamings, isEmpty);
+      });
+
+      testWidgets('a troca não deve tirar o foco do seletor', (tester) async {
+        await openDraw(tester);
+        Focus.of(tester.element(find.text('Séries'))).requestFocus();
+        await tester.pump();
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+
+        expect(
+          Focus.of(tester.element(find.text('Séries'))).hasPrimaryFocus,
+          isTrue,
+        );
       });
 
       testWidgets('o voltar depois da troca deve sair do sorteio', (

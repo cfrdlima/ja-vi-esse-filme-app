@@ -536,8 +536,6 @@ Widget _draw<T, G extends Object>({
   required Future<bool> Function(int id, TitleFilter filter) fits,
   required Widget Function(BuildContext context, AppLocalizations l10n) screen,
 }) => ChangeNotifierProvider(
-  // Sem ela, a troca de tipo poderia reaproveitar o sorteio do outro.
-  key: ValueKey(kind),
   create: (context) {
     final notifier = TonightNotifier<G>(
       explore: (genre, filter, {required page}) async {

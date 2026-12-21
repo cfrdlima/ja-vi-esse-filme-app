@@ -34,7 +34,14 @@ class MyStreamingsFilter extends StatefulWidget {
 }
 
 class _MyStreamingsFilterState extends State<MyStreamingsFilter> {
+  final _chipFocus = FocusNode();
   bool _choosing = false;
+
+  @override
+  void dispose() {
+    _chipFocus.dispose();
+    super.dispose();
+  }
 
   @override
   void didChangeDependencies() {
@@ -71,7 +78,11 @@ class _MyStreamingsFilterState extends State<MyStreamingsFilter> {
     if (updated != widget.filter) widget.onChanged(updated);
   }
 
-  void _turnOff() => widget.onChanged(widget.filter.withStreamings(const {}));
+  void _turnOff() {
+    // O "x" some e levaria o foco junto.
+    if (_chipFocus.hasFocus) _chipFocus.requestFocus();
+    widget.onChanged(widget.filter.withStreamings(const {}));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +90,9 @@ class _MyStreamingsFilterState extends State<MyStreamingsFilter> {
     final isOn = widget.filter.streamings.isNotEmpty;
     return widget.builder(
       FilterChip(
-        label: Text(l10n.streamingsTitle),
+        focusNode: _chipFocus,
+        // Com o "x" e a fonte grande, o nome não cabe numa linha em 320dp.
+        label: Text(l10n.streamingsTitle, maxLines: 2, softWrap: true),
         selected: isOn,
         onSelected: (_) => unawaited(_choose()),
         onDeleted: isOn ? _turnOff : null,

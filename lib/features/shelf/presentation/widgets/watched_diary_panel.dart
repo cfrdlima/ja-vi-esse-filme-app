@@ -152,26 +152,43 @@ class _Star extends StatelessWidget {
   }
 }
 
-class _CommentRow extends StatelessWidget {
+class _CommentRow extends StatefulWidget {
   const _CommentRow({required this.state, required this.notifier});
 
   final DiaryReady state;
   final WatchedDiaryNotifier notifier;
 
   @override
+  State<_CommentRow> createState() => _CommentRowState();
+}
+
+class _CommentRowState extends State<_CommentRow> {
+  // Um só para o botão e o cartão: gravar ou apagar troca um pelo outro, e o
+  // foco se perderia com o que sai.
+  final _focus = FocusNode();
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
-    final comment = state.comment;
+    final comment = widget.state.comment;
     return Padding(
       padding: EdgeInsets.symmetric(vertical: spacing.sm),
       child: comment == null
           ? OutlinedButton.icon(
+              focusNode: _focus,
               icon: const Icon(Icons.edit_outlined),
               label: Text(AppLocalizations.of(context).commentWrite),
               onPressed: () => unawaited(_edit(context)),
             )
           : _CommentCard(
               comment: comment,
+              focusNode: _focus,
               onTap: () => unawaited(_edit(context)),
             ),
     );
@@ -180,18 +197,23 @@ class _CommentRow extends StatelessWidget {
   Future<void> _edit(BuildContext context) async {
     final answer = await CommentDialog.show(
       context,
-      initial: state.refusedComment ?? state.comment,
+      initial: widget.state.refusedComment ?? widget.state.comment,
     );
     // Os Detalhes podem ter saído com o diálogo aberto.
     if (answer == null || !context.mounted) return;
-    notifier.writeComment(answer.comment);
+    widget.notifier.writeComment(answer.comment);
   }
 }
 
 class _CommentCard extends StatelessWidget {
-  const _CommentCard({required this.comment, required this.onTap});
+  const _CommentCard({
+    required this.comment,
+    required this.focusNode,
+    required this.onTap,
+  });
 
   final Comment comment;
+  final FocusNode focusNode;
   final VoidCallback onTap;
 
   @override
@@ -211,6 +233,7 @@ class _CommentCard extends StatelessWidget {
             color: colors.surfaceContainerHigh,
             clipBehavior: Clip.antiAlias,
             child: InkWell(
+              focusNode: focusNode,
               onTap: onTap,
               child: Padding(
                 padding: EdgeInsets.all(spacing.md),

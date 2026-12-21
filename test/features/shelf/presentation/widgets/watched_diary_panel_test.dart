@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_spacing.dart';
@@ -422,6 +423,33 @@ void main() {
       expect(shelf.personalWrites.single.value, Comment('Chorei no fim.'));
       expect(find.text('Chorei no fim.'), findsOneWidget);
     });
+
+    for (final (action, initial, button, shown) in [
+      ('gravar o primeiro', null, 'Salvar', 'Chorei no fim.'),
+      ('apagar', Comment('Bom'), 'Apagar', 'Escrever comentário'),
+    ]) {
+      testWidgets('depois de $action, o foco deve continuar no comentário', (
+        tester,
+      ) async {
+        await pumpPanel(tester, initial: watched(comment: initial));
+        Focus.of(
+          tester.element(find.text(initial?.value ?? 'Escrever comentário')),
+        ).requestFocus();
+        await tester.pump();
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField), 'Chorei no fim.');
+        await tester.pump();
+        await tester.tap(find.text(button));
+        await tester.pumpAndSettle();
+
+        expect(
+          Focus.of(tester.element(find.text(shown))).hasPrimaryFocus,
+          isTrue,
+        );
+      });
+    }
 
     testWidgets('o toque no comentário deve abrir para apagar', (tester) async {
       await pumpPanel(tester, initial: watched(comment: Comment('Bom')));

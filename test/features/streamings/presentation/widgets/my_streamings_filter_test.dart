@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
@@ -145,6 +146,56 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(changes, const [TitleFilter()]);
+  });
+
+  testWidgets('o foco do "x" que some deve ir para o chip', (tester) async {
+    await pumpChip(
+      tester,
+      chosen: {8},
+      filter: const TitleFilter(streamings: {8}),
+    );
+    Focus.of(tester.element(find.byIcon(Icons.close))).requestFocus();
+    await tester.pump();
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+
+    expect(
+      [
+        changes,
+        Focus.of(tester.element(find.text('Meus streamings'))).hasPrimaryFocus,
+      ],
+      [
+        const [TitleFilter()],
+        true,
+      ],
+    );
+  });
+
+  testWidgets('ligado, o nome deve caber inteiro em 320dp com a fonte 2x', (
+    tester,
+  ) async {
+    useNarrowPhone(tester);
+    useLargeFont(tester);
+    await pumpChip(
+      tester,
+      chosen: {8},
+      filter: const TitleFilter(streamings: {8}),
+    );
+
+    final name = tester.renderObject<RenderParagraph>(
+      find.text('Meus streamings'),
+    );
+
+    expect(
+      [
+        name.didExceedMaxLines,
+        // Sem quebra de linha, o chip esmaece o fim do nome sem acusar.
+        name.size.width < name.getMaxIntrinsicWidth(double.infinity) &&
+            !name.softWrap,
+      ],
+      [false, false],
+    );
   });
 
   testWidgets('desligado, não deve ter o "x"', (tester) async {
