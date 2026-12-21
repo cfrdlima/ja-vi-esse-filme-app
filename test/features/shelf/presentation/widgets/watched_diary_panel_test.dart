@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_spacing.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/comment.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
@@ -20,12 +21,17 @@ void main() {
   final now = DateTime(2026, 11, 18, 12);
   final watchedAt = DateTime(2026, 11, 10, 20);
 
-  ShelfTitle watched({Rating? rating, WatchedOn? watchedOn}) => ShelfTitle(
+  ShelfTitle watched({
+    Rating? rating,
+    WatchedOn? watchedOn,
+    Comment? comment,
+  }) => ShelfTitle(
     copy: TitleCopy(titleId: 550, title: 'Clube da Luta'),
     cachedAt: watchedAt,
     marks: {ShelfMark.watched: watchedAt},
     rating: rating,
     watchedOn: watchedOn,
+    comment: comment,
   );
 
   late FakeShelfRepository shelf;
@@ -226,7 +232,9 @@ void main() {
       await pumpPanel(tester, initial: watched());
 
       expect(
-        tester.getSemantics(find.byType(TextButton).first),
+        tester.getSemantics(
+          find.widgetWithText(TextButton, '10/11/2026 (dia em que marcou)'),
+        ),
         isSemantics(tooltip: 'Escolher quando assistiu', isButton: true),
       );
       semantics.dispose();
@@ -381,6 +389,111 @@ void main() {
 
       expect(tester.takeException(), isNull);
     });
+  });
+
+  group('comentário (decisão 029)', () {
+    final long = Comment('Uma história e tanto, vale cada minuto. ' * 5);
+
+    testWidgets('sem comentário, deve oferecer escrever, embaixo da nota', (
+      tester,
+    ) async {
+      await pumpPanel(tester, initial: watched());
+
+      final write = tester.getTopLeft(find.text('Escrever comentário')).dy;
+      expect(
+        [
+          write > tester.getBottomLeft(star(1)).dy,
+          write < tester.getTopLeft(find.text('Quando assistiu')).dy,
+        ],
+        [true, true],
+      );
+    });
+
+    testWidgets('deve gravar o que a pessoa escreveu', (tester) async {
+      await pumpPanel(tester, initial: watched());
+
+      await tester.tap(find.text('Escrever comentário'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'Chorei no fim.');
+      await tester.pump();
+      await tester.tap(find.text('Salvar'));
+      await tester.pumpAndSettle();
+
+      expect(shelf.personalWrites.single.value, Comment('Chorei no fim.'));
+      expect(find.text('Chorei no fim.'), findsOneWidget);
+    });
+
+    testWidgets('o toque no comentário deve abrir para apagar', (tester) async {
+      await pumpPanel(tester, initial: watched(comment: Comment('Bom')));
+
+      await tester.tap(find.text('Bom'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Apagar'));
+      await tester.pumpAndSettle();
+
+      expect(
+        [shelf.personalWrites.single.field, shelf.personalWrites.single.value],
+        [PersonalField.comment, null],
+      );
+    });
+
+    testWidgets('o recusado deve voltar ao campo ao abrir de novo', (
+      tester,
+    ) async {
+      await pumpPanel(tester, initial: watched());
+      diary.writeComment(Comment('Chorei no fim.'));
+      shelf.personalWrites.single.fail(const NetworkFailure());
+      await tester.pump();
+      await tester.tap(star(3));
+      await tester.pump();
+
+      await tester.tap(find.text('Escrever comentário'));
+      await tester.pumpAndSettle();
+
+      expect(find.widgetWithText(TextField, 'Chorei no fim.'), findsOneWidget);
+    });
+
+    testWidgets('cancelar não deve gravar nada', (tester) async {
+      await pumpPanel(tester, initial: watched(comment: Comment('Bom')));
+
+      await tester.tap(find.text('Bom'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancelar'));
+      await tester.pumpAndSettle();
+
+      expect(shelf.personalWrites, isEmpty);
+    });
+
+    testWidgets('deve dizer ao leitor de tela que o toque edita', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      await pumpPanel(tester, initial: watched(comment: Comment('Bom')));
+
+      expect(
+        tester.getSemantics(find.widgetWithText(TextButton, 'Bom')),
+        isSemantics(label: 'Bom', tooltip: 'Editar comentário', isButton: true),
+      );
+      semantics.dispose();
+    });
+
+    for (final MapEntry(key: font, value: textScaler) in {
+      '': TextScaler.noScaling,
+      ' com a fonte 2x': largeFont,
+    }.entries) {
+      testWidgets('o comentário no tamanho máximo deve ser acessível e '
+          'aparecer inteiro$font', (tester) async {
+        useNarrowPhone(tester);
+        await pumpPanel(
+          tester,
+          initial: watched(comment: long),
+          textScaler: textScaler,
+        );
+
+        expect(find.text(long.value), findsOneWidget);
+        await expectAccessible(tester);
+      });
+    }
   });
 
   // Testes de caracterização (decisão 020): o painel já passava na auditoria.

@@ -12,9 +12,10 @@ import '../../domain/entities/rating.dart';
 import '../../domain/entities/watched_on.dart';
 import '../state/watched_diary_notifier.dart';
 import '../state/watched_diary_state.dart';
+import 'comment_dialog.dart';
 
-/// A nota e o dia em que assistiu, abaixo das marcas (override
-/// `detalhes.md`, "Nota e dia em que assistiu"). Lê o
+/// A nota, o comentário e o dia em que assistiu, abaixo das marcas (override
+/// `detalhes.md`, "Nota e dia em que assistiu" e "Comentário"). Lê o
 /// [WatchedDiaryNotifier] do contexto.
 class WatchedDiaryPanel extends StatelessWidget {
   const WatchedDiaryPanel({super.key});
@@ -31,6 +32,7 @@ class WatchedDiaryPanel extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _RatingRow(state: ready, notifier: notifier),
+            _CommentRow(state: ready, notifier: notifier),
             SizedBox(height: spacing.sm),
             _DayRow(state: ready, notifier: notifier),
             if (ready.failure case final failure?)
@@ -146,6 +148,47 @@ class _Star extends StatelessWidget {
       ),
       onPressed: onPressed,
     );
+  }
+}
+
+class _CommentRow extends StatelessWidget {
+  const _CommentRow({required this.state, required this.notifier});
+
+  final DiaryReady state;
+  final WatchedDiaryNotifier notifier;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final comment = state.comment;
+    return TextButton.icon(
+      icon: const Icon(Icons.edit_outlined),
+      label: comment == null
+          ? Text(l10n.commentWrite)
+          // Dentro do rótulo, como no dia: sem a dica, o leitor de tela leria
+          // só o texto, sem dizer que o toque o edita.
+          : Tooltip(
+              message: l10n.commentEdit,
+              child: Text(
+                comment.value,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurface,
+                ),
+              ),
+            ),
+      onPressed: () => unawaited(_edit(context)),
+    );
+  }
+
+  Future<void> _edit(BuildContext context) async {
+    final answer = await CommentDialog.show(
+      context,
+      initial: state.refusedComment ?? state.comment,
+    );
+    // Os Detalhes podem ter saído com o diálogo aberto.
+    if (answer == null || !context.mounted) return;
+    notifier.writeComment(answer.comment);
   }
 }
 

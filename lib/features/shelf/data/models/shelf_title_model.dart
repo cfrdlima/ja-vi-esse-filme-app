@@ -1,3 +1,4 @@
+import '../../domain/entities/comment.dart';
 import '../../domain/entities/rating.dart';
 import '../../domain/entities/shelf_entry.dart';
 import '../../domain/entities/shelf_mark.dart';
@@ -8,8 +9,8 @@ import '../../domain/entities/watched_on.dart';
 import '../gateways/shelf_gateway.dart';
 import 'list_id.dart';
 
-/// Converte o documento `users/{uid}/movies/{titleId}` (decisões 013, 018
-/// e 019), já com as datas em `DateTime`, na entidade do domínio.
+/// Converte o documento `users/{uid}/movies/{titleId}` (decisões 013, 018,
+/// 019 e 029), já com as datas em `DateTime`, na entidade do domínio.
 abstract final class ShelfTitleModel {
   /// O campo de data de cada marca, com o nome usado no `firestore.rules`.
   static String fieldOf(ShelfMark mark) => switch (mark) {
@@ -24,10 +25,11 @@ abstract final class ShelfTitleModel {
   /// A nota pessoal, que também ordena o filtro da Estante.
   static const ratingField = 'rating';
   static const _watchedOn = 'watchedOn';
+  static const _comment = 'comment';
   static const _lists = 'lists';
 
   /// Parse defensivo: uma marca que não é data é ignorada, e o documento sem
-  /// nenhuma marca nem lista é [NotOnShelf]. A nota ou o dia ilegível, ou
+  /// nenhuma marca nem lista é [NotOnShelf]. A nota, o dia ou o comentário ilegível, ou
   /// sem a marca Assistido, é ignorado, e também a lista com a chave fora do
   /// formato ou o valor que não é data. Lança [FormatException] sem `title`
   /// legível, porque sem ele o título não aparece na Estante.
@@ -49,6 +51,7 @@ abstract final class ShelfTitleModel {
         marks: marks,
         rating: watched ? _ratingOf(data[ratingField]) : null,
         watchedOn: watched ? _watchedOnOf(data[_watchedOn]) : null,
+        comment: watched ? _commentOf(data[_comment]) : null,
         lists: lists,
       ),
     );
@@ -106,6 +109,15 @@ abstract final class ShelfTitleModel {
       Rating(halfStars),
     _ => null,
   };
+
+  static Comment? _commentOf(Object? value) {
+    if (value is! String) return null;
+    try {
+      return Comment(value);
+    } on InvalidCommentException {
+      return null;
+    }
+  }
 
   // Só o formato; o intervalo e o dia do calendário vêm do `WatchedOn`, mais
   // estrito que a `isWatchedOn` do `firestore.rules`.
@@ -176,14 +188,15 @@ abstract final class ShelfTitleModel {
 
   /// Atualização que tira a [mark] quando sobra outra. Sem nenhuma, o
   /// documento é apagado, e não atualizado (decisão 013). Sem o Assistido,
-  /// a nota e o dia saem juntos, mesmo que o aparelho não os veja: eles
+  /// a nota, o dia e o comentário saem juntos, mesmo que o aparelho não os veja: eles
   /// podem ter vindo de outro aparelho, e as regras os recusam sem o
-  /// `watchedAt` (decisão 018).
+  /// `watchedAt` (decisões 018 e 029).
   static Map<String, FieldWrite> unmarkFields(ShelfMark mark) => {
     fieldOf(mark): const DeleteField(),
     if (mark == ShelfMark.watched) ...{
       ...noRatingFields(),
       ...noWatchedOnFields(),
+      ...noCommentFields(),
     },
   };
 
@@ -204,6 +217,14 @@ abstract final class ShelfTitleModel {
 
   static Map<String, FieldWrite> noWatchedOnFields() => {
     _watchedOn: const DeleteField(),
+  };
+
+  static Map<String, FieldWrite> commentFields(Comment comment) => {
+    _comment: SetField(comment.value),
+  };
+
+  static Map<String, FieldWrite> noCommentFields() => {
+    _comment: const DeleteField(),
   };
 
   static String _digits(int value, int width) =>

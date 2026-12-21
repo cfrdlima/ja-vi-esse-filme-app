@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**066 — Os filtros da Buscar no sorteio** (fechada em 2026-12-21) · [log](sessoes/066-filtros-no-sorteio.md)
-O sorteio tem todos os filtros da Buscar, começa na nota 7 e só dá títulos que já estrearam e têm votos bastantes. A política 2.5 está no repositório, ainda sem publicar.
-**Próximo passo:** sessão 067, o comentário da pessoa embaixo da nota. Depois, publicar a política e gerar o APK com as sessões 064 a 067.
+**067 — Comentário embaixo da nota** (fechada em 2026-12-21) · [log](sessoes/067-comentario-embaixo-da-nota.md)
+A pessoa escreve até 200 caracteres embaixo da nota do que já viu ([029](decisoes/029-comentario-no-assistido.md)).
+**Próximo passo:** entregar as sessões 064 a 067, nesta ordem: regras no Firebase, política 2.5 publicada, APK, e todos os aparelhos atualizados antes de alguém comentar.
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -134,9 +134,10 @@ Filmes e séries seguem separados (decisão 026). Cada item é uma sessão.
 - [x] APK release com os itens da fase: 0.3.0 (sessão 063)
 - [x] Trocar os serviços de streaming sem ir ao Perfil (sessão 065)
 - [x] No sorteio, todos os filtros da Buscar: país, nota, década, tema, classificação indicativa e estúdio ou emissora (sessão 066)
-- [ ] Comentário curto da própria pessoa embaixo da nota (sessão 067): decisão própria, porque a 018 o deixou de fora, tamanho máximo no domínio e nas regras, e revisão da política de privacidade
-- [ ] Política de privacidade publicada antes do APK, com o sorteio (2.5, sessão 066) e o comentário (sessão 067)
-- [ ] APK release com as sessões 064 a 067
+- [x] Comentário curto da própria pessoa embaixo da nota (sessão 067): decisão própria, porque a 018 o deixou de fora, tamanho máximo no domínio e nas regras, e revisão da política de privacidade
+- [ ] Regras do Firestore com o `comment` (sessão 067) publicadas no Firebase, antes do APK
+- [ ] Política de privacidade 2.5 publicada antes do APK, com o sorteio (sessão 066) e o comentário (sessão 067)
+- [ ] APK release com as sessões 064 a 067, instalado em todos os aparelhos juntos: um APK antigo que desmarca o Já vi de um título com comentário o apaga da Estante (decisão 029). Conferir o comentário com a conta de verdade
 - [ ] APK 0.3.0 conferido num aparelho da família: login, Estante, "O que ver hoje?" pulando o que já foi visto, e atualização por cima da 0.2.0
 
 ## Fase 9 — Notificações push (Firebase Cloud Messaging)

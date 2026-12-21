@@ -114,13 +114,16 @@ describe('cópias vencidas do TMDB', () => {
 
   // Decisão 018: a nota e o dia em que assistiu são do usuário, e não do
   // TMDB, e por isso a renovação não toca neles.
-  test('deve manter a nota e o dia em que assistiu ao renovar a cópia', async () => {
-    await addMovie('550', { rating: 7, watchedOn: '2039-06-15' });
+  test('deve manter a nota, o dia e o comentário ao renovar a cópia', async () => {
+    await addMovie('550', { rating: 7, watchedOn: '2039-06-15', comment: 'Bom' });
 
     await renew(fakeSource());
 
-    const { rating, watchedOn } = await movie('550');
-    assert.deepEqual({ rating, watchedOn }, { rating: 7, watchedOn: '2039-06-15' });
+    const { rating, watchedOn, comment } = await movie('550');
+    assert.deepEqual(
+      { rating, watchedOn, comment },
+      { rating: 7, watchedOn: '2039-06-15', comment: 'Bom' },
+    );
   });
 
   // Decisão 019: o filme pode estar só numa lista, sem marca nenhuma.

@@ -15,8 +15,8 @@ import 'shelf_marks_bar.dart';
 import 'unwatch_dialog.dart';
 import 'watched_diary_panel.dart';
 
-/// As marcas de um filme ou de uma série, com a nota e o dia no que já foi
-/// assistido (decisão 018), gravadas na Estante do [kind]. Só o filme tem o
+/// As marcas de um filme ou de uma série, com a nota, o dia e o comentário no que já
+/// foi assistido (decisões 018 e 029), gravadas na Estante do [kind]. Só o filme tem o
 /// "Adicionar à lista" (decisões 019 e 026). Lê do contexto o
 /// `ByMediaKind<ShelfRepository>`, o [AuthRepository] e, no filme, o
 /// `MovieListsRepository`, montados no `main.dart`.
@@ -76,7 +76,7 @@ class ShelfMarksSection extends StatelessWidget {
     );
   }
 
-  /// Só pergunta quando há nota ou dia para apagar.
+  /// Só pergunta quando há nota, dia ou comentário para apagar.
   static Future<bool> _confirmUnwatch(BuildContext context) async =>
       switch (context.read<WatchedDiaryNotifier>().state) {
         DiaryReady(hasPersonalData: true) => UnwatchDialog.confirm(context),

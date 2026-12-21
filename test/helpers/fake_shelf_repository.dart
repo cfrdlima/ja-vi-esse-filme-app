@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/comment.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
@@ -32,8 +33,8 @@ final class FakeShelfWrite {
   void fail(Object error) => _completer.completeError(error);
 }
 
-/// Uma escrita da nota ou do dia (decisão 018), pendente como a
-/// [FakeShelfWrite]. O [value] é a `Rating` ou o `WatchedOn` gravado, e é
+/// Uma escrita da nota, do dia ou do comentário (decisões 018 e 029), pendente como a
+/// [FakeShelfWrite]. O [value] é a `Rating`, o `WatchedOn` ou o `Comment` gravado, e é
 /// nulo quando a escrita tira o campo.
 final class FakePersonalWrite {
   FakePersonalWrite._(this.field, {required this.movie, required this.value});
@@ -49,7 +50,7 @@ final class FakePersonalWrite {
   void fail(Object error) => _completer.completeError(error);
 }
 
-enum PersonalField { rating, watchedOn }
+enum PersonalField { rating, watchedOn, comment }
 
 /// Estante controlada pelo teste: cada `watchTitle` abre um stream que o
 /// teste alimenta por [emit] e [emitError], e cada escrita fica pendente em
@@ -155,6 +156,14 @@ class FakeShelfRepository implements ShelfRepository {
   @override
   Future<void> clearWatchedOn(ShelfTitle movie) =>
       _personal(PersonalField.watchedOn, movie, null);
+
+  @override
+  Future<void> setComment(ShelfTitle movie, Comment comment) =>
+      _personal(PersonalField.comment, movie, comment);
+
+  @override
+  Future<void> clearComment(ShelfTitle movie) =>
+      _personal(PersonalField.comment, movie, null);
 
   /// As cópias passadas ao `renewCopy`, em ordem.
   final List<TitleCopy> renewedCopies = [];

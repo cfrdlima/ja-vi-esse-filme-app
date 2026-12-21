@@ -1138,7 +1138,61 @@ abstract class AppLocalizations {
   /// **'Tirar dia'**
   String get diaryClearDay;
 
-  /// Título da confirmação antes de desmarcar Assistido num filme com nota ou dia
+  /// Rótulo do campo do comentário da pessoa, no diálogo
+  ///
+  /// In pt, this message translates to:
+  /// **'Seu comentário'**
+  String get commentLabel;
+
+  /// Botão que abre o diálogo do comentário, sem comentário; também é o título dele
+  ///
+  /// In pt, this message translates to:
+  /// **'Escrever comentário'**
+  String get commentWrite;
+
+  /// Dica do comentário tocável nos Detalhes e título do diálogo que o edita
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar comentário'**
+  String get commentEdit;
+
+  /// Texto embaixo do campo do comentário
+  ///
+  /// In pt, this message translates to:
+  /// **'Não aparece para outras pessoas no app.'**
+  String get commentHelp;
+
+  /// Contador do campo do comentário
+  ///
+  /// In pt, this message translates to:
+  /// **'{count} de {max}'**
+  String commentCounter(int count, int max);
+
+  /// Erro do comentário longo demais
+  ///
+  /// In pt, this message translates to:
+  /// **'Use até {max} caracteres.'**
+  String commentTooLong(int max);
+
+  /// Ação do diálogo que apaga o comentário
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar'**
+  String get commentDelete;
+
+  /// Ação do diálogo do comentário que fecha sem mudar nada
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get commentCancel;
+
+  /// Ação do diálogo que grava o comentário
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar'**
+  String get commentSave;
+
+  /// Título da confirmação antes de desmarcar Assistido num filme com nota, comentário ou dia
   ///
   /// In pt, this message translates to:
   /// **'Tirar de “Já vi”?'**
@@ -1147,7 +1201,7 @@ abstract class AppLocalizations {
   /// Texto da confirmação antes de desmarcar Assistido
   ///
   /// In pt, this message translates to:
-  /// **'Sua nota e o dia em que assistiu também serão apagados.'**
+  /// **'Sua nota, seu comentário e o dia em que assistiu também serão apagados.'**
   String get unwatchDialogBody;
 
   /// Ação segura da confirmação de desmarcar Assistido
@@ -1156,7 +1210,7 @@ abstract class AppLocalizations {
   /// **'Cancelar'**
   String get unwatchDialogCancel;
 
-  /// Ação que desmarca Assistido e apaga a nota e o dia
+  /// Ação que desmarca Assistido e apaga a nota, o comentário e o dia
   ///
   /// In pt, this message translates to:
   /// **'Tirar'**
@@ -1213,7 +1267,7 @@ abstract class AppLocalizations {
   /// Texto do diálogo: o que é apagado, que não tem volta e que o seletor do Google abre
   ///
   /// In pt, this message translates to:
-  /// **'Vamos apagar os filmes e as séries que você marcou em Já vi, Quero ver e Favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.'**
+  /// **'Vamos apagar os filmes e as séries que você marcou em Já vi, Quero ver e Favoritos, com as notas, os comentários e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.'**
   String get deleteAccountDialogBody;
 
   /// Fecha o diálogo da exclusão sem fazer nada
@@ -1228,7 +1282,7 @@ abstract class AppLocalizations {
   /// **'Excluindo a conta'**
   String get profileDeletingAccount;
 
-  /// Aviso no Perfil quando o logout acharia marcas, notas ou dias feitos offline e ainda não sincronizados
+  /// Aviso no Perfil quando o logout acharia marcas, notas, dias ou comentários feitos offline e ainda não sincronizados
   ///
   /// In pt, this message translates to:
   /// **'Parte do que você marcou ainda não foi guardada na sua conta. Se sair agora, essa parte se perde.'**

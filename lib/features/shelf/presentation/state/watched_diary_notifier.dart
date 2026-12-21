@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../../../../core/error/failures.dart';
+import '../../domain/entities/comment.dart';
 import '../../domain/entities/rating.dart';
 import '../../domain/entities/shelf_mark.dart';
 import '../../domain/entities/shelf_title.dart';
@@ -15,9 +16,9 @@ import 'watched_diary_state.dart';
 /// "tirar" (valor nulo) de "nada pedido" (registro nulo).
 typedef _Pending<T> = ({T? value, int id});
 
-/// A nota e o dia em que assistiu (decisão 018), sobre o filme assistido que
-/// o `ShelfMarksNotifier` confirma. As escritas são otimistas: o valor
-/// pedido fica na tela até a escrita dele terminar, e só a recusa do
+/// A nota, o dia em que assistiu (decisão 018) e o comentário (decisão 029),
+/// sobre o filme assistido que o `ShelfMarksNotifier` confirma. As escritas
+/// são otimistas: o valor pedido fica na tela até a escrita dele terminar, e só a recusa do
 /// servidor o volta. Não sai com o snapshot que já traz o valor, porque o
 /// Firestore mostra a escrita no aparelho antes de o servidor responder, e
 /// a recusa chegaria depois sem ter onde aparecer (`/revisar` da 028).
@@ -38,6 +39,10 @@ class WatchedDiaryNotifier extends ChangeNotifier {
   ShelfTitle? _movie;
   _Pending<Rating>? _rating;
   _Pending<WatchedOn>? _watchedOn;
+  _Pending<Comment>? _comment;
+
+  /// Fica depois que a falha sai da tela: o texto só existe aqui.
+  Comment? _refusedComment;
   int _writeCount = 0;
 
   /// Muda quando o filme sai: a recusa de uma escrita de antes não aparece.
@@ -93,6 +98,32 @@ class WatchedDiaryNotifier extends ChangeNotifier {
     _track(_shelf.clearWatchedOn(movie), _setWatchedOn(null), clearWatchedOn);
   }
 
+  /// Grava o [comment], ou o apaga com nulo. Salvar sem mudar não grava.
+  void writeComment(Comment? comment) {
+    if (comment == _shownComment()) return _forgetRefusedComment();
+    _sendComment(comment);
+  }
+
+  /// A pessoa desistiu do texto recusado: o "tentar de novo" não pode mandá-lo.
+  void _forgetRefusedComment() {
+    if (_refusedComment == null) return;
+    _refusedComment = null;
+    _failed = null;
+    _emitReady();
+  }
+
+  void _sendComment(Comment? comment) {
+    final movie = _writableMovie();
+    if (movie == null) return;
+    final write = comment == null
+        ? _shelf.clearComment(movie)
+        : _shelf.setComment(movie, comment);
+    final id = ++_writeCount;
+    _comment = (value: comment, id: id);
+    _refusedComment = null;
+    _track(write, id, () => _sendComment(comment));
+  }
+
   /// Repete a última escrita recusada.
   void retryWrite() => _failed?.retry();
 
@@ -135,6 +166,9 @@ class WatchedDiaryNotifier extends ChangeNotifier {
       if (_clearPending(id)) _emitReady();
     } on Exception catch (error) {
       if (_disposed || generation != _generation) return;
+      if (_comment case (:final value?, id: final pending) when pending == id) {
+        _refusedComment = value;
+      }
       // Uma escrita nova no mesmo campo já substituiu esta.
       if (!_clearPending(id)) return;
       _failed = (
@@ -157,6 +191,10 @@ class WatchedDiaryNotifier extends ChangeNotifier {
       _watchedOn = null;
       return true;
     }
+    if (_comment?.id == id) {
+      _comment = null;
+      return true;
+    }
     return false;
   }
 
@@ -167,6 +205,8 @@ class WatchedDiaryNotifier extends ChangeNotifier {
       _generation++;
       _rating = null;
       _watchedOn = null;
+      _comment = null;
+      _refusedComment = null;
       _failed = null;
       return _emit(const DiaryHidden());
     }
@@ -183,6 +223,11 @@ class WatchedDiaryNotifier extends ChangeNotifier {
     return _movie?.watchedOn;
   }
 
+  Comment? _shownComment() {
+    if (_comment case (:final value, id: _)) return value;
+    return _movie?.comment;
+  }
+
   void _emitReady() {
     final movie = _movie;
     if (movie == null) return;
@@ -190,6 +235,8 @@ class WatchedDiaryNotifier extends ChangeNotifier {
       DiaryReady(
         rating: _shownRating(),
         watchedOn: _shownWatchedOn(),
+        comment: _shownComment(),
+        refusedComment: _refusedComment,
         markedOn: WatchedOn.fromLocal(movie.markedAt(ShelfMark.watched)!),
         failure: _failed?.failure,
       ),

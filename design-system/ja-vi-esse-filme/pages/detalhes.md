@@ -154,7 +154,15 @@
   - **Sem dia escolhido:** a sugestão "10/11/2026 (dia em que marcou)" em `onSurfaceVariant`, que não é gravada (decisão 018).
   - **Seletor:** `showDatePicker` do Material com o dia escolhido ou o sugerido aberto, de 1º/1/1888 até hoje (relógio do aparelho na hora de abrir). Cancelar não grava nada. O botão tem a dica "Escolher quando assistiu" para o leitor de tela.
 - **Otimista**, como as marcas: a nota e o dia aparecem na hora e ficam na tela até a escrita terminar; só a recusa do servidor volta o valor, com a mensagem da falha e o `RetryButton.text` abaixo do bloco, como região viva.
-- **Desmarcar o Assistido com nota ou dia:** antes, um `AlertDialog` "Tirar de “Já vi”?" com "Sua nota e o dia em que assistiu também serão apagados." e as ações "Cancelar" e "Tirar". Sem nota nem dia, desmarca na hora, como antes. Se outro aparelho tirar o Assistido com o diálogo aberto, o "Tirar" não faz nada.
+- **Desmarcar o Assistido com nota, comentário ou dia:** antes, um `AlertDialog` "Tirar de “Já vi”?" com "Sua nota, seu comentário e o dia em que assistiu também serão apagados." e as ações "Cancelar" e "Tirar". Sem nada disso, desmarca na hora, como antes. Se outro aparelho tirar o Assistido com o diálogo aberto, o "Tirar" não faz nada.
+
+### Comentário (sessão 067, decisão 029)
+- **Onde:** logo abaixo das estrelas e acima do dia, nas mesmas condições da nota.
+- **Sem comentário:** `TextButton.icon` (`edit_outlined`) "Escrever comentário".
+- **Com comentário:** o texto inteiro em `bodySmall` no mesmo botão, com a dica "Editar comentário" para o leitor de tela. Não corta com reticências: são no máximo 200 caracteres.
+- **Diálogo:** um campo que cresce com o texto, o contador "12 de 200" e "Não aparece para outras pessoas no app.". Ações "Apagar" (só ao editar), "Cancelar" e "Salvar". O Enter salva. O toque fora não fecha, para não perder o texto. Longo demais, diz o limite e desabilita o "Salvar"; quebras de linha coladas viram espaço.
+- **Otimista**, como a nota, com a mesma mensagem de recusa. O texto recusado volta ao campo quando a pessoa abre o diálogo de novo, até ela gravar outro, apagá-lo ou sair dos Detalhes.
+- **Se outro aparelho tirar o Assistido com o diálogo aberto**, o "Salvar" não grava nada, como no "Tirar".
 
 ### Adicionar à lista (sessão 029, decisão 019)
 > Consulta à `ui-ux-pro-max` na sessão 029: ver a seção "Aba Listas" do `estante.md`. A folha com caixas de seleção é padrão geral (fallback).

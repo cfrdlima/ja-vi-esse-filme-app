@@ -42,6 +42,14 @@ void main() {
     expect(policy, contains('cada filme e cada série que você marca'));
   });
 
+  test('deve declarar o comentário entre os dados guardados na conta', () {
+    expect(policy, contains('um **comentário** curto'));
+  });
+
+  test('deve dizer que o comentário some se o TMDB tirar o título', () {
+    expect(policy, contains('com as marcas, a nota, o dia e o comentário'));
+  });
+
   test(
     'deve declarar no cabeçalho a versão e a vigência com data explícita',
     () {

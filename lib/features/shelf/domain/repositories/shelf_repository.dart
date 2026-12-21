@@ -1,3 +1,4 @@
+import '../entities/comment.dart';
 import '../entities/rating.dart';
 import '../entities/shelf_entry.dart';
 import '../entities/shelf_mark.dart';
@@ -47,10 +48,10 @@ abstract interface class ShelfRepository {
   Future<void> addMark(TitleCopy copy, ShelfMark mark);
 
   /// Tira a [mark] do [title]. Se ela for a única, apaga o documento, e o
-  /// filme sai da Estante. Tirar o Assistido apaga também a nota e o dia
-  /// (decisão 018). Um documento que já não existe conta como
-  /// sucesso, e a [mark] que já era a única no servidor (o [title] estava
-  /// velho) também apaga o documento.
+  /// filme sai da Estante. Tirar o Assistido apaga também a nota, o dia
+  /// (decisão 018) e o comentário (decisão 029). Um documento que já não
+  /// existe conta como sucesso, e a [mark] que já era a única no servidor (o
+  /// [title] estava velho) também apaga o documento.
   ///
   /// As mesmas falhas do [addMark].
   Future<void> removeMark(ShelfTitle title, ShelfMark mark);
@@ -72,6 +73,13 @@ abstract interface class ShelfRepository {
 
   /// Tira o dia em que o usuário assistiu ao [title], como o [rate].
   Future<void> clearWatchedOn(ShelfTitle title);
+
+  /// Grava o [comment] da pessoa sobre o [title] (decisão 029), como o
+  /// [rate].
+  Future<void> setComment(ShelfTitle title, Comment comment);
+
+  /// Apaga o comentário do [title], como o [rate].
+  Future<void> clearComment(ShelfTitle title);
 
   /// Regrava só a cópia do TMDB e o `cachedAt`, sem mexer nas marcas, para
   /// renovar o prazo de uma cópia vencida (decisão 013). Um documento que

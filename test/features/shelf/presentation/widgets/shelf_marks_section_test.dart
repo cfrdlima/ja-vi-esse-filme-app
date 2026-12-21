@@ -7,6 +7,7 @@ import 'package:ja_vi_esse_filme/core/theme/app_spacing.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/app_user.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/entities/auth_state.dart';
 import 'package:ja_vi_esse_filme/features/auth/domain/repositories/auth_repository.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/comment.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
@@ -44,6 +45,7 @@ void main() {
     WidgetTester tester, {
     required Set<ShelfMark> marks,
     Rating? rating,
+    Comment? comment,
   }) async {
     await tester.pumpWidget(
       MultiProvider(
@@ -81,6 +83,7 @@ void main() {
           cachedAt: watchedAt,
           marks: {for (final mark in marks) mark: watchedAt},
           rating: rating,
+          comment: comment,
         ),
       ),
     );
@@ -125,6 +128,18 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(shelf.writes, isEmpty);
+    });
+
+    testWidgets('deve pedir confirmação só com o comentário', (tester) async {
+      await pumpSection(
+        tester,
+        marks: {ShelfMark.watched},
+        comment: Comment('Bom'),
+      );
+
+      await tapWatched(tester);
+
+      expect(find.text('Tirar de “Já vi”?'), findsOneWidget);
     });
 
     testWidgets('deve tirar o Assistido ao confirmar', (tester) async {

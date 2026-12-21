@@ -44,14 +44,25 @@ service cloud.firestore {
       return id is string && id.matches('^[A-Za-z0-9]{20}$');
     }
 
-    // Nome da lista: de 1 a 50 caracteres, não só espaços e sem caractere de
-    // controle (quebra de linha, tab). O domínio tira os espaços das pontas.
+    // Texto digitado pela pessoa: de 1 a max caracteres, não só espaços e sem
+    // caractere de controle (quebra de linha, tab). O domínio tira os espaços
+    // das pontas.
+    function isOneLineText(text, max) {
+      return text is string
+        && text.size() >= 1
+        && text.size() <= max
+        && text.trim().size() >= 1
+        && !text.matches('(?s).*\\p{Cc}.*');
+    }
+
+    // Nome da lista (decisão 019).
     function isListName(name) {
-      return name is string
-        && name.size() >= 1
-        && name.size() <= 50
-        && name.trim().size() >= 1
-        && !name.matches('(?s).*\\p{Cc}.*');
+      return isOneLineText(name, 50);
+    }
+
+    // Comentário da pessoa sobre o que assistiu (decisão 029).
+    function isComment(comment) {
+      return isOneLineText(comment, 200);
     }
 
     // Listas do filme: mapa de listId para a hora em que entrou (decisão
@@ -71,12 +82,12 @@ service cloud.firestore {
       return ['watchedAt', 'watchlistAt', 'favoriteAt'];
     }
 
-    // O que o filme e a série têm igual (decisões 013, 018 e 026). Chaves
+    // O que o filme e a série têm igual (decisões 013, 018, 026 e 029). Chaves
     // fixas e tipos fechados limitam o tamanho do documento, a única barreira
     // contra abuso da cota do Spark até o App Check (decisão 010). As chaves
     // só de um dos dois vêm em extraKeys, e quem chama valida o valor delas.
     function isValidShelfTitle(title, extraKeys) {
-      return title.keys().hasOnly(shelfMarks().concat(['title', 'posterPath', 'cachedAt', 'rating', 'watchedOn']).concat(extraKeys))
+      return title.keys().hasOnly(shelfMarks().concat(['title', 'posterPath', 'cachedAt', 'rating', 'watchedOn', 'comment']).concat(extraKeys))
         && title.keys().hasAll(['title', 'cachedAt'])
         && title.title is string
         && title.title.trim().size() >= 1
@@ -87,7 +98,8 @@ service cloud.firestore {
         && (!('watchlistAt' in title) || title.watchlistAt is timestamp)
         && (!('favoriteAt' in title) || title.favoriteAt is timestamp)
         && (!('rating' in title) || ('watchedAt' in title && isRating(title.rating)))
-        && (!('watchedOn' in title) || ('watchedAt' in title && isWatchedOn(title.watchedOn)));
+        && (!('watchedOn' in title) || ('watchedAt' in title && isWatchedOn(title.watchedOn)))
+        && (!('comment' in title) || ('watchedAt' in title && isComment(title.comment)));
     }
 
     // Sem nenhuma marca e fora de qualquer lista, o documento é apagado, e
