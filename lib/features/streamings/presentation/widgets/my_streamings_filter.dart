@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/explore/title_filter.dart';
+import '../../../../core/theme/app_sizes.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../state/my_streamings_notifier.dart';
 
-/// Liga e desliga o filtro pelos serviços que a pessoa assina. Na primeira
-/// vez, abre a escolha deles; depois, ela se abre em "Trocar serviços"
-/// (override `buscar.md`).
+/// O filtro pelos serviços que a pessoa assina. O toque sempre abre a escolha
+/// deles, e a volta liga o filtro; o "x" desliga (override `buscar.md`).
 class MyStreamingsFilter extends StatefulWidget {
   const MyStreamingsFilter({
     required this.filter,
@@ -25,22 +25,21 @@ class MyStreamingsFilter extends StatefulWidget {
   /// Abre a escolha dos serviços e termina quando a pessoa volta.
   final Future<void> Function() onChoose;
 
-  /// Recebe os chips soltos, para quebrarem de linha junto com os outros
-  /// filtros da tela.
-  final Widget Function(List<Widget> chips) builder;
+  /// Recebe o chip solto, para quebrar de linha junto com os outros filtros da
+  /// tela.
+  final Widget Function(Widget chip) builder;
 
   @override
   State<MyStreamingsFilter> createState() => _MyStreamingsFilterState();
 }
 
 class _MyStreamingsFilterState extends State<MyStreamingsFilter> {
-  final _filterFocus = FocusNode();
-  final _changeFocus = FocusNode();
+  final _chipFocus = FocusNode();
+  bool _choosing = false;
 
   @override
   void dispose() {
-    _filterFocus.dispose();
-    _changeFocus.dispose();
+    _chipFocus.dispose();
     super.dispose();
   }
 
@@ -64,51 +63,46 @@ class _MyStreamingsFilterState extends State<MyStreamingsFilter> {
   TitleFilter _filterWithMine() =>
       widget.filter.withStreamings(context.read<MyStreamingsNotifier>().chosen);
 
-  Future<void> _toggle() async {
-    if (widget.filter.streamings.isNotEmpty) {
-      widget.onChanged(widget.filter.withStreamings(const {}));
-      return;
-    }
-    if (context.read<MyStreamingsNotifier>().chosen.isEmpty) {
+  Future<void> _choose() async {
+    // O segundo toque de um toque duplo voltaria na hora e ligaria o filtro
+    // com os serviços de antes.
+    if (_choosing) return;
+    _choosing = true;
+    try {
       await widget.onChoose();
-      if (!mounted) return;
+    } finally {
+      _choosing = false;
     }
+    if (!mounted) return;
     final updated = _filterWithMine();
     if (updated != widget.filter) widget.onChanged(updated);
   }
 
-  Future<void> _change() async {
-    final hadFocus = _changeFocus.hasFocus;
-    await widget.onChoose();
-    if (!mounted || !hadFocus) return;
-    // Sem serviço nenhum, o botão some e levaria o foco junto.
-    if (context.read<MyStreamingsNotifier>().chosen.isEmpty) {
-      _filterFocus.requestFocus();
-    }
+  void _turnOff() {
+    // O "x" some e levaria o foco junto.
+    if (_chipFocus.hasFocus) _chipFocus.requestFocus();
+    widget.onChanged(widget.filter.withStreamings(const {}));
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final hasChosen = context.select(
-      (MyStreamingsNotifier mine) => mine.chosen.isNotEmpty,
-    );
-    return widget.builder([
+    final isOn = widget.filter.streamings.isNotEmpty;
+    return widget.builder(
       FilterChip(
-        focusNode: _filterFocus,
-        label: Text(l10n.streamingsTitle),
-        selected: widget.filter.streamings.isNotEmpty,
-        onSelected: (_) => unawaited(_toggle()),
-      ),
-      // Também com o filtro desligado: ligar só para trocar os serviços
-      // sortearia outro título.
-      if (hasChosen)
-        ActionChip(
-          focusNode: _changeFocus,
-          avatar: const Icon(Icons.edit_outlined),
-          label: Text(l10n.streamingsChange),
-          onPressed: () => unawaited(_change()),
+        focusNode: _chipFocus,
+        // Com o "x" e a fonte grande, o nome não cabe numa linha em 320dp.
+        label: Text(l10n.streamingsTitle, maxLines: 2, softWrap: true),
+        selected: isOn,
+        onSelected: (_) => unawaited(_choose()),
+        onDeleted: isOn ? _turnOff : null,
+        deleteIcon: const Icon(Icons.close),
+        deleteButtonTooltipMessage: l10n.streamingsTurnOff,
+        // Sem isto, o "x" teria uns 26dp, e o dedo abriria a escolha.
+        deleteIconBoxConstraints: const BoxConstraints(
+          minWidth: AppSizes.minTouchTarget,
         ),
-    ]);
+      ),
+    );
   }
 }

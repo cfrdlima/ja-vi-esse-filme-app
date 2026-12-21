@@ -1,11 +1,13 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member.dart';
 import 'package:ja_vi_esse_filme/core/details/cast_member_card.dart';
 import 'package:ja_vi_esse_filme/core/details/recommended_card.dart';
+import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/media/by_media_kind.dart';
 import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
@@ -73,6 +75,7 @@ Future<GoRouter> pumpAppRouter(
   String appVersion = '',
   ByMediaKind<ShelfRepository>? shelves,
   StubMovieRepository? movieRepository,
+  StubSeriesRepository? seriesRepository,
 }) async {
   final router = createAppRouter(
     movieRepository:
@@ -83,12 +86,14 @@ Future<GoRouter> pumpAppRouter(
           cast: cast,
           sagaMovies: sagaMovies,
         ),
-    seriesRepository: StubSeriesRepository(
-      series: series,
-      recommended: recommendedSeries,
-      cast: cast,
-      seasons: seasons,
-    ),
+    seriesRepository:
+        seriesRepository ??
+        StubSeriesRepository(
+          series: series,
+          recommended: recommendedSeries,
+          cast: cast,
+          seasons: seasons,
+        ),
     personRepository: StubPersonRepository(
       movies: movies,
       series: series,
@@ -1489,7 +1494,7 @@ void main() {
       await chooseNetflix(tester);
       movies.exploredFilters.clear();
 
-      await tester.tap(find.text('Trocar serviços'));
+      await tester.tap(find.text('Meus streamings'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Amazon Prime Video'));
       await tester.pumpAndSettle();
@@ -1611,6 +1616,121 @@ void main() {
       );
     });
 
+    group('com o seletor Filmes | Séries', () {
+      Future<(StubMovieRepository, StubSeriesRepository)> openDraw(
+        WidgetTester tester,
+      ) async {
+        final movies = StubMovieRepository(
+          movies: [Movie(id: 1, title: 'Filme 1', releaseDate: DateTime(2000))],
+        );
+        final series = StubSeriesRepository(
+          series: [
+            Series(id: 1, name: 'Série 1', firstAirDate: DateTime(2000)),
+          ],
+        );
+        await pumpAppRouter(
+          tester,
+          movieRepository: movies,
+          seriesRepository: series,
+          shelves: noShelf,
+        );
+        await tester.tap(find.byType(FloatingActionButton));
+        await tester.pumpAndSettle();
+        return (movies, series);
+      }
+
+      testWidgets('tocar em Séries deve sortear uma série na hora', (
+        tester,
+      ) async {
+        await openDraw(tester);
+
+        await tester.tap(find.text('Séries'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Ver detalhes'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(SeriesDetailsScreen), findsOneWidget);
+      });
+
+      testWidgets('voltar a Filmes deve sortear um filme', (tester) async {
+        await openDraw(tester);
+        await tester.tap(find.text('Séries'));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Filmes'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Ver detalhes'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(MovieDetailsScreen), findsOneWidget);
+      });
+
+      testWidgets('a troca deve manter só "Meus streamings", num sorteio só', (
+        tester,
+      ) async {
+        final (_, series) = await openDraw(tester);
+        await chooseNetflix(tester);
+        await tester.tap(find.text('País'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Brasil'));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Séries'));
+        await tester.pumpAndSettle();
+
+        expect(series.exploredFilters, const [
+          TitleFilter(
+            rating: MinimumRating.seven,
+            streamings: {8},
+            knownOnly: true,
+          ),
+        ]);
+      });
+
+      testWidgets('"Meus streamings" desligado em Séries deve continuar '
+          'desligado em Filmes', (tester) async {
+        final (movies, _) = await openDraw(tester);
+        await chooseNetflix(tester);
+        await tester.tap(find.text('Séries'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Desligar “Meus streamings”'));
+        await tester.pumpAndSettle();
+        movies.exploredFilters.clear();
+
+        await tester.tap(find.text('Filmes'));
+        await tester.pumpAndSettle();
+
+        expect(movies.exploredFilters.single.streamings, isEmpty);
+      });
+
+      testWidgets('a troca não deve tirar o foco do seletor', (tester) async {
+        await openDraw(tester);
+        Focus.of(tester.element(find.text('Séries'))).requestFocus();
+        await tester.pump();
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+
+        expect(
+          Focus.of(tester.element(find.text('Séries'))).hasPrimaryFocus,
+          isTrue,
+        );
+      });
+
+      testWidgets('o voltar depois da troca deve sair do sorteio', (
+        tester,
+      ) async {
+        await openDraw(tester);
+        await tester.tap(find.text('Séries'));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.byType(BackButton));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(DiscoverScreen), findsOneWidget);
+      });
+    });
+
     testWidgets('"Meus streamings" deve abrir na aba Descobrir e voltar', (
       tester,
     ) async {
@@ -1634,7 +1754,7 @@ void main() {
       );
     });
 
-    testWidgets('voltar de "Trocar serviços" sem mudar nada não deve sortear '
+    testWidgets('voltar de "Meus streamings" sem mudar nada não deve sortear '
         'de novo', (tester) async {
       final movies = StubMovieRepository(
         movies: [Movie(id: 1, title: 'Filme 1', releaseDate: DateTime(2000))],
@@ -1645,7 +1765,7 @@ void main() {
       await chooseNetflix(tester);
       movies.exploredFilters.clear();
 
-      await tester.tap(find.text('Trocar serviços'));
+      await tester.tap(find.text('Meus streamings'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Pronto'));
       await tester.pumpAndSettle();
@@ -1653,7 +1773,7 @@ void main() {
       expect(movies.exploredFilters, isEmpty);
     });
 
-    testWidgets('o toque duplo em "Trocar serviços" deve abrir uma tela só', (
+    testWidgets('o toque duplo em "Meus streamings" deve abrir uma tela só', (
       tester,
     ) async {
       final router = await pumpAppRouter(
@@ -1665,7 +1785,7 @@ void main() {
       await tester.pumpAndSettle();
       await chooseNetflix(tester);
 
-      final button = find.text('Trocar serviços');
+      final button = find.text('Meus streamings');
       await tester.tap(button);
       await tester.tap(button);
       await tester.pumpAndSettle();

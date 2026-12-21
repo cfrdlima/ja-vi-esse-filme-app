@@ -8,6 +8,7 @@ import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/core/l10n/app_locale.dart';
 import 'package:ja_vi_esse_filme/core/media/media_kind.dart';
 import 'package:ja_vi_esse_filme/core/paging/paged_result.dart';
+import 'package:ja_vi_esse_filme/core/widgets/media_kind_selector.dart';
 import 'package:ja_vi_esse_filme/core/widgets/poster_skeleton.dart';
 import 'package:ja_vi_esse_filme/core/widgets/retry_button.dart';
 import 'package:ja_vi_esse_filme/features/movies/domain/entities/movie_genre.dart';
@@ -28,10 +29,12 @@ void main() {
   late Completer<PagedResult<Suggestion>> response;
   late List<TitleFilter> filters;
   late List<Suggestion> opened;
+  late List<(MediaKind, Set<int>)> switches;
 
   setUp(() {
     filters = [];
     opened = [];
+    switches = [];
   });
 
   Future<void> pumpScreen(
@@ -66,6 +69,9 @@ void main() {
           genres: MovieGenre.values,
           genreLabelOf: (genre) => movieGenreLabel(l10n, genre),
           kind: kind,
+          selectorKey: GlobalKey(),
+          onKindSelected: (kind, streamings) =>
+              switches.add((kind, streamings)),
           untitledLabel: l10n.movieUntitled,
           placeholderIcon: Icons.movie_outlined,
           onOpen: opened.add,
@@ -120,6 +126,22 @@ void main() {
     await tester.tap(find.text(l10n.tonightOpen));
 
     expect(opened.single.id, 7);
+  });
+
+  testWidgets('deve abrir com o tipo marcado no seletor, e avisar a troca', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+    final selector = tester.widget<MediaKindSelector>(
+      find.byType(MediaKindSelector),
+    );
+
+    await tester.tap(find.text(l10n.mediaKindSeries));
+
+    expect(
+      [selector.selected, switches.single.$1, switches.single.$2],
+      [MediaKind.movies, MediaKind.series, isEmpty],
+    );
   });
 
   testWidgets('"Sortear outro" deve sortear de novo', (tester) async {

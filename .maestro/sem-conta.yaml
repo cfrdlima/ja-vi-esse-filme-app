@@ -52,6 +52,18 @@ name: Sem conta
     visible: "Já vi"
     timeout: 20000
 - tapOn: "Voltar"
+# Troca para séries sem sair do sorteio
+- scrollUntilVisible:
+    element: "Séries"
+    direction: UP
+- tapOn: "Séries"
+- extendedWaitUntil:
+    visible: "Ver detalhes"
+    timeout: 20000
+- tapOn: "Mais filtros"
+- assertVisible: "Emissora"
+- assertNotVisible: "Duração"
+- takeScreenshot: sorteio-series
 - tapOn: "Voltar"
 - extendedWaitUntil:
     visible: "Em cartaz"
@@ -100,13 +112,19 @@ name: Sem conta
     text: "Meus streamings"
     selected: true
 - takeScreenshot: filtro-streamings
-# Com um serviço escolhido, a escolha se abre de novo ao lado do filtro
-- tapOn: "Trocar serviços"
+# Ligado, o toque abre a escolha de novo
+- tapOn: "Meus streamings"
 - extendedWaitUntil:
     visible: "Netflix"
     timeout: 20000
 - tapOn: "Pronto"
-- assertVisible: "Trocar serviços"
+- assertVisible:
+    text: "Meus streamings"
+    selected: true
+- tapOn: "Desligar “Meus streamings”"
+- assertVisible:
+    text: "Meus streamings"
+    selected: false
 - tapOn: "Voltar"
 # A rolagem do inicial continua onde estava.
 - scrollUntilVisible:

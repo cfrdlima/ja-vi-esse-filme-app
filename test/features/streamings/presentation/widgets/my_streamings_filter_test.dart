@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
@@ -58,11 +59,11 @@ void main() {
                     pickerOpened++;
                     return picker.future;
                   },
-                  builder: (chips) => Padding(
+                  builder: (chip) => Padding(
                     padding: const EdgeInsets.all(16),
                     child: Wrap(
                       children: [
-                        ...chips,
+                        chip,
                         const Chip(label: Text('País')),
                       ],
                     ),
@@ -76,34 +77,131 @@ void main() {
     );
   }
 
-  testWidgets('com serviços escolhidos, o toque deve ligar o filtro', (
+  testWidgets('com serviços escolhidos, o toque deve abrir a escolha, sem '
+      'ligar o filtro antes da volta', (tester) async {
+    await pumpChip(tester, chosen: {8});
+
+    await tester.tap(find.text('Meus streamings'));
+    await tester.pump();
+
+    expect([pickerOpened, changes], [1, isEmpty]);
+  });
+
+  testWidgets('voltar com os mesmos serviços deve ligar o filtro', (
     tester,
   ) async {
     await pumpChip(tester, chosen: {8});
 
-    await tester.tap(find.byType(FilterChip));
+    await tester.tap(find.text('Meus streamings'));
+    picker.complete();
+    await tester.pumpAndSettle();
 
-    expect(
-      [changes, pickerOpened],
-      [
-        const [
-          TitleFilter(streamings: {8}),
-        ],
-        0,
-      ],
-    );
+    expect(changes, const [
+      TitleFilter(streamings: {8}),
+    ]);
   });
 
-  testWidgets('ligado, o toque deve desligar', (tester) async {
+  testWidgets('o toque repetido enquanto a escolha abre deve ser ignorado', (
+    tester,
+  ) async {
+    await pumpChip(tester, chosen: {8});
+
+    await tester.tap(find.text('Meus streamings'));
+    await tester.tap(find.text('Meus streamings'));
+    await tester.pump();
+
+    expect([pickerOpened, changes], [1, isEmpty]);
+  });
+
+  testWidgets('ligado, o "x" deve desligar sem abrir a escolha', (
+    tester,
+  ) async {
     await pumpChip(
       tester,
       chosen: {8},
       filter: const TitleFilter(streamings: {8}),
     );
 
-    await tester.tap(find.byType(FilterChip));
+    await tester.tap(find.byTooltip('Desligar “Meus streamings”'));
+    await tester.pumpAndSettle();
+
+    expect(
+      [pickerOpened, changes],
+      [
+        0,
+        const [TitleFilter()],
+      ],
+    );
+  });
+
+  testWidgets('o "x" deve ter 48dp de largura para o toque', (tester) async {
+    await pumpChip(
+      tester,
+      chosen: {8},
+      filter: const TitleFilter(streamings: {8}),
+    );
+    final chip = tester.getRect(find.byType(RawChip).first);
+
+    await tester.tapAt(Offset(chip.right - 46, chip.center.dy));
+    await tester.pumpAndSettle();
 
     expect(changes, const [TitleFilter()]);
+  });
+
+  testWidgets('o foco do "x" que some deve ir para o chip', (tester) async {
+    await pumpChip(
+      tester,
+      chosen: {8},
+      filter: const TitleFilter(streamings: {8}),
+    );
+    Focus.of(tester.element(find.byIcon(Icons.close))).requestFocus();
+    await tester.pump();
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+
+    expect(
+      [
+        changes,
+        Focus.of(tester.element(find.text('Meus streamings'))).hasPrimaryFocus,
+      ],
+      [
+        const [TitleFilter()],
+        true,
+      ],
+    );
+  });
+
+  testWidgets('ligado, o nome deve caber inteiro em 320dp com a fonte 2x', (
+    tester,
+  ) async {
+    useNarrowPhone(tester);
+    useLargeFont(tester);
+    await pumpChip(
+      tester,
+      chosen: {8},
+      filter: const TitleFilter(streamings: {8}),
+    );
+
+    final name = tester.renderObject<RenderParagraph>(
+      find.text('Meus streamings'),
+    );
+
+    expect(
+      [
+        name.didExceedMaxLines,
+        // Sem quebra de linha, o chip esmaece o fim do nome sem acusar.
+        name.size.width < name.getMaxIntrinsicWidth(double.infinity) &&
+            !name.softWrap,
+      ],
+      [false, false],
+    );
+  });
+
+  testWidgets('desligado, não deve ter o "x"', (tester) async {
+    await pumpChip(tester, chosen: {8});
+
+    expect(find.byIcon(Icons.close), findsNothing);
   });
 
   testWidgets('sem serviços, o toque deve abrir a escolha e depois ligar', (
@@ -187,7 +285,7 @@ void main() {
     );
   });
 
-  testWidgets('voltar de "Trocar serviços" com um serviço novo deve atualizar '
+  testWidgets('voltar da escolha com um serviço novo deve atualizar '
       'uma vez só', (tester) async {
     await pumpChip(
       tester,
@@ -195,7 +293,7 @@ void main() {
       filter: const TitleFilter(streamings: {8}),
     );
 
-    await tester.tap(find.text('Trocar serviços'));
+    await tester.tap(find.text('Meus streamings'));
     await mine.toggle(119);
     picker.complete();
     await tester.pumpAndSettle();
@@ -211,7 +309,7 @@ void main() {
     );
   });
 
-  testWidgets('voltar de "Trocar serviços" sem mudar nada não deve atualizar', (
+  testWidgets('ligado, voltar da escolha sem mudar nada não deve atualizar', (
     tester,
   ) async {
     await pumpChip(
@@ -220,61 +318,11 @@ void main() {
       filter: const TitleFilter(streamings: {8}),
     );
 
-    await tester.tap(find.text('Trocar serviços'));
+    await tester.tap(find.text('Meus streamings'));
     picker.complete();
     await tester.pumpAndSettle();
 
     expect([pickerOpened, changes], [1, isEmpty]);
-  });
-
-  testWidgets('desligado, "Trocar serviços" deve abrir a escolha sem ligar o '
-      'filtro', (tester) async {
-    await pumpChip(tester, chosen: {8});
-
-    await tester.tap(find.text('Trocar serviços'));
-    await mine.toggle(119);
-    picker.complete();
-    await tester.pumpAndSettle();
-
-    expect([pickerOpened, changes], [1, isEmpty]);
-  });
-
-  testWidgets('sem serviços escolhidos, não deve oferecer "Trocar serviços"', (
-    tester,
-  ) async {
-    await pumpChip(tester);
-
-    expect(find.text('Trocar serviços'), findsNothing);
-  });
-
-  testWidgets('sem caber ao lado do chip, "Trocar serviços" deve dividir a '
-      'linha com o próximo filtro', (tester) async {
-    useNarrowPhone(tester);
-    await pumpChip(tester, chosen: {8});
-
-    double centerOf(String label) => tester.getCenter(find.text(label)).dy;
-    expect(
-      centerOf('Trocar serviços'),
-      allOf(greaterThan(centerOf('Meus streamings')), centerOf('País')),
-    );
-  });
-
-  testWidgets('sem serviços na volta, o foco do botão que some deve ir para o '
-      'chip', (tester) async {
-    await pumpChip(tester, chosen: {8});
-    Focus.of(tester.element(find.text('Trocar serviços'))).requestFocus();
-    await tester.pump();
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-    await mine.toggle(8);
-    await tester.pump();
-    picker.complete();
-    await tester.pumpAndSettle();
-
-    expect(
-      Focus.of(tester.element(find.text('Meus streamings'))).hasPrimaryFocus,
-      isTrue,
-    );
   });
 
   testWidgets('desmarcar todos os serviços deve desligar o filtro', (

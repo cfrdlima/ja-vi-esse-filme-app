@@ -9,6 +9,7 @@ import '../../../../core/media/media_kind.dart';
 import '../../../../core/theme/app_sizes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/filter_chip_menu.dart';
+import '../../../../core/widgets/media_kind_selector.dart';
 import '../../../../core/widgets/poster_skeleton.dart';
 import '../../../../core/widgets/retry_button.dart';
 import '../../../../core/widgets/skeleton_pulse.dart';
@@ -29,6 +30,8 @@ class TonightScreen<G extends Object> extends StatefulWidget {
     required this.genres,
     required this.genreLabelOf,
     required this.kind,
+    required this.selectorKey,
+    required this.onKindSelected,
     required this.untitledLabel,
     required this.placeholderIcon,
     required this.onOpen,
@@ -41,6 +44,14 @@ class TonightScreen<G extends Object> extends StatefulWidget {
 
   /// Cada tipo tem os filtros que o TMDB aceita nele.
   final MediaKind kind;
+
+  /// Filmes e séries são telas distintas: com a chave, o seletor passa de uma
+  /// para a outra sem perder o foco do leitor de tela nem a animação.
+  final GlobalKey selectorKey;
+
+  /// A troca para o outro tipo, com os serviços ligados agora no filtro. Os
+  /// outros filtros não valem nos dois tipos.
+  final void Function(MediaKind kind, Set<int> streamings) onKindSelected;
 
   /// O nome de um título que o TMDB manda sem nome.
   final String untitledLabel;
@@ -82,6 +93,8 @@ class _TonightScreenState<G extends Object> extends State<TonightScreen<G>> {
       :genres,
       :genreLabelOf,
       :kind,
+      :selectorKey,
+      :onKindSelected,
       :untitledLabel,
       :placeholderIcon,
       :onOpen,
@@ -110,16 +123,22 @@ class _TonightScreenState<G extends Object> extends State<TonightScreen<G>> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            MediaKindSelector(
+              key: selectorKey,
+              selected: kind,
+              onSelected: (kind) =>
+                  onKindSelected(kind, notifier.filter.streamings),
+            ),
             MyStreamingsFilter(
               filter: notifier.filter,
               onChanged: notifier.applyFilter,
               onChoose: onChooseStreamings,
-              builder: (chips) => TitleFiltersBar(
+              builder: (chip) => TitleFiltersBar(
                 kind: kind,
                 filter: notifier.filter,
                 onChanged: notifier.applyFilter,
                 leading: [
-                  ...chips,
+                  chip,
                   FilterChipMenu<G>(
                     title: l10n.filterGenre,
                     anyLabel: l10n.filterGenreAny,

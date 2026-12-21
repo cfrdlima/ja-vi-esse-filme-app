@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/core/theme/app_spacing.dart';
@@ -423,6 +424,33 @@ void main() {
       expect(find.text('Chorei no fim.'), findsOneWidget);
     });
 
+    for (final (action, initial, button, shown) in [
+      ('gravar o primeiro', null, 'Salvar', 'Chorei no fim.'),
+      ('apagar', Comment('Bom'), 'Apagar', 'Escrever comentário'),
+    ]) {
+      testWidgets('depois de $action, o foco deve continuar no comentário', (
+        tester,
+      ) async {
+        await pumpPanel(tester, initial: watched(comment: initial));
+        Focus.of(
+          tester.element(find.text(initial?.value ?? 'Escrever comentário')),
+        ).requestFocus();
+        await tester.pump();
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byType(TextField), 'Chorei no fim.');
+        await tester.pump();
+        await tester.tap(find.text(button));
+        await tester.pumpAndSettle();
+
+        expect(
+          Focus.of(tester.element(find.text(shown))).hasPrimaryFocus,
+          isTrue,
+        );
+      });
+    }
+
     testWidgets('o toque no comentário deve abrir para apagar', (tester) async {
       await pumpPanel(tester, initial: watched(comment: Comment('Bom')));
 
@@ -464,6 +492,36 @@ void main() {
       expect(shelf.personalWrites, isEmpty);
     });
 
+    testWidgets('sem comentário, o botão deve ter contorno', (tester) async {
+      await pumpPanel(tester, initial: watched());
+
+      expect(
+        find.widgetWithText(OutlinedButton, 'Escrever comentário'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('com comentário, deve mostrar um cartão na largura da tela, '
+        'com o título e o texto grande', (tester) async {
+      await pumpPanel(tester, initial: watched(comment: Comment('Bom')));
+
+      final card = find.widgetWithText(Card, 'Meu comentário');
+      final text = tester.widget<Text>(find.text('Bom'));
+      final theme = Theme.of(tester.element(find.text('Bom')));
+      expect(
+        [
+          find.descendant(of: card, matching: find.text('Bom')),
+          tester.getSize(card).width,
+          text.style?.fontSize,
+        ],
+        [
+          findsOneWidget,
+          tester.getSize(find.byType(WatchedDiaryPanel)).width,
+          theme.textTheme.bodyLarge?.fontSize,
+        ],
+      );
+    });
+
     testWidgets('deve dizer ao leitor de tela que o toque edita', (
       tester,
     ) async {
@@ -471,8 +529,13 @@ void main() {
       await pumpPanel(tester, initial: watched(comment: Comment('Bom')));
 
       expect(
-        tester.getSemantics(find.widgetWithText(TextButton, 'Bom')),
-        isSemantics(label: 'Bom', tooltip: 'Editar comentário', isButton: true),
+        tester.getSemantics(find.text('Bom')),
+        isSemantics(
+          label: 'Meu comentário\nBom',
+          tooltip: 'Editar comentário',
+          isButton: true,
+          hasTapAction: true,
+        ),
       );
       semantics.dispose();
     });

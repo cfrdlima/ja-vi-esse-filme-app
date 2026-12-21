@@ -20,12 +20,12 @@ Opção 1 nas duas.
 - A escolha é **uma só**, para filmes e séries, guardada como uma lista de ids do TMDB na chave `my_streamings`. Não depende da conta: sair ou excluir a conta não a apaga.
 - As duas listas do TMDB viram uma, sem repetição, na ordem de destaque no Brasil. O plano com anúncios some quando o serviço principal está na lista, como nos Detalhes.
 - O filtro vale para o que está **na assinatura ou de graça** (`flatrate|free|ads`). Aluguel e compra ficam de fora: não é o que "meus streamings" promete.
-- O chip liga e desliga o filtro. Sem nenhum serviço escolhido, ele abre a escolha. Depois, ela se muda no Perfil.
+- ~~O chip liga e desliga o filtro. Sem nenhum serviço escolhido, ele abre a escolha. Depois, ela se muda no Perfil.~~ **Emenda de 2026-12-21 (sessão 069):** o chip sempre abre a escolha, a volta liga o filtro, e o "x" do chip desliga. No uso real, quem tocava no chip queria trocar os serviços.
 - O `SharedPreferences` é usado na API antiga (`getInstance`), porque testar a nova (`SharedPreferencesAsync`) pede importar o pacote de plataforma, que seria outra dependência declarada.
 
 ## Consequências
 - Dependência nova: `shared_preferences`, já prevista na stack do `CLAUDE.md`.
 - A política de privacidade passa a dizer que a escolha fica no aparelho e que o TMDB recebe os serviços quando o filtro está ligado.
 - A lista do TMDB inclui serviços que só alugam ou vendem. Marcar só um deles pode dar uma grade vazia, e o vazio oferece "Limpar filtros".
-- Um serviço que sair da lista do TMDB continua na escolha sem aparecer para desmarcar. É raro, e o chip desliga o filtro. Tirar sozinho o que sumiu apagaria a escolha numa resposta incompleta do TMDB.
+- Um serviço que sair da lista do TMDB continua na escolha sem aparecer para desmarcar. É raro, e o "x" do chip desliga o filtro. Tirar sozinho o que sumiu apagaria a escolha numa resposta incompleta do TMDB.
 - A lista e o filtro usam dados do JustWatch: a tela da escolha mostra o crédito.

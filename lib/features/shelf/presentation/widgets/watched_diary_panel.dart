@@ -8,6 +8,7 @@ import '../../../../core/theme/app_sizes.dart';
 import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../core/widgets/retry_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/comment.dart';
 import '../../domain/entities/rating.dart';
 import '../../domain/entities/watched_on.dart';
 import '../state/watched_diary_notifier.dart';
@@ -151,44 +152,119 @@ class _Star extends StatelessWidget {
   }
 }
 
-class _CommentRow extends StatelessWidget {
+class _CommentRow extends StatefulWidget {
   const _CommentRow({required this.state, required this.notifier});
 
   final DiaryReady state;
   final WatchedDiaryNotifier notifier;
 
   @override
+  State<_CommentRow> createState() => _CommentRowState();
+}
+
+class _CommentRowState extends State<_CommentRow> {
+  // Um só para o botão e o cartão: gravar ou apagar troca um pelo outro, e o
+  // foco se perderia com o que sai.
+  final _focus = FocusNode();
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    final comment = state.comment;
-    return TextButton.icon(
-      icon: const Icon(Icons.edit_outlined),
-      label: comment == null
-          ? Text(l10n.commentWrite)
-          // Dentro do rótulo, como no dia: sem a dica, o leitor de tela leria
-          // só o texto, sem dizer que o toque o edita.
-          : Tooltip(
-              message: l10n.commentEdit,
-              child: Text(
-                comment.value,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurface,
-                ),
-              ),
+    final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
+    final comment = widget.state.comment;
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: spacing.sm),
+      child: comment == null
+          ? OutlinedButton.icon(
+              focusNode: _focus,
+              icon: const Icon(Icons.edit_outlined),
+              label: Text(AppLocalizations.of(context).commentWrite),
+              onPressed: () => unawaited(_edit(context)),
+            )
+          : _CommentCard(
+              comment: comment,
+              focusNode: _focus,
+              onTap: () => unawaited(_edit(context)),
             ),
-      onPressed: () => unawaited(_edit(context)),
     );
   }
 
   Future<void> _edit(BuildContext context) async {
     final answer = await CommentDialog.show(
       context,
-      initial: state.refusedComment ?? state.comment,
+      initial: widget.state.refusedComment ?? widget.state.comment,
     );
     // Os Detalhes podem ter saído com o diálogo aberto.
     if (answer == null || !context.mounted) return;
-    notifier.writeComment(answer.comment);
+    widget.notifier.writeComment(answer.comment);
+  }
+}
+
+class _CommentCard extends StatelessWidget {
+  const _CommentCard({
+    required this.comment,
+    required this.focusNode,
+    required this.onTap,
+  });
+
+  final Comment comment;
+  final FocusNode focusNode;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final spacing = theme.extension<AppThemeTokens>()!.spacing;
+    // Um nó só: a dica diz ao leitor de tela que o toque edita.
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: Tooltip(
+          message: l10n.commentEdit,
+          child: Card(
+            margin: EdgeInsets.zero,
+            color: colors.surfaceContainerHigh,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              focusNode: focusNode,
+              onTap: onTap,
+              child: Padding(
+                padding: EdgeInsets.all(spacing.md),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.commentLabel,
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              color: colors.primary,
+                            ),
+                          ),
+                          SizedBox(height: spacing.xs),
+                          Text(comment.value, style: theme.textTheme.bodyLarge),
+                        ],
+                      ),
+                    ),
+                    SizedBox(width: spacing.sm),
+                    Icon(Icons.edit_outlined, color: colors.primary),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
