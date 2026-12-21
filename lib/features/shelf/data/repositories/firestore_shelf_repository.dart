@@ -200,8 +200,8 @@ class FirestoreShelfRepository implements ShelfRepository {
       _writePersonal(title, ShelfTitleModel.noCommentFields());
 
   /// A nota, o dia e o comentário só existem com o Assistido (decisões 018 e
-  /// 029). O `update`
-  /// não recria o documento de um título que saiu da Estante.
+  /// 029). O `update` não recria o documento de um título que saiu da
+  /// Estante.
   Future<void> _writePersonal(
     ShelfTitle title,
     Map<String, FieldWrite> fields,

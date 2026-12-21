@@ -182,7 +182,10 @@ class _CommentRow extends StatelessWidget {
   }
 
   Future<void> _edit(BuildContext context) async {
-    final answer = await CommentDialog.show(context, initial: state.comment);
+    final answer = await CommentDialog.show(
+      context,
+      initial: state.refusedComment ?? state.comment,
+    );
     // Os Detalhes podem ter saído com o diálogo aberto.
     if (answer == null || !context.mounted) return;
     notifier.writeComment(answer.comment);

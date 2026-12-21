@@ -437,6 +437,22 @@ void main() {
       );
     });
 
+    testWidgets('o recusado deve voltar ao campo ao abrir de novo', (
+      tester,
+    ) async {
+      await pumpPanel(tester, initial: watched());
+      diary.writeComment(Comment('Chorei no fim.'));
+      shelf.personalWrites.single.fail(const NetworkFailure());
+      await tester.pump();
+      await tester.tap(star(3));
+      await tester.pump();
+
+      await tester.tap(find.text('Escrever comentário'));
+      await tester.pumpAndSettle();
+
+      expect(find.widgetWithText(TextField, 'Chorei no fim.'), findsOneWidget);
+    });
+
     testWidgets('cancelar não deve gravar nada', (tester) async {
       await pumpPanel(tester, initial: watched(comment: Comment('Bom')));
 

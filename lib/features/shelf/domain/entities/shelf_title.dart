@@ -7,8 +7,8 @@ import 'watched_on.dart';
 /// Um filme ou uma série na Estante do usuário (decisões 013 e 026): a cópia
 /// do TMDB e quando cada marca entrou, pela hora do servidor. O título
 /// assistido também pode ter a nota, o dia em que foi assistido (decisão
-/// 018) e um comentário (decisão 029). Só o filme pode estar em listas personalizadas, com ou sem marca
-/// (decisões 019 e 026).
+/// 018) e um comentário (decisão 029). Só o filme pode estar em listas
+/// personalizadas, com ou sem marca (decisões 019 e 026).
 final class ShelfTitle {
   /// Recusa com [ArgumentError] um título sem marca e fora de qualquer lista
   /// (sem motivo, o documento é apagado, e o título sai da Estante) e a

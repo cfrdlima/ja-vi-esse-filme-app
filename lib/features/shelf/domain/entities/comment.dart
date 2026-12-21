@@ -36,11 +36,14 @@ final class Comment {
   /// fora do plano básico conta 2.
   static const maxLength = 200;
 
-  // O mesmo `\p{Cc}` das regras: C0, DEL e C1.
-  static final _controlCharacters = RegExp(r'[\u0000-\u001F\u007F-\u009F]+');
+  // O mesmo `\p{Cc}` das regras (C0, DEL e C1), e os separadores de linha e
+  // de parágrafo do Unicode, que também quebram a linha na tela.
+  static final _lineBreakers = RegExp(
+    r'[\u0000-\u001F\u007F-\u009F\u2028\u2029]+',
+  );
 
   static String _oneLine(String raw) =>
-      raw.replaceAll(_controlCharacters, ' ').trim();
+      raw.replaceAll(_lineBreakers, ' ').trim();
 
   /// Quanto o [raw] conta para o [maxLength].
   static int lengthOf(String raw) => _oneLine(raw).length;

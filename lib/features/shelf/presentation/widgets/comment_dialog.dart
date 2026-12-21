@@ -12,7 +12,8 @@ typedef CommentAnswer = ({Comment? comment});
 class CommentDialog extends StatefulWidget {
   const CommentDialog({this.initial, super.key});
 
-  /// O comentário atual; nulo ao escrever o primeiro.
+  /// O comentário atual, ou o que o servidor recusou; nulo ao escrever o
+  /// primeiro.
   final Comment? initial;
 
   static Future<CommentAnswer?> show(

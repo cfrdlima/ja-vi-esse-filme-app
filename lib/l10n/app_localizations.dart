@@ -1138,7 +1138,7 @@ abstract class AppLocalizations {
   /// **'Tirar dia'**
   String get diaryClearDay;
 
-  /// Rótulo do comentário da pessoa, embaixo da nota nos Detalhes, e do campo que o edita
+  /// Rótulo do campo do comentário da pessoa, no diálogo
   ///
   /// In pt, this message translates to:
   /// **'Seu comentário'**
@@ -1159,7 +1159,7 @@ abstract class AppLocalizations {
   /// Texto embaixo do campo do comentário
   ///
   /// In pt, this message translates to:
-  /// **'Só você vê o que escrever aqui.'**
+  /// **'Não aparece para outras pessoas no app.'**
   String get commentHelp;
 
   /// Contador do campo do comentário
@@ -1282,7 +1282,7 @@ abstract class AppLocalizations {
   /// **'Excluindo a conta'**
   String get profileDeletingAccount;
 
-  /// Aviso no Perfil quando o logout acharia marcas, notas ou dias feitos offline e ainda não sincronizados
+  /// Aviso no Perfil quando o logout acharia marcas, notas, dias ou comentários feitos offline e ainda não sincronizados
   ///
   /// In pt, this message translates to:
   /// **'Parte do que você marcou ainda não foi guardada na sua conta. Se sair agora, essa parte se perde.'**

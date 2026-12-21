@@ -49,9 +49,9 @@ abstract interface class ShelfRepository {
 
   /// Tira a [mark] do [title]. Se ela for a única, apaga o documento, e o
   /// filme sai da Estante. Tirar o Assistido apaga também a nota, o dia
-  /// (decisão 018) e o comentário (decisão 029). Um documento que já não existe conta como
-  /// sucesso, e a [mark] que já era a única no servidor (o [title] estava
-  /// velho) também apaga o documento.
+  /// (decisão 018) e o comentário (decisão 029). Um documento que já não
+  /// existe conta como sucesso, e a [mark] que já era a única no servidor (o
+  /// [title] estava velho) também apaga o documento.
   ///
   /// As mesmas falhas do [addMark].
   Future<void> removeMark(ShelfTitle title, ShelfMark mark);

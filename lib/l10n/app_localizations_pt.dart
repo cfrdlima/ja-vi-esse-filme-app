@@ -685,7 +685,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get commentEdit => 'Editar comentário';
 
   @override
-  String get commentHelp => 'Só você vê o que escrever aqui.';
+  String get commentHelp => 'Não aparece para outras pessoas no app.';
 
   @override
   String commentCounter(int count, int max) {

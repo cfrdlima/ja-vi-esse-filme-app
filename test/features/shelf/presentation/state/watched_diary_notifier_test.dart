@@ -371,6 +371,44 @@ void main() {
       );
     });
 
+    group('recusado', () {
+      setUp(() async {
+        movie.value = watched();
+        notifier.writeComment(comment);
+        shelf.personalWrites.single.fail(const NetworkFailure());
+        await pumpEventQueue();
+      });
+
+      // O texto só existe aqui: perdê-lo é a pessoa escrever tudo de novo.
+      test('deve guardar o texto mesmo depois de dar uma nota', () {
+        notifier.tapStar(3);
+
+        expect([ready().comment, ready().refusedComment], [null, comment]);
+      });
+
+      test('deve esquecer o texto quando outro é escrito', () {
+        notifier.writeComment(Comment('Outro'));
+
+        expect(ready().refusedComment, isNull);
+      });
+
+      test('deve esquecer o texto quando a pessoa desiste dele', () {
+        notifier.writeComment(null);
+
+        expect(
+          [ready().refusedComment, shelf.personalWrites.length],
+          [null, 1],
+        );
+      });
+
+      test('deve esquecer o texto quando o filme sai', () {
+        movie.value = null;
+        movie.value = watched();
+
+        expect(ready().refusedComment, isNull);
+      });
+    });
+
     test('confirmada, deve voltar a seguir a Estante', () async {
       movie.value = watched();
       notifier.writeComment(comment);

@@ -4,8 +4,7 @@ import '../../domain/entities/rating.dart';
 import '../../domain/entities/watched_on.dart';
 
 /// A nota, o dia em que assistiu (decisão 018) e o comentário (decisão 029),
-/// nos Detalhes. A tela faz
-/// `switch` exaustivo nele.
+/// nos Detalhes. A tela faz `switch` exaustivo nele.
 sealed class WatchedDiaryState {
   const WatchedDiaryState();
 }
@@ -22,6 +21,7 @@ final class DiaryReady extends WatchedDiaryState {
     required this.rating,
     required this.watchedOn,
     required this.comment,
+    required this.refusedComment,
     required this.markedOn,
     required this.failure,
   });
@@ -34,6 +34,10 @@ final class DiaryReady extends WatchedDiaryState {
 
   /// Nulo sem comentário (decisão 029).
   final Comment? comment;
+
+  /// O último texto que o servidor recusou, para a pessoa não o escrever de
+  /// novo; nulo depois de outro ser gravado.
+  final Comment? refusedComment;
 
   /// O dia local em que o Assistido entrou: a sugestão do seletor, que não
   /// é gravada.

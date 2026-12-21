@@ -16,6 +16,8 @@ void main() {
     ('o tab', 'Muito\tbom'),
     ('o caractere nulo', 'Muito\u0000bom'),
     ('o controle C1', 'Muito\u0085bom'),
+    ('o separador de linha', 'Muito\u2028bom'),
+    ('o separador de parágrafo', 'Muito\u2029bom'),
   ]) {
     test('deve trocar $label por um espaço', () {
       expect(Comment(raw).value, 'Muito bom');
