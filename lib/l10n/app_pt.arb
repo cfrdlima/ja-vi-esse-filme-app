@@ -726,6 +726,8 @@
   "@filterClear": { "description": "Botão do vazio de uma grade filtrada" },
   "streamingsTitle": "Meus streamings",
   "@streamingsTitle": { "description": "Título da escolha dos serviços, entrada do Perfil e filtro da grade" },
+  "streamingsChange": "Trocar serviços",
+  "@streamingsChange": { "description": "Botão ao lado do filtro ligado, que abre a escolha dos serviços" },
   "streamingsIntro": "Marque os serviços que você assina. Na Buscar, o filtro “Meus streamings” mostra só o que eles têm por assinatura ou de graça.",
   "@streamingsIntro": { "description": "Explicação no alto da escolha dos serviços" },
   "streamingsLoading": "Carregando os serviços",

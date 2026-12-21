@@ -7,6 +7,7 @@ import 'package:ja_vi_esse_filme/features/streamings/presentation/state/my_strea
 import 'package:ja_vi_esse_filme/features/streamings/presentation/widgets/my_streamings_chip.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/fake_my_streamings_repository.dart';
 import '../../../../helpers/test_app.dart';
 
@@ -167,5 +168,54 @@ void main() {
         ],
       ],
     );
+  });
+
+  testWidgets('ligado, "Trocar serviços" deve abrir a escolha sem mexer no '
+      'filtro', (tester) async {
+    await pumpChip(
+      tester,
+      chosen: {8},
+      filter: const TitleFilter(streamings: {8}),
+    );
+
+    await tester.tap(find.text('Trocar serviços'));
+
+    expect([pickerOpened, changes], [1, isEmpty]);
+  });
+
+  testWidgets('desligado, não deve oferecer "Trocar serviços"', (tester) async {
+    await pumpChip(tester, chosen: {8});
+
+    expect(find.text('Trocar serviços'), findsNothing);
+  });
+
+  testWidgets('desmarcar todos os serviços deve desligar o filtro', (
+    tester,
+  ) async {
+    await pumpChip(
+      tester,
+      chosen: {8},
+      filter: const TitleFilter(streamings: {8}),
+    );
+
+    await mine.toggle(8);
+    await tester.pump();
+    await tester.pump();
+
+    expect(changes, const [TitleFilter()]);
+  });
+
+  testWidgets('ligado, deve ser acessível com fonte 2x em 320dp', (
+    tester,
+  ) async {
+    useNarrowPhone(tester);
+    useLargeFont(tester);
+    await pumpChip(
+      tester,
+      chosen: {8},
+      filter: const TitleFilter(streamings: {8}),
+    );
+
+    await expectAccessible(tester);
   });
 }

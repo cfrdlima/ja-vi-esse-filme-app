@@ -2,7 +2,7 @@
 
 > Vale para a escolha dos serviços (sessão 056, decisão 028). O que não está aqui segue o `MASTER.md`.
 
-- **Entradas:** "Meus streamings" no Perfil, antes do "Sobre o app", e o chip da grade da Buscar, só quando nada foi escolhido ainda.
+- **Entradas:** "Meus streamings" no Perfil, antes do "Sobre o app", o chip da grade da Buscar e do sorteio, quando nada foi escolhido ainda, e o botão "Trocar serviços" ao lado do chip ligado (sessão 065).
 - No alto, uma frase diz o que marcar e para que serve.
 - Cada serviço é um `CheckboxListTile` com o logo, e a linha inteira é o alvo. Marcar já guarda: não há "Salvar".
 - O botão "Pronto" fica sempre à vista, embaixo. Ele só volta, mas diz a quem tem pouca prática que acabou.

@@ -4,11 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/explore/title_filter.dart';
+import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../state/my_streamings_notifier.dart';
 
 /// Liga e desliga o filtro pelos serviços que a pessoa assina. Na primeira
-/// vez, abre a escolha deles (override `buscar.md`).
+/// vez, abre a escolha deles; depois, ela se abre em "Trocar serviços"
+/// (override `buscar.md`).
 class MyStreamingsChip extends StatefulWidget {
   const MyStreamingsChip({
     required this.filter,
@@ -62,9 +64,27 @@ class _MyStreamingsChipState extends State<MyStreamingsChip> {
   }
 
   @override
-  Widget build(BuildContext context) => FilterChip(
-    label: Text(AppLocalizations.of(context).streamingsTitle),
-    selected: widget.filter.streamings.isNotEmpty,
-    onSelected: (_) => unawaited(_toggle()),
-  );
+  Widget build(BuildContext context) {
+    final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
+    final l10n = AppLocalizations.of(context);
+    final isOn = widget.filter.streamings.isNotEmpty;
+    return Wrap(
+      spacing: spacing.sm,
+      runSpacing: spacing.sm,
+      children: [
+        FilterChip(
+          label: Text(l10n.streamingsTitle),
+          selected: isOn,
+          onSelected: (_) => unawaited(_toggle()),
+        ),
+        // A volta não pede nada aqui: o filtro já acompanha a escolha.
+        if (isOn)
+          ActionChip(
+            avatar: const Icon(Icons.edit_outlined),
+            label: Text(l10n.streamingsChange),
+            onPressed: () => unawaited(widget.onChoose()),
+          ),
+      ],
+    );
+  }
 }
