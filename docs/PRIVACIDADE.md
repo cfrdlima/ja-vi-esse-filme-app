@@ -25,7 +25,8 @@ A 2.4 (sessões 054 a 062, Fase 8) acrescenta os filtros, o sorteio, "Meus
 streamings", a busca de pessoas, os atores em alta e as fotos. A 2.4 foi
 publicada em 16 de dezembro de 2026.
 A 2.5 acrescenta os filtros do sorteio (sessão 066) e o comentário (sessão 067,
-decisão 029). Ainda não foi publicada: sai antes do APK, com a vigência acertada.
+decisão 029). A 2.5 foi publicada em 21 de
+dezembro de 2026, antes do APK 0.4.0.
 -->
 
 Esta política explica quais dados o app **Já vi este filme ?** trata, para quê, com quem eles são compartilhados e como você pode exercer seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD). Ao criar a conta, você passa a usar o serviço da Estante como ele está descrito aqui.

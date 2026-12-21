@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**067 — Comentário embaixo da nota** (fechada em 2026-12-21) · [log](sessoes/067-comentario-embaixo-da-nota.md)
-A pessoa escreve até 200 caracteres embaixo da nota do que já viu ([029](decisoes/029-comentario-no-assistido.md)).
-**Próximo passo:** entregar as sessões 064 a 067, nesta ordem: regras no Firebase, política 2.5 publicada, APK, e todos os aparelhos atualizados antes de alguém comentar.
+**068 — Entrega da 0.4.0** (fechada em 2026-12-21) · [log](sessoes/068-entrega-0-4-0.md)
+Regras do Firestore e política 2.5 publicadas, e APK 0.4.0 gerado com as sessões 064 a 067.
+**Próximo passo:** o usuário instala a 0.4.0 em todos os aparelhos antes de alguém comentar e confere o comentário com a conta de verdade. Depois da aprovação do app, a Fase 9.
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -135,10 +135,11 @@ Filmes e séries seguem separados (decisão 026). Cada item é uma sessão.
 - [x] Trocar os serviços de streaming sem ir ao Perfil (sessão 065)
 - [x] No sorteio, todos os filtros da Buscar: país, nota, década, tema, classificação indicativa e estúdio ou emissora (sessão 066)
 - [x] Comentário curto da própria pessoa embaixo da nota (sessão 067): decisão própria, porque a 018 o deixou de fora, tamanho máximo no domínio e nas regras, e revisão da política de privacidade
-- [ ] Regras do Firestore com o `comment` (sessão 067) publicadas no Firebase, antes do APK
-- [ ] Política de privacidade 2.5 publicada antes do APK, com o sorteio (sessão 066) e o comentário (sessão 067)
-- [ ] APK release com as sessões 064 a 067, instalado em todos os aparelhos juntos: um APK antigo que desmarca o Já vi de um título com comentário o apaga da Estante (decisão 029). Conferir o comentário com a conta de verdade
-- [ ] APK 0.3.0 conferido num aparelho da família: login, Estante, "O que ver hoje?" pulando o que já foi visto, e atualização por cima da 0.2.0
+- [x] Regras do Firestore com o `comment` (sessão 067) publicadas no Firebase, antes do APK (sessão 068)
+- [x] Política de privacidade 2.5 publicada antes do APK, com o sorteio (sessão 066) e o comentário (sessão 067) (sessão 068)
+- [x] APK release com as sessões 064 a 067: 0.4.0 (sessão 068)
+- [ ] APK 0.4.0 instalado em todos os aparelhos juntos: um APK antigo que desmarca o Já vi de um título com comentário o apaga da Estante (decisão 029). Conferir o comentário com a conta de verdade
+- [ ] APK 0.4.0 conferido num aparelho da família: login, Estante, "O que ver hoje?" pulando o que já foi visto, e atualização por cima da versão anterior
 
 ## Fase 9 — Notificações push (Firebase Cloud Messaging)
 Só começa quando o usuário disser que o app está aprovado e sem mais alterações (pedido de 2026-12-16).
