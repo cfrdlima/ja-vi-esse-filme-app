@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**069 — Sorteio com filmes e séries, streamings no toque e comentário em destaque** (fechada em 2026-12-21) · [log](sessoes/069-sorteio-e-comentario.md)
-O que o usuário achou ao testar a 0.4.0: "Meus streamings" sempre abre a escolha, o sorteio troca entre filmes e séries, e o comentário virou um cartão. APK 0.4.1 gerado.
-**Próximo passo:** o usuário confere a 0.4.1 com a conta de verdade. Depois da aprovação do app, a Fase 9.
+**070 — O sorteado cabe inteiro na tela** (fechada em 2026-12-21) · [log](sessoes/070-sorteio-cabe-na-tela.md)
+Seletor Filmes | Séries e pôster menores no sorteio, para o título, o ano e a nota não ficarem cortados com os filtros abertos. APK 0.4.2 gerado.
+**Próximo passo:** o usuário confere a 0.4.2 com a conta de verdade. Depois da aprovação do app, a Fase 9.
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -139,6 +139,7 @@ Filmes e séries seguem separados (decisão 026). Cada item é uma sessão.
 - [x] Política de privacidade 2.5 publicada antes do APK, com o sorteio (sessão 066) e o comentário (sessão 067) (sessão 068)
 - [x] APK release com as sessões 064 a 067: 0.4.0 (sessão 068)
 - [x] Depois do teste da 0.4.0: "Meus streamings" sempre abre a escolha, Filmes | Séries no sorteio, comentário em destaque e APK 0.4.1 (sessão 069)
+- [x] O sorteado cabe inteiro na tela com os filtros abertos, e APK 0.4.2 (sessão 070)
 - [ ] APK 0.4.0 instalado em todos os aparelhos juntos: um APK antigo que desmarca o Já vi de um título com comentário o apaga da Estante (decisão 029). Conferir o comentário com a conta de verdade
 - [ ] APK 0.4.0 conferido num aparelho da família: login, Estante, "O que ver hoje?" pulando o que já foi visto, e atualização por cima da versão anterior
 
