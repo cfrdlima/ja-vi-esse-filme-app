@@ -30,6 +30,8 @@ void main() {
     'logos dos serviços de streaming',
     'as primeiras fotos',
     'filmes que o app confere no sorteio',
+    'com o gênero e os filtros que você escolher nele',
+    'quando você escolhe uma duração ou uma classificação',
   ]) {
     test('deve declarar ao TMDB: $disclosed', () {
       expect(policy, contains(disclosed));

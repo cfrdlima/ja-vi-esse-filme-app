@@ -1,6 +1,6 @@
 # Política de Privacidade — Já vi este filme ?
 
-**Versão:** 2.4 · **Vigência:** a partir de 16 de dezembro de 2026
+**Versão:** 2.5 · **Vigência:** a partir de 21 de dezembro de 2026
 
 <!--
 Fonte da verdade da política (decisões 006 e 016). Toda sessão que mudar o que
@@ -24,6 +24,8 @@ publicada em 16 de dezembro de 2026.
 A 2.4 (sessões 054 a 062, Fase 8) acrescenta os filtros, o sorteio, "Meus
 streamings", a busca de pessoas, os atores em alta e as fotos. A 2.4 foi
 publicada em 16 de dezembro de 2026.
+A 2.5 (sessão 066) acrescenta os filtros do sorteio. Ainda não foi publicada:
+sai uma vez só, depois da sessão 067 e antes do APK, com a vigência acertada.
 -->
 
 Esta política explica quais dados o app **Já vi este filme ?** trata, para quê, com quem eles são compartilhados e como você pode exercer seus direitos, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD). Ao criar a conta, você passa a usar o serviço da Estante como ele está descrito aqui.
@@ -54,8 +56,8 @@ O app usa a API do **The Movie Database (TMDB)**, mas não é endossado, certifi
 Para mostrar as listas do Descobrir e para buscar e abrir filmes e séries, o aparelho se conecta diretamente aos servidores do TMDB (`api.themoviedb.org` e `image.tmdb.org`). Nessas conexões, o TMDB recebe:
 
 - o **endereço IP** e dados técnicos da conexão;
-- os **termos de busca** que você digita (usados para achar filmes, séries e pessoas), as listas que você abre no Descobrir, os **gêneros que você toca na Buscar**, os **filtros** (país, nota, década, duração, classificação, tema, estúdio e emissora) que você escolhe neles, o pedido de sugestões que sai ao abrir "O que ver hoje?", com o gênero e a duração que você escolher nele, os **serviços de streaming** que você marcou, se ligar o filtro "Meus streamings", e até onde você rola cada uma dessas listas;
-- os identificadores dos **filmes e das séries que você abre**, das **pessoas do elenco que você abre**, dos atores e diretores que você abre pela Buscar e das **temporadas das séries que você abre** (só ao tocar na temporada), e os dos filmes que o app confere no sorteio de "O que ver hoje?", quando você escolhe uma duração;
+- os **termos de busca** que você digita (usados para achar filmes, séries e pessoas), as listas que você abre no Descobrir, os **gêneros que você toca na Buscar**, os **filtros** (país, nota, década, duração, classificação, tema, estúdio e emissora) que você escolhe neles, o pedido de sugestões que sai ao abrir "O que ver hoje?", com o gênero e os filtros que você escolher nele, os **serviços de streaming** que você marcou, se ligar o filtro "Meus streamings", e até onde você rola cada uma dessas listas;
+- os identificadores dos **filmes e das séries que você abre**, das **pessoas do elenco que você abre**, dos atores e diretores que você abre pela Buscar e das **temporadas das séries que você abre** (só ao tocar na temporada), e os dos filmes que o app confere no sorteio de "O que ver hoje?", quando você escolhe uma duração ou uma classificação;
 - o pedido dos **atores em alta na semana** e das fotos deles, quando você abre a Buscar;
 - o pedido da **lista de serviços de streaming** do Brasil, quando você abre "Meus streamings";
 - o identificador da **coleção do filme**: quando você abre um filme que faz parte de uma saga, o app pede sozinho os outros filmes dela;
@@ -224,4 +226,4 @@ O app é destinado a pessoas a partir de **13 anos** e não é direcionado a cri
 
 Quando o app passar a tratar dados novos, esta política é atualizada antes da versão do app que traz a mudança, com nova versão e data de vigência. A versão em vigor fica em <https://cfrdlima.github.io/ja-vi-esse-filme-suporte/>.
 
-A versão 2.0 substitui a 1.0, de 24 de outubro de 2026, e acrescenta a conta Google, os filmes marcados, a nota e o dia em que você assistiu, as listas personalizadas, a exclusão da conta e os relatórios de erro, enviados só se você ligar. A 2.1, de 11 de dezembro de 2026, acrescenta a verificação do app (seção 3.5). A 2.2 acrescenta as séries que você busca, abre e marca, com a nota e o dia em que assistiu, e passa a citar as listas de filmes e séries que você abre no Descobrir. A 2.3 acrescenta o que o TMDB recebe quando você toca num gênero, numa pessoa do elenco ou numa temporada, ou abre um filme de uma saga, e os logos dos serviços de streaming, e explica que, ao abrir um filme ou uma série, as imagens dos Detalhes são baixadas mesmo antes de aparecerem. A 2.4 acrescenta os filtros que você escolhe na grade de um gênero e no sorteio de "O que ver hoje?", o uso das suas marcas para o sorteio pular o que você já viu, a escolha de "Meus streamings", guardada só no aparelho, a busca de pessoas, com as fotos delas, os atores em alta na Buscar e as fotos dos filmes e das séries.
+A versão 2.0 substitui a 1.0, de 24 de outubro de 2026, e acrescenta a conta Google, os filmes marcados, a nota e o dia em que você assistiu, as listas personalizadas, a exclusão da conta e os relatórios de erro, enviados só se você ligar. A 2.1, de 11 de dezembro de 2026, acrescenta a verificação do app (seção 3.5). A 2.2 acrescenta as séries que você busca, abre e marca, com a nota e o dia em que assistiu, e passa a citar as listas de filmes e séries que você abre no Descobrir. A 2.3 acrescenta o que o TMDB recebe quando você toca num gênero, numa pessoa do elenco ou numa temporada, ou abre um filme de uma saga, e os logos dos serviços de streaming, e explica que, ao abrir um filme ou uma série, as imagens dos Detalhes são baixadas mesmo antes de aparecerem. A 2.4 acrescenta os filtros que você escolhe na grade de um gênero e no sorteio de "O que ver hoje?", o uso das suas marcas para o sorteio pular o que você já viu, a escolha de "Meus streamings", guardada só no aparelho, a busca de pessoas, com as fotos delas, os atores em alta na Buscar e as fotos dos filmes e das séries. A 2.5 acrescenta os outros filtros que você pode escolher no sorteio, e que o app confere nele também a classificação dos filmes.
