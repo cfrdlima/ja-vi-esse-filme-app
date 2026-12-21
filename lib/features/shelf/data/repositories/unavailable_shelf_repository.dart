@@ -1,4 +1,5 @@
 import '../../../../core/error/failures.dart';
+import '../../domain/entities/comment.dart';
 import '../../domain/entities/rating.dart';
 import '../../domain/entities/shelf_entry.dart';
 import '../../domain/entities/shelf_mark.dart';
@@ -52,6 +53,14 @@ final class UnavailableShelfRepository implements ShelfRepository {
 
   @override
   Future<void> clearWatchedOn(ShelfTitle title) async =>
+      throw const SignInRequiredFailure();
+
+  @override
+  Future<void> setComment(ShelfTitle title, Comment comment) async =>
+      throw const SignInRequiredFailure();
+
+  @override
+  Future<void> clearComment(ShelfTitle title) async =>
       throw const SignInRequiredFailure();
 
   /// Os streams daqui já nascem com erro: não há stream

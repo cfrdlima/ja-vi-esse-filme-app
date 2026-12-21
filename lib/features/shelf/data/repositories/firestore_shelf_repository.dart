@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/firestore/user_data_write_lock.dart';
+import '../../domain/entities/comment.dart';
 import '../../domain/entities/rating.dart';
 import '../../domain/entities/shelf_entry.dart';
 import '../../domain/entities/shelf_mark.dart';
@@ -190,14 +191,23 @@ class FirestoreShelfRepository implements ShelfRepository {
   Future<void> clearWatchedOn(ShelfTitle title) =>
       _writePersonal(title, ShelfTitleModel.noWatchedOnFields());
 
-  /// A nota e o dia só existem com o Assistido (decisão 018). O `update`
+  @override
+  Future<void> setComment(ShelfTitle title, Comment comment) =>
+      _writePersonal(title, ShelfTitleModel.commentFields(comment));
+
+  @override
+  Future<void> clearComment(ShelfTitle title) =>
+      _writePersonal(title, ShelfTitleModel.noCommentFields());
+
+  /// A nota, o dia e o comentário só existem com o Assistido (decisões 018 e
+  /// 029). O `update`
   /// não recria o documento de um título que saiu da Estante.
   Future<void> _writePersonal(
     ShelfTitle title,
     Map<String, FieldWrite> fields,
   ) {
     if (!title.isMarked(ShelfMark.watched)) {
-      throw ArgumentError('nota e dia só no título assistido', 'title');
+      throw ArgumentError('nota, dia e comentário só no assistido', 'title');
     }
     return _write((uid) => _updateIfPresent(uid, title.copy.titleId, fields));
   }

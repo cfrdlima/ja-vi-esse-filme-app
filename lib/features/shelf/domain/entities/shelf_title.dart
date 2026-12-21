@@ -1,3 +1,4 @@
+import 'comment.dart';
 import 'rating.dart';
 import 'shelf_mark.dart';
 import 'title_copy.dart';
@@ -5,19 +6,20 @@ import 'watched_on.dart';
 
 /// Um filme ou uma série na Estante do usuário (decisões 013 e 026): a cópia
 /// do TMDB e quando cada marca entrou, pela hora do servidor. O título
-/// assistido também pode ter a nota e o dia em que foi assistido (decisão
-/// 018). Só o filme pode estar em listas personalizadas, com ou sem marca
+/// assistido também pode ter a nota, o dia em que foi assistido (decisão
+/// 018) e um comentário (decisão 029). Só o filme pode estar em listas personalizadas, com ou sem marca
 /// (decisões 019 e 026).
 final class ShelfTitle {
   /// Recusa com [ArgumentError] um título sem marca e fora de qualquer lista
   /// (sem motivo, o documento é apagado, e o título sai da Estante) e a
-  /// [rating] ou o [watchedOn] sem a marca Assistido.
+  /// [rating], o [watchedOn] ou o [comment] sem a marca Assistido.
   ShelfTitle({
     required this.copy,
     required this.cachedAt,
     required Map<ShelfMark, DateTime> marks,
     this.rating,
     this.watchedOn,
+    this.comment,
     Map<String, DateTime> lists = const {},
   }) : _marks = Map.unmodifiable(marks),
        _lists = Map.unmodifiable(lists) {
@@ -25,7 +27,7 @@ final class ShelfTitle {
       throw ArgumentError('precisa de uma marca ou de uma lista', 'marks');
     }
     if (_hasPersonalData && !isMarked(ShelfMark.watched)) {
-      throw ArgumentError('nota e dia só no título assistido');
+      throw ArgumentError('nota, dia e comentário só no assistido');
     }
   }
 
@@ -49,7 +51,11 @@ final class ShelfTitle {
   /// Nulo quando o usuário não escolheu o dia.
   final WatchedOn? watchedOn;
 
-  bool get _hasPersonalData => rating != null || watchedOn != null;
+  /// Nulo sem comentário.
+  final Comment? comment;
+
+  bool get _hasPersonalData =>
+      rating != null || watchedOn != null || comment != null;
 
   bool isMarked(ShelfMark mark) => _marks.containsKey(mark);
 
@@ -77,7 +83,7 @@ final class ShelfTitle {
   bool staysWithoutList(String listId) =>
       _marks.isNotEmpty || _lists.keys.any((id) => id != listId);
 
-  /// Se tirar a [mark] apaga a nota ou o dia: a UI avisa antes.
+  /// Se tirar a [mark] apaga a nota, o dia ou o comentário: a UI avisa antes.
   bool losesPersonalDataWithout(ShelfMark mark) =>
       mark == ShelfMark.watched && _hasPersonalData;
 
@@ -91,6 +97,7 @@ final class ShelfTitle {
       other.cachedAt == cachedAt &&
       other.rating == rating &&
       other.watchedOn == watchedOn &&
+      other.comment == comment &&
       other._marks.length == _marks.length &&
       _marks.entries.every((e) => other._marks[e.key] == e.value) &&
       other._lists.length == _lists.length &&
@@ -102,6 +109,7 @@ final class ShelfTitle {
     cachedAt,
     rating,
     watchedOn,
+    comment,
     Object.hashAllUnordered(_marks.entries.map((e) => (e.key, e.value))),
     Object.hashAllUnordered(_lists.entries.map((e) => (e.key, e.value))),
   );

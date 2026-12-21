@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/comment.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
@@ -33,12 +34,17 @@ void main() {
   final markedOn = WatchedOn(year: 2026, month: 11, day: 10);
   final chosenDay = WatchedOn(year: 2026, month: 11, day: 1);
 
-  ShelfTitle watched({Rating? rating, WatchedOn? watchedOn}) => ShelfTitle(
+  ShelfTitle watched({
+    Rating? rating,
+    WatchedOn? watchedOn,
+    Comment? comment,
+  }) => ShelfTitle(
     copy: TitleCopy(titleId: 550, title: 'Clube da Luta'),
     cachedAt: watchedAt,
     marks: {ShelfMark.watched: watchedAt},
     rating: rating,
     watchedOn: watchedOn,
+    comment: comment,
   );
 
   late FakeShelfRepository shelf;
@@ -296,6 +302,100 @@ void main() {
       notifier.clearWatchedOn();
 
       expect(ready().watchedOn, isNull);
+    });
+  });
+
+  group('comentário', () {
+    final comment = Comment('Chorei no fim.');
+
+    test('deve mostrar o comentário do filme', () {
+      movie.value = watched(comment: comment);
+
+      expect(ready().comment, comment);
+    });
+
+    test('deve gravar e mostrar na hora', () {
+      movie.value = watched();
+
+      notifier.writeComment(comment);
+
+      expect(
+        [shelf.personalWrites.single.value, ready().comment],
+        [comment, comment],
+      );
+    });
+
+    test('deve apagar e esconder na hora', () {
+      movie.value = watched(comment: comment);
+
+      notifier.writeComment(null);
+
+      expect(
+        [
+          shelf.personalWrites.single.field,
+          shelf.personalWrites.single.value,
+          ready().comment,
+        ],
+        [PersonalField.comment, null, null],
+      );
+    });
+
+    test('não deve gravar o mesmo comentário', () {
+      movie.value = watched(comment: comment);
+
+      notifier.writeComment(comment);
+
+      expect(shelf.personalWrites, isEmpty);
+    });
+
+    test('não deve gravar com o bloco escondido', () {
+      notifier.writeComment(comment);
+
+      expect(shelf.personalWrites, isEmpty);
+    });
+
+    test('a recusa deve voltar o comentário antigo, e o "tentar de novo" deve '
+        'mandar o novo', () async {
+      final old = Comment('Antigo');
+      movie.value = watched(comment: old);
+      notifier.writeComment(comment);
+      shelf.personalWrites.single.fail(const NetworkFailure());
+      await pumpEventQueue();
+      final refused = (ready().comment, ready().failure);
+
+      notifier.retryWrite();
+
+      expect(
+        [refused, shelf.personalWrites.last.value],
+        [(old, const NetworkFailure()), comment],
+      );
+    });
+
+    test('confirmada, deve voltar a seguir a Estante', () async {
+      movie.value = watched();
+      notifier.writeComment(comment);
+      shelf.personalWrites.single.complete();
+      await pumpEventQueue();
+
+      movie.value = watched(comment: Comment('De outro aparelho'));
+
+      expect(ready().comment, Comment('De outro aparelho'));
+    });
+
+    test('não deve passar o pendente para outro filme', () {
+      movie.value = watched();
+      notifier.writeComment(comment);
+
+      movie.value = null;
+      movie.value = watched();
+
+      expect(ready().comment, isNull);
+    });
+
+    test('deve contar como dado pessoal', () {
+      movie.value = watched(comment: comment);
+
+      expect(ready().hasPersonalData, isTrue);
     });
   });
 

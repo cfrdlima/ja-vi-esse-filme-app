@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../l10n/app_localizations.dart';
 
-/// Confirmação antes de tirar o Assistido de um filme com nota ou dia, que
-/// saem junto (decisão 018, override `detalhes.md`). Fecha com `true` só no
+/// Confirmação antes de tirar o Assistido de um filme com nota, dia ou
+/// comentário, que saem junto (decisões 018 e 029, override `detalhes.md`). Fecha com `true` só no
 /// "Tirar"; o "Cancelar" e o voltar do Android fecham sem resposta.
 class UnwatchDialog extends StatelessWidget {
   const UnwatchDialog({super.key});

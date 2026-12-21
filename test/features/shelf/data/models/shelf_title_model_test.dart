@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/gateways/shelf_gateway.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/models/shelf_title_model.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/comment.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
@@ -281,14 +282,58 @@ void main() {
     });
   });
 
+  group('ShelfTitleModel com o comentário (decisão 029)', () {
+    test('deve ler o comentário', () {
+      final data = document()..['comment'] = 'Chorei no fim.';
+
+      final movie = onShelf(ShelfTitleModel.fromDocument(550, data));
+
+      expect(movie.comment, Comment('Chorei no fim.'));
+    });
+
+    for (final comment in <Object?>[7, '', '  ', 'a' * 201, null]) {
+      test('deve ignorar o comentário ilegível '
+          '${comment.runtimeType} ${'$comment'.length}', () {
+        final data = document()..['comment'] = comment;
+
+        final movie = onShelf(ShelfTitleModel.fromDocument(550, data));
+
+        expect(movie.comment, isNull);
+      });
+    }
+
+    test('deve ignorar o comentário sem a marca Assistido', () {
+      final data = document()
+        ..remove('watchedAt')
+        ..['comment'] = 'Chorei no fim.';
+
+      final movie = onShelf(ShelfTitleModel.fromDocument(550, data));
+
+      expect(movie.comment, isNull);
+    });
+
+    test('deve gravar o comentário', () {
+      expect(ShelfTitleModel.commentFields(Comment('Bom')), {
+        'comment': const SetField('Bom'),
+      });
+    });
+
+    test('deve apagar o comentário', () {
+      expect(ShelfTitleModel.noCommentFields(), {
+        'comment': const DeleteField(),
+      });
+    });
+  });
+
   // As regras recusam a nota e o dia sem o watchedAt (decisão 018). O
   // apagamento vai sempre, mesmo que o aparelho não veja nota: ela pode ter
   // vindo de outro aparelho.
-  test('deve apagar a nota e o dia junto com o Assistido', () {
+  test('deve apagar a nota, o dia e o comentário junto com o Assistido', () {
     expect(ShelfTitleModel.unmarkFields(ShelfMark.watched), {
       'watchedAt': const DeleteField(),
       'rating': const DeleteField(),
       'watchedOn': const DeleteField(),
+      'comment': const DeleteField(),
     });
   });
 

@@ -676,11 +676,42 @@ class AppLocalizationsPt extends AppLocalizations {
   String get diaryClearDay => 'Tirar dia';
 
   @override
+  String get commentLabel => 'Seu comentário';
+
+  @override
+  String get commentWrite => 'Escrever comentário';
+
+  @override
+  String get commentEdit => 'Editar comentário';
+
+  @override
+  String get commentHelp => 'Só você vê o que escrever aqui.';
+
+  @override
+  String commentCounter(int count, int max) {
+    return '$count de $max';
+  }
+
+  @override
+  String commentTooLong(int max) {
+    return 'Use até $max caracteres.';
+  }
+
+  @override
+  String get commentDelete => 'Apagar';
+
+  @override
+  String get commentCancel => 'Cancelar';
+
+  @override
+  String get commentSave => 'Salvar';
+
+  @override
   String get unwatchDialogTitle => 'Tirar de “Já vi”?';
 
   @override
   String get unwatchDialogBody =>
-      'Sua nota e o dia em que assistiu também serão apagados.';
+      'Sua nota, seu comentário e o dia em que assistiu também serão apagados.';
 
   @override
   String get unwatchDialogCancel => 'Cancelar';
@@ -716,7 +747,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get deleteAccountDialogBody =>
-      'Vamos apagar os filmes e as séries que você marcou em Já vi, Quero ver e Favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.';
+      'Vamos apagar os filmes e as séries que você marcou em Já vi, Quero ver e Favoritos, com as notas, os comentários e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.';
 
   @override
   String get deleteAccountDialogCancel => 'Cancelar';

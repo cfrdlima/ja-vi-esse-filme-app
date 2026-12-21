@@ -7,6 +7,7 @@ import 'package:ja_vi_esse_filme/core/firestore/user_data_write_lock.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/gateways/shelf_gateway.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/models/shelf_title_model.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/repositories/firestore_shelf_repository.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/comment.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_entry.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
@@ -445,6 +446,16 @@ void main() {
           'clearWatchedOn',
           (movie) => repository.clearWatchedOn(movie),
           ShelfTitleModel.noWatchedOnFields(),
+        ),
+        (
+          'setComment',
+          (movie) => repository.setComment(movie, Comment('Bom')),
+          ShelfTitleModel.commentFields(Comment('Bom')),
+        ),
+        (
+          'clearComment',
+          (movie) => repository.clearComment(movie),
+          ShelfTitleModel.noCommentFields(),
         ),
       ];
 

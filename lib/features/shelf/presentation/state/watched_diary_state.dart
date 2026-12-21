@@ -1,8 +1,10 @@
 import '../../../../core/error/failures.dart';
+import '../../domain/entities/comment.dart';
 import '../../domain/entities/rating.dart';
 import '../../domain/entities/watched_on.dart';
 
-/// A nota e o dia em que assistiu, nos Detalhes (decisão 018). A tela faz
+/// A nota, o dia em que assistiu (decisão 018) e o comentário (decisão 029),
+/// nos Detalhes. A tela faz
 /// `switch` exaustivo nele.
 sealed class WatchedDiaryState {
   const WatchedDiaryState();
@@ -14,11 +16,12 @@ final class DiaryHidden extends WatchedDiaryState {
   const DiaryHidden();
 }
 
-/// A nota e o dia, já com as escritas que ainda não voltaram da Estante.
+/// A nota, o dia e o comentário, já com as escritas que ainda não voltaram da Estante.
 final class DiaryReady extends WatchedDiaryState {
   const DiaryReady({
     required this.rating,
     required this.watchedOn,
+    required this.comment,
     required this.markedOn,
     required this.failure,
   });
@@ -29,6 +32,9 @@ final class DiaryReady extends WatchedDiaryState {
   /// O dia escolhido; nulo quando o usuário não escolheu.
   final WatchedOn? watchedOn;
 
+  /// Nulo sem comentário (decisão 029).
+  final Comment? comment;
+
   /// O dia local em que o Assistido entrou: a sugestão do seletor, que não
   /// é gravada.
   final WatchedOn markedOn;
@@ -37,7 +43,8 @@ final class DiaryReady extends WatchedDiaryState {
   final Failure? failure;
 
   /// Se tirar o Assistido apaga algo: a tela avisa antes.
-  bool get hasPersonalData => rating != null || watchedOn != null;
+  bool get hasPersonalData =>
+      rating != null || watchedOn != null || comment != null;
 
   /// A nota com meia estrela a mais; a mesma no máximo.
   Rating get increasedRating {

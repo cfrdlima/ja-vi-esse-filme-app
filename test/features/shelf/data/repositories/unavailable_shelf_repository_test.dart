@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/error/failures.dart';
 import 'package:ja_vi_esse_filme/features/shelf/data/repositories/unavailable_shelf_repository.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/comment.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
@@ -64,6 +65,8 @@ void main() {
     ('tirar a nota', () => repository.clearRating(watched)),
     ('o dia', () => repository.setWatchedOn(watched, day)),
     ('tirar o dia', () => repository.clearWatchedOn(watched)),
+    ('o comentário', () => repository.setComment(watched, Comment('Bom'))),
+    ('apagar o comentário', () => repository.clearComment(watched)),
   ]) {
     test('deve falhar $name com SignInRequiredFailure', () async {
       await expectLater(write(), throwsA(isA<SignInRequiredFailure>()));

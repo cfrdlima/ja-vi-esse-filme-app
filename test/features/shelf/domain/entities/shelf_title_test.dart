@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ja_vi_esse_filme/features/shelf/domain/entities/comment.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/rating.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_mark.dart';
 import 'package:ja_vi_esse_filme/features/shelf/domain/entities/shelf_title.dart';
@@ -190,6 +191,34 @@ void main() {
         );
 
         expect(watchedOnDay(1), isNot(watchedOnDay(2)));
+      });
+    });
+
+    group('comentário (decisão 029)', () {
+      ShelfTitle commented(String text, {ShelfMark mark = ShelfMark.watched}) =>
+          ShelfTitle(
+            copy: copy,
+            cachedAt: cachedAt,
+            marks: {mark: watchedAt},
+            comment: Comment(text),
+          );
+
+      test('deve recusar o comentário sem a marca Assistido', () {
+        expect(
+          () => commented('Bom', mark: ShelfMark.favorite),
+          throwsArgumentError,
+        );
+      });
+
+      test('deve dizer que tirar o Assistido apaga o comentário', () {
+        expect(
+          commented('Bom').losesPersonalDataWithout(ShelfMark.watched),
+          isTrue,
+        );
+      });
+
+      test('deve ser diferente de outro filme com outro comentário', () {
+        expect(commented('Bom'), isNot(commented('Ruim')));
       });
     });
 
