@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**064 — Acabamento de UX: trailer, transição entre estados e vão do elenco** (fechada em 2026-12-17) · [log](sessoes/064-acabamento-ux.md)
-O trailer abre uma vez só com toque duplo, os estados das telas entram com fade e subida curta (`StateFadeIn`), e o personagem do elenco ocupa uma linha, sem vão abaixo da fileira.
-**Próximo passo:** o usuário confere a 0.3.0 no aparelho; estas melhorias entram no próximo APK. Com o app aprovado, abrir a Fase 9 (notificações push).
+**065 — Trocar os serviços pelo botão "Meus streamings"** (fechada em 2026-12-21) · [log](sessoes/065-trocar-streamings.md)
+Com algum serviço escolhido, "Trocar serviços" fica à vista na Buscar e no sorteio e abre a escolha sem sortear de novo.
+**Próximo passo:** sessão 066, todos os filtros da Buscar no sorteio. Depois, a 067, com o comentário da pessoa embaixo da nota, e um APK novo com as sessões 064 a 067.
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)
@@ -132,6 +132,10 @@ Filmes e séries seguem separados (decisão 026). Cada item é uma sessão.
 - [x] Fotos do filme e da série (`images`), na faixa dos Detalhes e em tela cheia. Emenda a decisão 027, que deixava a galeria de fora (sessão 062)
 - [x] Política de privacidade revista com os dados novos, publicada antes do APK (2.4, sessão 063)
 - [x] APK release com os itens da fase: 0.3.0 (sessão 063)
+- [x] Trocar os serviços de streaming sem ir ao Perfil (sessão 065)
+- [ ] No sorteio, todos os filtros da Buscar: país, nota, década, tema, classificação indicativa e estúdio ou emissora (sessão 066)
+- [ ] Comentário curto da própria pessoa embaixo da nota (sessão 067): decisão própria, porque a 018 o deixou de fora, tamanho máximo no domínio e nas regras, e revisão da política de privacidade
+- [ ] APK release com as sessões 064 a 067
 - [ ] APK 0.3.0 conferido num aparelho da família: login, Estante, "O que ver hoje?" pulando o que já foi visto, e atualização por cima da 0.2.0
 
 ## Fase 9 — Notificações push (Firebase Cloud Messaging)

@@ -1,16 +1,25 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ja_vi_esse_filme/core/explore/title_filter.dart';
 import 'package:ja_vi_esse_filme/features/streamings/presentation/state/my_streamings_notifier.dart';
-import 'package:ja_vi_esse_filme/features/streamings/presentation/widgets/my_streamings_chip.dart';
+import 'package:ja_vi_esse_filme/features/streamings/presentation/widgets/my_streamings_filter.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../helpers/accessibility.dart';
 import '../../../../helpers/fake_my_streamings_repository.dart';
 import '../../../../helpers/test_app.dart';
 
 void main() {
+  // Com a fonte de verdade: a dos testes é bem mais larga.
+  setUpAll(() async {
+    final inter = FontLoader('Inter')
+      ..addFont(rootBundle.load('assets/fonts/Inter-Variable.ttf'));
+    await inter.load();
+  });
+
   late MyStreamingsNotifier mine;
   late List<TitleFilter> changes;
   late Completer<void> picker;
@@ -39,7 +48,7 @@ void main() {
                 valueListenable: visible ?? ValueNotifier(true),
                 builder: (_, enabled, child) =>
                     TickerMode(enabled: enabled, child: child!),
-                child: MyStreamingsChip(
+                child: MyStreamingsFilter(
                   filter: current,
                   onChanged: (filter) {
                     changes.add(filter);
@@ -49,6 +58,15 @@ void main() {
                     pickerOpened++;
                     return picker.future;
                   },
+                  builder: (chips) => Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Wrap(
+                      children: [
+                        ...chips,
+                        const Chip(label: Text('País')),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -168,4 +186,129 @@ void main() {
       ],
     );
   });
+
+  testWidgets('voltar de "Trocar serviços" com um serviço novo deve atualizar '
+      'uma vez só', (tester) async {
+    await pumpChip(
+      tester,
+      chosen: {8},
+      filter: const TitleFilter(streamings: {8}),
+    );
+
+    await tester.tap(find.text('Trocar serviços'));
+    await mine.toggle(119);
+    picker.complete();
+    await tester.pumpAndSettle();
+
+    expect(
+      [pickerOpened, changes],
+      [
+        1,
+        const [
+          TitleFilter(streamings: {8, 119}),
+        ],
+      ],
+    );
+  });
+
+  testWidgets('voltar de "Trocar serviços" sem mudar nada não deve atualizar', (
+    tester,
+  ) async {
+    await pumpChip(
+      tester,
+      chosen: {8},
+      filter: const TitleFilter(streamings: {8}),
+    );
+
+    await tester.tap(find.text('Trocar serviços'));
+    picker.complete();
+    await tester.pumpAndSettle();
+
+    expect([pickerOpened, changes], [1, isEmpty]);
+  });
+
+  testWidgets('desligado, "Trocar serviços" deve abrir a escolha sem ligar o '
+      'filtro', (tester) async {
+    await pumpChip(tester, chosen: {8});
+
+    await tester.tap(find.text('Trocar serviços'));
+    await mine.toggle(119);
+    picker.complete();
+    await tester.pumpAndSettle();
+
+    expect([pickerOpened, changes], [1, isEmpty]);
+  });
+
+  testWidgets('sem serviços escolhidos, não deve oferecer "Trocar serviços"', (
+    tester,
+  ) async {
+    await pumpChip(tester);
+
+    expect(find.text('Trocar serviços'), findsNothing);
+  });
+
+  testWidgets('sem caber ao lado do chip, "Trocar serviços" deve dividir a '
+      'linha com o próximo filtro', (tester) async {
+    useNarrowPhone(tester);
+    await pumpChip(tester, chosen: {8});
+
+    double centerOf(String label) => tester.getCenter(find.text(label)).dy;
+    expect(
+      centerOf('Trocar serviços'),
+      allOf(greaterThan(centerOf('Meus streamings')), centerOf('País')),
+    );
+  });
+
+  testWidgets('sem serviços na volta, o foco do botão que some deve ir para o '
+      'chip', (tester) async {
+    await pumpChip(tester, chosen: {8});
+    Focus.of(tester.element(find.text('Trocar serviços'))).requestFocus();
+    await tester.pump();
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await mine.toggle(8);
+    await tester.pump();
+    picker.complete();
+    await tester.pumpAndSettle();
+
+    expect(
+      Focus.of(tester.element(find.text('Meus streamings'))).hasPrimaryFocus,
+      isTrue,
+    );
+  });
+
+  testWidgets('desmarcar todos os serviços deve desligar o filtro', (
+    tester,
+  ) async {
+    await pumpChip(
+      tester,
+      chosen: {8},
+      filter: const TitleFilter(streamings: {8}),
+    );
+
+    await mine.toggle(8);
+    await tester.pump();
+    await tester.pump();
+
+    expect(changes, const [TitleFilter()]);
+  });
+
+  for (final (font, setUpFont) in [
+    ('normal', (WidgetTester _) {}),
+    ('2x', useLargeFont),
+  ]) {
+    testWidgets('deve ser acessível em 320dp com a fonte $font', (
+      tester,
+    ) async {
+      useNarrowPhone(tester);
+      setUpFont(tester);
+      await pumpChip(
+        tester,
+        chosen: {8},
+        filter: const TitleFilter(streamings: {8}),
+      );
+
+      await expectAccessible(tester);
+    });
+  }
 }

@@ -135,4 +135,12 @@ void main() {
 
     await expectAccessible(tester);
   });
+
+  testWidgets('deve dizer que a escolha vale na Buscar e no sorteio', (
+    tester,
+  ) async {
+    await pumpLoaded(tester);
+
+    expect(find.textContaining('Na Buscar e no sorteio'), findsOneWidget);
+  });
 }

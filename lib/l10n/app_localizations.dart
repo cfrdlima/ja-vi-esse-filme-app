@@ -1912,10 +1912,16 @@ abstract class AppLocalizations {
   /// **'Meus streamings'**
   String get streamingsTitle;
 
+  /// Botão ao lado do filtro ligado, que abre a escolha dos serviços
+  ///
+  /// In pt, this message translates to:
+  /// **'Trocar serviços'**
+  String get streamingsChange;
+
   /// Explicação no alto da escolha dos serviços
   ///
   /// In pt, this message translates to:
-  /// **'Marque os serviços que você assina. Na Buscar, o filtro “Meus streamings” mostra só o que eles têm por assinatura ou de graça.'**
+  /// **'Marque os serviços que você assina. Na Buscar e no sorteio, o filtro “Meus streamings” mostra só o que eles têm por assinatura ou de graça.'**
   String get streamingsIntro;
 
   /// Anúncio do leitor de tela durante o carregamento

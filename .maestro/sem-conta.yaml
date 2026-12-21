@@ -97,6 +97,13 @@ name: Sem conta
     text: "Meus streamings"
     selected: true
 - takeScreenshot: filtro-streamings
+# Com um serviço escolhido, a escolha se abre de novo ao lado do filtro
+- tapOn: "Trocar serviços"
+- extendedWaitUntil:
+    visible: "Netflix"
+    timeout: 20000
+- tapOn: "Pronto"
+- assertVisible: "Trocar serviços"
 - tapOn: "Voltar"
 # A rolagem do inicial continua onde estava.
 - scrollUntilVisible:

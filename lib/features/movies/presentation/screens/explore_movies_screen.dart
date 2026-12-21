@@ -5,7 +5,7 @@ import '../../../../core/media/media_kind.dart';
 import '../../../../core/widgets/explore_empty_view.dart';
 import '../../../../core/widgets/title_filters_bar.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../streamings/presentation/widgets/my_streamings_chip.dart';
+import '../../../streamings/presentation/widgets/my_streamings_filter.dart';
 import '../../domain/entities/movie.dart';
 import '../formatting/movie_genre_label.dart';
 import '../state/explore_movies_notifier.dart';
@@ -37,17 +37,18 @@ class ExploreMoviesScreen extends StatelessWidget {
       body: PagedMoviesView(
         notifier: notifier,
         onMovieTap: onMovieTap,
-        header: TitleFiltersBar(
+        header: MyStreamingsFilter(
           // A barra muda de lugar na árvore entre um estado e outro; a chave
           // global a mantém, com o foco no filtro recém-escolhido.
           key: GlobalObjectKey(notifier),
-          kind: MediaKind.movies,
           filter: notifier.filter,
           onChanged: notifier.applyFilter,
-          leading: MyStreamingsChip(
+          onChoose: onChooseStreamings,
+          builder: (chips) => TitleFiltersBar(
+            kind: MediaKind.movies,
             filter: notifier.filter,
             onChanged: notifier.applyFilter,
-            onChoose: onChooseStreamings,
+            leading: chips,
           ),
         ),
         empty: ExploreEmptyView(
