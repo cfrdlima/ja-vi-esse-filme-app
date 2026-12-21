@@ -42,6 +42,10 @@ void main() {
     expect(policy, contains('cada filme e cada série que você marca'));
   });
 
+  test('deve declarar o comentário entre os dados guardados na conta', () {
+    expect(policy, contains('um **comentário** curto'));
+  });
+
   test(
     'deve declarar no cabeçalho a versão e a vigência com data explícita',
     () {
