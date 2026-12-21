@@ -14,7 +14,7 @@ class TitleFiltersBar extends StatefulWidget {
     required this.kind,
     required this.filter,
     required this.onChanged,
-    this.leading,
+    this.leading = const [],
     super.key,
   });
 
@@ -23,8 +23,8 @@ class TitleFiltersBar extends StatefulWidget {
   final TitleFilter filter;
   final ValueChanged<TitleFilter> onChanged;
 
-  /// Um filtro que depende de uma feature, e por isso vem da tela.
-  final Widget? leading;
+  /// Os chips que dependem de uma feature, e por isso vêm da tela.
+  final List<Widget> leading;
 
   @override
   State<TitleFiltersBar> createState() => _TitleFiltersBarState();
@@ -77,7 +77,7 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
           spacing: spacing.sm,
           runSpacing: spacing.sm,
           children: [
-            ?leading,
+            ...leading,
             FilterChipMenu<OriginCountry>(
               title: l10n.filterCountry,
               anyLabel: l10n.filterCountryAny,

@@ -4,18 +4,18 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/explore/title_filter.dart';
-import '../../../../core/theme/app_theme_tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../state/my_streamings_notifier.dart';
 
 /// Liga e desliga o filtro pelos serviços que a pessoa assina. Na primeira
 /// vez, abre a escolha deles; depois, ela se abre em "Trocar serviços"
 /// (override `buscar.md`).
-class MyStreamingsChip extends StatefulWidget {
-  const MyStreamingsChip({
+class MyStreamingsFilter extends StatefulWidget {
+  const MyStreamingsFilter({
     required this.filter,
     required this.onChanged,
     required this.onChoose,
+    required this.builder,
     super.key,
   });
 
@@ -25,11 +25,25 @@ class MyStreamingsChip extends StatefulWidget {
   /// Abre a escolha dos serviços e termina quando a pessoa volta.
   final Future<void> Function() onChoose;
 
+  /// Recebe os chips soltos, para quebrarem de linha junto com os outros
+  /// filtros da tela.
+  final Widget Function(List<Widget> chips) builder;
+
   @override
-  State<MyStreamingsChip> createState() => _MyStreamingsChipState();
+  State<MyStreamingsFilter> createState() => _MyStreamingsFilterState();
 }
 
-class _MyStreamingsChipState extends State<MyStreamingsChip> {
+class _MyStreamingsFilterState extends State<MyStreamingsFilter> {
+  final _filterFocus = FocusNode();
+  final _changeFocus = FocusNode();
+
+  @override
+  void dispose() {
+    _filterFocus.dispose();
+    _changeFocus.dispose();
+    super.dispose();
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -63,28 +77,38 @@ class _MyStreamingsChipState extends State<MyStreamingsChip> {
     if (updated != widget.filter) widget.onChanged(updated);
   }
 
+  Future<void> _change() async {
+    final hadFocus = _changeFocus.hasFocus;
+    await widget.onChoose();
+    if (!mounted || !hadFocus) return;
+    // Sem serviço nenhum, o botão some e levaria o foco junto.
+    if (context.read<MyStreamingsNotifier>().chosen.isEmpty) {
+      _filterFocus.requestFocus();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
     final l10n = AppLocalizations.of(context);
-    final isOn = widget.filter.streamings.isNotEmpty;
-    return Wrap(
-      spacing: spacing.sm,
-      runSpacing: spacing.sm,
-      children: [
-        FilterChip(
-          label: Text(l10n.streamingsTitle),
-          selected: isOn,
-          onSelected: (_) => unawaited(_toggle()),
-        ),
-        // A volta não pede nada aqui: o filtro já acompanha a escolha.
-        if (isOn)
-          ActionChip(
-            avatar: const Icon(Icons.edit_outlined),
-            label: Text(l10n.streamingsChange),
-            onPressed: () => unawaited(widget.onChoose()),
-          ),
-      ],
+    final hasChosen = context.select(
+      (MyStreamingsNotifier mine) => mine.chosen.isNotEmpty,
     );
+    return widget.builder([
+      FilterChip(
+        focusNode: _filterFocus,
+        label: Text(l10n.streamingsTitle),
+        selected: widget.filter.streamings.isNotEmpty,
+        onSelected: (_) => unawaited(_toggle()),
+      ),
+      // Também com o filtro desligado: ligar só para trocar os serviços
+      // sortearia outro título.
+      if (hasChosen)
+        ActionChip(
+          focusNode: _changeFocus,
+          avatar: const Icon(Icons.edit_outlined),
+          label: Text(l10n.streamingsChange),
+          onPressed: () => unawaited(_change()),
+        ),
+    ]);
   }
 }

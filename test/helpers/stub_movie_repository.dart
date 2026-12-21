@@ -31,6 +31,9 @@ class StubMovieRepository implements MovieRepository {
   /// A saga de todo filme; vazia, nenhum tem coleção.
   final List<Movie> sagaMovies;
 
+  /// O filtro de cada pedido ao [explore], na ordem.
+  final exploredFilters = <TitleFilter>[];
+
   @override
   Future<MoviePage> byCategory(
     MovieCategory category, {
@@ -60,7 +63,10 @@ class StubMovieRepository implements MovieRepository {
     MovieGenre? genre,
     TitleFilter filter, {
     required int page,
-  }) async => _page;
+  }) async {
+    exploredFilters.add(filter);
+    return _page;
+  }
 
   MoviePage get _page => MoviePage(items: movies, page: 1, totalPages: 1);
 }

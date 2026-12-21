@@ -16,7 +16,7 @@ import '../../../../core/widgets/state_message.dart';
 import '../../../../core/widgets/title_poster.dart';
 import '../../../../core/widgets/tmdb_rating.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../streamings/presentation/widgets/my_streamings_chip.dart';
+import '../../../streamings/presentation/widgets/my_streamings_filter.dart';
 import '../../domain/entities/suggestion.dart';
 import '../state/tonight_notifier.dart';
 import '../state/tonight_state.dart';
@@ -70,29 +70,30 @@ class TonightScreen<G extends Object> extends StatelessWidget {
       body: ListView(
         padding: EdgeInsets.all(spacing.md),
         children: [
-          Wrap(
-            spacing: spacing.sm,
-            runSpacing: spacing.sm,
-            children: [
-              MyStreamingsChip(
-                filter: notifier.filter,
-                onChanged: notifier.applyFilter,
-                onChoose: onChooseStreamings,
-              ),
-              FilterChipMenu<G>(
-                title: l10n.filterGenre,
-                anyLabel: l10n.filterGenreAny,
-                options: genres,
-                selected: notifier.genre,
-                labelOf: genreLabelOf,
-                onSelected: notifier.selectGenre,
-              ),
-              if (withRuntime)
-                RuntimeFilterChip(
-                  filter: notifier.filter,
-                  onChanged: notifier.applyFilter,
+          MyStreamingsFilter(
+            filter: notifier.filter,
+            onChanged: notifier.applyFilter,
+            onChoose: onChooseStreamings,
+            builder: (chips) => Wrap(
+              spacing: spacing.sm,
+              runSpacing: spacing.sm,
+              children: [
+                ...chips,
+                FilterChipMenu<G>(
+                  title: l10n.filterGenre,
+                  anyLabel: l10n.filterGenreAny,
+                  options: genres,
+                  selected: notifier.genre,
+                  labelOf: genreLabelOf,
+                  onSelected: notifier.selectGenre,
                 ),
-            ],
+                if (withRuntime)
+                  RuntimeFilterChip(
+                    filter: notifier.filter,
+                    onChanged: notifier.applyFilter,
+                  ),
+              ],
+            ),
           ),
           SizedBox(height: spacing.md),
           switch (notifier.state) {

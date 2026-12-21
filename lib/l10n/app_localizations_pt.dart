@@ -1114,7 +1114,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get streamingsIntro =>
-      'Marque os serviços que você assina. Na Buscar, o filtro “Meus streamings” mostra só o que eles têm por assinatura ou de graça.';
+      'Marque os serviços que você assina. Na Buscar e no sorteio, o filtro “Meus streamings” mostra só o que eles têm por assinatura ou de graça.';
 
   @override
   String get streamingsLoading => 'Carregando os serviços';

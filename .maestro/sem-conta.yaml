@@ -97,7 +97,7 @@ name: Sem conta
     text: "Meus streamings"
     selected: true
 - takeScreenshot: filtro-streamings
-# Com o filtro ligado, a escolha se abre de novo ao lado dele
+# Com um serviço escolhido, a escolha se abre de novo ao lado do filtro
 - tapOn: "Trocar serviços"
 - extendedWaitUntil:
     visible: "Netflix"

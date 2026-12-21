@@ -72,14 +72,17 @@ Future<GoRouter> pumpAppRouter(
   List<SeasonSummary> seasons = const [],
   String appVersion = '',
   ByMediaKind<ShelfRepository>? shelves,
+  StubMovieRepository? movieRepository,
 }) async {
   final router = createAppRouter(
-    movieRepository: StubMovieRepository(
-      movies: movies,
-      recommended: recommendedMovies,
-      cast: cast,
-      sagaMovies: sagaMovies,
-    ),
+    movieRepository:
+        movieRepository ??
+        StubMovieRepository(
+          movies: movies,
+          recommended: recommendedMovies,
+          cast: cast,
+          sagaMovies: sagaMovies,
+        ),
     seriesRepository: StubSeriesRepository(
       series: series,
       recommended: recommendedSeries,
@@ -133,6 +136,16 @@ Future<GoRouter> pumpAppRouter(
   );
   await tester.pumpAndSettle();
   return router;
+}
+
+/// Liga o "Meus streamings" pela primeira vez, só com a Netflix.
+Future<void> chooseNetflix(WidgetTester tester) async {
+  await tester.tap(find.text('Meus streamings'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Netflix'));
+  await tester.pump();
+  await tester.tap(find.text('Pronto'));
+  await tester.pumpAndSettle();
 }
 
 /// O pôster do filme 1: o da grade lê o título, e o do cabeçalho dos
@@ -1466,6 +1479,30 @@ void main() {
         isTrue,
       );
     });
+
+    testWidgets('trocar os serviços pela grade deve pedir uma vez só, com a '
+        'escolha nova', (tester) async {
+      final movies = StubMovieRepository();
+      final router = await pumpAppRouter(tester, movieRepository: movies);
+      router.go(AppRoutes.allMovies);
+      await tester.pumpAndSettle();
+      await chooseNetflix(tester);
+      movies.exploredFilters.clear();
+
+      await tester.tap(find.text('Trocar serviços'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Amazon Prime Video'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Pronto'));
+      await tester.pumpAndSettle();
+
+      expect(
+        [for (final filter in movies.exploredFilters) filter.streamings],
+        [
+          {8, 119},
+        ],
+      );
+    });
   });
 
   testWidgets('a pessoa achada na Buscar deve abrir a página dela', (
@@ -1572,6 +1609,47 @@ void main() {
         [opened, router.state.matchedLocation],
         [AppRoutes.discoverStreamings, AppRoutes.drawMovie],
       );
+    });
+
+    testWidgets('voltar de "Trocar serviços" sem mudar nada não deve sortear '
+        'de novo', (tester) async {
+      final movies = StubMovieRepository(
+        movies: const [Movie(id: 1, title: 'Filme 1')],
+      );
+      await pumpAppRouter(tester, movieRepository: movies, shelves: noShelf);
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+      await chooseNetflix(tester);
+      movies.exploredFilters.clear();
+
+      await tester.tap(find.text('Trocar serviços'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Pronto'));
+      await tester.pumpAndSettle();
+
+      expect(movies.exploredFilters, isEmpty);
+    });
+
+    testWidgets('o toque duplo em "Trocar serviços" deve abrir uma tela só', (
+      tester,
+    ) async {
+      final router = await pumpAppRouter(
+        tester,
+        movies: const [Movie(id: 1, title: 'Filme 1')],
+        shelves: noShelf,
+      );
+      await tester.tap(find.byType(FloatingActionButton));
+      await tester.pumpAndSettle();
+      await chooseNetflix(tester);
+
+      final button = find.text('Trocar serviços');
+      await tester.tap(button);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Pronto'));
+      await tester.pumpAndSettle();
+
+      expect(router.state.matchedLocation, AppRoutes.drawMovie);
     });
   });
 
