@@ -148,6 +148,7 @@ describeShelf('nota e dia em que assistiu', (shelf) => {
   for (const [label, comment] of [
     ['com 1 caractere', 'a'],
     ['com 200 caracteres', 'a'.repeat(200)],
+    ['com 100 emojis, que contam 200', '😀'.repeat(100)],
     ['com acento, emoji e pontuação', 'Ação! "Chorei" 😀 <b>&'],
   ]) {
     test(`deve aceitar o comentário ${label}`, async () => {
@@ -161,6 +162,9 @@ describeShelf('nota e dia em que assistiu', (shelf) => {
     ['vazio', ''],
     ['só com espaços', '   '],
     ['com 201 caracteres', 'a'.repeat(201)],
+    ['com 101 emojis, que contam 202', '😀'.repeat(101)],
+    ['com o DEL', 'a\u007Fb'],
+    ['com o controle C1', 'a\u0085b'],
     ['com quebra de linha', 'a\nb'],
     ['com o caractere nulo', 'a\u0000b'],
     ['numérico', 7],

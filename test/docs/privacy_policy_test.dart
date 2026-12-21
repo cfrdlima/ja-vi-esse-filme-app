@@ -46,6 +46,10 @@ void main() {
     expect(policy, contains('um **comentário** curto'));
   });
 
+  test('deve dizer que o comentário some se o TMDB tirar o título', () {
+    expect(policy, contains('com as marcas, a nota, o dia e o comentário'));
+  });
+
   test(
     'deve declarar no cabeçalho a versão e a vigência com data explícita',
     () {

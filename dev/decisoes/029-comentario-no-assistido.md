@@ -23,5 +23,5 @@ Esta decisão emenda a 018.
 ## Consequências
 - **As regras vão para o Firebase antes do APK.** Sem elas, gravar o comentário é recusado.
 - **Um APK anterior pode apagar o título inteiro.** Ao desmarcar o Já vi, ele não tira o `comment`; as regras recusam, e o app antigo entende que o documento ficou sem motivo e o apaga, com o Favorito e as listas. Só acontece se a mesma conta comentar num aparelho novo e desmarcar num antigo. A alternativa, aceitar o comentário sem o `watchedAt`, deixaria guardado um texto que a pessoa acha que apagou. Como na decisão 026, os aparelhos da família são atualizados juntos.
-- A limpeza mensal e a exclusão da conta não mudam: a renovação da cópia preserva o comentário, e a exclusão apaga o documento inteiro.
+- A limpeza mensal e a exclusão da conta não mudam: a renovação da cópia preserva o comentário, o título que sumiu do TMDB é apagado com ele, e a exclusão apaga o documento inteiro.
 - A política de privacidade 2.5 declara o comentário, e é publicada antes do APK.

@@ -50,4 +50,5 @@ Esta decisão emenda a 013 e não substitui nenhuma.
 - A exclusão da conta (decisão 015) já apaga o documento inteiro, sem mudança.
 - **A corrida no desmarcar (013) fica maior:** um aparelho com dado velho que tira a única marca apaga também a nota e a data dadas no outro aparelho no mesmo intervalo de sincronização. Ela continua aceita, pelo mesmo motivo: a transação falha offline.
 - A política de privacidade 2.0 declara a nota e o dia em que o filme foi assistido entre os dados guardados no Firestore, com a mesma região, o mesmo prazo e a mesma exclusão das marcas. O marcador `A REVISAR` da Fase 3 continua só para as listas.
+- **Emenda (sessão 067):** o comentário entrou pela [029](029-comentario-no-assistido.md).
 - Um comentário em texto fica fora. Se entrar depois, vem com decisão própria, tamanho máximo no domínio e nas regras, e revisão da política.

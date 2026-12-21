@@ -48,7 +48,7 @@ Não há estado "vazio": sem conta, o deslogado é o vazio, e ele já chama para
 - `TextButton.icon` com o ícone `delete_forever_outlined` e o texto "Excluir conta" na cor `error` do tema, alvo ≥ 48dp, alinhado à esquerda. Abaixo, em `bodySmall` `onSurfaceVariant`: "Apaga a conta e todos os filmes marcados."
 - O toque abre o diálogo de confirmação (`AlertDialog` do Material 3):
   - título "Excluir a conta?" em `headlineSmall`;
-  - texto em `bodyMedium`: "Vamos apagar os filmes e as séries que você marcou em Já vi, Quero ver e Favoritos, com as notas e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.";
+  - texto em `bodyMedium`: "Vamos apagar os filmes e as séries que você marcou em Já vi, Quero ver e Favoritos, com as notas, os comentários e os dias em que assistiu, as suas listas e a sua conta no app. Não dá para desfazer. Para confirmar, escolha a sua conta Google de novo.";
   - ações, à direita: `TextButton` "Cancelar" (fecha sem fazer nada, e o voltar do Android faz o mesmo) e `FilledButton` "Excluir conta" com fundo `error` e texto `onError`. A ação segura vem primeiro na ordem de foco;
   - com fonte grande, o texto rola dentro do diálogo e as ações quebram em coluna (o `OverflowBar` do Material), sem overflow.
 - Fechar o seletor do Google na reautenticação volta ao logado, sem mensagem: é cancelamento, não erro (decisão 015).
