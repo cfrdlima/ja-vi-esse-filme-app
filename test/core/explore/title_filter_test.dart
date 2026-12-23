@@ -161,4 +161,19 @@ void main() {
       const TitleFilter(country: OriginCountry.brazil, noAnimation: true),
     );
   });
+
+  test('na troca de tipo, devem ir só os streamings e o sem desenhos', () {
+    const filter = TitleFilter(
+      country: OriginCountry.japan,
+      rating: MinimumRating.eight,
+      theme: TitleTheme.christmas,
+      streamings: {8},
+      noAnimation: true,
+    );
+
+    expect(
+      filter.sharedByKinds,
+      const TitleFilter(streamings: {8}, noAnimation: true),
+    );
+  });
 }

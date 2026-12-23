@@ -209,6 +209,12 @@ final class TitleFilter {
   TitleFilter withStreamings(Set<int> streamings) =>
       _copyWith(streamings: streamings);
 
+  /// O que segue a pessoa na troca entre filmes e séries: os serviços que
+  /// ela assina e o "Sem desenhos", que é gosto dela. Os outros filtros não
+  /// valem nos dois tipos.
+  TitleFilter get sharedByKinds =>
+      TitleFilter(streamings: streamings, noAnimation: noAnimation);
+
   TitleFilter withNoAnimation(bool noAnimation) =>
       _copyWith(noAnimation: noAnimation);
 

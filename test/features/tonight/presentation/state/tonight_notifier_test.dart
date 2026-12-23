@@ -54,7 +54,7 @@ void main() {
 
   test('com streamings iniciais, deve sortear neles e poder limpar', () async {
     final started = TonightNotifier<MovieGenre>(
-      streamings: const {8},
+      shared: const TitleFilter(streamings: {8}),
       explore: (genre, filter, {required page}) {
         requests.add((genre, filter));
         return Completer<PagedResult<Suggestion>>().future;
@@ -75,6 +75,25 @@ void main() {
         true,
       ],
     );
+  });
+
+  test('vindo da outra aba sem desenhos, deve sortear sem desenhos', () async {
+    final started = TonightNotifier<MovieGenre>(
+      shared: const TitleFilter(noAnimation: true),
+      explore: (genre, filter, {required page}) {
+        requests.add((genre, filter));
+        return Completer<PagedResult<Suggestion>>().future;
+      },
+      wasSeen: (_) async => false,
+      fits: (_, _) async => true,
+      random: Random(1),
+      now: () => DateTime(2026, 12, 21),
+    );
+    addTearDown(started.dispose);
+
+    unawaited(started.draw());
+
+    expect(requests.single.$2.noAnimation, isTrue);
   });
 
   test('deve sortear entre os bem avaliados', () async {

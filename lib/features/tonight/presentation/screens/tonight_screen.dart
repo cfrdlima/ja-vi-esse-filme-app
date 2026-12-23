@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/error/retry_wait.dart';
+import '../../../../core/explore/title_filter.dart';
 import '../../../../core/l10n/failure_message.dart';
 import '../../../../core/media/media_kind.dart';
 import '../../../../core/theme/app_sizes.dart';
@@ -54,9 +55,9 @@ class TonightScreen<G extends Object> extends StatefulWidget {
   /// para a outra sem perder o foco do leitor de tela nem a animação.
   final GlobalKey selectorKey;
 
-  /// A troca para o outro tipo, com os serviços ligados agora no filtro. Os
-  /// outros filtros não valem nos dois tipos.
-  final void Function(MediaKind kind, Set<int> streamings) onKindSelected;
+  /// A troca para o outro tipo, com o que segue a pessoa nela
+  /// ([TitleFilter.sharedByKinds]).
+  final void Function(MediaKind kind, TitleFilter shared) onKindSelected;
 
   /// O nome de um título que o TMDB manda sem nome.
   final String untitledLabel;
@@ -133,7 +134,7 @@ class _TonightScreenState<G extends Object> extends State<TonightScreen<G>> {
               key: selectorKey,
               selected: kind,
               onSelected: (kind) =>
-                  onKindSelected(kind, notifier.filter.streamings),
+                  onKindSelected(kind, notifier.filter.sharedByKinds),
             ),
             MyStreamingsFilter(
               filter: notifier.filter,

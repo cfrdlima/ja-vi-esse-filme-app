@@ -11,7 +11,7 @@ import '../../domain/usecases/title_draw.dart';
 import 'tonight_state.dart';
 
 /// O sorteio de "O que ver hoje?", de filmes ou de séries. [G] é o gênero de
-/// um dos dois, e [streamings], os serviços já ligados ao abrir.
+/// um dos dois, e [shared], o que já vem ligado da troca de tipo.
 class TonightNotifier<G extends Object> extends ChangeNotifier {
   TonightNotifier({
     required this._explore,
@@ -19,8 +19,10 @@ class TonightNotifier<G extends Object> extends ChangeNotifier {
     required this._fits,
     required this._random,
     required this._now,
-    Set<int> streamings = const {},
-  }) : _filter = _noChoice.withStreamings(streamings);
+    TitleFilter shared = const TitleFilter(),
+  }) : _filter = _noChoice
+           .withStreamings(shared.streamings)
+           .withNoAnimation(shared.noAnimation);
 
   /// Uma sugestão ruim queima o sorteio: só os bem avaliados entram. A pessoa
   /// pode trocar a nota, mas os desconhecidos ficam sempre de fora.

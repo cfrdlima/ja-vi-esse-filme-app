@@ -410,21 +410,21 @@ GoRoute _drawRoute(
       builder:
           (
             kind, {
-            required streamings,
+            required shared,
             required selectorKey,
             required onKindSelected,
           }) => switch (kind) {
             MediaKind.movies => _movieDraw(
               movies,
               from: state,
-              streamings: streamings,
+              shared: shared,
               selectorKey: selectorKey,
               onKindSelected: onKindSelected,
             ),
             MediaKind.series => _seriesDraw(
               series,
               from: state,
-              streamings: streamings,
+              shared: shared,
               selectorKey: selectorKey,
               onKindSelected: onKindSelected,
             ),
@@ -433,17 +433,17 @@ GoRoute _drawRoute(
   ),
 );
 
-typedef _OnKindSelected = void Function(MediaKind kind, Set<int> streamings);
+typedef _OnKindSelected = void Function(MediaKind kind, TitleFilter shared);
 
 Widget _movieDraw(
   MovieRepository movies, {
   required GoRouterState from,
-  required Set<int> streamings,
+  required TitleFilter shared,
   required GlobalKey selectorKey,
   required _OnKindSelected onKindSelected,
 }) => _draw<Movie, MovieGenre>(
   kind: MediaKind.movies,
-  streamings: streamings,
+  shared: shared,
   explore: movies.explore,
   suggestionOf: (movie) => Suggestion(
     id: movie.id,
@@ -482,12 +482,12 @@ Widget _movieDraw(
 Widget _seriesDraw(
   SeriesRepository series, {
   required GoRouterState from,
-  required Set<int> streamings,
+  required TitleFilter shared,
   required GlobalKey selectorKey,
   required _OnKindSelected onKindSelected,
 }) => _draw<Series, SeriesGenre>(
   kind: MediaKind.series,
-  streamings: streamings,
+  shared: shared,
   explore: series.explore,
   suggestionOf: (one) => Suggestion(
     id: one.id,
@@ -527,7 +527,7 @@ Widget _seriesDraw(
 /// daquele [kind].
 Widget _draw<T, G extends Object>({
   required MediaKind kind,
-  required Set<int> streamings,
+  required TitleFilter shared,
   required Future<PagedResult<T>> Function(
     G? genre,
     TitleFilter filter, {
@@ -554,7 +554,7 @@ Widget _draw<T, G extends Object>({
       fits: fits,
       random: Random(),
       now: DateTime.now,
-      streamings: streamings,
+      shared: shared,
     );
     unawaited(notifier.draw());
     return notifier;

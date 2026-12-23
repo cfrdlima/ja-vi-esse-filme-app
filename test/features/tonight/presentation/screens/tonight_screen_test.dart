@@ -37,7 +37,7 @@ void main() {
   late Completer<PagedResult<Suggestion>> response;
   late List<TitleFilter> filters;
   late List<Suggestion> opened;
-  late List<(MediaKind, Set<int>)> switches;
+  late List<(MediaKind, TitleFilter)> switches;
 
   setUp(() {
     filters = [];
@@ -79,8 +79,7 @@ void main() {
           genreLabelOf: (genre) => movieGenreLabel(l10n, genre),
           kind: kind,
           selectorKey: GlobalKey(),
-          onKindSelected: (kind, streamings) =>
-              switches.add((kind, streamings)),
+          onKindSelected: (kind, shared) => switches.add((kind, shared)),
           untitledLabel: l10n.movieUntitled,
           placeholderIcon: Icons.movie_outlined,
           onOpen: opened.add,
@@ -149,7 +148,7 @@ void main() {
 
     expect(
       [selector.selected, switches.single.$1, switches.single.$2],
-      [MediaKind.movies, MediaKind.series, isEmpty],
+      [MediaKind.movies, MediaKind.series, const TitleFilter()],
     );
   });
 
@@ -418,6 +417,17 @@ void main() {
       expect(filters.last.noAnimation, isTrue);
     });
 
+    testWidgets('a troca de tipo deve levar o sem desenhos', (tester) async {
+      await pumpScreen(tester);
+      await answer(tester);
+      await tester.tap(find.text(l10n.filterNoAnimation));
+      await tester.pump();
+
+      await tester.tap(find.text(l10n.mediaKindSeries));
+
+      expect(switches.single.$2.noAnimation, isTrue);
+    });
+
     testWidgets('com a Animação escolhida, o chip não deve aparecer', (
       tester,
     ) async {
@@ -443,6 +453,21 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text(l10n.genreAnimation), findsNothing);
+    });
+
+    testWidgets('ligado, os outros gêneros devem continuar na folha', (
+      tester,
+    ) async {
+      await pumpScreen(tester);
+      await answer(tester);
+      await tester.tap(find.text(l10n.filterNoAnimation));
+      await tester.pump();
+      await answer(tester);
+
+      await tester.tap(find.text(l10n.filterGenre));
+      await tester.pumpAndSettle();
+
+      expect(find.text(l10n.genreComedy), findsOneWidget);
     });
   });
 }
