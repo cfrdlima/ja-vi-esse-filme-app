@@ -382,8 +382,12 @@ void main() {
         find.byWidgetPredicate(
           (widget) =>
               widget is Text &&
-              const ['DreamWorks', 'Ghibli', 'Illumination', 'Pixar']
-                  .any((name) => widget.data?.contains(name) ?? false),
+              const [
+                'DreamWorks',
+                'Ghibli',
+                'Illumination',
+                'Pixar',
+              ].any((name) => widget.data?.contains(name) ?? false),
         ),
         findsNothing,
       );

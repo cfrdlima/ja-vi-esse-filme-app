@@ -177,12 +177,15 @@ void main() {
     );
   });
 
-  test('só fazem desenhos a DreamWorks, o Ghibli, a Illumination e a Pixar', () {
-    expect(
-      [...Studio.values.where((studio) => studio.onlyAnimation)],
-      [Studio.dreamworks, Studio.ghibli, Studio.illumination, Studio.pixar],
-    );
-  });
+  test(
+    'só fazem desenhos a DreamWorks, o Ghibli, a Illumination e a Pixar',
+    () {
+      expect(
+        [...Studio.values.where((studio) => studio.onlyAnimation)],
+        [Studio.dreamworks, Studio.ghibli, Studio.illumination, Studio.pixar],
+      );
+    },
+  );
 
   test('ligar o sem desenhos deve limpar o tema Anime', () {
     const filter = TitleFilter(theme: TitleTheme.anime);
