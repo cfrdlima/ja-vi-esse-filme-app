@@ -14,6 +14,8 @@ Map<String, String> discoverQuery(
   required int page,
 }) => {
   if (genreId != null) 'with_genres': '$genreId',
+  // A Animação tem o mesmo id nos filmes e nas séries.
+  if (filter.noAnimation) 'without_genres': '16',
   if (filter.country case final country?)
     'with_origin_country': _codeOf(country),
   if (filter.rating case final rating?) 'vote_average.gte': '${rating.value}',

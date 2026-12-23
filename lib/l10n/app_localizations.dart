@@ -1744,6 +1744,12 @@ abstract class AppLocalizations {
   /// **'Nada novo com essas escolhas.'**
   String get tonightEmpty;
 
+  /// Chip que tira os desenhos animados da grade de um gênero e do sorteio
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem desenhos'**
+  String get filterNoAnimation;
+
   /// Chip que mostra os filtros menos usados na grade de um gênero
   ///
   /// In pt, this message translates to:

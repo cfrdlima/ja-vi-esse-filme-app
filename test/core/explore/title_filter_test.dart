@@ -139,4 +139,26 @@ void main() {
 
     expect(filters.toSet().length, filters.length);
   });
+
+  test('sem desenhos, o filtro não deve estar vazio', () {
+    expect(const TitleFilter(noAnimation: true).isEmpty, isFalse);
+  });
+
+  test('ligar o sem desenhos deve manter o país', () {
+    const filter = TitleFilter(country: OriginCountry.japan);
+
+    expect(
+      filter.withNoAnimation(true),
+      const TitleFilter(country: OriginCountry.japan, noAnimation: true),
+    );
+  });
+
+  test('trocar o país deve manter o sem desenhos', () {
+    const filter = TitleFilter(noAnimation: true);
+
+    expect(
+      filter.withCountry(OriginCountry.brazil),
+      const TitleFilter(country: OriginCountry.brazil, noAnimation: true),
+    );
+  });
 }

@@ -236,4 +236,18 @@ void main() {
       [findsOneWidget, findsNothing],
     );
   });
+
+  testWidgets('na Animação, não deve oferecer o sem desenhos', (tester) async {
+    await pumpScreen(tester, genre: MovieGenre.animation);
+
+    expect(find.text(l10n.filterNoAnimation), findsNothing);
+  });
+
+  testWidgets('nos outros gêneros, deve oferecer o sem desenhos', (
+    tester,
+  ) async {
+    await pumpScreen(tester);
+
+    expect(find.text(l10n.filterNoAnimation), findsOneWidget);
+  });
 }

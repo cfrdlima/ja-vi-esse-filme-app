@@ -153,6 +153,7 @@ final class TitleFilter {
     this.network,
     this.streamings = const {},
     this.knownOnly = false,
+    this.noAnimation = false,
   });
 
   final OriginCountry? country;
@@ -181,6 +182,9 @@ final class TitleFilter {
   /// tela: o sorteio liga, para "Qualquer nota" não dar um título sem votos.
   final bool knownOnly;
 
+  /// Sem desenhos animados, de qualquer gênero: há quem não goste deles.
+  final bool noAnimation;
+
   bool get isEmpty => this == const TitleFilter();
 
   TitleFilter withCountry(OriginCountry? country) =>
@@ -205,6 +209,9 @@ final class TitleFilter {
   TitleFilter withStreamings(Set<int> streamings) =>
       _copyWith(streamings: streamings);
 
+  TitleFilter withNoAnimation(bool noAnimation) =>
+      _copyWith(noAnimation: noAnimation);
+
   // Um ponto só de cópia, para um filtro novo não sumir numa das trocas. O
   // registro separa "não mexer" (`null`) de "limpar" (`(null,)`).
   TitleFilter _copyWith({
@@ -217,6 +224,7 @@ final class TitleFilter {
     (Studio?,)? studio,
     (Network?,)? network,
     Set<int>? streamings,
+    bool? noAnimation,
   }) => TitleFilter(
     country: country == null ? this.country : country.$1,
     rating: rating == null ? this.rating : rating.$1,
@@ -228,6 +236,7 @@ final class TitleFilter {
     network: network == null ? this.network : network.$1,
     streamings: streamings ?? this.streamings,
     knownOnly: knownOnly,
+    noAnimation: noAnimation ?? this.noAnimation,
   );
 
   @override
@@ -242,6 +251,7 @@ final class TitleFilter {
       other.studio == studio &&
       other.network == network &&
       other.knownOnly == knownOnly &&
+      other.noAnimation == noAnimation &&
       other.streamings.length == streamings.length &&
       other.streamings.containsAll(streamings);
 
@@ -256,6 +266,7 @@ final class TitleFilter {
     studio,
     network,
     knownOnly,
+    noAnimation,
     Object.hashAllUnordered(streamings),
   );
 }

@@ -15,6 +15,7 @@ class TitleFiltersBar extends StatefulWidget {
     required this.filter,
     required this.onChanged,
     this.leading = const [],
+    this.offersNoAnimation = true,
     super.key,
   });
 
@@ -25,6 +26,9 @@ class TitleFiltersBar extends StatefulWidget {
 
   /// Os chips que dependem de uma feature, e por isso vêm da tela.
   final List<Widget> leading;
+
+  /// Na grade da própria Animação, tirar os desenhos a deixaria vazia.
+  final bool offersNoAnimation;
 
   @override
   State<TitleFiltersBar> createState() => _TitleFiltersBarState();
@@ -66,7 +70,13 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
 
   @override
   Widget build(BuildContext context) {
-    final TitleFiltersBar(:kind, :filter, :onChanged, :leading) = widget;
+    final TitleFiltersBar(
+      :kind,
+      :filter,
+      :onChanged,
+      :leading,
+      :offersNoAnimation,
+    ) = widget;
     final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
     final l10n = AppLocalizations.of(context);
     return Padding(
@@ -94,6 +104,13 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
               labelOf: (rating) => l10n.filterRatingAtLeast(rating.value),
               onSelected: (rating) => onChanged(filter.withRating(rating)),
             ),
+            if (offersNoAnimation)
+              FilterChip(
+                label: Text(l10n.filterNoAnimation),
+                selected: filter.noAnimation,
+                onSelected: (noAnimation) =>
+                    onChanged(filter.withNoAnimation(noAnimation)),
+              ),
             if (_showsAll) ...[
               _DecadeChip(
                 filter: filter,
