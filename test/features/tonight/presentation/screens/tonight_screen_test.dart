@@ -75,6 +75,7 @@ void main() {
       child: testApp(
         home: TonightScreen<MovieGenre>(
           genres: MovieGenre.values,
+          animation: MovieGenre.animation,
           genreLabelOf: (genre) => movieGenreLabel(l10n, genre),
           kind: kind,
           selectorKey: GlobalKey(),
@@ -302,13 +303,14 @@ void main() {
 
   // O celular do usuário (412 × 893dp), sem a barra de status, a dos botões do
   // Android e a das abas, que ficam fora desta tela.
-  for (final (choices, genre, country) in [
-    ('sem escolha', null, null),
+  for (final (choices, genre, country, noAnimation) in [
+    ('sem escolha', null, null, false),
     // Os nomes compridos quebram os filtros em quatro linhas.
     (
       'com escolhas de nome comprido',
       MovieGenre.scienceFiction,
       OriginCountry.unitedStates,
+      true,
     ),
   ]) {
     testWidgets('com todos os filtros à vista, $choices, o título, o ano e a '
@@ -341,6 +343,7 @@ void main() {
               rating: MinimumRating.seven,
               country: country,
               knownOnly: true,
+              noAnimation: noAnimation,
             ),
           );
         await answer(tester, gatola);
@@ -397,6 +400,49 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.getTopLeft(find.text(l10n.streamingsTitle)), before);
+    });
+  });
+
+  group('sem desenhos', () {
+    TonightNotifier<MovieGenre> notifierOf(WidgetTester tester) => tester
+        .element(find.byType(MediaKindSelector))
+        .read<TonightNotifier<MovieGenre>>();
+
+    testWidgets('ligar deve sortear sem desenhos', (tester) async {
+      await pumpScreen(tester);
+      await answer(tester);
+
+      await tester.tap(find.text(l10n.filterNoAnimation));
+      await tester.pump();
+
+      expect(filters.last.noAnimation, isTrue);
+    });
+
+    testWidgets('com a Animação escolhida, o chip não deve aparecer', (
+      tester,
+    ) async {
+      await pumpScreen(tester);
+      await answer(tester);
+
+      notifierOf(tester).selectGenre(MovieGenre.animation);
+      await tester.pump();
+
+      expect(find.text(l10n.filterNoAnimation), findsNothing);
+    });
+
+    testWidgets('ligado, a Animação não deve estar entre os gêneros', (
+      tester,
+    ) async {
+      await pumpScreen(tester);
+      await answer(tester);
+      await tester.tap(find.text(l10n.filterNoAnimation));
+      await tester.pump();
+      await answer(tester);
+
+      await tester.tap(find.text(l10n.filterGenre));
+      await tester.pumpAndSettle();
+
+      expect(find.text(l10n.genreAnimation), findsNothing);
     });
   });
 }

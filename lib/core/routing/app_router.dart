@@ -455,6 +455,7 @@ Widget _movieDraw(
   fits: (id, filter) => FitsDetails(movies)(id, filter),
   screen: (context, l10n) => TonightScreen<MovieGenre>(
     genres: MovieGenre.values,
+    animation: MovieGenre.animation,
     genreLabelOf: (genre) => movieGenreLabel(l10n, genre),
     kind: MediaKind.movies,
     selectorKey: selectorKey,
@@ -498,6 +499,7 @@ Widget _seriesDraw(
   fits: (_, _) async => true,
   screen: (context, l10n) => TonightScreen<SeriesGenre>(
     genres: SeriesGenre.values,
+    animation: SeriesGenre.animation,
     genreLabelOf: (genre) => seriesGenreLabel(l10n, genre),
     kind: MediaKind.series,
     selectorKey: selectorKey,
