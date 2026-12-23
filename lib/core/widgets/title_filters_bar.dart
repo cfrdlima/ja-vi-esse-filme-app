@@ -79,6 +79,15 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
     ) = widget;
     final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
     final l10n = AppLocalizations.of(context);
+    // Com o "Sem desenhos", as opções que só têm desenhos somem.
+    final themes = [
+      for (final theme in TitleTheme.values)
+        if (!(filter.noAnimation && theme.onlyAnimation)) theme,
+    ];
+    final studios = [
+      for (final studio in Studio.values)
+        if (!(filter.noAnimation && studio.onlyAnimation)) studio,
+    ];
     return Padding(
       padding: EdgeInsets.fromLTRB(spacing.md, spacing.sm, spacing.md, 0),
       child: Align(
@@ -124,7 +133,7 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
               FilterChipMenu<TitleTheme>(
                 title: l10n.filterTheme,
                 anyLabel: l10n.filterThemeAny,
-                options: TitleTheme.values,
+                options: themes,
                 selected: filter.theme,
                 labelOf: (theme) => themeLabel(l10n, theme),
                 onSelected: (theme) => onChanged(filter.withTheme(theme)),
@@ -133,7 +142,7 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
                 MediaKind.movies => FilterChipMenu<Studio>(
                   title: l10n.filterStudio,
                   anyLabel: l10n.filterStudioAny,
-                  options: Studio.values,
+                  options: studios,
                   selected: filter.studio,
                   labelOf: studioName,
                   onSelected: (studio) => onChanged(filter.withStudio(studio)),

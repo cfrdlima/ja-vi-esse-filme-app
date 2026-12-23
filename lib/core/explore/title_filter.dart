@@ -106,7 +106,10 @@ enum TitleTheme {
   superheroes,
   vampires,
   timeTravel,
-  zombies,
+  zombies;
+
+  /// Não cabe no "Sem desenhos".
+  bool get onlyAnimation => this == anime;
 }
 
 /// O estúdio de um filme. Na ordem alfabética.
@@ -121,7 +124,13 @@ enum Studio {
   pixar,
   sony,
   universal,
-  warner,
+  warner;
+
+  /// Não cabe no "Sem desenhos". A Disney faz dos dois e fica.
+  bool get onlyAnimation => switch (this) {
+    dreamworks || ghibli || illumination || pixar => true,
+    _ => false,
+  };
 }
 
 /// A emissora ou o serviço que lançou uma série. Na ordem alfabética.
@@ -215,8 +224,13 @@ final class TitleFilter {
   TitleFilter get sharedByKinds =>
       TitleFilter(streamings: streamings, noAnimation: noAnimation);
 
-  TitleFilter withNoAnimation(bool noAnimation) =>
-      _copyWith(noAnimation: noAnimation);
+  /// Ligado, tira o tema e o estúdio que só têm desenhos: juntos, não sobraria
+  /// nada.
+  TitleFilter withNoAnimation(bool noAnimation) => _copyWith(
+    noAnimation: noAnimation,
+    theme: noAnimation && (theme?.onlyAnimation ?? false) ? (null,) : null,
+    studio: noAnimation && (studio?.onlyAnimation ?? false) ? (null,) : null,
+  );
 
   // Um ponto só de cópia, para um filtro novo não sumir numa das trocas. O
   // registro separa "não mexer" (`null`) de "limpar" (`(null,)`).

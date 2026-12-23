@@ -349,4 +349,50 @@ void main() {
       await expectAccessible(tester);
     });
   });
+
+  group('sem desenhos ligado, em mais filtros', () {
+    final l10n = lookupAppLocalizations(AppLocale.locale);
+
+    Future<void> openSheet(WidgetTester tester, String chip) async {
+      await pumpBar(tester, const TitleFilter(noAnimation: true));
+      await tester.tap(find.text(l10n.filterMore));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(chip));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('o Anime não deve estar entre os temas', (tester) async {
+      await openSheet(tester, l10n.filterTheme);
+
+      expect(find.text(l10n.themeAnime), findsNothing);
+    });
+
+    testWidgets('os outros temas devem continuar', (tester) async {
+      await openSheet(tester, l10n.filterTheme);
+
+      expect(find.text(l10n.themeBook), findsOneWidget);
+    });
+
+    testWidgets('os estúdios de desenhos não devem estar na lista', (
+      tester,
+    ) async {
+      await openSheet(tester, l10n.filterStudio);
+
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is Text &&
+              const ['DreamWorks', 'Ghibli', 'Illumination', 'Pixar']
+                  .any((name) => widget.data?.contains(name) ?? false),
+        ),
+        findsNothing,
+      );
+    });
+
+    testWidgets('os outros estúdios devem continuar', (tester) async {
+      await openSheet(tester, l10n.filterStudio);
+
+      expect(find.text('A24'), findsOneWidget);
+    });
+  });
 }

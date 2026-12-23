@@ -176,4 +176,41 @@ void main() {
       const TitleFilter(streamings: {8}, noAnimation: true),
     );
   });
+
+  test('só fazem desenhos a DreamWorks, o Ghibli, a Illumination e a Pixar', () {
+    expect(
+      [...Studio.values.where((studio) => studio.onlyAnimation)],
+      [Studio.dreamworks, Studio.ghibli, Studio.illumination, Studio.pixar],
+    );
+  });
+
+  test('ligar o sem desenhos deve limpar o tema Anime', () {
+    const filter = TitleFilter(theme: TitleTheme.anime);
+
+    expect(filter.withNoAnimation(true), const TitleFilter(noAnimation: true));
+  });
+
+  test('ligar o sem desenhos deve manter um tema que não é desenho', () {
+    const filter = TitleFilter(theme: TitleTheme.christmas);
+
+    expect(
+      filter.withNoAnimation(true),
+      const TitleFilter(theme: TitleTheme.christmas, noAnimation: true),
+    );
+  });
+
+  test('ligar o sem desenhos deve limpar um estúdio de desenhos', () {
+    const filter = TitleFilter(studio: Studio.pixar);
+
+    expect(filter.withNoAnimation(true), const TitleFilter(noAnimation: true));
+  });
+
+  test('ligar o sem desenhos deve manter um estúdio que não é só desenho', () {
+    const filter = TitleFilter(studio: Studio.disney);
+
+    expect(
+      filter.withNoAnimation(true),
+      const TitleFilter(studio: Studio.disney, noAnimation: true),
+    );
+  });
 }
