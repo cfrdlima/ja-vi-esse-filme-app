@@ -282,4 +282,31 @@ void main() {
       ],
     );
   });
+
+  test('sem desenhos, deve tirar a animação dos filmes e das séries', () {
+    expect(
+      [
+        for (final kind in MediaKind.values)
+          discoverQuery(
+            const TitleFilter(noAnimation: true),
+            kind: kind,
+            genreId: null,
+            page: 1,
+          )['without_genres'],
+      ],
+      ['16', '16'],
+    );
+  });
+
+  test('com desenhos, não deve mandar o without_genres', () {
+    expect(
+      discoverQuery(
+        const TitleFilter(),
+        kind: MediaKind.movies,
+        genreId: null,
+        page: 1,
+      ),
+      isNot(contains('without_genres')),
+    );
+  });
 }

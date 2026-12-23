@@ -7,6 +7,7 @@ import '../../../../core/widgets/title_filters_bar.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../streamings/presentation/widgets/my_streamings_filter.dart';
 import '../../domain/entities/movie.dart';
+import '../../domain/entities/movie_genre.dart';
 import '../formatting/movie_genre_label.dart';
 import '../state/explore_movies_notifier.dart';
 import '../widgets/paged_movies_view.dart';
@@ -48,6 +49,7 @@ class ExploreMoviesScreen extends StatelessWidget {
             kind: MediaKind.movies,
             filter: notifier.filter,
             onChanged: notifier.applyFilter,
+            offersNoAnimation: notifier.genre != MovieGenre.animation,
             leading: [chip],
           ),
         ),

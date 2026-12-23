@@ -139,4 +139,81 @@ void main() {
 
     expect(filters.toSet().length, filters.length);
   });
+
+  test('sem desenhos, o filtro não deve estar vazio', () {
+    expect(const TitleFilter(noAnimation: true).isEmpty, isFalse);
+  });
+
+  test('ligar o sem desenhos deve manter o país', () {
+    const filter = TitleFilter(country: OriginCountry.japan);
+
+    expect(
+      filter.withNoAnimation(true),
+      const TitleFilter(country: OriginCountry.japan, noAnimation: true),
+    );
+  });
+
+  test('trocar o país deve manter o sem desenhos', () {
+    const filter = TitleFilter(noAnimation: true);
+
+    expect(
+      filter.withCountry(OriginCountry.brazil),
+      const TitleFilter(country: OriginCountry.brazil, noAnimation: true),
+    );
+  });
+
+  test('na troca de tipo, devem ir só os streamings e o sem desenhos', () {
+    const filter = TitleFilter(
+      country: OriginCountry.japan,
+      rating: MinimumRating.eight,
+      theme: TitleTheme.christmas,
+      streamings: {8},
+      noAnimation: true,
+    );
+
+    expect(
+      filter.sharedByKinds,
+      const TitleFilter(streamings: {8}, noAnimation: true),
+    );
+  });
+
+  test(
+    'só fazem desenhos a DreamWorks, o Ghibli, a Illumination e a Pixar',
+    () {
+      expect(
+        [...Studio.values.where((studio) => studio.onlyAnimation)],
+        [Studio.dreamworks, Studio.ghibli, Studio.illumination, Studio.pixar],
+      );
+    },
+  );
+
+  test('ligar o sem desenhos deve limpar o tema Anime', () {
+    const filter = TitleFilter(theme: TitleTheme.anime);
+
+    expect(filter.withNoAnimation(true), const TitleFilter(noAnimation: true));
+  });
+
+  test('ligar o sem desenhos deve manter um tema que não é desenho', () {
+    const filter = TitleFilter(theme: TitleTheme.christmas);
+
+    expect(
+      filter.withNoAnimation(true),
+      const TitleFilter(theme: TitleTheme.christmas, noAnimation: true),
+    );
+  });
+
+  test('ligar o sem desenhos deve limpar um estúdio de desenhos', () {
+    const filter = TitleFilter(studio: Studio.pixar);
+
+    expect(filter.withNoAnimation(true), const TitleFilter(noAnimation: true));
+  });
+
+  test('ligar o sem desenhos deve manter um estúdio que não é só desenho', () {
+    const filter = TitleFilter(studio: Studio.disney);
+
+    expect(
+      filter.withNoAnimation(true),
+      const TitleFilter(studio: Studio.disney, noAnimation: true),
+    );
+  });
 }

@@ -3,9 +3,9 @@
 > Fonte da verdade do que construir. Atualizado por `/fechar-sessao`.
 
 ## Última sessão
-**070 — O sorteado cabe inteiro na tela** (fechada em 2026-12-21) · [log](sessoes/070-sorteio-cabe-na-tela.md)
-Seletor Filmes | Séries e pôster menores no sorteio, para o título, o ano e a nota não ficarem cortados com os filtros abertos. APK 0.4.2 gerado.
-**Próximo passo:** o usuário confere a 0.4.2 com a conta de verdade. Depois da aprovação do app, a Fase 9.
+**071 — Sem desenhos animados no sorteio e na busca** (fechada em 2026-12-23) · [log](sessoes/071-sem-desenhos-animados.md)
+Chip "Sem desenhos" (`without_genres=16`) no sorteio e nas grades de gênero da Buscar, sem conflito com o gênero Animação, o tema Anime e os estúdios de desenho, e mantido na troca Filmes | Séries do sorteio. APK 0.4.3 gerado.
+**Próximo passo:** o usuário confere a 0.4.3 no celular da mãe. Se ela pedir o filtro sempre ligado, a preferência no Perfil (backlog). Depois da aprovação do app, a Fase 9.
 
 ## Fase 0 — Fundação
 - [x] Criar projeto (`io.github.cfrdlima.ja_vi_esse_filme`), `analysis_options.yaml`, `.gitignore` com `env/*.json` (exceto `example.json`)

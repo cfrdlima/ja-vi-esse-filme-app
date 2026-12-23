@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/explore/title_filter.dart';
 import '../../../../core/media/media_kind.dart';
 
 /// Troca entre o sorteio de filmes e o de séries sem sair da tela, para o
@@ -13,12 +14,12 @@ class TonightKinds extends StatefulWidget {
 
   final MediaKind initialKind;
 
-  /// Monta o sorteio de `kind`, já com `streamings` ligados no filtro.
+  /// Monta o sorteio de `kind`, já com `shared` ligado no filtro.
   final Widget Function(
     MediaKind kind, {
-    required Set<int> streamings,
+    required TitleFilter shared,
     required GlobalKey selectorKey,
-    required void Function(MediaKind kind, Set<int> streamings) onKindSelected,
+    required void Function(MediaKind kind, TitleFilter shared) onKindSelected,
   })
   builder;
 
@@ -29,16 +30,16 @@ class TonightKinds extends StatefulWidget {
 class _TonightKindsState extends State<TonightKinds> {
   final _selectorKey = GlobalKey();
   late MediaKind _kind = widget.initialKind;
-  Set<int> _streamings = const {};
+  TitleFilter _shared = const TitleFilter();
 
   @override
   Widget build(BuildContext context) => widget.builder(
     _kind,
-    streamings: _streamings,
+    shared: _shared,
     selectorKey: _selectorKey,
-    onKindSelected: (kind, streamings) => setState(() {
+    onKindSelected: (kind, shared) => setState(() {
       _kind = kind;
-      _streamings = streamings;
+      _shared = shared;
     }),
   );
 }

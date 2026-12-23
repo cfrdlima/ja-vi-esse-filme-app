@@ -106,7 +106,10 @@ enum TitleTheme {
   superheroes,
   vampires,
   timeTravel,
-  zombies,
+  zombies;
+
+  /// Não cabe no "Sem desenhos".
+  bool get onlyAnimation => this == anime;
 }
 
 /// O estúdio de um filme. Na ordem alfabética.
@@ -121,7 +124,13 @@ enum Studio {
   pixar,
   sony,
   universal,
-  warner,
+  warner;
+
+  /// Não cabe no "Sem desenhos". A Disney faz dos dois e fica.
+  bool get onlyAnimation => switch (this) {
+    dreamworks || ghibli || illumination || pixar => true,
+    _ => false,
+  };
 }
 
 /// A emissora ou o serviço que lançou uma série. Na ordem alfabética.
@@ -153,6 +162,7 @@ final class TitleFilter {
     this.network,
     this.streamings = const {},
     this.knownOnly = false,
+    this.noAnimation = false,
   });
 
   final OriginCountry? country;
@@ -181,6 +191,9 @@ final class TitleFilter {
   /// tela: o sorteio liga, para "Qualquer nota" não dar um título sem votos.
   final bool knownOnly;
 
+  /// Sem desenhos animados, de qualquer gênero: há quem não goste deles.
+  final bool noAnimation;
+
   bool get isEmpty => this == const TitleFilter();
 
   TitleFilter withCountry(OriginCountry? country) =>
@@ -205,6 +218,20 @@ final class TitleFilter {
   TitleFilter withStreamings(Set<int> streamings) =>
       _copyWith(streamings: streamings);
 
+  /// O que segue a pessoa na troca entre filmes e séries: os serviços que
+  /// ela assina e o "Sem desenhos", que é gosto dela. Os outros filtros não
+  /// valem nos dois tipos.
+  TitleFilter get sharedByKinds =>
+      TitleFilter(streamings: streamings, noAnimation: noAnimation);
+
+  /// Ligado, tira o tema e o estúdio que só têm desenhos: juntos, não sobraria
+  /// nada.
+  TitleFilter withNoAnimation(bool noAnimation) => _copyWith(
+    noAnimation: noAnimation,
+    theme: noAnimation && (theme?.onlyAnimation ?? false) ? (null,) : null,
+    studio: noAnimation && (studio?.onlyAnimation ?? false) ? (null,) : null,
+  );
+
   // Um ponto só de cópia, para um filtro novo não sumir numa das trocas. O
   // registro separa "não mexer" (`null`) de "limpar" (`(null,)`).
   TitleFilter _copyWith({
@@ -217,6 +244,7 @@ final class TitleFilter {
     (Studio?,)? studio,
     (Network?,)? network,
     Set<int>? streamings,
+    bool? noAnimation,
   }) => TitleFilter(
     country: country == null ? this.country : country.$1,
     rating: rating == null ? this.rating : rating.$1,
@@ -228,6 +256,7 @@ final class TitleFilter {
     network: network == null ? this.network : network.$1,
     streamings: streamings ?? this.streamings,
     knownOnly: knownOnly,
+    noAnimation: noAnimation ?? this.noAnimation,
   );
 
   @override
@@ -242,6 +271,7 @@ final class TitleFilter {
       other.studio == studio &&
       other.network == network &&
       other.knownOnly == knownOnly &&
+      other.noAnimation == noAnimation &&
       other.streamings.length == streamings.length &&
       other.streamings.containsAll(streamings);
 
@@ -256,6 +286,7 @@ final class TitleFilter {
     studio,
     network,
     knownOnly,
+    noAnimation,
     Object.hashAllUnordered(streamings),
   );
 }

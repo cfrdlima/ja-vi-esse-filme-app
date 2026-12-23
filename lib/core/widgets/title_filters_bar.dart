@@ -15,6 +15,7 @@ class TitleFiltersBar extends StatefulWidget {
     required this.filter,
     required this.onChanged,
     this.leading = const [],
+    this.offersNoAnimation = true,
     super.key,
   });
 
@@ -25,6 +26,9 @@ class TitleFiltersBar extends StatefulWidget {
 
   /// Os chips que dependem de uma feature, e por isso vêm da tela.
   final List<Widget> leading;
+
+  /// Na grade da própria Animação, tirar os desenhos a deixaria vazia.
+  final bool offersNoAnimation;
 
   @override
   State<TitleFiltersBar> createState() => _TitleFiltersBarState();
@@ -66,9 +70,24 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
 
   @override
   Widget build(BuildContext context) {
-    final TitleFiltersBar(:kind, :filter, :onChanged, :leading) = widget;
+    final TitleFiltersBar(
+      :kind,
+      :filter,
+      :onChanged,
+      :leading,
+      :offersNoAnimation,
+    ) = widget;
     final spacing = Theme.of(context).extension<AppThemeTokens>()!.spacing;
     final l10n = AppLocalizations.of(context);
+    // Com o "Sem desenhos", as opções que só têm desenhos somem.
+    final themes = [
+      for (final theme in TitleTheme.values)
+        if (!(filter.noAnimation && theme.onlyAnimation)) theme,
+    ];
+    final studios = [
+      for (final studio in Studio.values)
+        if (!(filter.noAnimation && studio.onlyAnimation)) studio,
+    ];
     return Padding(
       padding: EdgeInsets.fromLTRB(spacing.md, spacing.sm, spacing.md, 0),
       child: Align(
@@ -94,6 +113,13 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
               labelOf: (rating) => l10n.filterRatingAtLeast(rating.value),
               onSelected: (rating) => onChanged(filter.withRating(rating)),
             ),
+            if (offersNoAnimation)
+              FilterChip(
+                label: Text(l10n.filterNoAnimation),
+                selected: filter.noAnimation,
+                onSelected: (noAnimation) =>
+                    onChanged(filter.withNoAnimation(noAnimation)),
+              ),
             if (_showsAll) ...[
               _DecadeChip(
                 filter: filter,
@@ -107,7 +133,7 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
               FilterChipMenu<TitleTheme>(
                 title: l10n.filterTheme,
                 anyLabel: l10n.filterThemeAny,
-                options: TitleTheme.values,
+                options: themes,
                 selected: filter.theme,
                 labelOf: (theme) => themeLabel(l10n, theme),
                 onSelected: (theme) => onChanged(filter.withTheme(theme)),
@@ -116,7 +142,7 @@ class _TitleFiltersBarState extends State<TitleFiltersBar> {
                 MediaKind.movies => FilterChipMenu<Studio>(
                   title: l10n.filterStudio,
                   anyLabel: l10n.filterStudioAny,
-                  options: Studio.values,
+                  options: studios,
                   selected: filter.studio,
                   labelOf: studioName,
                   onSelected: (studio) => onChanged(filter.withStudio(studio)),

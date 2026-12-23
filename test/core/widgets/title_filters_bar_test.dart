@@ -24,6 +24,7 @@ void main() {
     TitleFilter filter, {
     MediaKind kind = MediaKind.movies,
     ValueChanged<TitleFilter>? onChanged,
+    bool offersNoAnimation = true,
   }) => tester.pumpWidget(
     testApp(
       home: Scaffold(
@@ -31,6 +32,7 @@ void main() {
           kind: kind,
           filter: filter,
           onChanged: onChanged ?? (_) {},
+          offersNoAnimation: offersNoAnimation,
         ),
       ),
     ),
@@ -281,6 +283,120 @@ void main() {
         Focus.of(tester.element(find.text(l10n.filterDecade))).hasFocus,
         isTrue,
       );
+    });
+  });
+
+  group('sem desenhos', () {
+    final noAnimation = find.widgetWithText(
+      FilterChip,
+      lookupAppLocalizations(AppLocale.locale).filterNoAnimation,
+    );
+
+    testWidgets('deve estar à vista sem tocar em mais filtros', (tester) async {
+      await pumpBar(tester, const TitleFilter());
+
+      expect(noAnimation, findsOneWidget);
+    });
+
+    testWidgets('o toque deve ligar o sem desenhos', (tester) async {
+      TitleFilter? chosen;
+      await pumpBar(
+        tester,
+        const TitleFilter(country: OriginCountry.japan),
+        onChanged: (filter) => chosen = filter,
+      );
+
+      await tester.tap(noAnimation);
+
+      expect(
+        chosen,
+        const TitleFilter(country: OriginCountry.japan, noAnimation: true),
+      );
+    });
+
+    testWidgets('ligado, o toque deve desligar o sem desenhos', (tester) async {
+      TitleFilter? chosen;
+      await pumpBar(
+        tester,
+        const TitleFilter(noAnimation: true),
+        onChanged: (filter) => chosen = filter,
+      );
+
+      await tester.tap(noAnimation);
+
+      expect(chosen, const TitleFilter());
+    });
+
+    testWidgets('ligado, o chip deve aparecer marcado', (tester) async {
+      await pumpBar(tester, const TitleFilter(noAnimation: true));
+
+      expect(tester.widget<FilterChip>(noAnimation).selected, isTrue);
+    });
+
+    testWidgets('na grade da Animação, não deve aparecer', (tester) async {
+      await pumpBar(tester, const TitleFilter(), offersNoAnimation: false);
+
+      expect(noAnimation, findsNothing);
+    });
+
+    testWidgets('ligado, deve ser acessível na fonte 2x em 320dp', (
+      tester,
+    ) async {
+      useNarrowPhone(tester);
+      useLargeFont(tester);
+      await pumpBar(tester, const TitleFilter(noAnimation: true));
+
+      await expectAccessible(tester);
+    });
+  });
+
+  group('sem desenhos ligado, em mais filtros', () {
+    final l10n = lookupAppLocalizations(AppLocale.locale);
+
+    Future<void> openSheet(WidgetTester tester, String chip) async {
+      await pumpBar(tester, const TitleFilter(noAnimation: true));
+      await tester.tap(find.text(l10n.filterMore));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(chip));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('o Anime não deve estar entre os temas', (tester) async {
+      await openSheet(tester, l10n.filterTheme);
+
+      expect(find.text(l10n.themeAnime), findsNothing);
+    });
+
+    testWidgets('os outros temas devem continuar', (tester) async {
+      await openSheet(tester, l10n.filterTheme);
+
+      expect(find.text(l10n.themeBook), findsOneWidget);
+    });
+
+    testWidgets('os estúdios de desenhos não devem estar na lista', (
+      tester,
+    ) async {
+      await openSheet(tester, l10n.filterStudio);
+
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is Text &&
+              const [
+                'DreamWorks',
+                'Ghibli',
+                'Illumination',
+                'Pixar',
+              ].any((name) => widget.data?.contains(name) ?? false),
+        ),
+        findsNothing,
+      );
+    });
+
+    testWidgets('os outros estúdios devem continuar', (tester) async {
+      await openSheet(tester, l10n.filterStudio);
+
+      expect(find.text('A24'), findsOneWidget);
     });
   });
 }

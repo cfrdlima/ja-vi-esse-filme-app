@@ -7,6 +7,7 @@ import '../../../../core/widgets/title_filters_bar.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../streamings/presentation/widgets/my_streamings_filter.dart';
 import '../../domain/entities/series.dart';
+import '../../domain/entities/series_genre.dart';
 import '../formatting/series_genre_label.dart';
 import '../state/explore_series_notifier.dart';
 import '../widgets/paged_series_view.dart';
@@ -48,6 +49,7 @@ class ExploreSeriesScreen extends StatelessWidget {
             kind: MediaKind.series,
             filter: notifier.filter,
             onChanged: notifier.applyFilter,
+            offersNoAnimation: notifier.genre != SeriesGenre.animation,
             leading: [chip],
           ),
         ),

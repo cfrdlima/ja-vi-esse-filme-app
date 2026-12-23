@@ -1018,6 +1018,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get tonightEmpty => 'Nada novo com essas escolhas.';
 
   @override
+  String get filterNoAnimation => 'Sem desenhos';
+
+  @override
   String get filterMore => 'Mais filtros';
 
   @override

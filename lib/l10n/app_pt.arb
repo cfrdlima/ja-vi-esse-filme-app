@@ -661,6 +661,8 @@
   "@tonightLoading": { "description": "Leitor de tela, durante o sorteio" },
   "tonightEmpty": "Nada novo com essas escolhas.",
   "@tonightEmpty": { "description": "Sorteio sem título, ou só com títulos que a pessoa já viu" },
+  "filterNoAnimation": "Sem desenhos",
+  "@filterNoAnimation": { "description": "Chip que tira os desenhos animados da grade de um gênero e do sorteio" },
   "filterMore": "Mais filtros",
   "@filterMore": { "description": "Chip que mostra os filtros menos usados na grade de um gênero" },
   "filterDecade": "Década",
